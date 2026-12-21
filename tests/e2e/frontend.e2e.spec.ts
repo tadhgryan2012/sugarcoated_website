@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
 
 const url = 'http://localhost:3000'
 const phoneViewport = { width: 390, height: 844 }
@@ -85,9 +86,79 @@ test.describe('Header and footer', () => {
     await page.goto(url, { waitUntil: 'networkidle' })
     const footer = page.getByRole('contentinfo')
 
-    await footer.getByRole('textbox', { name: 'Email' }).fill('someone@example.com')
+    await footer
+      .getByRole('textbox', { name: 'Subscribe to my newsletter' })
+      .fill('someone@example.com')
     await footer.getByRole('button', { name: 'Subscribe' }).click()
     await expect(footer.getByText('signup is not available yet')).toBeVisible()
     await expect(footer.getByText(`Copyright © ${new Date().getFullYear()}`)).toBeVisible()
+  })
+})
+
+test.describe('Home page', () => {
+  // Its own user: the admin tests delete and recreate theirs while these run.
+  const editor = { email: 'editor@example.com', password: 'test' }
+
+  test.beforeAll(async () => {
+    await seedTestUser(editor)
+  })
+
+  test.afterAll(async () => {
+    await cleanupTestUser(editor)
+  })
+
+  test('home shows intro, 3 cards, testimonials', async ({ page }) => {
+    await page.goto(url)
+    const main = page.getByRole('main')
+
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText(/Made For You\s*With Love/)
+    await expect(main.getByRole('img', { name: 'Cakes by Sugarcoated By Lisa' })).toBeAttached()
+    await expect(main.getByRole('article')).toHaveCount(3)
+    await expect(main.getByRole('article').first().getByRole('link')).toHaveAttribute(
+      'href',
+      '/weddings/',
+    )
+    await expect(main.getByRole('heading', { name: 'Testimonials' })).toBeVisible()
+    await expect(main.getByRole('button', { name: /Show testimonial/ })).toHaveCount(6)
+  })
+
+  test('admin edit appears on home', async ({ page, request }) => {
+    const login = await request.post(`${url}/api/users/login`, { data: editor })
+    const headers = { Authorization: `JWT ${(await login.json()).token}` }
+    const read = await request.get(`${url}/api/globals/home-page`)
+    const { testimonials } = await read.json()
+    const save = async (name: string) => {
+      const response = await request.post(`${url}/api/globals/home-page`, {
+        headers,
+        data: { testimonials: [{ ...testimonials[0], name }, ...testimonials.slice(1)] },
+      })
+      expect(response.ok()).toBe(true)
+    }
+
+    await save('Edited In Admin')
+    try {
+      await page.goto(url)
+      await expect(page.getByRole('main').getByText('Edited In Admin')).toBeVisible()
+    } finally {
+      await save(testimonials[0].name)
+    }
+  })
+
+  test('a right-hand submenu stays on screen on a tablet', async ({ page }) => {
+    for (const width of [768, 900, 1099]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(url, { waitUntil: 'networkidle' })
+
+      for (const name of ['SHOP submenu', 'CAKES']) {
+        const toggle = page.getByRole('button', { name })
+        await toggle.focus()
+        await page.keyboard.press('Enter')
+        const submenu = page.locator('li[data-item]', { has: toggle }).locator('.submenu')
+        const box = (await submenu.boundingBox())!
+        expect(box.x, `${name} at ${width}px`).toBeGreaterThanOrEqual(0)
+        expect(box.x + box.width, `${name} at ${width}px`).toBeLessThanOrEqual(width)
+        await page.keyboard.press('Escape')
+      }
+    }
   })
 })

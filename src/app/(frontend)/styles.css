@@ -260,6 +260,349 @@ button {
   display: none;
 }
 
+/* Home */
+
+.button {
+  display: inline-block;
+  padding: 18px 29px 18px 26px;
+  background: var(--pink);
+  box-shadow: 0 0 10px rgb(0 0 0 / 50%);
+  color: #fff;
+  font-family: var(--font-heading), serif;
+  font-size: 22.4px;
+  line-height: 1.5;
+}
+
+/* A white veil keeps the sprinkles faint. */
+.intro {
+  overflow: hidden;
+  padding: 130px 0 100px;
+  background:
+    linear-gradient(rgb(255 255 255 / 76%) 0 0),
+    url('/sprinkles.jpg') left bottom / 47% auto no-repeat;
+  text-align: center;
+}
+
+.intro-inner {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  width: min(930px, 100% - 60px);
+  margin: 0 auto;
+}
+
+.intro-text {
+  flex: 389 1 0;
+  min-width: 0;
+}
+
+.intro-image {
+  flex: 481 1 0;
+  min-width: 0;
+}
+
+.intro-image img {
+  width: 100%;
+}
+
+/* Keep their size when one of the two is missing. */
+@media (min-width: 768px) {
+  .intro-text {
+    max-width: 389px;
+  }
+
+  .intro-image {
+    max-width: 481px;
+  }
+}
+
+.intro h1 {
+  margin: 0;
+  color: var(--pink);
+  font-size: 60px;
+  line-height: 1;
+}
+
+.intro h1 span {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.intro h1 span:last-child:not(:first-child) {
+  color: var(--light-pink);
+}
+
+.ornament {
+  margin: 33px auto 37px;
+}
+
+.intro p {
+  margin: 0 0 20px;
+  font-weight: 300;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 1s ease,
+      translate 1s ease;
+  }
+
+  .reveal[data-from='left'] {
+    translate: -100% 0;
+  }
+
+  .reveal[data-from='right'] {
+    translate: 100% 0;
+  }
+
+  .reveal[data-shown='true'] {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px 120px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, (100% - 40px) / 3);
+  background: #fff;
+  box-shadow: 0 0 10px rgb(0 0 0 / 20%);
+  text-align: center;
+}
+
+.card-photo {
+  position: relative;
+  height: 396px;
+  overflow: hidden;
+}
+
+.card-photo img {
+  object-fit: cover;
+  transition: scale 1.5s;
+}
+
+.card:hover .card-photo img {
+  scale: 1.1;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 315px;
+  padding: 35px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  color: var(--card-title);
+  font-family: var(--font-title), sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.card p {
+  margin: 0 0 18px;
+  color: var(--card-text);
+  font-size: 15px;
+}
+
+.card .button {
+  font-weight: 300;
+}
+
+/* The whole card is the link. */
+.card .button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* A pink veil over the party picture, then clouds along the upper edge. */
+.testimonials {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 572px;
+  margin-bottom: 21px;
+  padding: 60px 0;
+  background:
+    linear-gradient(rgb(214 172 174 / 10%) 0 0),
+    url('/testimonials-2.jpg') center / contain no-repeat;
+  text-align: center;
+}
+
+.testimonials::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  aspect-ratio: 1280 / 126;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 126'%3E%3Cmask id='m'%3E%3Cpath fill='white' d='M0 0H1280V126H0Z'/%3E%3Cpath d='M0 80C60 70 90 92 150 84S260 66 330 76 450 96 520 80 600 70 660 74 740 80 800 96 850 116 900 112 1010 122 1060 110 1100 84 1160 90 1240 76 1280 82V126H0Z'/%3E%3Ccircle cx='30' cy='70' r='46'/%3E%3Ccircle cx='92' cy='84' r='30'/%3E%3Ccircle cx='130' cy='90' r='16'/%3E%3Ccircle cx='188' cy='68' r='36'/%3E%3Ccircle cx='245' cy='70' r='26'/%3E%3Ccircle cx='300' cy='78' r='22'/%3E%3Ccircle cx='350' cy='66' r='44'/%3E%3Ccircle cx='434' cy='66' r='30'/%3E%3Ccircle cx='512' cy='58' r='56'/%3E%3Ccircle cx='575' cy='76' r='30'/%3E%3Ccircle cx='605' cy='86' r='22'/%3E%3Ccircle cx='645' cy='78' r='26'/%3E%3Ccircle cx='690' cy='48' r='40'/%3E%3Ccircle cx='742' cy='56' r='30'/%3E%3Ccircle cx='778' cy='82' r='20'/%3E%3Ccircle cx='818' cy='100' r='22'/%3E%3Ccircle cx='870' cy='116' r='18'/%3E%3Ccircle cx='945' cy='126' r='50'/%3E%3Ccircle cx='1015' cy='126' r='24'/%3E%3Ccircle cx='1052' cy='108' r='18'/%3E%3Ccircle cx='1105' cy='78' r='42'/%3E%3Ccircle cx='1196' cy='74' r='60'/%3E%3Ccircle cx='1266' cy='80' r='36'/%3E%3C/mask%3E%3Cpath fill='white' mask='url%28%23m%29' d='M0 0H1280V126H0Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.testimonials h2 {
+  position: relative;
+  margin: 0 0 30px;
+  color: var(--pink);
+  font-size: 60px;
+  line-height: 1;
+}
+
+.slider {
+  position: relative;
+  width: min(1045px, 100% - 139px);
+  margin: 0 auto 10px;
+}
+
+/* Every slide shares one cell, so the tallest sets the height. */
+.slides {
+  display: grid;
+  overflow: hidden;
+}
+
+.slides figure {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  margin: 0;
+  padding: 51px 30px 30px;
+  background: var(--pink);
+  color: #fff;
+}
+
+.slides figure[data-state='first'],
+.slides figure[data-state='in'] {
+  visibility: visible;
+}
+
+.slides figure[data-state='in'] {
+  animation: slide-from-right 500ms;
+}
+
+.slides figure[data-state='out'] {
+  animation: slide-to-left 500ms;
+}
+
+[data-back='true'] figure[data-state='in'] {
+  animation-name: slide-from-left;
+}
+
+[data-back='true'] figure[data-state='out'] {
+  animation-name: slide-to-right;
+}
+
+@keyframes slide-from-right {
+  from {
+    translate: calc(100% + 10px);
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    translate: calc(-100% - 10px);
+  }
+}
+
+@keyframes slide-to-left {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: visible;
+    translate: calc(-100% - 10px);
+  }
+}
+
+@keyframes slide-to-right {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: visible;
+    translate: calc(100% + 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides figure[data-state] {
+    animation: none;
+  }
+}
+
+.slides blockquote {
+  margin: 0 0 25px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.slides figcaption {
+  font-family: var(--font-name), sans-serif;
+  font-weight: 700;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 6px;
+}
+
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dots button::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #000;
+  opacity: 0.2;
+}
+
+.dots button[aria-current='true']::before {
+  background: #fff;
+  opacity: 1;
+}
+
+/* Smaller headings and tighter cards below desktop width. */
+@media (max-width: 1024px) {
+  .intro h1,
+  .testimonials h2 {
+    font-size: 30px;
+  }
+
+  .cards {
+    padding-inline: 40px;
+  }
+
+  .card-body {
+    padding: 20px 10px;
+  }
+}
+
 /* Footer */
 
 .site-footer {
@@ -456,6 +799,12 @@ button {
     font-size: 15px;
   }
 
+  /* Submenus on this side would otherwise run off the screen. */
+  .menu-right .submenu {
+    right: 0;
+    left: auto;
+  }
+
   .footer-band .contacts {
     padding: 0;
     overflow-wrap: anywhere;
@@ -621,5 +970,27 @@ button {
 
   .contacts li:last-child {
     padding-bottom: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .intro-inner {
+    display: block;
+  }
+
+  .intro-image {
+    margin-top: 59px;
+  }
+
+  .cards {
+    padding: 20px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .testimonials {
+    min-height: 0;
   }
 }

@@ -14,7 +14,7 @@ export function NewsletterForm() {
       }}
     >
       <label htmlFor="newsletter-email">Subscribe to my newsletter</label>
-      <input id="newsletter-email" type="email" placeholder="Email" aria-label="Email" required />
+      <input id="newsletter-email" type="email" placeholder="Email" required />
       <button type="submit">Subscribe</button>
       <p role="status">{submitted && 'Sorry, signup is not available yet.'}</p>
     </form>
