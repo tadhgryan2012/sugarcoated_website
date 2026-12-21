@@ -80,6 +80,9 @@ describe('Seed', () => {
       'Gemma',
     ])
     expect(home.intro?.image).toBeTruthy()
+    // One paragraph, as on the live page; the page shows any line break that is stored.
+    expect(home.intro?.body).not.toContain('\n')
+    expect(home.intro?.body).toContain('visually stunning. All cakes are baked')
     for (const card of home.cards ?? []) expect(card.image).toBeTruthy()
     expect((await payload.count({ collection: 'media' })).totalDocs).toBe(4)
   })

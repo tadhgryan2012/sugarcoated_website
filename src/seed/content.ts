@@ -75,7 +75,7 @@ export const intro = {
     'I create bespoke handcrafted cakes for your special occasions, taking great pride in providing cakes and treats that taste sensational and are visually stunning.',
     'All cakes are baked from scratch the old fashioned way with top quality locally sourced ingredients where possible, real butter, free range eggs, Belgium chocolate, jams and curds.',
     'Each cake is individually designed and meticulously handcrafted to ensure it reflects your personality and style making a stunning feature on your special occasion.',
-  ].join('\n'),
+  ].join(' '),
   buttonLabel: 'Learn more',
   buttonHref: '/about-me/',
   image: { file: 'homeimage.jpg', alt: 'Cakes by Sugarcoated By Lisa' },

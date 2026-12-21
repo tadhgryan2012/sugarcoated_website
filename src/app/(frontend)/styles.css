@@ -350,6 +350,7 @@ button {
 .intro p {
   margin: 0 0 20px;
   font-weight: 300;
+  white-space: pre-line;
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

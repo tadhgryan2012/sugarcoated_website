@@ -82,6 +82,22 @@ test.describe('Header and footer', () => {
     await expect(header.getByRole('link', { name: 'SHOP', exact: true })).toBeVisible()
   })
 
+  test('unknown nested path is a 404 with header and footer', async ({ page }) => {
+    for (const path of ['/cakeschool/foo/', '/cakeschool/welcome-to-sugarcoated-cake-school/']) {
+      const response = await page.goto(url + path)
+
+      expect(response!.status(), path).toBe(404)
+      await expect(page.getByRole('banner')).toBeVisible()
+      await expect(page.getByRole('contentinfo')).toBeVisible()
+    }
+  })
+
+  test('other routes still resolve', async ({ request }) => {
+    for (const path of ['/admin', '/api/users/me', '/api/globals/header', '/my-route', '/shop']) {
+      expect((await request.get(url + path)).status(), path).toBe(200)
+    }
+  })
+
   test('newsletter says not available', async ({ page }) => {
     await page.goto(url, { waitUntil: 'networkidle' })
     const footer = page.getByRole('contentinfo')
@@ -157,6 +173,29 @@ test.describe('Home page', () => {
       await expect(page.getByRole('main').getByText('Edited In Admin')).toBeVisible()
     } finally {
       await save(testimonials[0].name)
+    }
+  })
+
+  test('line breaks typed in the intro text are kept', async ({ page, request }) => {
+    const login = await request.post(`${url}/api/users/login`, { data: editor })
+    const headers = { Authorization: `JWT ${(await login.json()).token}` }
+    const read = await request.get(`${url}/api/globals/home-page`)
+    const { intro } = await read.json()
+    const save = async (body: string) => {
+      const response = await request.post(`${url}/api/globals/home-page`, {
+        headers,
+        data: { intro: { body } },
+      })
+      expect(response.ok()).toBe(true)
+    }
+
+    await save('Typed line one\nTyped line two')
+    try {
+      await page.goto(url)
+      const text = page.getByRole('main').getByText('Typed line one')
+      expect(await text.innerText()).toBe('Typed line one\nTyped line two')
+    } finally {
+      await save(intro.body)
     }
   })
 
