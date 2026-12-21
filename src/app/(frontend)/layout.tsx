@@ -22,6 +22,13 @@ const roboto = Roboto({ subsets: ['latin'], variable: '--font-name' })
 const fonts = [poppins, crimson, dosis, robotoSlab, roboto].map((f) => f.variable).join(' ')
 
 export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: '/favicon-32x32.png', sizes: '32x32' },
+      { url: '/favicon-192x192.png', sizes: '192x192' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   title: 'Bespoke handcrafted cakes for your special occasions',
   description:
     'I create bespoke handcrafted cakes for your special occasions, taking great pride in providing cakes and treats that taste sensational and are visually stunning. All cakes are baked from scratch the old fashioned way with top quality locally sourced ingredients where possible, real butter, free-range eggs, Belgium chocolate, jams and curds.',

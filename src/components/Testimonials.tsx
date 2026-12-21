@@ -14,6 +14,8 @@ export function Testimonials({ items }: { items: { quote: string; name: string }
 
   useEffect(() => {
     if (count < 2 || hovered || focused) return
+    // Read here, not in state: the server does not know the setting.
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     const timer = setTimeout(
       () => setSlide({ index: (index + 1) % count, previous: index, back: false }),
       9000,
@@ -32,7 +34,8 @@ export function Testimonials({ items }: { items: { quote: string; name: string }
         // Mouse only: a touch screen would report a hover that never ends.
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
         onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(false)}
-        onFocus={() => setFocused(true)}
+        // Keyboard only: a clicked dot keeps focus, and must not leave the slider stopped.
+        onFocus={(e) => e.target.matches(':focus-visible') && setFocused(true)}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
         }}

@@ -48,7 +48,7 @@ export const MailIcon = () => (
 )
 
 export const LocationIcon = () => (
-  <Icon>
+  <Icon viewBox="1.5 1.5 21 21">
     <path d="M22.5 1.5 13 22.500h-1.500V12.500H1.500V11Z" />
   </Icon>
 )

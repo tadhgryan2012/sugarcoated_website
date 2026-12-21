@@ -104,11 +104,6 @@ export const cards = [
 
 export const testimonials = [
   {
-    name: 'Gemma',
-    quote:
-      'I don’t know where to start with this woman, the creation that appeared before us on our wedding day was just amazing! I didn’t see the cake until we arrived at hotel and I can honestly say it was one of the best surprises of the day! It was a serious talking point everyone wanted pictures.',
-  },
-  {
     name: 'Michelle',
     quote:
       'Lisa made our wedding cake it was stunning! I honestly don’t know how she makes such stunning creations. She did exactly as we wanted and the models were perfect! The cake itself tasted delicious. She was so lovely to deal with and nothing was a drama, I would definitely use Lisa again.',
@@ -123,5 +118,10 @@ export const testimonials = [
   {
     name: 'Bernie',
     quote: 'Thanks so much Lisa, the cake was fab and unfortunately didn’t last long.',
+  },
+  {
+    name: 'Gemma',
+    quote:
+      'I don’t know where to start with this woman, the creation that appeared before us on our wedding day was just amazing! I didn’t see the cake until we arrived at hotel and I can honestly say it was one of the best surprises of the day! It was a serious talking point everyone wanted pictures.',
   },
 ]

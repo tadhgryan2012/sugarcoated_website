@@ -92,7 +92,7 @@ button {
 .header-phone {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 9px;
   color: var(--blush);
   font-family: var(--font-phone), serif;
   letter-spacing: 1.8px;
@@ -159,8 +159,9 @@ button {
   justify-content: center;
 }
 
+/* Equal widths along each row: three, then the rest. */
 .menu-right > li {
-  flex: 1 0 auto;
+  flex: 1 1 130px;
 }
 
 .menu > li:not(:first-child) {
@@ -258,6 +259,15 @@ button {
 
 .menu-toggle {
   display: none;
+}
+
+/* The live logo and right-hand menu sit slightly left of centre. */
+@media (min-width: 768px) {
+  .logo,
+  .menu-right {
+    position: relative;
+    left: -3px;
+  }
 }
 
 /* Home */
@@ -607,7 +617,7 @@ button {
 
 .site-footer {
   position: relative;
-  margin-top: 10px;
+  margin: 10px 0 20px;
 }
 
 .footer-blocks {
@@ -649,7 +659,7 @@ button {
 .footer-band {
   display: grid;
   grid-template-columns: 238px 278px minmax(0, 1fr);
-  padding: 48px max(100px, 50% - 540px) 31px;
+  padding: 51px max(100px, 50% - 540px) 28px;
   background: var(--plum);
   color: var(--blush);
 }
@@ -711,7 +721,7 @@ button {
 }
 
 .copyright {
-  margin: 25px 0 16px;
+  margin: 25px -5px 16px;
   font-style: italic;
 }
 
@@ -725,11 +735,12 @@ button {
   align-items: center;
   min-height: 48px;
   font-weight: 300;
+  line-height: 1.2;
 }
 
 .contacts li:first-child {
   align-items: flex-start;
-  min-height: 43px;
+  min-height: 40px;
   padding-left: 15px;
   font-weight: 400;
 }
@@ -740,8 +751,8 @@ button {
 
 .contacts li svg {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 22.4px;
+  height: 22.4px;
 }
 
 .footer-social {
@@ -845,7 +856,7 @@ button {
     border-radius: 3px;
     background: rgb(0 0 0 / 5%);
     color: #33373d;
-    font-size: 26px;
+    font-size: 22px;
     cursor: pointer;
   }
 
@@ -931,7 +942,13 @@ button {
   }
 
   .footer-blocks section + section {
-    margin-top: 40px;
+    margin: 40px -10px 0;
+  }
+
+  /* The zigzag shrinks with the screen. */
+  .site-header::after {
+    height: 1.2px;
+    background-size: 2.4px 1.2px;
   }
 
   .footer-band {
@@ -954,7 +971,7 @@ button {
   }
 
   .footer-band .contacts {
-    margin-top: 40px;
+    margin-top: 45px;
     padding: 0;
   }
 
@@ -963,13 +980,23 @@ button {
   .contacts li:last-child {
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 13px;
     min-height: 0;
-    padding: 0 0 40px;
+    padding: 0 0 30px;
+  }
+
+  .contacts li:nth-child(2) {
+    gap: 22px;
+    padding-bottom: 38px;
   }
 
   .contacts li:last-child {
-    padding-bottom: 14px;
+    gap: 22px;
+    padding-bottom: 28px;
+  }
+
+  .copyright {
+    margin-top: 29px;
   }
 }
 

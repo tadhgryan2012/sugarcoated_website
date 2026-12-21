@@ -122,6 +122,22 @@ test.describe('Home page', () => {
     await expect(main.getByRole('button', { name: /Show testimonial/ })).toHaveCount(6)
   })
 
+  test('slider goes on after a mouse click but waits for keyboard focus', async ({ page }) => {
+    await page.clock.install()
+    await page.goto(url, { waitUntil: 'networkidle' })
+    const dot = (n: number) => page.getByRole('button', { name: `Show testimonial ${n}` })
+
+    await dot(2).click()
+    await page.mouse.move(0, 0)
+    await page.clock.runFor(9500)
+    await expect(dot(3)).toHaveAttribute('aria-current', 'true')
+
+    await page.keyboard.press('Tab')
+    await expect(dot(3)).toBeFocused()
+    await page.clock.runFor(20000)
+    await expect(dot(3)).toHaveAttribute('aria-current', 'true')
+  })
+
   test('admin edit appears on home', async ({ page, request }) => {
     const login = await request.post(`${url}/api/users/login`, { data: editor })
     const headers = { Authorization: `JWT ${(await login.json()).token}` }

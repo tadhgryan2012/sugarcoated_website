@@ -24,6 +24,7 @@ const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))
 
 afterEach(() => {
   cleanup()
+  vi.unstubAllGlobals()
   vi.useRealTimers()
 })
 
@@ -79,11 +80,13 @@ describe('Home page sections', () => {
     expect(current(container)).toBe('Ann')
   })
 
-  it('slider pauses on hover and focus, and dots select a testimonial', () => {
+  it('slider pauses on hover and keyboard focus, and dots select a testimonial', () => {
     vi.useFakeTimers()
     const { container } = render(createElement(Testimonials, { items }))
     const slider = container.querySelector('.slider')!
     const second = screen.getByRole('button', { name: 'Show testimonial 2' })
+    // jsdom does not track how focus arrived, so say it came from the keyboard.
+    second.matches = (selector) => selector === ':focus-visible'
 
     fireEvent.pointerOver(slider, { pointerType: 'mouse' })
     wait(20000)
@@ -99,6 +102,33 @@ describe('Home page sections', () => {
     fireEvent.blur(second)
     wait(9000)
     expect(current(container)).toBe('Ann')
+  })
+
+  it('slider keeps going when focus comes from a mouse click', () => {
+    vi.useFakeTimers()
+    const { container } = render(createElement(Testimonials, { items }))
+    const second = screen.getByRole('button', { name: 'Show testimonial 2' })
+    second.matches = () => false
+
+    fireEvent.focus(second)
+    fireEvent.click(second)
+    wait(9000)
+    expect(current(container)).toBe('Ann')
+  })
+
+  it('slider does not advance by itself when reduced motion is asked for', () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+    }))
+    const { container } = render(createElement(Testimonials, { items }))
+
+    wait(30000)
+    expect(current(container)).toBe('Ann')
+    fireEvent.click(screen.getByRole('button', { name: 'Show testimonial 2' }))
+    expect(current(container)).toBe('Bob')
+    wait(30000)
+    expect(current(container)).toBe('Bob')
   })
 
   it('home page with unseeded content renders without crashing', async () => {

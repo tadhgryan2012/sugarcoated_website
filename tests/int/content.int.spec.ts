@@ -70,7 +70,15 @@ describe('Seed', () => {
 
     const home = await payload.findGlobal({ slug: 'home-page' })
     expect(home.cards).toHaveLength(3)
-    expect(home.testimonials).toHaveLength(6)
+    // The order of the slides on the live page.
+    expect(home.testimonials?.map((t) => t.name)).toEqual([
+      'Michelle',
+      'Jennifer',
+      'Derek',
+      'Sarah',
+      'Bernie',
+      'Gemma',
+    ])
     expect(home.intro?.image).toBeTruthy()
     for (const card of home.cards ?? []) expect(card.image).toBeTruthy()
     expect((await payload.count({ collection: 'media' })).totalDocs).toBe(4)

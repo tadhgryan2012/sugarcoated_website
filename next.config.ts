@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // Stops `next dev` from writing AGENTS.md into the project.
+  agentRules: false,
   images: {
     localPatterns: [
       {

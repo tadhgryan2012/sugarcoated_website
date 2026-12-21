@@ -148,6 +148,8 @@ export function Header({ data }: { data: HeaderData }) {
           </button>
         )}
         {list('left')}
+        {/* A full page load, like the other menu links. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="logo" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.png" alt="Sugarcoated by Lisa" width={359} height={73} />

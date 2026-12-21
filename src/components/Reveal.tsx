@@ -16,7 +16,8 @@ export function Reveal({
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return setShown(true)
+    // Browsers old enough to lack this also ignore the CSS that hides the content.
+    if (!('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       setShown(true)
