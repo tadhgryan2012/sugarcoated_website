@@ -11,6 +11,8 @@ import 'dotenv/config'
  */
 export default defineConfig({
   testDir: './tests/e2e',
+  /* Refuses a non-test database, then loads the site content. */
+  globalSetup: './tests/e2e/globalSetup.ts',
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -34,8 +36,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev',
-    reuseExistingServer: true,
+    command: 'npm run dev',
+    // Never reuse a running server: it may be pointed at the development database.
+    reuseExistingServer: false,
+    timeout: 120_000,
     url: 'http://localhost:3000',
   },
 })
