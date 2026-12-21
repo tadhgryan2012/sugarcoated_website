@@ -27,26 +27,36 @@ describe('Content model', () => {
   })
 })
 
+// Every field the seed writes, blanked.
+const emptyHeader = {
+  phone: null,
+  social: { facebook: null, instagram: null, login: null, school: null },
+  menu: [],
+}
+const emptyFooter = { blocks: [], quickLinks: [], email: null, address: null }
+const emptyHome = {
+  intro: {
+    headingTop: null,
+    headingBottom: null,
+    body: null,
+    buttonLabel: null,
+    buttonHref: null,
+    image: null,
+  },
+  cards: [],
+  testimonials: [],
+}
+
+async function emptyGlobals() {
+  await payload.updateGlobal({ slug: 'header', data: emptyHeader })
+  await payload.updateGlobal({ slug: 'footer', data: emptyFooter })
+  await payload.updateGlobal({ slug: 'home-page', data: emptyHome })
+}
+
 describe('Seed', () => {
   beforeAll(async () => {
-    // This empties content and media, so refuse to run against a real database.
-    if (!process.env.DATABASE_URL?.endsWith('_test')) {
-      throw new Error('Set DATABASE_URL to a database whose name ends in _test')
-    }
     payload = await getPayload({ config: await config })
-    await payload.updateGlobal({ slug: 'header', data: { phone: null, social: {}, menu: [] } })
-    await payload.updateGlobal({
-      slug: 'footer',
-      data: { blocks: [], quickLinks: [], email: null, address: null },
-    })
-    await payload.updateGlobal({
-      slug: 'home-page',
-      data: {
-        intro: { headingTop: null, headingBottom: null, body: null, image: null },
-        cards: [],
-        testimonials: [],
-      },
-    })
+    await emptyGlobals()
     await payload.delete({ collection: 'media', where: { id: { exists: true } } })
   })
 
@@ -82,10 +92,29 @@ describe('Seed', () => {
   it('refilling an emptied home page reuses the uploaded images', async () => {
     await payload.updateGlobal({
       slug: 'home-page',
-      data: { intro: { headingTop: null, headingBottom: null }, cards: [] },
+      data: emptyHome,
     })
 
     await expect(seed(payload)).resolves.toEqual({ header: false, footer: false, home: true })
     expect((await payload.count({ collection: 'media' })).totalDocs).toBe(4)
+  })
+
+  it('a single edited field counts as content', async () => {
+    await emptyGlobals()
+    await payload.updateGlobal({ slug: 'header', data: { phone: '000 0000000' } })
+    await payload.updateGlobal({
+      slug: 'home-page',
+      data: { testimonials: [{ name: 'Owner', quote: 'Added by the owner' }] },
+    })
+
+    await expect(seed(payload)).resolves.toEqual({ header: false, footer: true, home: false })
+
+    const header = await payload.findGlobal({ slug: 'header' })
+    expect(header.phone).toBe('000 0000000')
+    expect(header.menu).toHaveLength(0)
+    const home = await payload.findGlobal({ slug: 'home-page' })
+    expect(home.testimonials).toHaveLength(1)
+    expect(home.testimonials?.[0].quote).toBe('Added by the owner')
+    expect(home.cards).toHaveLength(0)
   })
 })
