@@ -1770,7 +1770,7 @@
                   "required": false,
                   "width": "full",
                   "placeholder": "Please choose",
-                  "options": "Option 1\nComplete beginner\nHome baker / hobby baker\nSome cake decorating experience\nExperienced cake decorator\nCake business owner\nMixed experience levels within our group\nNot applicable – booking a social experience"
+                  "options": "Complete beginner\nHome baker / hobby baker\nSome cake decorating experience\nExperienced cake decorator\nCake business owner\nMixed experience levels within our group\nNot applicable – booking a social experience"
                 },
                 {
                   "label": "Age(s) of participants, if under 18.",

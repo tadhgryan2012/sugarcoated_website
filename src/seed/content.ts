@@ -4,7 +4,7 @@ export const header = {
   phone: '087 2765185',
   social: {
     facebook: 'https://www.facebook.com/sugarcoatedbylisa',
-    instagram: 'https://www.instagram.com/explore/locations/1004836250/cakes-by-lisa-ryan',
+    instagram: 'https://www.instagram.com/sugarcoated_by_lisa/',
     login: '/login/',
     school: '/cakeschool/welcome-to-sugarcoated-cake-school/',
   },
