@@ -31,6 +31,15 @@ The second command may say there is no such volume, which is fine.
 
 Open a page, post or product in the admin and press the eye button at the top right. The page appears beside the form. For pages and posts it updates as you type, and visitors see nothing until you press **Publish changes**. On pages and posts, clicking something in the preview opens it in the form, and clicking in the form shows it in the preview. Products, the home page, header and footer have no drafts: their preview updates when you press **Save**, which also makes the change live.
 
+## Visual editor (being tried out)
+
+On this branch a page in the admin has an **Edit visually** button. It opens the page in [Puck](https://puckeditor.com): click something to change it on the right, drag to move it, and drag new rows and items in from the left. **Save draft** keeps it private and **Publish** makes it live. It edits the same rows as the form, so you can use either.
+
+- Formatted text can have its words changed here. Lines, links and bold are added in the form.
+- Only pages have it so far, not posts or products.
+- Do not have the same page open in the form and here at once: whichever saves last wins.
+- The editor's own lettering is loaded from puck.run. Visitors never load it.
+
 ## Update a copy you already have
 
 Do this if you ran an earlier version of the site and want the new pages. It changes the layout of your database, and asks you some questions while doing it.

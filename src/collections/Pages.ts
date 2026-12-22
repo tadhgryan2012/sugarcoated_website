@@ -9,7 +9,12 @@ export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: {
     components: {
-      edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
+      edit: {
+        beforeDocumentControls: [
+          '/components/admin/PreviewHelper#PreviewHelper',
+          '/components/admin/VisualEditorLink#VisualEditorLink',
+        ],
+      },
     },
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status'],

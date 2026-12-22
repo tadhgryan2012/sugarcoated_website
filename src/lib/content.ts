@@ -14,7 +14,7 @@ const segment = '[a-z0-9-]+'
 const path = new RegExp(`^${segment}(/${segment})*$`)
 
 /** First parts of addresses that the app answers itself. */
-const reserved = ['admin', 'api', 'shop', 'product', 'product-category', 'preview', 'my-route']
+const reserved = ['admin', 'api', 'shop', 'product', 'product-category', 'preview', 'visual-editor', 'my-route']
 
 /** Whether a document in the collection has this address. */
 async function uses(req: PayloadRequest, collection: CollectionSlug, slug: string) {

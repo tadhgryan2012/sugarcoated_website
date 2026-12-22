@@ -1,0 +1,21 @@
+/* Each column's list of items lays them out as the column itself does on the site. */
+.puck-items {
+  min-height: 40px;
+}
+
+.puck-items > * {
+  margin-block: 0 20px;
+}
+
+.puck-items > :last-child {
+  margin-bottom: 0;
+}
+
+.puck-item:empty::before {
+  content: attr(data-name) ' (empty, click to fill in)';
+  display: block;
+  padding: 12px;
+  border: 1px dashed #999;
+  color: #777;
+  font: 14px sans-serif;
+}
