@@ -4,9 +4,7 @@ import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
 import { loaded } from '@/components/blocks/Picture'
-import { Prose } from '@/components/blocks/Prose'
-import { Rows } from '@/components/Rows'
-import { longDate } from '@/lib/dates'
+import { PageContent, PostContent } from '@/components/Content'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -44,24 +42,5 @@ export default async function ContentPage({ params }: Props) {
   const found = await find((await params).path.join('/'))
   if (!found) notFound()
 
-  if (found.page) {
-    return (
-      <main className={found.page.plainPage ? 'plain-page' : undefined}>
-        <Rows rows={found.page.rows} />
-      </main>
-    )
-  }
-
-  const { title, date, body, rows, spacedList } = found.post
-
-  return (
-    <main>
-      <article className="post">
-        <h1>{title}</h1>
-        <time dateTime={date}>{longDate(date)}</time>
-        <Prose data={body} className={spacedList ? 'spaced-list' : undefined} />
-        <Rows rows={rows} />
-      </article>
-    </main>
-  )
+  return found.page ? <PageContent page={found.page} /> : <PostContent post={found.post} />
 }

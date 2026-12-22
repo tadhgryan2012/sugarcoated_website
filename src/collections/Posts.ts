@@ -10,7 +10,7 @@ export const Posts: CollectionConfig = {
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'date', 'category', '_status'] },
   defaultSort: '-date',
   access: { read: publishedOnly },
-  versions: { drafts: true },
+  versions: { drafts: { autosave: { interval: 800 } } },
   fields: [
     seedKey,
     hideFromSearch,

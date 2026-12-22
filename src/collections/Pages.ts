@@ -9,7 +9,7 @@ export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'slug', '_status'] },
   access: { read: publishedOnly },
-  versions: { drafts: true },
+  versions: { drafts: { autosave: { interval: 800 } } },
   fields: [
     seedKey,
     hideFromSearch,
