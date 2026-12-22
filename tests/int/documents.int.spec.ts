@@ -4,7 +4,7 @@ import path from 'path'
 import { getPayload, type Payload } from 'payload'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-import { isPaidPage, isRestricted } from '../../scripts/import/restricted'
+import { isPaidPage, isRemovedPage, isRestricted } from '../../scripts/import/restricted'
 import config from '@/payload.config'
 import { contentDir, imageDir, seedDocuments } from '@/seed/documents'
 
@@ -215,6 +215,13 @@ describe('Committed content', () => {
       expect(isPaidPage(slug)).toBe(true)
     },
   )
+
+  it('leaves out the old cake school page, and does not import it', () => {
+    expect(fs.existsSync('src/seed/content/pages/cakeschool--sugarcoated-cake-school.json')).toBe(
+      false,
+    )
+    expect(isRemovedPage('cakeschool/sugarcoated-cake-school')).toBe(true)
+  })
 
   it('imports pages that are free', () => {
     expect(isPaidPage('recipes')).toBe(false)

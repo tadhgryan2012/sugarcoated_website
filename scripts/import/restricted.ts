@@ -7,6 +7,13 @@ const paidPages = ['childrens-corner', 'business-resources', 'cake-decoration-gu
 export const isPaidPage = (path: string) => paidPages.includes(path)
 
 /**
+ * Pages of the live site that are out of date and were meant to be deleted. They are not imported.
+ */
+const removedPages = ['cakeschool/sugarcoated-cake-school']
+
+export const isRemovedPage = (path: string) => removedPages.includes(path)
+
+/**
  * Files that are not copied from any page. The first two are sold on /sugarcoated-recipes/, and the
  * third as part of a bundle in the live shop. The others are from Kid's Corner, which is for members.
  * The buttons are kept without a file, so they do not show until the owner adds one.

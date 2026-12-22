@@ -10,7 +10,7 @@ import fs from 'fs'
 import path from 'path'
 import sharp from 'sharp'
 
-import { isPaidPage } from './import/restricted'
+import { isPaidPage, isRemovedPage } from './import/restricted'
 
 import { contentDir } from '../src/seed/documents'
 import { imageDir } from '../src/seed/upload'
@@ -90,6 +90,7 @@ for (const address of paths) {
   names = fs.existsSync(namesFile) ? JSON.parse(fs.readFileSync(namesFile, 'utf8')) : {}
   try {
     if (isPaidPage(address)) throw new Error('This page is for paying members, so it is not copied')
+    if (isRemovedPage(address)) throw new Error('This page is out of date, so it is not copied')
     const html = (await fetchLive(`${site}/${address}/`)).toString()
     let css = ''
     for (const [, url] of html.matchAll(

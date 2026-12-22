@@ -22,7 +22,6 @@ export const header = {
         { label: 'School Workshops', href: '/school-sugarcraft-workshops/' },
       ],
     },
-    { side: 'left' as const, label: 'MEMBERSHIP', href: '/cakeschool/sugarcoated-cake-school/' },
     {
       side: 'right' as const,
       label: 'CAKES',

@@ -276,7 +276,6 @@ test.describe('Copied pages', () => {
     '/sugarcoated-recipes': 'Let’s Cook, Create, and Stay Organised!',
     '/cake-decoration-guides': 'Cake Decoration Guides',
     '/business-resources': 'Business Resources',
-    '/cakeschool/sugarcoated-cake-school': 'Sugarcoated Cake School',
   }
 
   test('every page path in scope returns 200 and shows its live main heading', async ({ page }) => {
@@ -305,16 +304,6 @@ test.describe('Copied pages', () => {
     const response = await page.goto(`${url}/terms-and-conditions`)
     expect(response!.status()).toBe(200)
     await expect(page.getByRole('main')).toContainText('Please take the time to read the terms')
-  })
-
-  test('a table wider than a phone scrolls by itself', async ({ page }) => {
-    await page.setViewportSize(phoneViewport)
-    await page.goto(`${url}/cakeschool/sugarcoated-cake-school`)
-    await expect(page.getByRole('cell', { name: 'Stage 5' })).toBeAttached()
-    const wider = await page
-      .getByRole('region', { name: 'Table' })
-      .evaluate((table) => table.scrollWidth > table.clientWidth)
-    expect(wider).toBe(true)
   })
 
   test('a page for one event has its own banner instead of the menu', async ({ page }) => {
@@ -442,6 +431,27 @@ test.describe('Content pages', () => {
     await cleanupTestUser(author)
   })
 
+  test('a table wider than a phone scrolls by itself', async ({ page, request }) => {
+    const cells = [1, 2, 3, 4, 5].map((stage) => `Stage ${stage}`).join('\n')
+    const response = await request.post(`${url}/api/pages`, {
+      headers,
+      data: {
+        title: 'E2E table',
+        slug: 'e2e-table',
+        _status: 'published',
+        rows: [{ columns: [{ blocks: [{ blockType: 'table', rows: [{ cells }] }] }] }],
+      },
+    })
+    expect(response.ok(), await response.text()).toBe(true)
+    await page.setViewportSize(phoneViewport)
+    await page.goto(`${url}/e2e-table`)
+    await expect(page.getByRole('cell', { name: 'Stage 5' })).toBeAttached()
+    const wider = await page
+      .getByRole('region', { name: 'Table' })
+      .evaluate((table) => table.scrollWidth > table.clientWidth)
+    expect(wider).toBe(true)
+  })
+
   test('the Hide from search engines box asks search engines to leave it out', async ({
     page,
     request,
@@ -477,8 +487,6 @@ test.describe('Content pages', () => {
       expect((await page.goto(url + path))!.status(), path).toBe(200)
       await expect(robots, path).toHaveAttribute('content', 'noindex')
     }
-    await page.goto(`${url}/cakeschool/sugarcoated-cake-school`)
-    await expect(robots).toHaveAttribute('content', 'noindex')
     for (const path of ['/blog/e2e-post', '/weddings']) {
       await page.goto(url + path)
       await expect(robots, path).toHaveCount(0)
