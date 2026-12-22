@@ -18,6 +18,17 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     disableErrors: true,
   })
   if (!page) notFound()
+  const [header, footer] = await Promise.all([
+    payload.findGlobal({ slug: 'header' }),
+    payload.findGlobal({ slug: 'footer' }),
+  ])
 
-  return <VisualEditor id={page.id} title={page.title} data={toPuck(page.rows)} />
+  return (
+    <VisualEditor
+      id={page.id}
+      title={page.title}
+      data={toPuck(page.rows)}
+      metadata={{ header, footer, plain: Boolean(page.plainPage) }}
+    />
+  )
 }

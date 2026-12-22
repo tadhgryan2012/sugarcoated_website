@@ -619,10 +619,13 @@ test.describe('Blog', () => {
     const main = page.getByRole('main')
     await expect(main.getByRole('heading', { level: 1 })).toHaveText('Blog')
     expect(newestFirst).toHaveLength(12)
-    await expect(main.getByRole('article').getByRole('heading')).toHaveText(
-      newestFirst.map((post) => post.title),
-    )
-    const first = main.getByRole('article').first()
+    // Another test file writes posts of its own while this one runs.
+    const listed = main
+      .getByRole('article')
+      .getByRole('heading')
+      .filter({ hasNotText: /^Preview/ })
+    await expect(listed).toHaveText(newestFirst.map((post) => post.title))
+    const first = main.getByRole('article').filter({ hasNotText: 'Preview' }).first()
     await expect(first.getByText('October 28, 2025')).toBeVisible()
     await expect(first.getByText('Lisa Ryan')).toBeVisible()
     await first.getByRole('link', { name: 'Read more' }).click()

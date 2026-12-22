@@ -23,7 +23,7 @@ export default buildConfig({
     importMap: { baseDir: dirname },
     // The page itself, shown beside the form that edits it.
     livePreview: {
-      collections: ['pages', 'posts', 'products'],
+      collections: ['posts', 'products'],
       globals: ['home-page', 'header', 'footer'],
       url: ({ data, collectionConfig, globalConfig }) => {
         if (globalConfig) return '/preview/home'

@@ -21,17 +21,18 @@ test.describe('Live preview', () => {
   let id: number
 
   const clear = (request: APIRequestContext) =>
-    request.delete(`${url}/api/pages?where[title][like]=Preview`, { headers })
+    request.delete(`${url}/api/posts?where[title][like]=Preview`, { headers })
 
   test.beforeAll(async ({ request }) => {
     await seedTestUser(editor)
     const signedIn = await request.post(`${url}/api/users/login`, { data: editor })
     headers = { Authorization: `JWT ${(await signedIn.json()).token}` }
     await clear(request)
-    const response = await request.post(`${url}/api/pages`, {
+    const response = await request.post(`${url}/api/posts`, {
       headers,
       data: {
         title: 'Preview page',
+        date: '2026-01-01',
         slug: 'preview-test',
         _status: 'published',
         rows: [{ columns: [{ blocks: [{ blockType: 'heading', text: 'Old words' }] }] }],
@@ -47,7 +48,7 @@ test.describe('Live preview', () => {
   })
 
   test('a visitor cannot open a preview', async ({ page }) => {
-    for (const path of [`/preview/pages/${id}`, '/preview/home', '/preview/users/1']) {
+    for (const path of [`/preview/posts/${id}`, '/preview/home', '/preview/users/1']) {
       expect((await page.goto(url + path))!.status(), path).toBe(404)
     }
   })
@@ -58,12 +59,16 @@ test.describe('Live preview', () => {
   }) => {
     test.setTimeout(120_000)
     await login({ page, user: editor })
-    await page.goto(`${url}/admin/collections/pages/${id}`)
+    await page.goto(`${url}/admin/collections/posts/${id}`)
     await openPreview(page)
 
     const preview = page.frameLocator('iframe')
     await expect(preview.getByRole('heading', { name: 'Old words' })).toBeVisible()
 
+    // The form draws fields as they are scrolled to.
+    for (const id of ['rows-row-0', 'rows-0-columns-row-0', 'rows-0-columns-0-blocks-row-0']) {
+      await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    }
     await page.locator('#field-rows__0__columns__0__blocks__0__text').fill('New words')
     await expect(preview.getByRole('heading', { name: 'New words' })).toBeVisible({
       timeout: 20_000,
@@ -85,11 +90,11 @@ test.describe('Live preview', () => {
   test('a new page saves itself and can be previewed', async ({ page }) => {
     test.setTimeout(120_000)
     await login({ page, user: editor })
-    await page.goto(`${url}/admin/collections/pages/create`)
+    await page.goto(`${url}/admin/collections/posts/create`)
     await page.locator('#field-title').fill('Preview brand new')
     await page.locator('#field-slug').fill('preview-new')
     // The draft gets its own address in the admin as soon as it has saved itself.
-    await expect(page).toHaveURL(/collections\/pages\/\d+/, { timeout: 20_000 })
+    await expect(page).toHaveURL(/collections\/posts\/\d+/, { timeout: 20_000 })
     await openPreview(page)
     await expect(page.frameLocator('iframe').getByRole('banner')).toBeVisible({ timeout: 20_000 })
     expect(
@@ -115,15 +120,21 @@ test.describe('Live preview', () => {
     const rows = Array.from({ length: 8 }, (_, i) => ({
       columns: [{ blocks: [{ blockType: 'heading', text: `Part ${i + 1}` }] }],
     }))
-    const response = await request.post(`${url}/api/pages`, {
+    const response = await request.post(`${url}/api/posts`, {
       headers,
-      data: { title: 'Preview long', slug: 'preview-long', _status: 'published', rows },
+      data: {
+        title: 'Preview long',
+        date: '2026-01-01',
+        slug: 'preview-long',
+        _status: 'published',
+        rows,
+      },
     })
     const long = (await response.json()).doc.id
 
     await page.setViewportSize({ width: 1440, height: 800 })
     await login({ page, user: editor })
-    await page.goto(`${url}/admin/collections/pages/${long}`)
+    await page.goto(`${url}/admin/collections/posts/${long}`)
     await openPreview(page)
     const preview = page.frameLocator('iframe')
     await expect(preview.getByRole('heading', { name: 'Part 1' })).toBeVisible({ timeout: 20_000 })

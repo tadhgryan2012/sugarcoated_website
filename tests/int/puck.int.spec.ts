@@ -3,7 +3,8 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { describe, expect, it } from 'vitest'
 
-import { fromPuck, textRuns, toPuck, withRun } from '../../src/puck/convert'
+import { fromPuck, toPuck } from '../../src/puck/convert'
+import { htmlToLexical, lexicalToHtml } from '../../src/puck/richText'
 
 const content = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src/seed/content')
 
@@ -13,6 +14,7 @@ const tidy = (value: unknown): unknown =>
     JSON.stringify(value, (_, v) => (v === null || v === false || v === '' ? undefined : v)),
   )
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
 describe('Page layout in the visual editor', () => {
   it('goes there and back with nothing lost, on every page', () => {
     let checked = 0
@@ -49,15 +51,35 @@ describe('Page layout in the visual editor', () => {
     expect(JSON.stringify(fromPuck(data))).not.toContain('image-123')
   })
 
-  it('changes the words of formatted text without changing its formatting', () => {
-    const text = (words: string, format = 0) => ({ type: 'text', text: words, format })
-    const value = {
-      root: {
-        type: 'root',
-        children: [{ type: 'paragraph', children: [text('a'), text('b', 1)] }],
-      },
+  it('turns formatted text into HTML and back without losing any of it', () => {
+    /** What a reader would notice. */
+    const seen = (node: any): unknown => ({
+      type: node.type,
+      tag: node.tag,
+      text: node.text,
+      format: node.type === 'text' ? node.format : undefined,
+      url: node.fields?.url,
+      children: node.children?.map(seen),
+    })
+    let checked = 0
+    for (const folder of ['pages', 'posts']) {
+      for (const name of fs.readdirSync(path.join(content, folder))) {
+        JSON.parse(fs.readFileSync(path.join(content, folder, name), 'utf8'), (_, value) => {
+          if (value?.blockType !== 'richText' || !value.content) return value
+          const back = htmlToLexical(lexicalToHtml(value.content))
+          expect(seen(back.root), name).toEqual(seen(value.content.root))
+          checked++
+          return value
+        })
+      }
     }
-    expect(textRuns(value)).toEqual(['a', 'b'])
-    expect(withRun(value, 1, 'c').root.children[0].children).toEqual([text('a'), text('c', 1)])
+    expect(checked).toBeGreaterThan(50)
+  })
+
+  it('keeps bold, links and lists that are typed on the page', () => {
+    const html =
+      '<h2>Title</h2><p><strong>Bold</strong> and <a href="/contact">a link</a></p>' +
+      '<ul><li><p>one</p><ul><li><p>under one</p></li></ul></li></ul><ol><li><p>first</p></li></ol>'
+    expect(lexicalToHtml(htmlToLexical(html))).toBe(html)
   })
 })

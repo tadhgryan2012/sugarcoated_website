@@ -8,23 +8,25 @@ import { seedKey } from '../lib/seedKey'
 export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: {
-    components: {
-      edit: {
-        beforeDocumentControls: [
-          '/components/admin/PreviewHelper#PreviewHelper',
-          '/components/admin/VisualEditorLink#VisualEditorLink',
-        ],
-      },
-    },
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status'],
+    components: {
+      edit: { beforeDocumentControls: ['/components/admin/VisualEditorLink#VisualEditorLink'] },
+    },
   },
   access: { read: publishedOnly },
   versions: { drafts: { autosave: { interval: 800 } } },
   fields: [
     seedKey,
     hideFromSearch,
-    { name: 'title', type: 'text', required: true, label: 'Page title' },
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+      label: 'Page title',
+      // Clicking a page in the list goes straight to the page itself.
+      admin: { components: { Cell: '/components/admin/PageTitleCell#PageTitleCell' } },
+    },
     {
       name: 'slug',
       type: 'text',
@@ -50,6 +52,7 @@ export const Pages: CollectionConfig = {
       label: 'Without the site menu and footer',
       admin: { description: 'For a page about one event, with its own banner' },
     },
-    rows,
+    // Laid out on the page itself, so the form does not show it.
+    { ...rows, admin: { ...rows.admin, hidden: true } },
   ],
 }

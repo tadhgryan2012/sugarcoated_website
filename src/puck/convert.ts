@@ -2,6 +2,7 @@ import type { Block, Field } from 'payload'
 
 import { blocks } from '../blocks'
 import { rows as rowsField } from '../fields/rows'
+import { htmlToLexical, lexicalToHtml } from './richText'
 
 /* The page layout as Payload stores it, turned into what Puck edits, and back. */
 
@@ -41,16 +42,23 @@ export function defaults(fields: Field[]) {
 function into(fields: Field[], data: Values): Values {
   const usual = defaults(fields)
   return Object.fromEntries(
-    named(fields).map((field: any) => {
+    named(fields).flatMap((field: any): [string, unknown][] => {
       const value = data[field.name]
+      // Formatted text is edited as HTML. The original is kept for if it is not changed.
+      if (field.type === 'richText') {
+        return [
+          [field.name, lexicalToHtml(value)],
+          [`_${field.name}`, value ?? null],
+        ]
+      }
       if (field.type === 'array') {
         const items = (value ?? []).map((item: Values) => ({
           ...into(field.fields, item),
           ...(item.id ? { id: item.id } : {}),
         }))
-        return [field.name, items]
+        return [[field.name, items]]
       }
-      return [field.name, value ?? usual[field.name]]
+      return [[field.name, value ?? usual[field.name]]]
     }),
   )
 }
@@ -65,6 +73,13 @@ function out(fields: Field[], data: Values): Values {
           ...(stored(item.id) ? { id: item.id } : {}),
         }))
         return [field.name, items]
+      }
+      if (field.type === 'richText') {
+        const original = data[`_${field.name}`]
+        const html: string = typeof value === 'string' ? value : ''
+        const same = lexicalToHtml(htmlToLexical(html)) === lexicalToHtml(original)
+        if (original && same) return [field.name, original]
+        return [field.name, html && html !== '<p></p>' ? htmlToLexical(html) : null]
       }
       // A picture or form that was chosen is saved as its number.
       if (field.type === 'upload' || field.type === 'relationship') {
@@ -147,72 +162,4 @@ export function fromPuck(data: PuckData): Values[] {
       blocks: (column.blocks ?? []).map(block),
     })),
   }))
-}
-
-/** The pieces of text in a formatted text, in reading order. */
-export function textRuns(value: any): string[] {
-  const found: string[] = []
-  const walk = (node: any) => {
-    if (node?.type === 'text') found.push(node.text)
-    node?.children?.forEach(walk)
-  }
-  walk(value?.root)
-  return found
-}
-
-/** A copy in which one piece says something else. */
-export function withRun(value: any, index: number, words: string) {
-  const copy = structuredClone(value)
-  let at = 0
-  const walk = (node: any) => {
-    if (node?.type === 'text' && at++ === index) node.text = words
-    node?.children?.forEach(walk)
-  }
-  walk(copy.root)
-  return copy
-}
-
-/** Whether the text is only plain paragraphs, which can be typed in one box. */
-export function isPlain(value: any) {
-  return (value?.root?.children ?? []).every(
-    (p: any) =>
-      p.type === 'paragraph' &&
-      !p.format &&
-      !p.indent &&
-      p.children.length <= 1 &&
-      p.children.every((t: any) => t.type === 'text' && !t.format && !t.style),
-  )
-}
-
-export const plainText = (value: any): string =>
-  (value?.root?.children ?? []).map((p: any) => p.children[0]?.text ?? '').join('\n')
-
-/** Each line a paragraph. */
-export function paragraphs(words: string) {
-  const common = { direction: null, format: '' as const, indent: 0, version: 1 }
-  return {
-    root: {
-      ...common,
-      type: 'root',
-      children: words.split('\n').map((line) => ({
-        ...common,
-        type: 'paragraph',
-        textFormat: 0,
-        textStyle: '',
-        children: line
-          ? [
-              {
-                type: 'text',
-                text: line,
-                detail: 0,
-                format: 0,
-                mode: 'normal',
-                style: '',
-                version: 1,
-              },
-            ]
-          : [],
-      })),
-    },
-  }
 }

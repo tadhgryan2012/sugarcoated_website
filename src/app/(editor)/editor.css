@@ -1,14 +1,17 @@
 /* Each column's list of items lays them out as the column itself does on the site. */
-.puck-items {
-  min-height: 40px;
-}
-
 .puck-items > * {
   margin-block: 0 20px;
 }
 
 .puck-items > :last-child {
   margin-bottom: 0;
+}
+
+/* As on the site, an item's own top and bottom margins give way to the column's spacing. */
+.puck-items .puck-item > *,
+.puck-item .prose > div,
+.puck-item .prose > div > div {
+  margin-block: 0;
 }
 
 .puck-item:empty::before {
@@ -18,4 +21,195 @@
   border: 1px dashed #999;
   color: #777;
   font: 14px sans-serif;
+}
+
+/* A new piece of text has no height until something is typed. */
+.puck-item .ProseMirror {
+  min-height: 1.6em;
+  outline: none;
+}
+
+.puck-item .ProseMirror > * {
+  margin: 0 0 0.9em;
+}
+
+.puck-item .ProseMirror > :last-child {
+  margin-bottom: 0;
+}
+
+.puck-item .ProseMirror:has(> p:only-child > br.ProseMirror-trailingBreak:only-child)::before {
+  content: 'Type here';
+  position: absolute;
+  opacity: 0.45;
+}
+
+.not-here {
+  pointer-events: none;
+}
+
+/* The buttons that add things */
+.add {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  font: 14px/1 sans-serif;
+  text-transform: none;
+}
+
+.add-mark,
+.add button {
+  padding: 8px 12px;
+  border: 1px solid #0158ad;
+  border-radius: 20px;
+  background: #fff;
+  color: #0158ad;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+}
+
+.add-mark {
+  background: #0158ad;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* At the foot of a row, shown when the mouse is near it. The strip is thin and the buttons
+   take no clicks until they show, so that the words under them can still be clicked. */
+.row {
+  position: relative;
+}
+
+.row-end {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  height: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.row-end .add,
+.column-end .add,
+.add-first .add {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.row-end:hover .add,
+.column:hover > .column-end .add-mark,
+.column-end:hover .add,
+.add-first .add {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* In the corner of a column, so the page is spaced as it is on the site. */
+.column {
+  position: relative;
+}
+
+.column-end {
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  z-index: 6;
+}
+
+/* Only the + until it is pointed at. */
+.column-end .add {
+  opacity: 1;
+}
+
+.column-end .add button,
+.column-end .add-mark {
+  padding: 4px 9px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.column:hover > .column-end .add-mark,
+.column-end:hover .add-mark,
+.column-end:hover button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.column:not(:has(.puck-item)) > .column-end {
+  position: static;
+  display: flex;
+  justify-content: center;
+  height: 40px;
+}
+
+.column:not(:has(.puck-item)) > .column-end :is(.add-mark, button) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The column's last item still has no space under it. */
+.column > .puck-items {
+  margin-bottom: 0;
+}
+
+/* Once there are rows, each has its own button. */
+main:has(section.row) .add-first {
+  display: none;
+}
+
+.add-first {
+  padding: 40px 0;
+}
+
+/* The picture chooser, in the settings at the side */
+.picture-field {
+  display: grid;
+  gap: 8px;
+}
+
+.picture-now {
+  max-width: 100%;
+  height: auto;
+}
+
+.picture-button {
+  display: block;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  font: 14px sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+
+.picture-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.picture-choices button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.picture-choices img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Puck's own side panels of items and outline: things are added on the page instead. */
+[class*='_PuckLayout-nav'],
+[class*='PuckHeader-toggle'] {
+  display: none !important;
 }
