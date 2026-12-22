@@ -1,15 +1,22 @@
 'use client'
 
-import { type Config, createUsePuck, type Field as PuckField, RichTextMenu } from '@puckeditor/core'
+import {
+  type Config,
+  createUsePuck,
+  registerOverlayPortal,
+  type Field as PuckField,
+  RichTextMenu,
+} from '@puckeditor/core'
 import type { Field } from 'payload'
 import React from 'react'
 
 import { textClass as textClasses } from '@/components/blocks/textClass'
+import { carouselLook, slideAlong } from '@/components/blocks/Carousel'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Block, columnClasses, rowClasses, rowStyle } from '@/components/Rows'
 
-import { AddFirstRow, useSlidesFromPictures } from './add'
+import { AddFirstRow, AddToSlide } from './add'
 import {
   blockDefinitions,
   columnFields,
@@ -18,7 +25,7 @@ import {
   rowFields,
   withStyle,
 } from './convert'
-import { Bring, CropButton, PictureField, PicturesField } from './PictureField'
+import { CropButton, PictureField, PicturesField } from './PictureField'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -80,18 +87,75 @@ const spacing: PuckField = {
   render: ({ value, onChange }) => <Spacing value={value as string} onChange={onChange as never} />,
 }
 
-/** A quick way to fill a carousel with pictures. */
-function PictureSlides() {
-  const add = useSlidesFromPictures()
+/** A size dragged to taste. */
+const sizeField = (
+  label: string,
+  { min, max, step, unit }: { min: number; max: number; step: number; unit: string },
+  usual: number,
+  auto?: string,
+): PuckField => ({
+  type: 'custom',
+  render: ({ value, onChange }) => {
+    const set = onChange as (value: number | null) => void
+    const now = typeof value === 'number' ? value : null
+    return (
+      <div style={{ display: 'grid', gap: 8 }}>
+        <strong>{label}</strong>
+        {auto && (
+          <label>
+            <input
+              type="checkbox"
+              checked={now === null}
+              onChange={(e) => set(e.target.checked ? null : usual)}
+            />{' '}
+            {auto}
+          </label>
+        )}
+        {(now !== null || !auto) && (
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input
+              type="range"
+              aria-label={label}
+              style={{ flex: 1 }}
+              min={min}
+              max={max}
+              step={step}
+              value={now ?? usual}
+              onChange={(e) => set(Number(e.target.value))}
+            />
+            {now ?? usual}
+            {unit}
+          </label>
+        )}
+      </div>
+    )
+  },
+})
+
+/** Moves the line of slides while it is edited, where the site's own buttons will be. */
+function EditorArrows() {
   return (
-    <div className="picture-field">
-      <strong>A slide for each picture</strong>
-      <Bring many add={add} />
+    <div className="carousel-controls">
+      {([-1, 1] as const).map((by) => (
+        <button
+          key={by}
+          ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
+          type="button"
+          className={by < 0 ? 'carousel-previous' : 'carousel-next'}
+          aria-label={by < 0 ? 'Show earlier slides' : 'Show later slides'}
+          onClick={(e) =>
+            slideAlong(
+              e.currentTarget.closest('.block-carousel')?.querySelector('.carousel-track'),
+              by,
+            )
+          }
+        >
+          {by < 0 ? '‹' : '›'}
+        </button>
+      ))}
     </div>
   )
 }
-
-const pictureSlides: PuckField = { type: 'custom', render: () => <PictureSlides /> }
 
 /** The Crop button of a single picture, which needs to know which picture it is. */
 function CropPicture({ value, onChange }: { value: string; onChange: (value: string) => void }) {
@@ -249,9 +313,17 @@ function fieldsFor(block: (typeof blockDefinitions)[number]): Record<string, Puc
   if (block.slug === 'gallery') return { images: pictures, gap: spacing, shape: fields.shape }
   if (block.slug === 'carousel') {
     return {
-      pictures: pictureSlides,
       perView: fields.perView,
+      arrows: fields.arrows,
       auto: fields.auto,
+      height: sizeField(
+        'Slide height',
+        { min: 150, max: 800, step: 10, unit: 'px' },
+        350,
+        'As high as what is in it',
+      ),
+      width: sizeField('Carousel width', { min: 30, max: 100, step: 5, unit: '%' }, 100),
+      fill: fields.fill,
       slides: { type: 'slot', allow: ['slide'] },
     }
   }
@@ -284,13 +356,13 @@ const itemComponents = Object.fromEntries(
           // In the editor every slide is laid out, so that each can be clicked and filled.
           if (block.slug === 'carousel') {
             const Slides = props.slides
+            const { className, style } = carouselLook(props)
             return (
               <div className="puck-item" data-name={name}>
-                <Slides
-                  className="carousel-editing"
-                  style={{ '--per': props.perView || 1 }}
-                  allow={['slide']}
-                />
+                <div className={`${className} editing`} style={style}>
+                  <Slides className="carousel-track" allow={['slide']} />
+                  {props.arrows !== 'none' && <EditorArrows />}
+                </div>
               </div>
             )
           }
@@ -379,11 +451,14 @@ export const config: Config = {
     slide: {
       label: 'Slide',
       inline: true,
+      // Removed from the bar, from anything inside the slide.
+      permissions: { delete: false },
       fields: { blocks: { type: 'slot', disallow: ['row', 'column', 'slide', 'carousel'] } },
       defaultProps: { blocks: [] },
-      render: ({ blocks: Items, puck }: any) => (
-        <div ref={puck.dragRef} className="carousel-slide">
+      render: ({ blocks: Items, puck, id }: any) => (
+        <div ref={puck.dragRef} className="carousel-slide" data-slide={id}>
           <Items className="puck-items" disallow={['row', 'column', 'slide', 'carousel']} />
+          <AddToSlide slide={id} />
         </div>
       ),
     },

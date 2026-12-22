@@ -47,6 +47,10 @@ export function Block({ block }: { block: BlockData }) {
       return (
         <Carousel
           perView={block.perView}
+          arrows={block.arrows}
+          height={block.height}
+          width={block.width}
+          fill={block.fill}
           auto={block.auto}
           slides={slides.map((slide) =>
             slide.blocks!.map((inside, i) => (

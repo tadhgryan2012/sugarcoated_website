@@ -167,16 +167,29 @@ test.describe('Visual editor', () => {
     await tile('Carousel').click()
     await expect(slides).toHaveCount(3)
 
-    // An empty slide asks what goes in it, and offers only what suits a slide.
-    await slides.first().click()
-    await expect(tile('Carousel')).toHaveCount(0)
-    await expect(tile('Form')).toHaveCount(0)
-    await tile('Button').click()
-    await expect(slides.first().getByRole('link', { name: 'Contact me' })).toBeVisible()
+    // They are in one line, as on the site.
+    const tops = async () =>
+      new Set(await slides.evaluateAll((all) => all.map((e) => e.getBoundingClientRect().top))).size
+    expect(await tops()).toBe(1)
+
+    // Clicking a slide only picks it, so that it can be removed without a chooser in the way.
+    await slides.first().click({ position: { x: 10, y: 8 } })
+    await expect(canvas.getByTitle('Remove slide', { exact: true })).toBeVisible()
+    await expect(dialog).toHaveCount(0)
+
+    // The + in an empty slide asks what goes in it, and offers only what suits a slide.
+    await slides.first().getByRole('button', { name: 'Add to this slide' }).click()
+    await expect(dialog.locator('.tiles button')).toHaveCount(3)
+    await tile('Card').click()
+    await expect(slides.first().locator('.block-features li')).toHaveCount(1)
 
     await canvas.getByTitle('Add a slide', { exact: true }).click()
     await expect(slides).toHaveCount(4)
-    await slides.nth(1).click()
+    expect(await tops()).toBe(1)
+    await canvas.getByTitle('Remove slide', { exact: true }).click()
+    await expect(slides).toHaveCount(3)
+
+    await slides.nth(1).getByRole('button', { name: 'Add to this slide' }).click()
     await tile('Text').click()
     await slides.nth(1).locator('.ProseMirror').click()
     await page.keyboard.type('Second slide words')
@@ -186,20 +199,24 @@ test.describe('Visual editor', () => {
     const saved = await (await request.get(`${url}/api/pages/${pageId}?depth=0`)).json()
     const carousel = saved.rows[0].columns[0].blocks[0]
     expect(carousel.blockType).toBe('carousel')
-    expect(carousel.slides).toHaveLength(4)
-    expect(carousel.slides[0].blocks[0].blockType).toBe('button')
+    expect(carousel.slides).toHaveLength(3)
+    expect(carousel.slides[0].blocks[0].blockType).toBe('features')
 
-    // One on the screen, so that there is somewhere to move to.
-    await request.patch(`${url}/api/pages/${pageId}`, {
-      headers,
-      data: {
-        _status: 'published',
-        rows: [{ columns: [{ blocks: [{ ...carousel, perView: '1', auto: 'fast' }] }] }],
-      },
-    })
-    await page.goto(`${url}/visual-carousel`)
+    const show = async (changes: object) => {
+      await request.patch(`${url}/api/pages/${pageId}`, {
+        headers,
+        data: {
+          _status: 'published',
+          rows: [{ columns: [{ blocks: [{ ...carousel, perView: '1', ...changes }] }] }],
+        },
+      })
+      await page.goto(`${url}/visual-carousel`)
+    }
     const track = page.locator('.carousel-track')
     const at = () => track.evaluate((element) => element.scrollLeft)
+    const next = page.getByRole('button', { name: 'Next slide' })
+
+    await show({ auto: 'fast', arrows: 'below' })
     // Slides with nothing in them are left out.
     await expect(page.locator('.carousel-slide')).toHaveCount(2)
     // It moves by itself.
@@ -208,8 +225,50 @@ test.describe('Visual editor', () => {
     // And by hand, going round at the end.
     await page.getByRole('button', { name: 'Previous slide' }).click()
     await expect.poll(at).toBeLessThan(5)
-    await page.getByRole('button', { name: 'Next slide' }).click()
+    await next.click()
     await expect.poll(at).toBeGreaterThan(100)
+    expect((await next.boundingBox())!.y).toBeGreaterThan((await track.boundingBox())!.y + 50)
+
+    // Buttons over the slides, at a chosen size.
+    const picture = (await (await request.get(`${url}/api/media?limit=1&sort=-height`)).json())
+      .docs[0]
+    if (picture) {
+      carousel.slides[1].blocks = [{ blockType: 'gallery', images: [{ image: picture.id }] }]
+    }
+    await show({ auto: 'off', arrows: 'inside', height: 300, width: 50 })
+    const box = (await track.boundingBox())!
+    expect(box.height).toBeCloseTo(300, 0)
+    const room = (await page.locator('.column').first().boundingBox())!
+    expect(box.width).toBeCloseTo(room.width / 2, 0)
+    const button = (await next.boundingBox())!
+    expect(button.y).toBeGreaterThan(box.y)
+    expect(button.y + button.height).toBeLessThan(box.y + box.height)
+
+    // Buttons over the slides do not stop them being picked in the editor.
+    await page.goto(`${url}/visual-editor/${pageId}`)
+    const strip = slides.first()
+    // Again until the editor, which is still waking up, takes the click.
+    await expect(async () => {
+      await strip.click({ position: { x: 10, y: 8 } })
+      await expect(canvas.getByTitle('Remove slide', { exact: true })).toBeVisible({
+        timeout: 2000,
+      })
+    }).toPass({ timeout: 60_000 })
+    const [outer, label] = await strip.evaluate((e) => [
+      e.getBoundingClientRect().height,
+      e.querySelector('.puck-items')!.getBoundingClientRect().top - e.getBoundingClientRect().top,
+    ])
+    expect(outer).toBeCloseTo(300, 0)
+    expect(label).toBeGreaterThan(15)
+    // Nothing in a slide of a set height spills out of it.
+    const spill = await slides.evaluateAll((all) =>
+      Math.max(...all.map((e) => e.scrollHeight - e.clientHeight)),
+    )
+    expect(spill).toBeLessThanOrEqual(1)
+
+    await show({ auto: 'off', arrows: 'none' })
+    await expect(page.locator('.carousel-slide')).toHaveCount(2)
+    await expect(page.locator('.block-carousel button')).toHaveCount(0)
   })
 
   test('boxes are added and removed from the bar over the one that is clicked', async ({

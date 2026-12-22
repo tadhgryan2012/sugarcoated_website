@@ -472,11 +472,15 @@ export interface TableBlock {
  * via the `definition` "CarouselBlock".
  */
 export interface CarouselBlock {
-  perView?: ('1' | '2' | '3' | '4') | null;
+  perView?: ('1' | '2' | '3' | '4' | '5') | null;
+  arrows?: ('below' | 'inside' | 'none') | null;
   auto?: ('off' | 'slow' | 'normal' | 'fast') | null;
+  height?: number | null;
+  width?: number | null;
+  fill?: boolean | null;
   slides?:
     | {
-        blocks?: (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock)[] | null;
+        blocks?: (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | FeaturesBlock | ButtonBlock)[] | null;
         id?: string | null;
       }[]
     | null;
@@ -1001,7 +1005,11 @@ export interface TableBlockSelect<T extends boolean = true> {
  */
 export interface CarouselBlockSelect<T extends boolean = true> {
   perView?: T;
+  arrows?: T;
   auto?: T;
+  height?: T;
+  width?: T;
+  fill?: T;
   slides?:
     | T
     | {
@@ -1012,6 +1020,7 @@ export interface CarouselBlockSelect<T extends boolean = true> {
               richText?: T | RichTextBlockSelect<T>;
               image?: T | ImageBlockSelect<T>;
               gallery?: T | GalleryBlockSelect<T>;
+              features?: T | FeaturesBlockSelect<T>;
               button?: T | ButtonBlockSelect<T>;
             };
         id?: T;

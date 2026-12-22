@@ -391,8 +391,18 @@ const carousel: Block = {
     select(
       'perView',
       'How many on the screen',
-      ['1', '2', '3', '4'].map((value) => ({ label: value, value })),
+      ['1', '2', '3', '4', '5'].map((value) => ({ label: value, value })),
       '1',
+    ),
+    select(
+      'arrows',
+      'Buttons',
+      [
+        { label: 'Below the slides', value: 'below' },
+        { label: 'On the slides', value: 'inside' },
+        { label: 'No buttons', value: 'none' },
+      ],
+      'below',
     ),
     select(
       'auto',
@@ -405,6 +415,10 @@ const carousel: Block = {
       ],
       'normal',
     ),
+    // Left empty, a slide is as high as what is in it.
+    { name: 'height', type: 'number', label: 'Slide height' },
+    { name: 'width', type: 'number', label: 'Carousel width', defaultValue: 100 },
+    { name: 'fill', type: 'checkbox', label: 'Pictures fill the slide (trims their edges)' },
     {
       name: 'slides',
       type: 'array',
@@ -414,7 +428,7 @@ const carousel: Block = {
           name: 'blocks',
           type: 'blocks',
           label: 'In this slide',
-          blocks: [heading, richText, picture, gallery, button],
+          blocks: [heading, richText, picture, gallery, features, button],
         },
       ],
     },

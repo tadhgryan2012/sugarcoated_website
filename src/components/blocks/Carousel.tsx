@@ -4,50 +4,73 @@ import React, { useEffect, useRef, useState } from 'react'
 
 const waits: Record<string, number> = { slow: 8000, normal: 5000, fast: 3000 }
 
+/** One slide along. Past either end it goes round to the other. */
+export function slideAlong(track: Element | null | undefined, by: 1 | -1) {
+  const first = track?.firstElementChild
+  if (!track || !first) return
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0
+  const step = first.getBoundingClientRect().width + gap
+  const end = track.scrollWidth - track.clientWidth
+  const at = track.scrollLeft
+  const to = by > 0 ? (at >= end - 2 ? 0 : at + step) : at <= 2 ? end : at - step
+  track.scrollTo({ left: to, behavior: 'smooth' })
+}
+
+export type CarouselLook = {
+  perView?: string | null
+  arrows?: string | null
+  height?: number | null
+  width?: number | null
+  fill?: boolean | null
+}
+
+/** The classes and measures that give a carousel its size, on the site and in the editor. */
+export function carouselLook({ perView, arrows, height, width, fill }: CarouselLook) {
+  return {
+    className: [
+      'block-carousel',
+      `arrows-${arrows || 'below'}`,
+      height && 'sized',
+      fill && 'filled',
+    ]
+      .filter(Boolean)
+      .join(' '),
+    style: {
+      '--per': Number(perView) || 1,
+      '--height': height ? `${height}px` : undefined,
+      width: `${width || 100}%`,
+    } as React.CSSProperties,
+  }
+}
+
 /**
- * Slides in a line, a few on the screen at once. It can be swiped, moved with the arrows, and
+ * Slides in a line, a few on the screen at once. It can be swiped, moved with its buttons, and
  * made to move by itself, which stops while someone is pointing at it or has pressed pause.
  */
 export function Carousel({
-  perView,
   auto,
   slides,
-}: {
-  perView?: string | null
-  auto?: string | null
-  slides: React.ReactNode[]
-}) {
+  ...look
+}: CarouselLook & { auto?: string | null; slides: React.ReactNode[] }) {
   const track = useRef<HTMLDivElement>(null)
   const [paused, setPaused] = useState(false)
   const [busy, setBusy] = useState(false)
-  const per = Number(perView) || 1
   const wait = waits[auto ?? '']
-
-  function move(by: 1 | -1) {
-    const element = track.current
-    const first = element?.firstElementChild
-    if (!element || !first) return
-    const step =
-      first.getBoundingClientRect().width + parseFloat(getComputedStyle(element).columnGap)
-    const end = element.scrollWidth - element.clientWidth
-    const at = element.scrollLeft
-    // Past either end it goes round to the other.
-    const to = by > 0 ? (at >= end - 2 ? 0 : at + step) : at <= 2 ? end : at - step
-    element.scrollTo({ left: to, behavior: 'smooth' })
-  }
+  const { className, style } = carouselLook(look)
+  const fits = slides.length <= (Number(look.perView) || 1)
 
   useEffect(() => {
     if (!wait || paused || busy) return
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const timer = setInterval(() => move(1), wait)
+    const timer = setInterval(() => slideAlong(track.current, 1), wait)
     return () => clearInterval(timer)
   }, [wait, paused, busy])
 
   return (
     <div
-      className={`block-carousel${slides.length <= per ? ' fits' : ''}`}
+      className={`${className}${fits ? ' fits' : ''}`}
       aria-roledescription="carousel"
-      style={{ '--per': per } as React.CSSProperties}
+      style={style}
       onPointerEnter={(event) => event.pointerType === 'mouse' && setBusy(true)}
       onPointerLeave={() => setBusy(false)}
       onFocus={(event) => event.target.matches(':focus-visible') && setBusy(true)}
@@ -60,9 +83,14 @@ export function Carousel({
           </div>
         ))}
       </div>
-      {slides.length > 1 && (
+      {slides.length > 1 && look.arrows !== 'none' && (
         <div className="carousel-controls">
-          <button type="button" aria-label="Previous slide" onClick={() => move(-1)}>
+          <button
+            type="button"
+            className="carousel-previous"
+            aria-label="Previous slide"
+            onClick={() => slideAlong(track.current, -1)}
+          >
             ‹
           </button>
           {wait && (
@@ -75,7 +103,12 @@ export function Carousel({
               {paused ? '▶' : '❚❚'}
             </button>
           )}
-          <button type="button" aria-label="Next slide" onClick={() => move(1)}>
+          <button
+            type="button"
+            className="carousel-next"
+            aria-label="Next slide"
+            onClick={() => slideAlong(track.current, 1)}
+          >
             ›
           </button>
         </div>

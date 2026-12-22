@@ -4,6 +4,7 @@ import { ActionBar, registerOverlayPortal, useGetPuck } from '@puckeditor/core'
 import React, { useState } from 'react'
 import { createPortal } from 'react-dom'
 
+import { ask, useAsked } from './ask'
 import {
   columnFields,
   defaults,
@@ -57,7 +58,16 @@ const slide = (blocks: Item[] = []): Item => ({
 })
 
 /** What fits in a slide. */
-const inSlides = ['richText', 'gallery', 'button']
+const slideChoices: typeof choices = [
+  { name: 'Text', type: 'richText', about: 'A title or a paragraph' },
+  { name: 'Picture', type: 'gallery', about: 'A picture' },
+  {
+    name: 'Card',
+    type: 'features',
+    about: 'A picture, title and words in a box',
+    props: { style: 'boxes', items: [{ title: 'Card title', text: 'A few words about it' }] },
+  },
+]
 
 /** Changes the one item with this id, however deep it is. */
 function update(items: Item[], wanted: string, change: (item: Item) => Item): Item[] {
@@ -72,34 +82,6 @@ function update(items: Item[], wanted: string, change: (item: Item) => Item): It
       ? { ...item, props: { ...item.props, ...Object.fromEntries(inside) } }
       : item
   })
-}
-
-/** Fills a carousel with a slide for each picture, in place of any empty ones. */
-export function useSlidesFromPictures() {
-  const getPuck = useGetPuck()
-  const change = useChange()
-
-  return (pictures: unknown[]) => {
-    const carousel = getPuck().selectedItem?.props.id
-    if (!carousel) return
-    const made = pictures.map((image) =>
-      slide([newBlock('gallery', { images: [{ image, caption: '', group: '' }] })]),
-    )
-    change(
-      (rows) =>
-        update(rows, carousel, (item) => ({
-          ...item,
-          props: {
-            ...item.props,
-            slides: [
-              ...(item.props.slides ?? []).filter((s: Item) => s.props.blocks?.length),
-              ...made,
-            ],
-          },
-        })),
-      carousel,
-    )
-  }
 }
 
 const column = (width: string, blocks: Item[]): Item => ({
@@ -125,6 +107,34 @@ const withColumns = (of: Item, columns: Item[]): Item => ({
     })),
   },
 })
+
+/** The + in the middle of an empty slide. Clicking elsewhere on a slide only picks it. */
+export function AddToSlide({ slide: slideId }: { slide: string }) {
+  const getPuck = useGetPuck()
+
+  return (
+    <div
+      className="add slide-add"
+      ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
+    >
+      <button
+        type="button"
+        aria-label="Add to this slide"
+        onClick={(event) => {
+          event.stopPropagation()
+          ask(slideId)
+          // After Puck has finished with the click, which would otherwise undo the pick.
+          setTimeout(() => {
+            const itemSelector = getPuck().getSelectorForId(slideId)
+            getPuck().dispatch({ type: 'setUi', ui: { itemSelector: itemSelector ?? null } })
+          }, 0)
+        }}
+      >
+        +
+      </button>
+    </div>
+  )
+}
 
 /** Changes the page, then picks what was made, so that its own buttons are there at once. */
 function useChange() {
@@ -190,14 +200,19 @@ export function BoxActions() {
   const getPuck = useGetPuck()
   const change = useChange()
   const { selectedItem: item, getParentById } = getPuck()
-  // Picking an empty box or slide asks straight away what to put in it. The bar is made anew
-  // for each one that is picked, so this happens once for each pick.
-  const [choosing, setChoosing] = useState(
-    () =>
-      (item?.type === 'column' || item?.type === 'slide') &&
-      !(item.props as Item['props']).blocks?.length,
+  // Picking an empty box asks straight away what to put in it. The bar is made anew for each
+  // one that is picked, so this happens once for each pick. A slide waits to be asked, so that
+  // it can be picked and removed.
+  const [picked, setPicked] = useState(
+    () => item?.type === 'column' && !(item.props as Item['props']).blocks?.length,
   )
+  const asked = useAsked()
   if (!item) return null
+  const choosing = picked || asked === item.props.id
+  const setChoosing = (open: boolean) => {
+    setPicked(open)
+    if (!open) ask(null)
+  }
 
   const selected = item as unknown as Item
   // What was clicked, then everything it is inside, out to the row.
@@ -235,15 +250,37 @@ export function BoxActions() {
   }
 
   const addSlide = () => {
+    const made = slide()
     change(
       (rows) =>
         update(rows, carousel!.props.id, (c) => {
           const slides: Item[] = [...(c.props.slides ?? [])]
           const after = slides.findIndex((s) => s.props.id === inSlide?.props.id)
-          slides.splice(after < 0 ? slides.length : after + 1, 0, slide())
+          slides.splice(after < 0 ? slides.length : after + 1, 0, made)
           return { ...c, props: { ...c.props, slides } }
         }),
-      selected.props.id,
+      made.props.id,
+    )
+    // It may be further along the line than can be seen.
+    setTimeout(() => {
+      const page = document.querySelector<HTMLIFrameElement>('#preview-frame')?.contentDocument
+      page
+        ?.querySelector(`[data-slide="${made.props.id}"]`)
+        ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }, 100)
+  }
+
+  const removeSlide = () => {
+    change(
+      (rows) =>
+        update(rows, carousel!.props.id, (c) => ({
+          ...c,
+          props: {
+            ...c.props,
+            slides: c.props.slides.filter((s: Item) => s.props.id !== inSlide!.props.id),
+          },
+        })),
+      carousel!.props.id,
     )
   }
 
@@ -301,15 +338,18 @@ export function BoxActions() {
           </ActionBar.Group>
         </>
       )}
-      {carousel && <ActionBar.Group>{action('Add a slide', '+ Slide', addSlide)}</ActionBar.Group>}
+      {carousel && (
+        <ActionBar.Group>
+          {action('Add a slide', '+ Slide', addSlide)}
+          {inSlide && action('Remove slide', '✕ Slide', removeSlide)}
+        </ActionBar.Group>
+      )}
       {container && (
         <ActionBar.Group>{action('Add', '+ Add', () => setChoosing(true))}</ActionBar.Group>
       )}
       {choosing && container && (
         <Chooser close={() => setChoosing(false)}>
-          <div className="tiles">
-            {choices.filter((c) => !inSlide || inSlides.includes(c.type)).map(tile)}
-          </div>
+          <div className="tiles">{(inSlide ? slideChoices : choices).map(tile)}</div>
         </Chooser>
       )}
       {!inSlide && inColumn && columns.length > 1 && (

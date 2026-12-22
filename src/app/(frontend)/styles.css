@@ -2227,10 +2227,12 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
 
 /* A carousel: slides in a line, scrolled through */
 .block-carousel {
-  width: 100%;
+  position: relative;
+  min-width: 0;
+  margin-inline: auto;
 }
 
-.carousel-track {
+.block-carousel .carousel-track {
   display: flex;
   align-items: center;
   gap: 20px;
@@ -2247,6 +2249,49 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
 
 .carousel-slide > * + * {
   margin-top: 16px;
+}
+
+/* A chosen height: every slide is that high, and pictures shrink to fit in it */
+.block-carousel.sized .carousel-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--height);
+  overflow: hidden auto;
+}
+
+.sized .carousel-slide :is(.block-gallery, .block-image),
+.sized .carousel-slide :is(.block-gallery, .block-image) :is(ul, li, a) {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  max-width: none !important;
+}
+
+.sized .carousel-slide :is(.block-gallery, .block-image) img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* A trimmed picture keeps its own shape inside the space */
+.sized .carousel-slide .cropped {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  margin-inline: auto;
+}
+
+.sized.filled .carousel-slide :is(.block-gallery, .block-image) img {
+  object-fit: cover;
+}
+
+.sized.filled .carousel-slide .cropped {
+  width: 100%;
 }
 
 .carousel-controls {
@@ -2273,7 +2318,40 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   font-size: 13px;
 }
 
+/* Buttons over the slides: the arrows at the sides, pause at the foot */
+.arrows-inside .carousel-controls {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.arrows-inside .carousel-controls button {
+  position: absolute;
+  top: calc(50% - 22px);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 35%);
+  pointer-events: auto;
+}
+
+.arrows-inside .carousel-previous {
+  left: 8px;
+}
+
+.arrows-inside .carousel-next {
+  right: 8px;
+}
+
+.arrows-inside .carousel-controls .carousel-pause {
+  top: auto;
+  right: 8px;
+  bottom: 8px;
+}
+
 @media (max-width: 767px) {
+  .block-carousel {
+    width: 100% !important;
+  }
+
   .block-carousel .carousel-slide {
     flex-basis: 100%;
   }
