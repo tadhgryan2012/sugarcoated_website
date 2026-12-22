@@ -18,7 +18,7 @@ import {
   rowFields,
   withStyle,
 } from './convert'
-import { PictureField } from './PictureField'
+import { PictureField, PicturesField } from './PictureField'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -37,6 +37,16 @@ const picture: PuckField = {
     <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
       <legend style={{ fontWeight: 600, marginBottom: 8 }}>{field.label}</legend>
       <PictureField value={value as never} onChange={onChange as never} />
+    </fieldset>
+  ),
+}
+
+const pictures: PuckField = {
+  type: 'custom',
+  render: ({ value, onChange }) => (
+    <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+      <legend style={{ fontWeight: 600, marginBottom: 8 }}>Pictures</legend>
+      <PicturesField value={value as never} onChange={onChange as never} />
     </fieldset>
   ),
 }
@@ -176,6 +186,8 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
 /** The fields of one kind of item, with the text style after its words. */
 function fieldsFor(block: (typeof blockDefinitions)[number]) {
   const fields = puckFields(block.fields, offered[block.slug])
+  // A set of pictures is filled many at a time, not one box after another.
+  if (block.slug === 'gallery') return { ...fields, images: pictures }
   const choices = styles[block.slug]
   if (!choices) return fields
   const [first, ...rest] = Object.entries(fields)
@@ -184,7 +196,11 @@ function fieldsFor(block: (typeof blockDefinitions)[number]) {
 
 const itemComponents = Object.fromEntries(
   blockDefinitions.map((block) => {
-    const names: Record<string, string> = { image: 'Picture', features: 'Cards' }
+    const names: Record<string, string> = {
+      image: 'Picture',
+      gallery: 'Pictures',
+      features: 'Cards or carousel',
+    }
     const name = names[block.slug] ?? text(block.labels?.singular, block.slug)
     return [
       block.slug,

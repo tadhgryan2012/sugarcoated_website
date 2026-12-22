@@ -27,19 +27,15 @@ function Canvas({
  */
 function BoxBar({
   children,
-  label,
   parentAction,
 }: {
   children?: React.ReactNode
-  label?: string
   parentAction?: React.ReactNode
 }) {
   return (
     <ActionBar>
-      <ActionBar.Group>
-        {parentAction}
-        {label && <ActionBar.Label label={label} />}
-      </ActionBar.Group>
+      {/* What is picked is named at the side, which leaves the bar narrow enough to fit. */}
+      <ActionBar.Group>{parentAction}</ActionBar.Group>
       <ActionBar.Group>{children}</ActionBar.Group>
       {/* Last, at the fixed end of the bar: B, I and U come and go before it, and it must not
           move as it is being clicked. */}

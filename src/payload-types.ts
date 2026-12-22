@@ -307,7 +307,6 @@ export interface GalleryBlock {
         id?: string | null;
       }[]
     | null;
-  layout?: ('grid' | 'carousel') | null;
   columns?: ('2' | '3' | '4' | '5') | null;
   shape?: ('natural' | 'square' | 'tall' | 'wide') | null;
   id?: string | null;
@@ -341,7 +340,7 @@ export interface ButtonBlock {
  * via the `definition` "FeaturesBlock".
  */
 export interface FeaturesBlock {
-  style?: ('plain' | 'boxes') | null;
+  style?: ('plain' | 'boxes' | 'carousel') | null;
   items?:
     | {
         image?: (number | null) | Media;
@@ -872,7 +871,6 @@ export interface GalleryBlockSelect<T extends boolean = true> {
         group?: T;
         id?: T;
       };
-  layout?: T;
   columns?: T;
   shape?: T;
   id?: T;

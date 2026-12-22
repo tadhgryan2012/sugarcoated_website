@@ -22,28 +22,30 @@ const starters: Record<string, Record<string, unknown>> = {
   button: { label: 'Contact me', href: '/contact' },
   features: {
     style: 'boxes',
-    items: [1, 2, 3].map((n) => ({ title: `Card ${n}`, text: 'A few words about it' })),
+    items: ['Card 1', 'Card 2', 'Card 3'].map((title) => ({ title, text: 'A few words about it' })),
   },
   faq: { items: [{ question: 'Your question', answer: 'The answer' }] },
   testimonials: { items: [{ quote: 'What a customer said', name: 'Their name' }] },
-  table: { rows: [{ cells: 'First column\nSecond column' }] },
 }
+
+const slide = (title: string) => ({ title, text: 'A few words about it' })
 
 const choices: { name: string; type: string; about: string; props?: Record<string, unknown> }[] = [
   { name: 'Text', type: 'richText', about: 'A title or a paragraph' },
-  { name: 'Picture', type: 'image', about: 'One picture' },
+  { name: 'Pictures', type: 'gallery', about: 'One picture, or several' },
   { name: 'Button', type: 'button', about: 'Takes people to another page' },
-  { name: 'Picture gallery', type: 'gallery', about: 'Pictures in a grid' },
   {
-    name: 'Picture carousel',
-    type: 'gallery',
-    about: 'Pictures to scroll through',
-    props: { layout: 'carousel' },
+    name: 'Carousel',
+    type: 'features',
+    about: 'Slides through one thing at a time',
+    props: {
+      style: 'carousel',
+      items: ['First slide', 'Second slide', 'Third slide'].map(slide),
+    },
   },
   { name: 'Cards', type: 'features', about: 'Boxes side by side' },
   { name: 'Questions and answers', type: 'faq', about: 'Answers open when clicked' },
   { name: 'Customer comments', type: 'testimonials', about: 'What people have said' },
-  { name: 'Table', type: 'table', about: 'Lines and columns' },
   { name: 'Form', type: 'form', about: 'One of your forms' },
 ]
 
@@ -104,13 +106,7 @@ export function AddFirstRow() {
       className="add"
       ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
     >
-      <button
-        type="button"
-        onClick={() => {
-          const made = row()
-          change((rows) => [...rows, made], made.props.columns[0].props.id)
-        }}
-      >
+      <button type="button" onClick={() => change((rows) => [...rows, row()])}>
         + Add a row
       </button>
     </div>
@@ -135,7 +131,7 @@ function Chooser({ close, children }: { close: () => void; children: React.React
       onPointerDown={(event) => event.stopPropagation()}
     >
       <header>
-        <h2>What would you like to add?</h2>
+        <h2>What goes in this box?</h2>
         <button type="button" onClick={close}>
           Cancel
         </button>
@@ -150,8 +146,12 @@ function Chooser({ close, children }: { close: () => void; children: React.React
 export function BoxActions() {
   const getPuck = useGetPuck()
   const change = useChange()
-  const [choosing, setChoosing] = useState(false)
   const { selectedItem: item, getParentById } = getPuck()
+  // Picking an empty box asks straight away what to put in it. The bar is made anew for each
+  // box that is picked, so this happens once for each pick.
+  const [choosing, setChoosing] = useState(
+    () => item?.type === 'column' && !(item.props as Item['props']).blocks?.length,
+  )
   if (!item) return null
 
   const selected = item as unknown as Item
@@ -181,17 +181,17 @@ export function BoxActions() {
     )
   }
 
+  // The box that was picked stays picked, so that several can be added one after another.
   const addColumn = (where: number) => {
     const made = column('full', [])
-    changeRow([...columns.slice(0, where), made, ...columns.slice(where)], made.props.id)
+    changeRow([...columns.slice(0, where), made, ...columns.slice(where)], selected.props.id)
   }
 
-  const addRow = () => {
-    const made = row()
+  const addRow = (where: 0 | 1) => {
     change((rows) => {
-      const after = rows.findIndex((r) => r.props.id === inRow.props.id)
-      return [...rows.slice(0, after + 1), made, ...rows.slice(after + 1)]
-    }, made.props.columns[0].props.id)
+      const at = rows.findIndex((r) => r.props.id === inRow.props.id) + where
+      return [...rows.slice(0, at), row(), ...rows.slice(at)]
+    }, selected.props.id)
   }
 
   const action = (label: string, words: string, run: () => void) => (
@@ -200,12 +200,16 @@ export function BoxActions() {
     </ActionBar.Action>
   )
 
-  const choose = (run: () => void) => () => {
-    setChoosing(false)
-    run()
-  }
-  const tile = (name: string, about: string, run: () => void) => (
-    <button key={name} type="button" aria-label={name} onClick={choose(run)}>
+  const tile = ({ name, type, about, props }: (typeof choices)[number]) => (
+    <button
+      key={name}
+      type="button"
+      aria-label={name}
+      onClick={() => {
+        setChoosing(false)
+        addBlock(type, props)
+      }}
+    >
       <strong>{name}</strong>
       <span>{about}</span>
     </button>
@@ -213,42 +217,35 @@ export function BoxActions() {
 
   return (
     <>
-      <ActionBar.Group>{action('Add', '+ Add', () => setChoosing(true))}</ActionBar.Group>
-      {choosing && (
-        <Chooser close={() => setChoosing(false)}>
-          {inColumn && (
-            <>
-              <h3>In this box</h3>
-              <div className="tiles">
-                {choices.map((c) => tile(c.name, c.about, () => addBlock(c.type, c.props)))}
-              </div>
-            </>
+      {/* Four columns are as many as a row holds. */}
+      {columns.length < 4 && (
+        <ActionBar.Group>
+          {action('Add a column on the left', '+ Left', () => addColumn(Math.max(at, 0)))}
+          {action('Add a column on the right', '+ Right', () =>
+            addColumn(at < 0 ? columns.length : at + 1),
           )}
-          <h3>A new box</h3>
-          <div className="tiles">
-            {/* Four columns are as many as a row holds. */}
-            {columns.length < 4 && (
-              <>
-                {tile('Column on the left', 'Beside this one', () => addColumn(Math.max(at, 0)))}
-                {tile('Column on the right', 'Beside this one', () =>
-                  addColumn(at < 0 ? columns.length : at + 1),
-                )}
-              </>
-            )}
-            {tile('Row below', 'Under everything here', addRow)}
-          </div>
+        </ActionBar.Group>
+      )}
+      <ActionBar.Group>
+        {action('Add a row above', '+ Above', () => addRow(0))}
+        {action('Add a row below', '+ Below', () => addRow(1))}
+      </ActionBar.Group>
+      {inColumn && (
+        <ActionBar.Group>{action('Add', '+ Add', () => setChoosing(true))}</ActionBar.Group>
+      )}
+      {choosing && inColumn && (
+        <Chooser close={() => setChoosing(false)}>
+          <div className="tiles">{choices.map(tile)}</div>
         </Chooser>
       )}
       {inColumn && columns.length > 1 && (
         <ActionBar.Group>
-          {action('Remove column', 'Remove column', () =>
-            changeRow(columns.filter((_, i) => i !== at)),
-          )}
+          {action('Remove column', '✕ Column', () => changeRow(columns.filter((_, i) => i !== at)))}
         </ActionBar.Group>
       )}
       {selected.type === 'column' && columns.length === 1 && (
         <ActionBar.Group>
-          {action('Remove row', 'Remove row', () =>
+          {action('Remove row', '✕ Row', () =>
             change((rows) => rows.filter((r) => r.props.id !== inRow.props.id)),
           )}
         </ActionBar.Group>

@@ -49,7 +49,6 @@
 
 /* The black bar above the box that is clicked */
 .box-action {
-  padding: 0 4px;
   font: 13px/1 sans-serif;
   white-space: nowrap;
 }
@@ -111,6 +110,7 @@ main:has(section.row) .add-first {
   border: 1px solid #ccc;
   border-radius: 4px;
   background: #fff;
+  color: #222;
   font: 14px sans-serif;
   text-align: center;
   cursor: pointer;
@@ -166,22 +166,12 @@ main:has(section.row) .add-first {
   gap: 16px;
 }
 
-.chooser h2,
-.chooser h3 {
+.chooser h2 {
   margin: 0;
   font-family: sans-serif;
+  font-size: 20px;
   color: #222;
   text-transform: none;
-}
-
-.chooser h2 {
-  font-size: 20px;
-}
-
-.chooser h3 {
-  margin: 20px 0 8px;
-  font-size: 13px;
-  color: #666;
 }
 
 .chooser button {
@@ -198,6 +188,7 @@ main:has(section.row) .add-first {
 }
 
 .tiles {
+  margin-top: 16px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 8px;
@@ -219,4 +210,33 @@ main:has(section.row) .add-first {
 .tiles span {
   font-size: 13px;
   color: #666;
+}
+
+/* The pictures of a set, in the settings at the side */
+.picture-entry {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 4px 8px;
+  align-items: center;
+  font: 13px sans-serif;
+}
+
+.picture-entry img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.picture-entry > button {
+  justify-self: start;
+}
+
+.picture-entry details {
+  grid-column: 1 / -1;
+}
+
+.picture-entry label {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
 }

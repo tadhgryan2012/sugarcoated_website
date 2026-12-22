@@ -1,4 +1,4 @@
-import { expect, test, type APIRequestContext } from '@playwright/test'
+import { expect, test, type APIRequestContext, type Locator } from '@playwright/test'
 
 import { login } from '../helpers/login'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
@@ -112,22 +112,32 @@ test.describe('Visual editor', () => {
     const canvas = page.frameLocator('iframe#preview-frame')
     const bar = (name: string) => canvas.getByTitle(name, { exact: true })
     const rows = canvas.locator('main section.row')
-    // Opens the chooser from the bar, then picks from it.
+    // Puts something in the box that is picked, from the chooser.
+    const tile = (what: string) =>
+      page.getByRole('dialog').getByRole('button', { name: what, exact: true })
     const add = async (what: string) => {
       await bar('Add').click()
-      await page.getByRole('dialog').getByRole('button', { name: what, exact: true }).click()
+      await tile(what).click()
       await expect(page.getByRole('dialog')).toHaveCount(0)
     }
+    // Clicking an empty box asks straight away what to put in it.
+    const fill = async (box: Locator, what: string) => {
+      await box.click()
+      await tile(what).click()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+    }
+    const empty = canvas.locator('.column:not(:has(.puck-item))')
     const heading = canvas.locator('.puck-item[data-name=Heading]')
     await expect(heading).toBeVisible({ timeout: 60_000 })
     // Nothing is offered until something is clicked.
     await expect(bar('Add')).toHaveCount(0)
 
     await heading.click()
-    await add('Row below')
+    // Rows and columns come straight from the bar, with nothing to choose.
+    await bar('Add a row below').click()
     await expect(rows).toHaveCount(2)
-    // The new, empty box is already picked.
-    await add('Text')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await fill(empty, 'Text')
     await canvas.locator('.ProseMirror').last().click()
     await page.keyboard.type('Plain and ')
     await page.keyboard.press('Control+b')
@@ -139,16 +149,18 @@ test.describe('Visual editor', () => {
       .selectOption({ label: 'Subheading' })
     await expect(page.getByTitle(/heading/i)).toHaveCount(0)
 
-    await add('Row below')
-    await add('Column on the right')
+    await bar('Add a row below').click()
+    await empty.click()
+    // Closing the chooser leaves the box picked, with its bar.
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
+    await bar('Add a column on the right').click()
     await expect(rows.nth(2).locator('.column-half')).toHaveCount(2)
-    await add('Picture')
-    await canvas.locator('.puck-item[data-name=Picture]').click()
+    await fill(empty.last(), 'Pictures')
     await page
       .locator('.picture-field input[type=file]')
       .last()
       .setInputFiles({ name: 'Visual-upload.png', mimeType: 'image/png', buffer: dot })
-    await expect(canvas.locator('.block-image img')).toBeVisible({ timeout: 20_000 })
+    await expect(canvas.locator('.block-gallery img')).toBeVisible({ timeout: 20_000 })
 
     await page.getByText('Publish', { exact: true }).click()
     await expect(page.locator('span[role=status]')).toHaveText('Published')
@@ -161,52 +173,59 @@ test.describe('Visual editor', () => {
     ])
     expect(saved.rows[1].columns[0].blocks[0]).toMatchObject({ font: 'heading', size: 'normal' })
     expect(saved.rows[2].columns).toHaveLength(2)
-    expect(saved.rows[2].columns[1].blocks[0].image.alt).toBe('Visual upload')
+    expect(saved.rows[2].columns[1].blocks[0].images[0].image.alt).toBe('Visual upload')
 
     // Take a column away again, and the one left has the whole row.
     const last = rows.last()
-    await last.locator('.column').first().click()
+    await empty.first().click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
     await bar('Remove column').click()
     await expect(last.locator('.column')).toHaveCount(1)
     await expect(last.locator('.column')).toHaveClass(/column-full/)
 
     // A column is added on either side of the one that is clicked.
-    await canvas.locator('.puck-item[data-name=Picture]').click()
-    await add('Column on the left')
+    await canvas.locator('.puck-item[data-name=Pictures]').click()
+    await bar('Add a column on the left').click()
     await expect(last.locator('.column-half')).toHaveCount(2)
     await expect(last.locator('.column').first().locator('.puck-item')).toHaveCount(0)
-    await add('Column on the right')
+    await bar('Add a column on the right').click()
     await expect(last.locator('.column-third')).toHaveCount(3)
 
-    // A row with one column left is removed as a whole.
+    // A row with one column left is removed as a whole, and one can go above.
     await rows.nth(1).locator('.puck-item').click()
-    await add('Row below')
+    await bar('Add a row above').click()
     await expect(rows).toHaveCount(4)
+    await empty.first().click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
     await bar('Remove row').click()
     await expect(rows).toHaveCount(3)
 
-    // The other things the pages are made of can be added too.
+    // The other things the pages are made of can be added too. Tables are not offered.
     await rows.nth(1).locator('.puck-item').click()
-    await add('Button')
+    await bar('Add').click()
+    await expect(tile('Table')).toHaveCount(0)
+    await tile('Button').click()
     await expect(canvas.getByRole('link', { name: 'Contact me' })).toBeVisible()
     await add('Cards')
-    await expect(canvas.locator('.block-features li')).toHaveCount(3)
+    await expect(canvas.locator('.block-features.boxes li')).toHaveCount(3)
     await add('Questions and answers')
     await expect(canvas.getByText('Your question')).toBeVisible()
     await add('Customer comments')
-    await add('Table')
-    await add('Picture carousel')
-    await expect(canvas.locator('.puck-item[data-name="Picture gallery"]')).toHaveCount(1)
+    await add('Carousel')
+    await expect(canvas.getByRole('heading', { name: 'First slide' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { name: 'Second slide' })).toBeHidden()
     await page.getByText('Publish', { exact: true }).click()
     await expect(page.locator('span[role=status]')).toHaveText('Published')
     const after = await (await request.get(`${url}/api/pages/${id}?depth=0`)).json()
-    const blocks = after.rows[1].columns[0].blocks
-    expect(blocks.map((b: { blockType: string }) => b.blockType)).toEqual(
-      expect.arrayContaining(['button', 'features', 'faq', 'testimonials', 'table', 'gallery']),
+    expect(after.rows[1].columns[0].blocks.map((b: { blockType: string }) => b.blockType)).toEqual(
+      expect.arrayContaining(['button', 'features', 'faq', 'testimonials']),
     )
-    expect(blocks.find((b: { blockType: string }) => b.blockType === 'gallery').layout).toBe(
-      'carousel',
-    )
+
+    // On the site the carousel goes round its slides.
+    await page.goto(`${url}/visual-test`)
+    await page.getByRole('button', { name: 'Next slide' }).click()
+    await expect(page.getByRole('heading', { name: 'Second slide' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'First slide' })).toBeHidden()
 
     // Changing the title under Page settings leaves the layout alone.
     await page.goto(`${url}/admin/collections/pages/${id}`)
