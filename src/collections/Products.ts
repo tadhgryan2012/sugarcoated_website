@@ -7,7 +7,13 @@ import { shopSections } from '../lib/shop'
 
 export const Products: CollectionConfig = {
   slug: 'products',
-  admin: { useAsTitle: 'name', defaultColumns: ['name', 'price', 'stock'] },
+  admin: {
+    components: {
+      edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
+    },
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'price', 'stock'],
+  },
   access: { read: () => true },
   fields: [
     seedKey,

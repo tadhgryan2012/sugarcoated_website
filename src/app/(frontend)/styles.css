@@ -2247,3 +2247,9 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
     grid-column: 1 / -1;
   }
 }
+
+/* In the admin's preview, the part being edited in the form. */
+.editing-now {
+  outline: 3px dashed #c26b7b;
+  outline-offset: 4px;
+}

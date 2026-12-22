@@ -7,7 +7,13 @@ import { seedKey } from '../lib/seedKey'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'slug', '_status'] },
+  admin: {
+    components: {
+      edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
+    },
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'slug', '_status'],
+  },
   access: { read: publishedOnly },
   versions: { drafts: { autosave: { interval: 800 } } },
   fields: [

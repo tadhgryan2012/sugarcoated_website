@@ -29,7 +29,7 @@ The second command may say there is no such volume, which is fine.
 
 ## Edit with a live preview
 
-Open a page, post or product in the admin and press the eye button at the top right. The page appears beside the form. For pages and posts it updates as you type, and visitors see nothing until you press **Publish changes**. Products, the home page, header and footer have no drafts: their preview updates when you press **Save**, which also makes the change live.
+Open a page, post or product in the admin and press the eye button at the top right. The page appears beside the form. For pages and posts it updates as you type, and visitors see nothing until you press **Publish changes**. On pages and posts, clicking something in the preview opens it in the form, and clicking in the form shows it in the preview. Products, the home page, header and footer have no drafts: their preview updates when you press **Save**, which also makes the change live.
 
 ## Update a copy you already have
 

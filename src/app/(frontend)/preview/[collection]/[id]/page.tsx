@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { PageContent, PostContent } from '@/components/Content'
+import { PreviewLinks } from '@/components/PreviewLinks'
 import { RefreshOnSave } from '@/components/RefreshOnSave'
 import { staffOnly } from '@/lib/staff'
 import ProductPage from '../../../product/[slug]/page'
@@ -22,10 +23,10 @@ export default async function Preview({ params }: Props) {
   let shown: React.ReactNode
   if (collection === 'pages') {
     const page = await payload.findByID({ collection, ...found })
-    shown = page && <PageContent page={page} />
+    shown = page && <PageContent page={page} editable />
   } else if (collection === 'posts') {
     const post = await payload.findByID({ collection, ...found })
-    shown = post && <PostContent post={post} />
+    shown = post && <PostContent post={post} editable />
   } else {
     const product = await payload.findByID({ collection, ...found })
     shown = product?.slug ? (
@@ -43,6 +44,7 @@ export default async function Preview({ params }: Props) {
   return (
     <>
       <RefreshOnSave />
+      <PreviewLinks />
       {shown}
     </>
   )

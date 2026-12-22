@@ -44,7 +44,8 @@ function Block({ block }: { block: BlockData }) {
   }
 }
 
-export function Rows({ rows }: { rows: Page['rows'] }) {
+/** `editable` marks each block, so that the admin's preview can tell which was clicked. */
+export function Rows({ rows, editable }: { rows: Page['rows']; editable?: boolean }) {
   if (!rows?.length) return null
 
   return (
@@ -89,7 +90,11 @@ export function Rows({ rows }: { rows: Page['rows'] }) {
                     .join(' ')}
                 >
                   {(column.blocks ?? []).map((block, b) => (
-                    <Block key={block.id ?? b} block={block} />
+                    <React.Fragment key={block.id ?? b}>
+                      {/* A template takes no room, so the page looks the same. */}
+                      {editable && <template data-edit={`rows.${r}.columns.${c}.blocks.${b}`} />}
+                      <Block block={block} />
+                    </React.Fragment>
                   ))}
                 </div>
               ))}

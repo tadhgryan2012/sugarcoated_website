@@ -1,6 +1,11 @@
 import type { GlobalConfig } from 'payload'
 
 export const Footer: GlobalConfig = {
+  admin: {
+    components: {
+      elements: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
+    },
+  },
   slug: 'footer',
   access: { read: () => true },
   fields: [

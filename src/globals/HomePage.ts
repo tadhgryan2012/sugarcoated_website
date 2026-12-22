@@ -1,6 +1,11 @@
 import type { GlobalConfig } from 'payload'
 
 export const HomePage: GlobalConfig = {
+  admin: {
+    components: {
+      elements: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
+    },
+  },
   slug: 'home-page',
   access: { read: () => true },
   fields: [
