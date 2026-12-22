@@ -213,3 +213,71 @@ main:has(section.row) .add-first {
 [class*='PuckHeader-toggle'] {
   display: none !important;
 }
+
+/* Taking a column away, from its corner */
+.column-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 7;
+}
+
+.column-remove button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #b3261e;
+  border-radius: 50%;
+  background: #fff;
+  color: #b3261e;
+  font: 16px/1 sans-serif;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.column:hover > .column-remove button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* A row's only column stays: the row itself is what gets removed. */
+.column:only-child > .column-remove {
+  display: none;
+}
+
+/* Adding a column, from the edge of a row */
+.row-side {
+  position: absolute;
+  top: 0;
+  bottom: 24px;
+  z-index: 5;
+  width: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.row-side-left {
+  left: 0;
+  justify-content: flex-start;
+}
+
+.row-side-right {
+  right: 0;
+  justify-content: flex-end;
+}
+
+.row-side .add {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.row-side:hover .add {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Four is as many as a row holds. */
+.row:has(.row-inner > .column:nth-child(4)) .row-side {
+  display: none;
+}

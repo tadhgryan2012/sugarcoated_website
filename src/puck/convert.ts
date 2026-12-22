@@ -92,13 +92,34 @@ function out(fields: Field[], data: Values): Values {
 
 const keepId = (id: unknown) => (stored(id) ? { id: id as string } : {})
 
+/*
+ * Size and lettering are one choice on the page: "Text style". A heading's importance is part
+ * of it, since that sets its usual size.
+ */
+const styled: Record<string, string[]> = {
+  heading: ['level', 'font', 'size'],
+  richText: ['font', 'size'],
+}
+
+export function withStyle(type: string, props: Values): Values {
+  const parts = styled[type]
+  return parts ? { ...props, style: parts.map((part) => props[part]).join('/') } : props
+}
+
+export function fromStyle(type: string, props: Values): Values {
+  const parts = styled[type]
+  if (!parts || !props.style) return props
+  const chosen = String(props.style).split('/')
+  return { ...props, ...Object.fromEntries(parts.map((part, i) => [part, chosen[i]])) }
+}
+
 export function toPuck(rows: readonly Values[] | null | undefined): PuckData {
   const block = ({ blockType, id, ...data }: Values): Item => ({
     type: blockType,
-    props: {
+    props: withStyle(blockType, {
       id: id ?? newId(blockType),
       ...into(blocks.find((b) => b.slug === blockType)!.fields, data),
-    },
+    }),
   })
   const column = (data: Values): Item => ({
     type: 'column',
@@ -151,7 +172,7 @@ export function fromPuck(data: PuckData): Values[] {
   const block = ({ type, props }: Item) => ({
     blockType: type,
     ...keepId(props.id),
-    ...out(blocks.find((b) => b.slug === type)!.fields, props),
+    ...out(blocks.find((b) => b.slug === type)!.fields, fromStyle(type, props)),
   })
   return holding(data.content, 'row', newRow).map(({ props }) => ({
     ...keepId(props.id),

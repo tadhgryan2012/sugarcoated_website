@@ -67,7 +67,15 @@ test.describe('Visual editor', () => {
     await expect(canvas.getByRole('banner')).toBeVisible()
     await expect(canvas.getByRole('contentinfo')).toBeVisible()
     await expect(heading).toHaveCSS('color', 'rgb(83, 53, 55)')
+    // The settings are there before anything is picked, so the page does not jump about.
+    const hint = page.getByText('Click something on the page to change it.')
+    await expect(hint.filter({ visible: true })).toBeVisible()
+    const width = (await page.locator('iframe#preview-frame').boundingBox())!.width
     await heading.click()
+    await expect(page.getByLabel('Text style').filter({ visible: true })).toHaveValue(
+      '2/heading/normal',
+    )
+    expect((await page.locator('iframe#preview-frame').boundingBox())!.width).toBe(width)
     await page.getByRole('textbox', { name: 'Heading words' }).fill('New words')
     await expect(canvas.getByRole('heading', { name: 'New words' })).toBeVisible()
 
@@ -104,6 +112,12 @@ test.describe('Visual editor', () => {
     await page.keyboard.type('Plain and ')
     await page.keyboard.press('Control+b')
     await page.keyboard.type('bold')
+    // Size and lettering are one choice, and there is no second menu of headings.
+    await page
+      .getByLabel('Text style')
+      .filter({ visible: true })
+      .selectOption({ label: 'Subheading' })
+    await expect(page.getByTitle(/heading/i)).toHaveCount(0)
 
     const columns = canvas.locator('.row-end').last()
     await columns.hover()
@@ -125,8 +139,27 @@ test.describe('Visual editor', () => {
       ['Plain and ', 0],
       ['bold', 1],
     ])
+    expect(saved.rows[1].columns[0].blocks[0]).toMatchObject({ font: 'heading', size: 'normal' })
     expect(saved.rows[2].columns).toHaveLength(2)
     expect(saved.rows[2].columns[1].blocks[0].image.alt).toBe('Visual upload')
+
+    // Take a column away again, and the one left has the whole row.
+    const last = canvas.locator('main section.row').last()
+    await last.locator('.column').first().hover()
+    await last.getByTitle('Remove column').first().click()
+    await expect(last.locator('.column')).toHaveCount(1)
+    await expect(last.locator('.column')).toHaveClass(/column-full/)
+    await expect(last.getByTitle('Remove column')).toBeHidden()
+
+    // A column is added at whichever side is pointed at.
+    await last.locator('.row-side-left').hover()
+    await last.getByTitle('Add a column on the left').click()
+    await expect(last.locator('.column')).toHaveCount(2)
+    await expect(last.locator('.column').first()).toHaveClass(/column-half/)
+    await expect(last.locator('.column').first().locator('.puck-item')).toHaveCount(0)
+    await last.locator('.row-side-right').hover()
+    await last.getByTitle('Add a column on the right').click()
+    await expect(last.locator('.column-third')).toHaveCount(3)
 
     // Changing the title under Page settings leaves the layout alone.
     await page.goto(`${url}/admin/collections/pages/${id}`)

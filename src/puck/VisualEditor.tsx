@@ -1,6 +1,6 @@
 'use client'
 
-import { createUsePuck, Puck } from '@puckeditor/core'
+import { Puck } from '@puckeditor/core'
 import React, { useEffect, useRef, useState } from 'react'
 
 import { config } from './config'
@@ -18,18 +18,6 @@ function Canvas({
     canvas?.documentElement.setAttribute('class', window.document.documentElement.className)
   }, [canvas])
   return <>{children}</>
-}
-
-const usePuck = createUsePuck()
-
-/** The settings at the side are only there while something is picked. */
-function SettingsWhenPicked() {
-  const picked = usePuck((puck) => Boolean(puck.selectedItem))
-  const dispatch = usePuck((puck) => puck.dispatch)
-  useEffect(() => {
-    dispatch({ type: 'setUi', ui: { rightSideBarVisible: picked, leftSideBarVisible: false } })
-  }, [picked, dispatch])
-  return null
 }
 
 type Props = {
@@ -77,7 +65,8 @@ export function VisualEditor({ id, title, data, metadata }: Props) {
       data={data as never}
       headerTitle={title}
       metadata={metadata as never}
-      ui={{ leftSideBarVisible: false, rightSideBarVisible: false }}
+      // The settings stay open, so the page does not change size as things are picked.
+      ui={{ leftSideBarVisible: false, rightSideBarVisible: true }}
       onChange={(next) => {
         // Puck also reports when it first loads, before anything has been done.
         if (JSON.stringify(fromPuck(next as never)) === JSON.stringify(fromPuck(latest.current))) {
@@ -96,7 +85,6 @@ export function VisualEditor({ id, title, data, metadata }: Props) {
         iframe: Canvas,
         headerActions: ({ children }) => (
           <>
-            <SettingsWhenPicked />
             <span role="status">{status}</span>
             {/* Full page loads, so that the admin reads what has just been saved. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}

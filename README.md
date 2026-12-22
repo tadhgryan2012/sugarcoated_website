@@ -35,8 +35,9 @@ Open a post or product in the admin and press the eye button at the top right. T
 
 On this branch, clicking a page in the admin opens the page itself, header and footer and all.
 
-- Click words to type on them. Sizes, lettering and colours are chosen at the side, from the site's own.
+- Click words to type on them. **Text style** (title, heading, ordinary text and so on) and colour are chosen at the side, from the site's own.
 - Point at the foot of a row for **+**: add text, a picture, or two or three columns under it.
+- Point at the left or right edge of a row to add a column there. The **×** on a column removes it, and what is left fills the row. Undo brings it back.
 - Click a picture to upload one or choose one already on the site.
 - **Save draft** keeps changes private. **Publish** makes them live.
 - **Page settings** holds the title, web address and search engine choices.

@@ -32,6 +32,30 @@ describe('Page layout in the visual editor', () => {
     expect(checked).toBeGreaterThan(20)
   })
 
+  it('offers size and lettering as one choice', () => {
+    const rows = [
+      {
+        columns: [
+          {
+            blocks: [
+              { blockType: 'heading', text: 'A', level: '3', font: 'heading', size: 'xlarge' },
+              { blockType: 'richText', content: null, font: 'body', size: 'large' },
+            ],
+          },
+        ],
+      },
+    ]
+    const data = toPuck(rows)
+    const [heading, words] = data.content[0].props.columns[0].props.blocks
+    expect(heading.props.style).toBe('3/heading/xlarge')
+    expect(words.props.style).toBe('body/large')
+    words.props.style = 'heading/xlarge'
+    expect(fromPuck(data)[0].columns[0].blocks[1]).toMatchObject({
+      font: 'heading',
+      size: 'xlarge',
+    })
+  })
+
   it('saves pictures and forms as links, and leaves new ids to the database', () => {
     const data = toPuck([])
     data.content.push({
