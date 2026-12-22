@@ -4,15 +4,18 @@ Next.js + Payload CMS + PostgreSQL + Stripe.
 
 ## Run it
 
-You need Node.js `^22.23.5`, `^24.22.3` or `>=26.13.1` (`engines` in `package.json`) and Docker. Docker Desktop must be running before you use any `docker` command below.
+You need Node.js `^22.23.5`, `^24.22.3` or `>=26.13.1` (`engines` in `package.json`) and Docker. Open Docker Desktop first.
 
-1. `cp .env.example .env` and fill in the values (never commit `.env`)
-2. `docker run -d --name sugar-db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17` creates the database. On later runs, start it again with `docker start sugar-db`.
-3. `npm install`
-4. `npm run seed` loads the site's pages, blog posts, products, header, footer, home page and pictures. It only adds what is missing, so it never overwrites your edits.
-5. `npm run dev`, then open http://localhost:3000 to see the site, or http://localhost:3000/admin to create a login and edit it.
+    make
 
-On Windows PowerShell, if `npm` is refused with "running scripts is disabled on this system", type `npm.cmd` wherever these instructions say `npm` (for example `npm.cmd run seed`).
+That one command does everything, the first time and every time after: it creates `.env` if you have none, creates or starts the database, installs packages, loads the content into an empty database and runs the site. Then open http://localhost:3000, or http://localhost:3000/admin to create a login and edit it.
+
+- `Ctrl+C` stops the site. `make stop` also stops the database. Your pages are kept.
+- `make seed` adds content that is missing, including anything you deleted.
+- Windows does not come with `make`. Install it once with `winget install ezwinports.make` and open a new window, or type `node scripts/start.mjs` instead of `make` (`node scripts/start.mjs stop` to stop).
+- `git pull` first if you want the newest version of the site.
+
+To take payments, put your Stripe keys in `.env` (never commit it).
 
 ## Update a copy you already have
 
