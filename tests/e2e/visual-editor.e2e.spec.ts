@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext, type Locator } from '@playwright/test'
+import sharp from 'sharp'
 
 import { login } from '../helpers/login'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
@@ -102,6 +103,47 @@ test.describe('Visual editor', () => {
     await expect(visitor.locator('section.row-blush')).toHaveCount(1)
   })
 
+  test('pictures are centred when alone, and spaced as chosen', async ({ page, request }) => {
+    const tall = await sharp({
+      create: { width: 200, height: 400, channels: 3, background: '#a67' },
+    })
+      .png()
+      .toBuffer()
+    const uploaded = await request.post(`${url}/api/media`, {
+      headers,
+      multipart: {
+        file: { name: 'Visual-tall.png', mimeType: 'image/png', buffer: tall },
+        _payload: JSON.stringify({ alt: 'Visual tall' }),
+      },
+    })
+    const picture = { image: (await uploaded.json()).doc.id }
+    const gallery = (images: unknown[], gap?: string) => ({
+      columns: [{ blocks: [{ blockType: 'gallery', gap, images }] }],
+    })
+    const made = await request.post(`${url}/api/pages`, {
+      headers,
+      data: {
+        title: 'Visual pictures',
+        slug: 'visual-pictures',
+        _status: 'published',
+        rows: [gallery([picture]), gallery([picture, picture], 'large')],
+      },
+    })
+    expect(made.ok(), await made.text()).toBe(true)
+
+    await page.goto(`${url}/visual-pictures`)
+    const room = page.locator('.block-gallery').first()
+    await expect(room.locator('img')).toBeVisible()
+    const [outer, alone] = [await room.boundingBox(), await room.locator('img').boundingBox()]
+    expect(alone!.width).toBeLessThan(outer!.width)
+    expect(alone!.x + alone!.width / 2).toBeCloseTo(outer!.x + outer!.width / 2, 0)
+
+    const pair = page.locator('.block-gallery').last().locator('img')
+    const [first, second] = [await pair.first().boundingBox(), await pair.last().boundingBox()]
+    expect(second!.x - (first!.x + first!.width)).toBeCloseTo(48, 0)
+    await request.delete(`${url}/api/media?where[alt][equals]=Visual tall`, { headers })
+  })
+
   test('boxes are added and removed from the bar over the one that is clicked', async ({
     page,
     request,
@@ -163,9 +205,16 @@ test.describe('Visual editor', () => {
     await expect(canvas.locator('.block-gallery img')).toBeVisible({ timeout: 20_000 })
     // A little can be trimmed off, without changing the picture itself.
     await page.getByRole('button', { name: 'Crop' }).filter({ visible: true }).click()
-    await page.getByRole('slider', { name: 'Trim the top' }).fill('20')
+    // The sides are dragged in, as in the media library.
+    const box = (await page.locator('.crop .ReactCrop').boundingBox())!
+    await page.mouse.move(box.x + box.width / 2, box.y + 1)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.2, { steps: 5 })
+    await page.mouse.up()
     await page.getByRole('button', { name: 'Done' }).click()
-    await expect(canvas.locator('.block-gallery .cropped')).toHaveCount(1)
+    const frame = canvas.locator('.block-gallery .cropped')
+    await expect(frame).toBeVisible()
+    expect((await frame.boundingBox())!.height).toBeGreaterThan(100)
 
     await page.getByText('Publish', { exact: true }).click()
     await expect(page.locator('span[role=status]')).toHaveText('Published')
@@ -179,8 +228,10 @@ test.describe('Visual editor', () => {
     expect(saved.rows[1].columns[0].blocks[0]).toMatchObject({ font: 'heading', size: 'normal' })
     expect(saved.rows[2].columns).toHaveLength(2)
     expect(saved.rows[2].columns[1].blocks[0].images[0].image.alt).toBe('Visual upload')
-    expect(saved.rows[2].columns[1].blocks[0].images[0].crop).toBe('20,0,0,0')
-    expect(saved.rows[2].columns[1].blocks[0].columns).toBe('auto')
+    const [top, ...others] = saved.rows[2].columns[1].blocks[0].images[0].crop.split(',')
+    expect(Number(top)).toBeGreaterThan(17)
+    expect(Number(top)).toBeLessThan(23)
+    expect(others).toEqual(['0', '0', '0'])
 
     // Take a column away again, and the one left has the whole row.
     const last = rows.last()

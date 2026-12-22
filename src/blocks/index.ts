@@ -198,14 +198,27 @@ const gallery: Block = {
         },
       ],
     },
+    // Pictures are arranged by themselves. The old choice of how many across is no longer
+    // used; it is kept so that nothing saved is lost.
+    {
+      ...select(
+        'columns',
+        'Arrangement',
+        ['auto', '2', '3', '4', '5'].map((value) => ({ label: value, value })),
+        'auto',
+      ),
+      admin: { hidden: true },
+    } as Field,
     select(
-      'columns',
-      'Arrangement',
+      'gap',
+      'Space between pictures',
       [
-        { label: 'Automatic, fits any number', value: 'auto' },
-        ...['2', '3', '4', '5'].map((value) => ({ label: `${value} side by side`, value })),
+        { label: 'None', value: 'none' },
+        { label: 'Small', value: 'small' },
+        { label: 'Medium', value: 'medium' },
+        { label: 'Large', value: 'large' },
       ],
-      'auto',
+      'small',
     ),
     select(
       'shape',

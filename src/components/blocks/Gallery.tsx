@@ -8,21 +8,23 @@ import type { GalleryBlock } from '@/payload-types'
 import { loaded, Picture } from './Picture'
 
 /** Pictures, under tabs when they are given any. */
-export function Gallery({ images, columns, shape }: GalleryBlock) {
+const gaps: Record<string, number> = { none: 0, small: 10, medium: 24, large: 48 }
+
+export function Gallery({ images, gap, shape }: GalleryBlock) {
   const [chosen, setChosen] = useState<string>()
   // How many landscape-and-a-bit pictures fit across, going by the room the gallery has.
   const [target, setTarget] = useState(3)
   const box = useRef<HTMLDivElement>(null)
-  const automatic = columns === 'auto'
   useEffect(() => {
     const element = box.current
-    if (!element || !automatic) return
+    // Without it, rows stay as they are sized for an ordinary column.
+    if (!element || typeof ResizeObserver === 'undefined') return
     const watch = new ResizeObserver(([entry]) =>
       setTarget(Math.max(1.4, entry.contentRect.width / 260)),
     )
     watch.observe(element)
     return () => watch.disconnect()
-  }, [automatic])
+  }, [])
   const pictures = (images ?? []).flatMap(({ image, caption, group, crop }) => {
     const media = loaded(image)
     return media ? [{ media, caption, crop, group: group?.trim() ?? '' }] : []
@@ -42,18 +44,14 @@ export function Gallery({ images, columns, shape }: GalleryBlock) {
         frame ?? shownRatio(picture.media.width || 800, picture.media.height || 600, picture.crop),
     }))
 
-  const item = (i: number, style: React.CSSProperties) => {
-    const { media, caption, crop } = shown[i]
-    return (
-      <li key={`${current}-${i}`} style={style}>
-        <Picture media={media} crop={crop} frame={frame} sizes="(max-width: 767px) 100vw, 380px" />
-        {caption && <span>{caption}</span>}
-      </li>
-    )
-  }
+  const space = gaps[gap ?? ''] ?? gaps.small
 
   return (
-    <div className="block-gallery" ref={box}>
+    <div
+      className="block-gallery"
+      ref={box}
+      style={{ '--gap': `${space}px` } as React.CSSProperties}
+    >
       {groups.length > 1 && (
         <div className="tabs">
           {groups.map((group) => (
@@ -69,36 +67,34 @@ export function Gallery({ images, columns, shape }: GalleryBlock) {
           ))}
         </div>
       )}
-      {automatic ? (
-        pictureRows(
-          shown.map((picture) => picture.ratio),
-          target,
-        ).map((row, r) => {
-          const sum = row.reduce((total, i) => total + shown[i].ratio, 0)
-          return (
-            // A row of very few is not let grow taller than the screen is likely to be.
-            <ul
-              key={r}
-              className={`justified shape-${shape || 'natural'}`}
-              style={{ maxWidth: sum * 600 }}
-            >
-              {row.map((i) => item(i, { flex: `${shown[i].ratio} 1 0` }))}
-            </ul>
-          )
-        })
-      ) : (
-        // One picture on its own has the whole width.
-        <ul
-          className={`columns-${pictures.length === 1 ? '1' : columns || '4'} shape-${shape || 'natural'}`}
-        >
-          {shown.map((picture, i) =>
-            item(i, {
-              // Height as a share of the width, so the pictures can be packed closely.
-              '--rows': Math.round(200 / picture.ratio),
-            } as React.CSSProperties),
-          )}
-        </ul>
-      )}
+      {pictureRows(
+        // Tall pictures count as a little wider, so that they are not packed in too small.
+        shown.map((picture) => Math.max(picture.ratio, 0.8)),
+        target,
+      ).map((row, r) => {
+        const sum = row.reduce((total, i) => total + shown[i].ratio, 0)
+        return (
+          // A row of very few is not let grow taller than the screen is likely to be, and
+          // sits in the middle.
+          <ul key={r} className={`shape-${shape || 'natural'}`} style={{ maxWidth: sum * 600 }}>
+            {row.map((i) => {
+              const { media, caption, crop } = shown[i]
+              return (
+                // Times a thousand: shares that add up to less than one would not fill the row.
+                <li key={`${current}-${i}`} style={{ flex: `${shown[i].ratio * 1000} 1 0` }}>
+                  <Picture
+                    media={media}
+                    crop={crop}
+                    frame={frame}
+                    sizes="(max-width: 767px) 100vw, 600px"
+                  />
+                  {caption && <span>{caption}</span>}
+                </li>
+              )
+            })}
+          </ul>
+        )
+      })}
     </div>
   )
 }

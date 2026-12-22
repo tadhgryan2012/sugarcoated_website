@@ -53,6 +53,33 @@ const pictures: PuckField = {
 
 const usePuck = createUsePuck()
 
+/** Space between pictures, offered once there is more than one to space. */
+function Spacing({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const many = usePuck((puck) => ((puck.selectedItem?.props as any)?.images?.length ?? 0) > 1)
+  if (!many) return null
+  return (
+    <label style={{ display: 'grid', gap: 8, fontWeight: 600 }}>
+      Space between pictures
+      <select
+        aria-label="Space between pictures"
+        style={{ padding: 10, font: 'inherit', fontWeight: 400 }}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="none">None</option>
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+    </label>
+  )
+}
+
+const spacing: PuckField = {
+  type: 'custom',
+  render: ({ value, onChange }) => <Spacing value={value as string} onChange={onChange as never} />,
+}
+
 /** The Crop button of a single picture, which needs to know which picture it is. */
 function CropPicture({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const media = usePuck((puck) => (puck.selectedItem?.props as any)?.image)
@@ -202,7 +229,7 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
 function fieldsFor(block: (typeof blockDefinitions)[number]) {
   const fields = puckFields(block.fields, offered[block.slug])
   // A set of pictures is filled many at a time, not one box after another.
-  if (block.slug === 'gallery') return { ...fields, images: pictures }
+  if (block.slug === 'gallery') return { images: pictures, gap: spacing, shape: fields.shape }
   if (block.slug === 'image') {
     const { image, ...rest } = fields
     return { image, crop: cropping, ...rest }

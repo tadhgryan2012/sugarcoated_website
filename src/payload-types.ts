@@ -310,6 +310,7 @@ export interface GalleryBlock {
       }[]
     | null;
   columns?: ('auto' | '2' | '3' | '4' | '5') | null;
+  gap?: ('none' | 'small' | 'medium' | 'large') | null;
   shape?: ('natural' | 'square' | 'tall' | 'wide') | null;
   id?: string | null;
   blockName?: string | null;
@@ -876,6 +877,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
         id?: T;
       };
   columns?: T;
+  gap?: T;
   shape?: T;
   id?: T;
   blockName?: T;

@@ -3,12 +3,16 @@
 /** What is taken off the top, right, bottom and left, as shares. */
 export type Crop = [number, number, number, number]
 
-export const mostCrop = 40
+/** However it is dragged, a tenth of the picture is left each way. */
+const most = 90
 
 export function parseCrop(value: string | null | undefined): Crop | null {
   const parts = (value ?? '').split(',').map(Number)
   if (parts.length !== 4 || parts.some((part) => !Number.isFinite(part))) return null
-  const crop = parts.map((part) => Math.min(mostCrop, Math.max(0, part)) / 100) as Crop
+  const [top, right, bottom, left] = parts.map((part) => Math.min(most, Math.max(0, part)))
+  const crop = [top, right, Math.min(bottom, most - top), Math.min(left, most - right)].map(
+    (part) => part / 100,
+  ) as Crop
   return crop.some(Boolean) ? crop : null
 }
 

@@ -1501,42 +1501,35 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   width: 100%;
 }
 
-/* Pictures of any height are packed closely: each goes to the shortest column so far. */
+/* Any number of pictures, in full rows of one height each */
 .block-gallery {
-  container-type: inline-size;
+  width: 100%;
 }
 
 .block-gallery ul {
-  --across: 1;
-  --column: calc((100cqw - (var(--across) - 1) * 10px) / var(--across));
-  display: grid;
-  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap, 10px);
+  /* Its own width, so that a short row can sit in the middle without closing up to nothing. */
+  width: 100%;
+  margin: 0 auto var(--gap, 10px);
   padding: 0;
   list-style: none;
 }
 
-.block-gallery .shape-natural {
-  row-gap: 0;
-  grid-auto-flow: dense;
-  /* Two hundred steps are as high as a column is wide. */
-  grid-auto-rows: calc(var(--column) / 200);
-  margin-bottom: -10px;
+.block-gallery ul:last-child {
+  margin-bottom: 0;
 }
 
 .block-gallery li {
   position: relative;
-}
-
-.shape-natural li {
-  grid-row: span calc(var(--rows) + 5);
-  padding-bottom: 10px;
+  min-width: 0;
 }
 
 .block-gallery img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
 }
 
@@ -1553,7 +1546,7 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
 }
 
 /* The title, over a darker picture while the mouse is on it. */
-.block-gallery li span {
+.block-gallery li span:not(.cropped) {
   position: absolute;
   inset: 0;
   display: grid;
@@ -1566,11 +1559,7 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   transition: opacity 0.8s;
 }
 
-.shape-natural li span {
-  bottom: 10px;
-}
-
-.block-gallery li:hover span {
+.block-gallery li:hover span:not(.cropped) {
   opacity: 1;
 }
 
@@ -1608,24 +1597,6 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
 
   .prose.indent.arrows {
     margin-inline: 150px 0;
-  }
-
-  .block-gallery ul {
-    --across: 2;
-  }
-}
-
-@media (min-width: 1025px) {
-  .block-gallery .columns-3 {
-    --across: 3;
-  }
-
-  .block-gallery .columns-4 {
-    --across: 4;
-  }
-
-  .block-gallery .columns-5 {
-    --across: 5;
   }
 }
 
@@ -2285,11 +2256,6 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   cursor: pointer;
 }
 
-.block-gallery ul.columns-1 {
-  grid-template-columns: 1fr;
-  columns: 1;
-}
-
 /* A trimmed picture: a frame that shows only the wanted part of it */
 .cropped {
   display: block;
@@ -2306,23 +2272,4 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   width: auto;
   height: 50px;
   margin-inline: auto;
-}
-
-/* Any number of pictures, in full rows of one height each */
-.block-gallery ul.justified {
-  display: flex;
-  align-items: flex-start;
-  margin: 0 auto 10px;
-}
-
-.block-gallery ul.justified > li {
-  min-width: 0;
-}
-
-.block-gallery ul.justified img {
-  display: block;
-}
-
-.block-gallery ul.justified:not(.shape-natural) > li > img {
-  height: auto;
 }

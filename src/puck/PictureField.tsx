@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react'
 import { createPortal } from 'react-dom'
+import ReactCrop, { type Crop } from 'react-image-crop'
+import 'react-image-crop/dist/ReactCrop.css'
 
-import { Picture } from '@/components/blocks/Picture'
-import { mostCrop, shownRatio } from '@/lib/crop'
+import { parseCrop } from '@/lib/crop'
 
 import type { Media } from '@/payload-types'
 
@@ -117,7 +118,24 @@ export function PictureField({
   )
 }
 
-/** Trim a little off any side. The picture itself is kept whole. */
+const whole: Crop = { unit: '%', x: 0, y: 0, width: 100, height: 100 }
+
+const toBox = (value?: string | null): Crop => {
+  const sides = parseCrop(value)
+  if (!sides) return whole
+  const [top, right, bottom, left] = sides.map((side) => side * 100)
+  return { unit: '%', x: left, y: top, width: 100 - left - right, height: 100 - top - bottom }
+}
+
+const fromBox = ({ x, y, width, height }: Crop) => {
+  const sides = [y, 100 - x - width, 100 - y - height, x].map((side) =>
+    Math.max(0, Math.round(side * 10) / 10),
+  )
+  // A click without a drag leaves nothing chosen, which means the whole picture.
+  return width && height && sides.some(Boolean) ? sides.join(',') : ''
+}
+
+/** Drag the sides in, as in the media library. The picture itself is kept whole. */
 export function CropButton({
   media,
   value,
@@ -127,22 +145,16 @@ export function CropButton({
   value?: string | null
   onChange: (value: string) => void
 }) {
-  const [sides, setSides] = useState<number[]>()
-  const open = () => {
-    const now = value?.split(',').map(Number)
-    setSides(now?.length === 4 ? now : [0, 0, 0, 0])
-  }
-  const done = (to: number[]) => {
-    onChange(to.some(Boolean) ? to.join(',') : '')
-    setSides(undefined)
-  }
+  const [box, setBox] = useState<Crop>()
+  const close = () => setBox(undefined)
+  const ratio = (media.width || 800) / (media.height || 600)
 
   return (
     <>
-      <button type="button" className="picture-button" onClick={open}>
+      <button type="button" className="picture-button" onClick={() => setBox(toBox(value))}>
         Crop
       </button>
-      {sides &&
+      {box &&
         createPortal(
           <dialog
             className="chooser crop"
@@ -150,41 +162,36 @@ export function CropButton({
             ref={(dialog) => {
               if (dialog && !dialog.open) dialog.showModal()
             }}
-            onClose={() => setSides(undefined)}
+            onClose={close}
           >
             <header>
-              <h2>Crop the picture</h2>
-              <button type="button" onClick={() => setSides(undefined)}>
+              <h2>Drag the sides in to crop</h2>
+              <button type="button" onClick={close}>
                 Cancel
               </button>
             </header>
-            <div
-              className="crop-preview"
-              style={{
-                width: `min(100%, ${45 * shownRatio(media.width || 800, media.height || 600, sides.join(','))}vh)`,
-              }}
-            >
-              <Picture media={media} crop={sides.join(',')} sizes="600px" />
-            </div>
-            {['top', 'right', 'bottom', 'left'].map((side, i) => (
-              <label key={side}>
-                Trim the {side}
-                <input
-                  type="range"
-                  min={0}
-                  max={mostCrop}
-                  value={sides[i]}
-                  onChange={(e) =>
-                    setSides(sides.map((now, j) => (j === i ? Number(e.target.value) : now)))
-                  }
+            <div className="crop-area">
+              <ReactCrop crop={box} onChange={(_, percent) => setBox(percent)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={media.url!}
+                  alt={media.alt}
+                  // As large as fits, however small the picture is.
+                  style={{ width: `min(640px, 80vw, ${58 * ratio}vh)` }}
                 />
-              </label>
-            ))}
+              </ReactCrop>
+            </div>
             <footer>
-              <button type="button" onClick={() => done([0, 0, 0, 0])}>
+              <button type="button" onClick={() => setBox(whole)}>
                 Whole picture
               </button>
-              <button type="button" onClick={() => done(sides)}>
+              <button
+                type="button"
+                onClick={() => {
+                  onChange(fromBox(box))
+                  close()
+                }}
+              >
                 Done
               </button>
             </footer>

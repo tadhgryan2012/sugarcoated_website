@@ -7,7 +7,8 @@ describe('Trimming a picture', () => {
     expect(parseCrop('10,0,20,5')).toEqual([0.1, 0, 0.2, 0.05])
     for (const none of [undefined, null, '', '0,0,0,0', 'x']) expect(parseCrop(none)).toBeNull()
     // Never so much that nothing is left.
-    expect(parseCrop('90,90,90,90')).toEqual([0.4, 0.4, 0.4, 0.4])
+    expect(parseCrop('99,0,99,0')).toEqual([0.9, 0, 0, 0])
+    expect(parseCrop('60,0,60,0')).toEqual([0.6, 0, 0.3, 0])
   })
 
   it('shows only what is left of the picture', () => {
