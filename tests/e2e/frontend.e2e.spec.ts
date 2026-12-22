@@ -477,6 +477,8 @@ test.describe('Content pages', () => {
       expect((await page.goto(url + path))!.status(), path).toBe(200)
       await expect(robots, path).toHaveAttribute('content', 'noindex')
     }
+    await page.goto(`${url}/cakeschool/sugarcoated-cake-school`)
+    await expect(robots).toHaveAttribute('content', 'noindex')
     for (const path of ['/blog/e2e-post', '/weddings']) {
       await page.goto(url + path)
       await expect(robots, path).toHaveCount(0)
