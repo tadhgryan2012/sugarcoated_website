@@ -23,6 +23,11 @@ export const header = {
       ],
     },
     {
+      side: 'left' as const,
+      label: 'MEMBERSHIP',
+      href: '/cakeschool/welcome-to-sugarcoated-cake-school/',
+    },
+    {
       side: 'right' as const,
       label: 'CAKES',
       href: '#',
