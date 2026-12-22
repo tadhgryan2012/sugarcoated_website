@@ -9,7 +9,7 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Block, columnClasses, rowClasses, rowStyle } from '@/components/Rows'
 
-import { AddColumn, AddRow, AddToColumn, RemoveColumn } from './add'
+import { AddFirstRow } from './add'
 import {
   blockDefinitions,
   columnFields,
@@ -119,14 +119,15 @@ const offered: Record<string, string[]> = {
   heading: ['text', 'colour', 'align'],
   richText: ['content', 'colour', 'align'],
   image: ['image', 'width', 'align'],
-  button: ['label', 'href', 'colour'],
+  button: ['label', 'href', 'colour', 'align', 'fullWidth', 'small'],
 }
 
 /** Payload's own description of the fields, so that both editors offer the same things. */
 function puckFields(fields: Field[], only?: string[]): Record<string, PuckField> {
   return Object.fromEntries(
     fields.flatMap((field: any): [string, PuckField][] => {
-      const label = text(field.label, field.name)
+      // Lists are named by what is in them.
+      const label = text(field.label, text(field.labels?.plural, field.name))
       const made = ((): PuckField | null => {
         switch (field.type) {
           case 'text':
@@ -156,7 +157,11 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
               arrayFields: puckFields(field.fields),
               defaultItemProps: defaults(field.fields),
               getItemSummary: (item: any, i = 0) =>
-                item.title || item.question || item.name || item.caption || `${label} ${i + 1}`,
+                item.title ||
+                item.question ||
+                item.name ||
+                item.caption ||
+                `${text(field.labels?.singular, label)} ${i + 1}`,
             }
           default:
             return null
@@ -179,7 +184,8 @@ function fieldsFor(block: (typeof blockDefinitions)[number]) {
 
 const itemComponents = Object.fromEntries(
   blockDefinitions.map((block) => {
-    const name = block.slug === 'image' ? 'Picture' : text(block.labels?.singular, block.slug)
+    const names: Record<string, string> = { image: 'Picture', features: 'Cards' }
+    const name = names[block.slug] ?? text(block.labels?.singular, block.slug)
     return [
       block.slug,
       {
@@ -226,7 +232,7 @@ export const config: Config = {
           <main className={plain ? 'plain-page' : undefined}>
             <div className="rows">{children}</div>
             <div className="add-first">
-              <AddRow />
+              <AddFirstRow />
             </div>
           </main>
           {!plain && (
@@ -250,18 +256,13 @@ export const config: Config = {
       render: ({ columns: Columns, puck, ...row }: any) => (
         <section ref={puck.dragRef} className={rowClasses(row)} style={rowStyle(row)}>
           <Columns className="row-inner" allow={['column']} />
-          <AddColumn row={row.id} side="left" />
-          <AddColumn row={row.id} side="right" />
-          <div className="row-end">
-            <AddRow after={row.id} />
-          </div>
         </section>
       ),
     },
     column: {
       label: 'Column',
       inline: true,
-      // Removed and added with the buttons on the page, which keep the row shared out evenly.
+      // Removed and added from the black bar, which keeps the row shared out evenly.
       permissions: { delete: false, duplicate: false },
       fields: {
         ...puckFields(columnFields, offered.column),
@@ -271,10 +272,6 @@ export const config: Config = {
       render: ({ blocks: Items, puck, ...column }: any) => (
         <div ref={puck.dragRef} className={columnClasses(column)}>
           <Items className="puck-items" disallow={['row', 'column']} />
-          <RemoveColumn column={column.id} />
-          <div className="column-end">
-            <AddToColumn column={column.id} />
-          </div>
         </div>
       ),
     },

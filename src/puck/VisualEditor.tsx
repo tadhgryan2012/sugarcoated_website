@@ -1,8 +1,9 @@
 'use client'
 
-import { Puck } from '@puckeditor/core'
+import { ActionBar, Puck } from '@puckeditor/core'
 import React, { useEffect, useRef, useState } from 'react'
 
+import { BoxActions } from './add'
 import { config } from './config'
 import { fromPuck, type PuckData } from './convert'
 
@@ -18,6 +19,33 @@ function Canvas({
     canvas?.documentElement.setAttribute('class', window.document.documentElement.className)
   }, [canvas])
   return <>{children}</>
+}
+
+/**
+ * Everything that can be done to the box that is clicked, in one bar above it. It is declared
+ * out here so that it stays the same one, and keeps its chooser open, as the editor redraws.
+ */
+function BoxBar({
+  children,
+  label,
+  parentAction,
+}: {
+  children?: React.ReactNode
+  label?: string
+  parentAction?: React.ReactNode
+}) {
+  return (
+    <ActionBar>
+      <ActionBar.Group>
+        {parentAction}
+        {label && <ActionBar.Label label={label} />}
+      </ActionBar.Group>
+      <ActionBar.Group>{children}</ActionBar.Group>
+      {/* Last, at the fixed end of the bar: B, I and U come and go before it, and it must not
+          move as it is being clicked. */}
+      <BoxActions />
+    </ActionBar>
+  )
 }
 
 type Props = {
@@ -83,6 +111,7 @@ export function VisualEditor({ id, title, data, metadata }: Props) {
       ]}
       overrides={{
         iframe: Canvas,
+        actionBar: BoxBar,
         headerActions: ({ children }) => (
           <>
             <span role="status">{status}</span>

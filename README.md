@@ -36,8 +36,7 @@ Open a post or product in the admin and press the eye button at the top right. T
 On this branch, **Pages** in the admin is a tree that follows the site menu, with a box to find one. Clicking a page opens the page itself, header and footer and all.
 
 - Click words to type on them. **Text style** (title, heading, ordinary text and so on) and colour are chosen at the side, from the site's own.
-- Point at the foot of a row for **+**: add text, a picture, or two or three columns under it.
-- Point at the left or right edge of a row to add a column there. The **×** on a column removes it, and what is left fills the row. Undo brings it back.
+- Click a box and a black bar appears above it. **+ Add** offers text, pictures, buttons, galleries, carousels, cards, questions and answers, customer comments, tables and forms, or a new column or row. The bar can also copy or delete the box, or remove a column (the others widen to fill the row). Undo brings it back.
 - Click a picture to upload one or choose one already on the site.
 - **Save draft** keeps changes private. **Publish** makes them live.
 - **Page settings** holds the title, web address and search engine choices.

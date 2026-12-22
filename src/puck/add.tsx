@@ -1,7 +1,8 @@
 'use client'
 
-import { registerOverlayPortal, useGetPuck } from '@puckeditor/core'
-import React from 'react'
+import { ActionBar, registerOverlayPortal, useGetPuck } from '@puckeditor/core'
+import React, { useState } from 'react'
+import { createPortal } from 'react-dom'
 
 import {
   columnFields,
@@ -15,12 +16,44 @@ import {
 let made = 0
 const id = (type: string) => `${type}-added-${Date.now()}-${made++}`
 
-const block = (type: 'richText' | 'image'): Item => ({
+/** What a new one starts with, so that there is something to see and type over. */
+const starters: Record<string, Record<string, unknown>> = {
+  richText: { content: '' },
+  button: { label: 'Contact me', href: '/contact' },
+  features: {
+    style: 'boxes',
+    items: [1, 2, 3].map((n) => ({ title: `Card ${n}`, text: 'A few words about it' })),
+  },
+  faq: { items: [{ question: 'Your question', answer: 'The answer' }] },
+  testimonials: { items: [{ quote: 'What a customer said', name: 'Their name' }] },
+  table: { rows: [{ cells: 'First column\nSecond column' }] },
+}
+
+const choices: { name: string; type: string; about: string; props?: Record<string, unknown> }[] = [
+  { name: 'Text', type: 'richText', about: 'A title or a paragraph' },
+  { name: 'Picture', type: 'image', about: 'One picture' },
+  { name: 'Button', type: 'button', about: 'Takes people to another page' },
+  { name: 'Picture gallery', type: 'gallery', about: 'Pictures in a grid' },
+  {
+    name: 'Picture carousel',
+    type: 'gallery',
+    about: 'Pictures to scroll through',
+    props: { layout: 'carousel' },
+  },
+  { name: 'Cards', type: 'features', about: 'Boxes side by side' },
+  { name: 'Questions and answers', type: 'faq', about: 'Answers open when clicked' },
+  { name: 'Customer comments', type: 'testimonials', about: 'What people have said' },
+  { name: 'Table', type: 'table', about: 'Lines and columns' },
+  { name: 'Form', type: 'form', about: 'One of your forms' },
+]
+
+const newBlock = (type: string, props: Record<string, unknown> = {}): Item => ({
   type,
   props: withStyle(type, {
     id: id(type),
     ...defaults(blockDefinitions.find((b) => b.slug === type)!.fields),
-    ...(type === 'richText' ? { content: '' } : {}),
+    ...starters[type],
+    ...props,
   }),
 })
 
@@ -29,151 +62,197 @@ const column = (width: string, blocks: Item[]): Item => ({
   props: { id: id('column'), ...defaults(columnFields), width, blocks },
 })
 
-const rows = {
-  Text: () => [column('full', [block('richText')])],
-  Picture: () => [column('full', [block('image')])],
-  '2 columns': () => [column('half', []), column('half', [])],
-  '3 columns': () => [column('third', []), column('third', []), column('third', [])],
+const row = (): Item => ({
+  type: 'row',
+  props: { id: id('row'), ...defaults(rowFields), columns: [column('full', [])] },
+})
+
+const widths = ['full', 'half', 'third', 'quarter']
+
+/** A row with these columns, shared out evenly. */
+const withColumns = (of: Item, columns: Item[]): Item => ({
+  ...of,
+  props: {
+    ...of.props,
+    columns: columns.map((c) => ({
+      ...c,
+      props: { ...c.props, width: widths[columns.length - 1] },
+    })),
+  },
+})
+
+/** Changes the page, then picks what was made, so that its own buttons are there at once. */
+function useChange() {
+  const getPuck = useGetPuck()
+
+  return (change: (rows: Item[]) => Item[], pick?: string) => {
+    getPuck().dispatch({
+      type: 'setData',
+      data: (data) => ({ content: change(data.content as unknown as Item[]) as never }),
+    })
+    const itemSelector = pick ? getPuck().getSelectorForId(pick) : null
+    getPuck().dispatch({ type: 'setUi', ui: { itemSelector: itemSelector ?? null } })
+  }
 }
 
-/** Buttons drawn on the page, which Puck would otherwise take as clicks on what is under them. */
-function Choices({ names, choose }: { names: string[]; choose: (name: string) => void }) {
+/** The one button on a page with nothing on it. */
+export function AddFirstRow() {
+  const change = useChange()
+
   return (
     <div
       className="add"
       ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
     >
-      <span className="add-mark" aria-hidden>
-        +
-      </span>
-      {names.map((name) => (
-        <button key={name} type="button" onClick={() => choose(name)}>
-          {name}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-/** Adds a row below the one with this id, or at the end. */
-export function AddRow({ after }: { after?: string }) {
-  const getPuck = useGetPuck()
-
-  const add = (name: string) => {
-    const row: Item = {
-      type: 'row',
-      props: {
-        id: id('row'),
-        ...defaults(rowFields),
-        columns: rows[name as keyof typeof rows](),
-      },
-    }
-    getPuck().dispatch({
-      type: 'setData',
-      data: (data) => {
-        const found = data.content.findIndex((item) => item.props.id === after)
-        const at = found < 0 ? data.content.length : found + 1
-        const content = [...data.content.slice(0, at), row as never, ...data.content.slice(at)]
-        return { content }
-      },
-    })
-  }
-
-  return <Choices names={Object.keys(rows)} choose={add} />
-}
-
-const widths = ['full', 'half', 'third', 'quarter']
-
-/** Changes the columns of the rows that need it, and shares each such row out evenly again. */
-function useColumns() {
-  const getPuck = useGetPuck()
-
-  return (change: (columns: Item[]) => Item[] | null) =>
-    getPuck().dispatch({
-      type: 'setData',
-      data: (data) => ({
-        content: (data.content as unknown as Item[]).map((row) => {
-          const columns = change(row.props.columns ?? [])
-          if (!columns) return row
-          const width = widths[columns.length - 1]
-          const shared = columns.map((c) => ({ ...c, props: { ...c.props, width } }))
-          return { ...row, props: { ...row.props, columns: shared } }
-        }) as never,
-      }),
-    })
-}
-
-export function RemoveColumn({ column: columnId }: { column: string }) {
-  const change = useColumns()
-  const remove = () =>
-    change((columns) => {
-      const left = columns.filter((c) => c.props.id !== columnId)
-      return left.length && left.length < columns.length ? left : null
-    })
-
-  return (
-    <div
-      className="column-remove"
-      ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
-    >
-      <button type="button" aria-label="Remove column" title="Remove column" onClick={remove}>
-        ×
+      <button
+        type="button"
+        onClick={() => {
+          const made = row()
+          change((rows) => [...rows, made], made.props.columns[0].props.id)
+        }}
+      >
+        + Add a row
       </button>
     </div>
   )
 }
 
-/** A new empty column at one side of a row. */
-export function AddColumn({ row, side }: { row: string; side: 'left' | 'right' }) {
-  const getPuck = useGetPuck()
-  const change = useColumns()
-  const label = `Add a column on the ${side}`
-  const add = () => {
-    const found = (getPuck().appState.data.content as unknown as Item[]).find(
-      (item) => item.props.id === row,
-    )
-    const ids = (found?.props.columns ?? []).map((c: Item) => c.props.id).join()
-    change((columns) => {
-      if (columns.map((c) => c.props.id).join() !== ids || columns.length >= 4) return null
-      const made = column('full', [])
-      return side === 'left' ? [made, ...columns] : [...columns, made]
-    })
-  }
-
-  return (
-    <div className={`row-side row-side-${side}`}>
-      <div
-        className="add"
-        ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
-      >
-        <button type="button" aria-label={label} title={label} onClick={add}>
-          +
+/**
+ * The chooser, over the whole screen. It is put on the editor's own document rather than the
+ * page being edited, so that it is full size and always in view.
+ */
+function Chooser({ close, children }: { close: () => void; children: React.ReactNode }) {
+  return createPortal(
+    <dialog
+      className="chooser"
+      aria-label="Add to the page"
+      ref={(dialog) => {
+        if (dialog && !dialog.open) dialog.showModal()
+      }}
+      onClose={close}
+      // Otherwise the click carries on to the box behind.
+      onClick={(event) => event.stopPropagation()}
+      onPointerDown={(event) => event.stopPropagation()}
+    >
+      <header>
+        <h2>What would you like to add?</h2>
+        <button type="button" onClick={close}>
+          Cancel
         </button>
-      </div>
-    </div>
+      </header>
+      {children}
+    </dialog>,
+    window.document.body,
   )
 }
 
-/** Adds words or a picture to the foot of a column. */
-export function AddToColumn({ column: columnId }: { column: string }) {
+/** What can be added to or taken from the box that is picked, for the black bar above it. */
+export function BoxActions() {
   const getPuck = useGetPuck()
+  const change = useChange()
+  const [choosing, setChoosing] = useState(false)
+  const { selectedItem: item, getParentById } = getPuck()
+  if (!item) return null
 
-  const add = (name: string) => {
-    const item = block(name === 'Text' ? 'richText' : 'image')
-    const inColumn = (entry: Item): Item =>
-      entry.props.id === columnId
-        ? { ...entry, props: { ...entry.props, blocks: [...(entry.props.blocks ?? []), item] } }
-        : entry
-    getPuck().dispatch({
-      type: 'setData',
-      data: (data) => ({
-        content: (data.content as unknown as Item[]).map((row) => ({
-          ...row,
-          props: { ...row.props, columns: (row.props.columns ?? []).map(inColumn) },
-        })) as never,
-      }),
-    })
+  const selected = item as unknown as Item
+  const parent = (of: Item) => getParentById(of.props.id) as unknown as Item | undefined
+  // The row, column and words or picture that were clicked on, as far down as the click went.
+  const block = selected.type === 'row' || selected.type === 'column' ? undefined : selected
+  const inColumn = block ? parent(block) : selected.type === 'column' ? selected : undefined
+  const inRow = inColumn ? parent(inColumn) : selected
+  if (!inRow) return null
+
+  const columns: Item[] = inRow.props.columns ?? []
+  const at = columns.findIndex((c) => c.props.id === inColumn?.props.id)
+  const changeRow = (next: Item[], pick?: string) =>
+    change(
+      (rows) => rows.map((r) => (r.props.id === inRow.props.id ? withColumns(r, next) : r)),
+      pick,
+    )
+
+  const addBlock = (type: string, props?: Record<string, unknown>) => {
+    const made = newBlock(type, props)
+    const blocks: Item[] = [...(inColumn!.props.blocks ?? [])]
+    const after = blocks.findIndex((b) => b.props.id === block?.props.id)
+    blocks.splice(after < 0 ? blocks.length : after + 1, 0, made)
+    changeRow(
+      columns.map((c, i) => (i === at ? { ...c, props: { ...c.props, blocks } } : c)),
+      made.props.id,
+    )
   }
 
-  return <Choices names={['Text', 'Picture']} choose={add} />
+  const addColumn = (where: number) => {
+    const made = column('full', [])
+    changeRow([...columns.slice(0, where), made, ...columns.slice(where)], made.props.id)
+  }
+
+  const addRow = () => {
+    const made = row()
+    change((rows) => {
+      const after = rows.findIndex((r) => r.props.id === inRow.props.id)
+      return [...rows.slice(0, after + 1), made, ...rows.slice(after + 1)]
+    }, made.props.columns[0].props.id)
+  }
+
+  const action = (label: string, words: string, run: () => void) => (
+    <ActionBar.Action label={label} onClick={run}>
+      <span className="box-action">{words}</span>
+    </ActionBar.Action>
+  )
+
+  const choose = (run: () => void) => () => {
+    setChoosing(false)
+    run()
+  }
+  const tile = (name: string, about: string, run: () => void) => (
+    <button key={name} type="button" aria-label={name} onClick={choose(run)}>
+      <strong>{name}</strong>
+      <span>{about}</span>
+    </button>
+  )
+
+  return (
+    <>
+      <ActionBar.Group>{action('Add', '+ Add', () => setChoosing(true))}</ActionBar.Group>
+      {choosing && (
+        <Chooser close={() => setChoosing(false)}>
+          {inColumn && (
+            <>
+              <h3>In this box</h3>
+              <div className="tiles">
+                {choices.map((c) => tile(c.name, c.about, () => addBlock(c.type, c.props)))}
+              </div>
+            </>
+          )}
+          <h3>A new box</h3>
+          <div className="tiles">
+            {/* Four columns are as many as a row holds. */}
+            {columns.length < 4 && (
+              <>
+                {tile('Column on the left', 'Beside this one', () => addColumn(Math.max(at, 0)))}
+                {tile('Column on the right', 'Beside this one', () =>
+                  addColumn(at < 0 ? columns.length : at + 1),
+                )}
+              </>
+            )}
+            {tile('Row below', 'Under everything here', addRow)}
+          </div>
+        </Chooser>
+      )}
+      {inColumn && columns.length > 1 && (
+        <ActionBar.Group>
+          {action('Remove column', 'Remove column', () =>
+            changeRow(columns.filter((_, i) => i !== at)),
+          )}
+        </ActionBar.Group>
+      )}
+      {selected.type === 'column' && columns.length === 1 && (
+        <ActionBar.Group>
+          {action('Remove row', 'Remove row', () =>
+            change((rows) => rows.filter((r) => r.props.id !== inRow.props.id)),
+          )}
+        </ActionBar.Group>
+      )}
+    </>
+  )
 }

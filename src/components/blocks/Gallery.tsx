@@ -1,14 +1,18 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 
 import type { GalleryBlock } from '@/payload-types'
 
 import { loaded, Picture } from './Picture'
 
 /** Pictures, under tabs when they are given any. */
-export function Gallery({ images, columns, shape }: GalleryBlock) {
+export function Gallery({ images, layout, columns, shape }: GalleryBlock) {
   const [chosen, setChosen] = useState<string>()
+  const list = useRef<HTMLUListElement>(null)
+  const carousel = layout === 'carousel'
+  const move = (way: number) =>
+    list.current?.scrollBy({ left: way * list.current.clientWidth, behavior: 'smooth' })
   const pictures = (images ?? []).flatMap(({ image, caption, group }) => {
     const media = loaded(image)
     return media ? [{ media, caption, group: group?.trim() ?? '' }] : []
@@ -35,7 +39,10 @@ export function Gallery({ images, columns, shape }: GalleryBlock) {
           ))}
         </div>
       )}
-      <ul className={`columns-${columns || '4'} shape-${shape || 'natural'}`}>
+      <ul
+        ref={list}
+        className={`${carousel ? 'carousel ' : ''}columns-${columns || '4'} shape-${shape || 'natural'}`}
+      >
         {pictures
           .filter((picture) => picture.group === current)
           .map(({ media, caption }, i) => (
@@ -53,6 +60,16 @@ export function Gallery({ images, columns, shape }: GalleryBlock) {
             </li>
           ))}
       </ul>
+      {carousel && (
+        <div className="carousel-arrows">
+          <button type="button" aria-label="Earlier pictures" onClick={() => move(-1)}>
+            ‹
+          </button>
+          <button type="button" aria-label="More pictures" onClick={() => move(1)}>
+            ›
+          </button>
+        </div>
+      )}
     </div>
   )
 }

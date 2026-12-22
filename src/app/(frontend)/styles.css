@@ -2253,3 +2253,55 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   outline: 3px dashed #c26b7b;
   outline-offset: 4px;
 }
+
+/* A gallery as one line that is scrolled through, a screenful at a time */
+.block-gallery ul.carousel {
+  --shown: 4;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.block-gallery ul.carousel > li {
+  flex: 0 0 calc((100% - (var(--shown) - 1) * 10px) / var(--shown));
+  scroll-snap-align: start;
+}
+
+.block-gallery ul.carousel.columns-2 {
+  --shown: 2;
+}
+
+.block-gallery ul.carousel.columns-3 {
+  --shown: 3;
+}
+
+.block-gallery ul.carousel.columns-5 {
+  --shown: 5;
+}
+
+.carousel-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.carousel-arrows button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .block-gallery ul.carousel {
+    --shown: 1;
+  }
+}

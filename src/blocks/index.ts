@@ -194,6 +194,15 @@ const gallery: Block = {
       ],
     },
     select(
+      'layout',
+      'Show as',
+      [
+        { label: 'Grid', value: 'grid' },
+        { label: 'Carousel, to scroll through', value: 'carousel' },
+      ],
+      'grid',
+    ),
+    select(
       'columns',
       'Pictures side by side',
       ['2', '3', '4', '5'].map((value) => ({ label: value, value })),

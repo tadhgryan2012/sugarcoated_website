@@ -47,117 +47,45 @@
   pointer-events: none;
 }
 
-/* The buttons that add things */
+/* The black bar above the box that is clicked */
+.box-action {
+  padding: 0 4px;
+  font: 13px/1 sans-serif;
+  white-space: nowrap;
+}
+
+/* An empty box says what to do with it. */
+.column:not(:has(.puck-item)) > .puck-items {
+  min-height: 80px;
+}
+
+.column:not(:has(.puck-item)) > .puck-items::before {
+  content: 'Empty box, click to fill it';
+  display: block;
+  padding: 30px 12px;
+  color: #777;
+  font: 14px sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* The button on a page with nothing on it */
 .add {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 4px;
-  font: 14px/1 sans-serif;
-  text-transform: none;
 }
 
-.add-mark,
 .add button {
-  padding: 8px 12px;
+  padding: 8px 16px;
   border: 1px solid #0158ad;
   border-radius: 20px;
   background: #fff;
   color: #0158ad;
-  font: inherit;
+  font: 14px/1 sans-serif;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
 }
 
-.add-mark {
-  background: #0158ad;
-  color: #fff;
-  font-weight: 700;
-}
-
-/* At the foot of a row, shown when the mouse is near it. The strip is thin and the buttons
-   take no clicks until they show, so that the words under them can still be clicked. */
-.row {
-  position: relative;
-}
-
-.row-end {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 5;
-  height: 18px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.row-end .add,
-.column-end .add,
-.add-first .add {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-}
-
-.row-end:hover .add,
-.column:hover > .column-end .add-mark,
-.column-end:hover .add,
-.add-first .add {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* In the corner of a column, so the page is spaced as it is on the site. */
-.column {
-  position: relative;
-}
-
-.column-end {
-  position: absolute;
-  right: 0;
-  bottom: -14px;
-  z-index: 6;
-}
-
-/* Only the + until it is pointed at. */
-.column-end .add {
-  opacity: 1;
-}
-
-.column-end .add button,
-.column-end .add-mark {
-  padding: 4px 9px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.column:hover > .column-end .add-mark,
-.column-end:hover .add-mark,
-.column-end:hover button {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.column:not(:has(.puck-item)) > .column-end {
-  position: static;
-  display: flex;
-  justify-content: center;
-  height: 40px;
-}
-
-.column:not(:has(.puck-item)) > .column-end :is(.add-mark, button) {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* The column's last item still has no space under it. */
-.column > .puck-items {
-  margin-bottom: 0;
-}
-
-/* Once there are rows, each has its own button. */
+/* Once there are rows, things are added from the bar. */
 main:has(section.row) .add-first {
   display: none;
 }
@@ -214,70 +142,81 @@ main:has(section.row) .add-first {
   display: none !important;
 }
 
-/* Taking a column away, from its corner */
-.column-remove {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 7;
-}
-
-.column-remove button {
-  width: 24px;
-  height: 24px;
-  border: 1px solid #b3261e;
-  border-radius: 50%;
+/* The chooser opened by "+ Add" */
+.chooser {
+  width: min(720px, 92vw);
+  max-height: 85vh;
+  padding: 24px;
+  border: 0;
+  border-radius: 10px;
   background: #fff;
-  color: #b3261e;
-  font: 16px/1 sans-serif;
-  cursor: pointer;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
-  opacity: 0;
-  pointer-events: none;
+  color: #222;
+  font: 15px/1.4 sans-serif;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 35%);
 }
 
-.column:hover > .column-remove button {
-  opacity: 1;
-  pointer-events: auto;
+.chooser::backdrop {
+  background: rgb(0 0 0 / 40%);
 }
 
-/* A row's only column stays: the row itself is what gets removed. */
-.column:only-child > .column-remove {
-  display: none;
-}
-
-/* Adding a column, from the edge of a row */
-.row-side {
-  position: absolute;
-  top: 0;
-  bottom: 24px;
-  z-index: 5;
-  width: 20px;
+.chooser header {
   display: flex;
+  justify-content: space-between;
   align-items: center;
+  gap: 16px;
 }
 
-.row-side-left {
-  left: 0;
-  justify-content: flex-start;
+.chooser h2,
+.chooser h3 {
+  margin: 0;
+  font-family: sans-serif;
+  color: #222;
+  text-transform: none;
 }
 
-.row-side-right {
-  right: 0;
-  justify-content: flex-end;
+.chooser h2 {
+  font-size: 20px;
 }
 
-.row-side .add {
-  opacity: 0;
-  pointer-events: none;
+.chooser h3 {
+  margin: 20px 0 8px;
+  font-size: 13px;
+  color: #666;
 }
 
-.row-side:hover .add {
-  opacity: 1;
-  pointer-events: auto;
+.chooser button {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
-/* Four is as many as a row holds. */
-.row:has(.row-inner > .column:nth-child(4)) .row-side {
-  display: none;
+.chooser header button {
+  padding: 8px 14px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.tiles button {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  text-align: left;
+}
+
+.tiles button:hover,
+.tiles button:focus-visible {
+  border-color: #0158ad;
+  background: #eef5fc;
+}
+
+.tiles span {
+  font-size: 13px;
+  color: #666;
 }
