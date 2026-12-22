@@ -6,7 +6,9 @@ import { getPayload } from 'payload'
 export default async function globalSetup() {
   const databaseUrl = process.env.DATABASE_URL
   if (!databaseUrl || !new URL(databaseUrl).pathname.endsWith('_test')) {
-    throw new Error('Refusing to run e2e tests: set DATABASE_URL to a database whose name ends in _test')
+    throw new Error(
+      'Refusing to run e2e tests: set DATABASE_URL to a database whose name ends in _test',
+    )
   }
 
   // The integration tests leave test values behind, and the seed only fills empty globals.
@@ -40,6 +42,11 @@ export default async function globalSetup() {
       testimonials: [],
     },
   })
+
+  // Left-over documents would take addresses the tests and the seed use.
+  for (const collection of ['pages', 'posts', 'products'] as const) {
+    await payload.delete({ collection, where: { id: { exists: true } } })
+  }
 
   execSync('npm run seed', { stdio: 'inherit' })
 }

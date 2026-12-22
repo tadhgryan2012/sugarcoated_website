@@ -1,0 +1,1624 @@
+{
+  "slug": "birthday-parties-camps-classes",
+  "title": "Birthday Parties Camps and Classes",
+  "description": "A party at Sugarcoated by Lisa is a totally stress free alternative to the traditional children’s party, you simply have to pick the date and send the invitations and I’ll do the rest. Parties are suitable for both boys and girls from aged 5 to teens.",
+  "rows": [
+    {
+      "align": "top",
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Children’s Baking Birthday Parties",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": " ",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A birthday party that’s calm, creative, and completely taken care of.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "At Sugarcoated, children don’t just celebrate, they create, bake, decorate and enjoy the experience together. From making their own food to bringing home beautifully decorated treats, every detail is thoughtfully planned so parents can relax and enjoy the day too.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Families travel from across Tipperary and beyond for our unique baking parties, designed to feel special from the moment they arrive.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-bp1-1.jpg",
+                "alt": "Birthday Parties Camps and Classes"
+              },
+              "width": "full"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "align": "top",
+      "reverseOnPhone": true,
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-bp2.jpg",
+                "alt": "Birthday Parties Camps and Classes"
+              },
+              "width": "full"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Why Parent’s Love Our Parties",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Everything is included — no extra prep, food or stress",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Fully hosted, guided experience from start to finish",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Calm, structured alternative to busy play centres",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 3
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Children are engaged the entire time",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 4
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Each child brings home their own creations",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 5
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "A memorable experience, not just a party",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 6
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Which Party is Right for You?",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Not sure which option to choose? Here’s a quick guide to help you find the perfect fit for your child.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The Signature Baking Party",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Best for children who love to get fully involved and enjoy a complete baking experience.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Includes making their own pizza, decorating cupcakes and creating fondant toppers — a full, hands-on party from start to finish.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": " Ideal for ages 7–12",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Perfect for children who enjoy baking and being busy",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": " ",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The Cupcake Decorating Party",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A creative, hands-on experience focused on decorating and design.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "With cupcakes ready to decorate, children can focus on using buttercream, colours and handmade toppers to create their own unique designs.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": " Ideal for ages 5–10",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Perfect for children who love getting creative",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": " ",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The Mini Cake Decorating Party",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h2"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A more grown up decorating experience where each child works on their own individual cake.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Children learn simple techniques while creating a cake they can be proud to take home.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": " Ideal for ages 10+",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": " Perfect for older children and teens who enjoy a more focused activity",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "dark",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "background": "silver",
+      "width": "wide",
+      "edge": "zigzag",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Party Options & Prices",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "pink",
+              "align": "center"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "edge": "clouds",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "THE SIGNATURE BAKING PARTY\nPizza & Cupcake Party",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "pink",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A fully hosted baking experience where children create, decorate and enjoy their own food, all in a calm, structured environment. From start to finish, everything is taken care of, making this a truly stress free celebration for parents.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-cupcake-icon.png",
+                "alt": "THE SIGNATURE BAKING PARTYPizza & Cupcake Party"
+              },
+              "width": "tiny"
+            },
+            {
+              "blockType": "features",
+              "style": "boxes",
+              "items": [
+                {
+                  "title": "Make Their Own Pizza",
+                  "text": "Each child creates their own individual pizza with toppings of their choice, freshly baked and enjoyed together during the party.."
+                },
+                {
+                  "title": "Cupcake Decorating Experience",
+                  "text": "Children decorate four cupcakes each using buttercream, piping techniques and their own handmade fondant toppers."
+                },
+                {
+                  "title": "Recipes to Keep",
+                  "text": "Each child receives a branded laminated recipe card so they can recreate their bakes again at home."
+                },
+                {
+                  "title": "Take Home\nTreat Box",
+                  "text": "Every child brings home a beautifully boxed set of their decorated cupcakes to enjoy after the party."
+                },
+                {
+                  "title": "Everything Included",
+                  "text": "All ingredients, equipment, aprons and full guidance are provided, plus sweet treats and drinks during the party."
+                },
+                {
+                  "title": "Up to 10 Children Included",
+                  "text": "Designed for small groups to ensure a calm, high quality experience where every child is fully supported and involved."
+                }
+              ]
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Price ",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h3"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "€365 for up to 10 children",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "€28 per additional child",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "dark",
+              "align": "center"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "THE CUPCAKE DECORATING PARTY",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "pink",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A fun, creative party focused on decorating and design, where children decorate their own cupcakes using buttercream, colours and their own handmade fondant toppers.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "This is a fully guided experience with plenty of room for creativity, allowing each child to add their own personal touch while being supported throughout.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Cupcakes are prepared in advance, so the focus is entirely on decorating, creativity and enjoying the experience.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-cookie-icon.png",
+                "alt": "THE CUPCAKE DECORATING PARTY"
+              },
+              "width": "tiny"
+            },
+            {
+              "blockType": "features",
+              "style": "boxes",
+              "items": [
+                {
+                  "title": "Decorate\n5 Cupcakes Each",
+                  "text": "Children decorate their own cupcakes using buttercream and fun piping techniques."
+                },
+                {
+                  "title": "Fondant Topper Making",
+                  "text": "Each child creates their own fondant decorations to personalise their cupcakes, these can be themed, let me know what your child loves."
+                },
+                {
+                  "title": "Take Home\nCupcake Box",
+                  "text": "Each child takes home gift bag of their cookies. (no need to provide party bags for guests)"
+                }
+              ]
+            },
+            {
+              "blockType": "features",
+              "style": "boxes",
+              "items": [
+                {
+                  "title": "Sweet Treats & Drinks",
+                  "text": "A selection of treats and drinks are provided during the party."
+                },
+                {
+                  "title": "All provided",
+                  "text": "All ingredients, decorations, icings, drinks, gift boxes, aprons are provided by venue."
+                },
+                {
+                  "title": "Fully Hosted Experience",
+                  "text": "Guided step-by-step in a relaxed, structured environment."
+                }
+              ]
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Price",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h3"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "€275 for up to 10 children",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "€25 per additional child",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "center"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-cookie-icon.png",
+                "alt": "THE MINI CAKE DECORATING PARTY (AGES 10+)"
+              },
+              "width": "tiny"
+            },
+            {
+              "blockType": "heading",
+              "text": "THE MINI CAKE DECORATING PARTY (AGES 10+)",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "pink",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A more grown-up experience designed for older children and teens, where each child decorates their own individual cake to take home. This is real cake decorating, using turntables, colour palettes, and practice sheets to build confidence before bringing their designs to life.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "It’s all aboutgiving them a true taste of what it feels like to be a cake maker, learning skills, getting creative,and having fun along the way. Each guest leaves not only with a beautifully decorated cake, but with a sense of pride in what they have created.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "features",
+              "style": "boxes",
+              "items": [
+                {
+                  "title": "Decorate\nYour Own Cake",
+                  "text": "Each child works on their own mini cake, learning how to fill, ice and decorate."
+                },
+                {
+                  "title": "Learn Real Techniques",
+                  "text": "Simple decorating skills taught in a fun, relaxed way."
+                },
+                {
+                  "title": "Take Home Celebration Cake",
+                  "text": "Each child leaves with their own finished cake, boxed and ready to enjoy."
+                }
+              ]
+            },
+            {
+              "blockType": "features",
+              "style": "boxes",
+              "items": [
+                {
+                  "title": "Creative, Calm Atmosphere",
+                  "text": "Perfect for older children who prefer a more focused, creative experience."
+                },
+                {
+                  "title": "All Materials Included",
+                  "text": "Everything needed is provided, including tools, ingredients and decorations."
+                },
+                {
+                  "title": "Small Group Experience",
+                  "text": "Smaller group sizes ensure plenty of guidance and a more personalised experience."
+                }
+              ]
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Price",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h3"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "€360 for up to 6 children",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "€45 per additional child",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "center"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Add-ons",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "pink",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Make it even more special",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "If you’d like to add those extra finishing touches, a selection of optional add-ons are available to enhance your child’s party experience. From personalised details to fun treats, these can be included to make the celebration feel even more memorable.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 3,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "All add-ons must be confirmed in advance to ensure everything is prepared perfectly for your party.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 3,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "features",
+              "style": "boxes",
+              "items": [
+                {
+                  "title": "Birthday Cake Experience",
+                  "text": "The birthday child decorates their own cake during the party, creating something truly personal to take home or enjoy on the day.\n€40"
+                },
+                {
+                  "title": "Chocolate Fountain",
+                  "text": "A fun and indulgent treat that always feels special and adds a little extra excitement to the party\n€55"
+                },
+                {
+                  "title": "Personalised Invitations",
+                  "text": "Custom designed invitations with your child’s name, age and party details. Supplied as both printable and digital versions.\n€15"
+                },
+                {
+                  "title": "Styled Party Upgrade",
+                  "text": "Adds those extra special finishing touches to your party.\n\nIncludes: Personalised welcome sign Themed or colour-coordinated table styling Display setup for treats and cupcakes Personalised colouring pages for each child\n\n€50"
+                },
+                {
+                  "title": "The Extra Special Package",
+                  "text": "The perfect way to elevate your party with a few thoughtful extras included. Includes: Styled Party Upgrade Personalised Invitations Birthday Cake Experience\n\n€75"
+                }
+              ]
+            },
+            {
+              "blockType": "button",
+              "label": "Pay Deposit",
+              "href": "/product/party-deposit-link/"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "features",
+              "items": [
+                {
+                  "title": "Important Information",
+                  "text": "To ensure your party runs smoothly and everything is prepared to the highest standard, please read the following:\n\nFood and Drink Policy\nAll food and refreshments are prepared in house to maintain quality, consistency and hygiene. standards No outside food or drink,including birthday cakes, may be brought onto premises. All food and refreshments supplied by Sugarcoated by Lisa.\n\nAllergy Information\nI am currently unable to cater for allergy free baking during children’s parties. A variety of allergens are used in the kitchen. It is the responsibility of the person booking the party to inform all attendees of this.\n\nFinal Numbers\nFinal numbers must be confirmed 7 days before your party. This is the number that will be prepared for and charged.\n\nChanges and Attendance\nAs all ingredients and materials are prepared in advance, children who are unable to attend on the day are still included in the final number and are chargeable.\n\nAdditional Children\nIf you wish to increase numbers, please let me know in advance. Due to preparation and space limitations, additional children may not be accommodated on the day.\n\nAdd Ons\nAll optional extras such as chocolate fountain, birthday cake or platters must be confirmed at least 10 days before your party.\n<br. Adult Attendance<br. To ensure a calm and enjoyable experience for all children, a maximum of three adults may attend the party.<br.<br. General Experience<br. Parties are fully hosted and structured to create a relaxed, creative and enjoyable experience for everyone."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Contact Questionnaire",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "form",
+              "fields": [
+                {
+                  "label": "Parents Name",
+                  "type": "text",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Name"
+                },
+                {
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Email"
+                },
+                {
+                  "label": "Phone",
+                  "type": "tel",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Preferred Date",
+                  "type": "text",
+                  "required": true,
+                  "width": "half",
+                  "help": "Parties can be booked up to 12 weeks in advance. Weekend dates are limited and tend to book quickly."
+                },
+                {
+                  "label": "Child Name",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Child Age",
+                  "type": "text",
+                  "required": true,
+                  "width": "half",
+                  "help": "Our parties are suitable for children aged 5 and over to ensure they can fully enjoy the experience. Younger siblings are welcome to attend with a parent. If you’re unsure, feel free to get in touch and I’ll happily advise."
+                },
+                {
+                  "label": "Expected numbers attending (please confirm exact week of party)",
+                  "type": "text",
+                  "required": true,
+                  "width": "half",
+                  "help": "Most parties are between 10–15 children"
+                },
+                {
+                  "label": "Party Package Required",
+                  "type": "select",
+                  "required": true,
+                  "width": "half",
+                  "options": "Signature Baking Party (Pizza & Cupcakes) (12 -2.30)\nCupcake Decorating Party(12-2.00)\nMini Cake Decorating Party (Ages 10+)(12 -2.30)\nNot sure yet"
+                },
+                {
+                  "label": "Additional Items",
+                  "type": "select",
+                  "required": true,
+                  "width": "full",
+                  "options": "Birthday Cake Experience (€45)\nChocolate Fountain (€55)\nPersonalised Invitations (€15)\nStyled Party Upgrade (€50)\nThe Extra Special Package (€75)\nNot sure yet",
+                  "help": "Add-ons are confirmed after booking and must be finalised at least 10 days before your party."
+                },
+                {
+                  "label": "Tell me a little about your child or what they would love",
+                  "type": "text",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "I understand that final numbers are confirmed 7 days before the party and are the numbers that will be prepared and charged for",
+                  "type": "checkbox",
+                  "required": false,
+                  "width": "full",
+                  "ticked": true
+                }
+              ],
+              "submitLabel": "Submit"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

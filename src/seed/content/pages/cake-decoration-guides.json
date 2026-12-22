@@ -1,0 +1,145 @@
+{
+  "slug": "cake-decoration-guides",
+  "title": "Cake Decoration Guides",
+  "description": "You must be a member to access this content.",
+  "rows": [
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Cake Decoration Guides",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "heading",
+              "text": "Membership Required",
+              "level": "3",
+              "size": "small",
+              "font": "heading"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "You must be a member to access this content.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              }
+            },
+            {
+              "blockType": "button",
+              "label": "View Membership Levels",
+              "href": "/membership-options/",
+              "align": "left",
+              "small": true
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "background": "grey",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Already a member? ",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Log in here",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "link",
+                          "version": 3,
+                          "fields": {
+                            "linkType": "custom",
+                            "newTab": false,
+                            "url": "/login/?redirect_to=%2Frecipes%2F"
+                          },
+                          "id": "6b29f863fdb1f7b57801fc3a"
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

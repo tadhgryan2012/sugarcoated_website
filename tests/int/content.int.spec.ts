@@ -1,6 +1,6 @@
 import { getPayload, Payload } from 'payload'
 import config from '@/payload.config'
-import { seed } from '@/seed/seed'
+import { seedGlobals } from '@/seed/seed'
 
 import { describe, it, beforeAll, afterAll, expect } from 'vitest'
 
@@ -66,7 +66,7 @@ describe('Seed', () => {
   })
 
   it('seed fills empty globals', async () => {
-    await expect(seed(payload)).resolves.toEqual({ header: true, footer: true, home: true })
+    await expect(seedGlobals(payload)).resolves.toEqual({ header: true, footer: true, home: true })
 
     const home = await payload.findGlobal({ slug: 'home-page' })
     expect(home.cards).toHaveLength(3)
@@ -92,7 +92,11 @@ describe('Seed', () => {
     testimonials![0].quote = 'Edited by the owner'
     await payload.updateGlobal({ slug: 'home-page', data: { testimonials } })
 
-    await expect(seed(payload)).resolves.toEqual({ header: false, footer: false, home: false })
+    await expect(seedGlobals(payload)).resolves.toEqual({
+      header: false,
+      footer: false,
+      home: false,
+    })
 
     const home = await payload.findGlobal({ slug: 'home-page' })
     expect(home.testimonials?.[0].quote).toBe('Edited by the owner')
@@ -106,7 +110,11 @@ describe('Seed', () => {
       data: emptyHome,
     })
 
-    await expect(seed(payload)).resolves.toEqual({ header: false, footer: false, home: true })
+    await expect(seedGlobals(payload)).resolves.toEqual({
+      header: false,
+      footer: false,
+      home: true,
+    })
     expect((await payload.count({ collection: 'media' })).totalDocs).toBe(4)
   })
 
@@ -118,7 +126,11 @@ describe('Seed', () => {
       data: { testimonials: [{ name: 'Owner', quote: 'Added by the owner' }] },
     })
 
-    await expect(seed(payload)).resolves.toEqual({ header: false, footer: true, home: false })
+    await expect(seedGlobals(payload)).resolves.toEqual({
+      header: false,
+      footer: true,
+      home: false,
+    })
 
     const header = await payload.findGlobal({ slug: 'header' })
     expect(header.phone).toBe('000 0000000')

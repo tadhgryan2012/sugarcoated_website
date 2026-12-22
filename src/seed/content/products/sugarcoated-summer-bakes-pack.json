@@ -1,0 +1,231 @@
+{
+  "slug": "sugarcoated-summer-bakes-pack",
+  "name": "Sugarcoated Summer Bakes Pack",
+  "position": 11,
+  "categories": [
+    "downloads"
+  ],
+  "image": {
+    "file": "2025-07-summer-bakes-1-800.jpg",
+    "alt": "Sugarcoated Summer Bakes Pack"
+  },
+  "details": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "€10.00",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        },
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Baking with children is about so much more than cakes and cookies,  it’s about building confidence, encouraging creativity, and creating joyful moments that stay with them (and you) for years to come. Whether you’re baking side-by-side or empowering your child to try things on their own, the kitchen becomes a place for learning, laughing, and connecting.",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        },
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "This recipe pack includes six delicious bakes, specially designed for different age groups, with simpler, sensory-rich recipes for younger children (5–8) and more technique-based challenges for older kids (8–13). But really? There’s no age limit to having fun in the kitchen, each recipe can be adapted for any little (or big!) baker who wants to join in.",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "root",
+      "version": 1
+    }
+  },
+  "moreDetails": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Description",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "heading",
+          "version": 1,
+          "tag": "h2"
+        },
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Every recipe has its own cheerful cover page, explaining what your child will learn and why it matters, from mixing and measuring to decorating and decision-making. These aren’t just baking skills; they’re life skills.",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        },
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "You’ll also find a colourful Baking Skills Checklist to help monitor progress over the summer. Because while learning happens quietly, often slowly and steadily, it’s amazing to look back and see just how far they’ve come.",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        },
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "And to make this summer even more meaningful, there’s a printable Baking Journal included,  a space for children to record what they made, what they loved, what they learned, and what made them proud. It’s not just a worksheet, it’s a keepsake. A little booklet filled with flour dusted memories, joyful scribbles, and sweet reflections that might even be passed down one day as a family heirloom.",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        },
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "So grab your aprons, preheat the oven, and dive into a summer of baking, bonding, and beautiful messes.",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        },
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Let the memories rise — just like your cupcakes. Download today and turn your kitchen into a space for confidence, creativity, and connection — one delicious bake at a time. ",
+              "type": "text",
+              "version": 1
+            },
+            {
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "Limited-Time Bonus Offer: Just +€5!",
+              "type": "text",
+              "version": 1
+            },
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " As a special thank you, a limited number of customers will also get access to my brand new guide: “Back to School Bake & Freeze Lunchbox Treats” for just +€5 when purchased with this Summer Pack.",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "root",
+      "version": 1
+    }
+  }
+}

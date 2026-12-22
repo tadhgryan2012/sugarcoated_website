@@ -1,0 +1,1067 @@
+{
+  "slug": "terms-and-conditions",
+  "title": "Terms and conditions",
+  "description": "Please take the time to read the terms and conditions below. Upon payment of your booking deposit, you agree to fully accept these terms and conditions.",
+  "rows": [
+    {
+      "width": "narrow",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Please take the time to read the terms and conditions below. Upon payment of your booking deposit, you agree to fully accept these terms and conditions.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Standard Terms and Conditions of Trading",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "These terms form the basis of the contract between our customer and Sugarcoated by Lisa. These Terms, your Order and your Order confirmation are considered by us to set out the whole agreement between you and us for the sale of cakes. It is your responsibility to check all details in the order confirmation are complete and accurate as this is the document we work to when completing your order.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Basis of Sale",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Any samples, drawings, or descriptions we issue and any descriptions or illustrations contained on our website are issued solely to provide you with an approximate idea of the cakes they describe and remain the property of Sugarcoated by Lisa.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Quotations are valid for a period of 30 calendar days from the day of issue. Cake sizes quoted are in inches and are based on the diameter of the cake. Cakes are 5 to 6 inches deep as standard. If you would like a deeper cake this needs to be requested at the time of booking.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "No contract is made with you until we have received your deposit. Once your deposit has been received you are in a legally binding contract with Sugarcoated by Lisa.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The Cakes",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "We warrant that on delivery or collection the Cakes shall conform to their description as set out in the Order Confirmation, be of satisfactory quality and comply with all food safety, statutory and regulatory requirements in Ireland. We will not be held responsible for customer disappointment of the design or the interpretation of the cake as long as it is made in line with the customer’s pre agreed requirements set out in the order confirmation and will face no consequent liability. It is the customers responsibility to ensure all details within the order confirmation are correct and meet their exact requirements. Sugarcoated by Lisa will take no responsibility for errors in details including spelling of names provided by the customer at the time of booking.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The cake will be photographed before collection or delivery. Sugarcoated by Lisa will not take any responsibility for any damage that occurs after collection or delivery.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The warranty does not apply to any defect in the Cakes arising from wilful damage, accident, negligence by you or any third party, if you use the cake in a way we do not recommend, your failure to follow our instructions or any alterations you carry out.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Our cakes are made in an environment where nuts, egg, milk, gluten and other allergens are present. We cannot guarantee that any cake is entirely nut free although we make every effort to ensure that allergies are accommodated. Customers who order cakes for specific dietary requirements, do so at their own risk.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "We cannot guarantee an exact replica of any cake but we will do our best to make it so. Where colour swatches are provided we will do our best to match as close as we deem possible. Exact colour matches are not guaranteed.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Fresh flowers are not included in the price of any wedding cake design. If a wedding cake is to be dressed with fresh flowers these are to be provided by your florist. ",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 2,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "NB. Please note some flowers are not suitable for use as a cake decoration",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": ". Ask your florist for details regarding toxicity. We cannot be liable for any contamination to our food product that may arise from their misuse. We recommend that your florist liaise directly with us to confirm detail about the size of cake being dressed to avoid any miscommunication.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "From time to time certain materials for our cakes may become obsolete. This is totally out of our control; however we will do our best to select replacement products to reflect the original design as closely as possible. We reserve the right to replace items with component parts of equal or better quality without consultation.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "If your cake contains figures made from sugar paste, whilst edible, we do not advise that they be eaten, due to the possible presence of dowels for reinforcement. All of our figures are handmade, and therefore, whilst we try to capture the characteristics of a particular person if requested (such as with eye colour, hair colour, hair length, glasses etc), we cannot guarantee a true likeness. It is your responsibility to provide images for our reference. If images are not provided standard figures shall be used.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Stacked cakes contain dowels in each tier to provide support and these should be removed before consumption.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The cake is a fresh product containing no additives or preservatives and it is our right to assume consumption on the day requested. Cakes should be stored in a dry place, at room temperature, away from direct sunlight and sources of heat in the box provided. They should NOT be refrigerated.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Sugarcoated by Lisa and the customer expressly agree that the cakes and all goods purchased from Sugarcoated by Lisa remain the property of  Sugarcoated by Lisa until paid for in full.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Delivery and Collection",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "All orders may be collected free of charge from Sugarcoated by Lisa by prior arrangement. We accept no responsibility for any damage sustained to the cake once it has left the premises.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "If delivery has been requested we will deliver the cake on the day set out in the order confirmation to the address provided. We do not offer specific delivery times. Sugarcoated by Lisa will always do the best it can to ensure delivery dates agreed are achieved for the provision of the goods or services however the Company cannot accept liability for delays and time shall not be of the essence.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "When delivering to a wedding venue, we will contact the venue in advance to arrange a mutually convenient time for delivery. If we set up the wedding cake we shall take a photograph of the cake before leaving and speak to the manager where possible in the venue confirming the cake has been received in good condition. Once the cake has been delivered we are unable to accept and liability for any damage sustained to the cake thereafter nor any failure to follow the instructions provided.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "If the cake is delivered with a stand, a security deposit will be payable with the final balance. The stand must be returned to us in a good, clean condition within 3 days of the wedding. Upon the return of the stand the deposit will be refunded.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Price and Payment",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The price of your cake will be as set out in your order confirmation. No Vat is payable on the cakes. A deposit is required for wedding cake orders. For Wedding Cakes a detailed order confirmation will be issued detailing the final balance and payment details. No further payment reminders will be sent and it is the responsibility of the client to ensure payment is on time. Full payment is required two weeks before the wedding.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Please note all deposits are strictly non refundable.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The balance must be paid in cleared monies no later than two weeks before the wedding by bank transfer to the account specified or cash.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "If payment is not received by the date specified this shall be constituted as breach of contract by the client. We reserve the right to hold the order until payment is made in full. When payment is late we accept no responsibility should we be unable to purchase the required stock or equipment to make the cake as laid out in the order confirmation. In these circumstances the cake will be made as close to the order confirmation as possible with no redress or liability on Sugarcoated by Lisa.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Cancellation, postponement and alterations",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "In the event of a cancellation by yourselves, you forfeit the full deposit.",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "You may, prior to 8 weeks before the wedding day, or 14 days for celebration cakes, amend your order by providing us with written notice. In the case of alterations a new order confirmation will be issued detailing the changes and the new cost. Alterations are not confirmed until a new order confirmation has been issued. Should you make any changes after that time there will not be a reduction in the price you pay, even if your new design is cheaper than the original booking.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "In the unlikely event that we need to cancel your order any monies paid will be refunded. Sugarcoated by Lisa reserves the right to cancel, vary or suspend the operation of this contract if events occur which are in the nature of force majeure including (without prejudice to the generality of the foregoing): fire, floods, storm, plant breakdown, strike, lock outs, riot, hostilities, non-availability of materials or supplies or any other event outside the control of Sugarcoated by Lisa, and Sugarcoated by Lisa shall not be liable for any breach of contract resulting from such an event..",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Complaints",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Complaints are very rare and due to the amount of work put into each individual cake we take them very seriously. Any issues must be bought to our attention with 48 hours on collection or delivery to give fair opportunity to assess the nature of the complaint.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Both Parties agree to not post any negative information about the other arising out of this Contract or Event on any online forum or website without providing advance written notice of the intended content thereof, and providing the other party with a prior opportunity to resolve any issues between the parties amicably.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Complaints regarding the decoration of celebration cake can be easily repaired so errors of this nature must be pointed out upon delivery/collection so as to give us the opportunity to correct them. Once payment has been handed over this confirms that decoration is as requested and no further claims can be made.  It is the clients responsibility to check that this meets with their requirements and raise any issues with us if there are any discrepancies.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Where the complaint is in regards to the quality of the cake then the cake, or remainder of the cake/tier, must be returned to us as soon as possible after cutting and within 48 hours of collection/delivery to ensure that we are able to fairly assess the nature of the complaint.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Please note we can only deal with the client who placed the original order.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "General Terms",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "All designs and intellectual property rights remain the property of Sugarcoated by Lisa.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "We reserve the right to photograph and use images of your cake for any form of advertising including web based promotions, brochures, galleries and competitions. It is advisable that you make a copy of all documentation received from Sugarcoated by Lisa for your own benefit.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "This Agreement together with Order Confirmation documents provided constitute the entire agreement and understanding between the parties relating to the order. Except as may be expressly stated in this Agreement, it supersedes and cancels all prior agreements, statements, representations, understandings, negotiations and discussions, whether oral or written, between the parties. Each of the parties acknowledges and agrees that in entering into this Agreement it does not rely on any statement, representation, warranty or understanding made prior to this Agreement save to the extent that such statement, representation, warranty or understanding is incorporated into this Agreement. Each of the parties acknowledges and agrees that in entering into this Agreement it has not relied on (or has been induced to enter into this Agreement by) any statement, representation, warranty or understanding made prior to this Agreement. Nothing in this paragraph excludes any liability for fraudulent misrepresentation.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "In the event that any one or more such provisions of this Agreement should be deemed to be invalid or unenforceable, such invalidity or unenforceability shall not affect the validity and enforceability of the remaining valid and enforceable provisions thereof which shall be construed as if such invalid or unenforceable provisions had not been inserted.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Any headings utilised in this Agreement have been inserted for the convenience of reference only and should in no way restrict or otherwise affect the construction of the terms and conditions hereof.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Sugarcoated Cake School",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Sugarcoated Cake School offers both monthly and yearly membership options to suit your learning needs. As a member, you’ll receive regular updates about new content, classes, and special offers directly to your email.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "While Sugarcoated Cake School provides educational materials and guidance to help you improve your baking skills, the results you achieve may vary based on individual effort, experience, and interpretation of the content. It is your responsibility to follow instructions carefully and take due care during the baking process. Sugarcoated Cake School and Lisa are not liable for any discrepancies in results or if the outcomes do not match those demonstrated in the lessons.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Any changes or updates regarding your membership will also be communicated via email or exclusive Facebook Group.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "If you wish to cancel your membership, a minimum of 7 days’ notice is required before your next payment is due. Should you have any questions or need further clarification regarding your membership or cancellation policy, feel free to reach out to me",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 2,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Please be advised, that upon payment of your booking deposit, or membership sign up you agree to accept these terms and conditions.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 2,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

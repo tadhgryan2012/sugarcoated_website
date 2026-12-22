@@ -1,0 +1,355 @@
+{
+  "slug": "school-sugarcraft-workshops",
+  "title": "School Sugarcraft Workshops",
+  "description": "My hands-on sugarcraft workshops bring creativity, practical skills and a real-world insight into the food industry to your school. Workshops can be tailored…",
+  "rows": [
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "School Sugarcraft Workshops",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "My hands-on sugarcraft workshops bring creativity, practical skills and a real-world insight into the food industry to your school. Workshops can be tailored to suit different age groups, abilities and learning objectives, with no previous sugarcraft experience required.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Transition Year Workshops",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A fun and engaging introduction to sugarcraft, encouraging creativity, confidence and the development of practical skills. Students learn a variety of decorating and modelling techniques, creating their own sugarcraft pieces.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Leaving Certificate Home Economics",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Workshops can be tailored to incorporate relevant elements of the Home Economics curriculum. Where required, I can also include a short talk and question and answer session about running a small Irish food business, supporting students with their coursework and research.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Home School Community Liaison (HSCL)",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "I also offer workshops for parents through the Home School Community Liaison programme. These provide a relaxed, welcoming environment in which parents can learn new skills, build confidence and enjoy a creative experience together.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Workshop Enquiries",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Workshops can take place at your school or, for suitable group sizes, at my dedicated baking studio in Ardfinnan, Co. Tipperary.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Each workshop can be tailored to your group’s requirements, available time and budget.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Please complete the enquiry form below to discuss workshop options, pricing and availability. Submitting an enquiry does not constitute a confirmed booking.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": ".",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "form",
+              "fields": [
+                {
+                  "label": "Contact name",
+                  "type": "name",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "School name",
+                  "type": "text",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "School location and county",
+                  "type": "text",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "School Eircode",
+                  "type": "text",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "Year Group / Workshop Type.",
+                  "type": "checkboxes",
+                  "required": true,
+                  "width": "full",
+                  "options": "Junior Cycle\nTransition Year\nLeaving Cert\nPrimary School\nHSCL – Parent Workshops"
+                },
+                {
+                  "label": "Approximate number of participants,",
+                  "type": "checkboxes",
+                  "required": true,
+                  "width": "full",
+                  "options": "Up to 20\n21-40\n41-60\nUndecided"
+                },
+                {
+                  "label": "Preferred time of year",
+                  "type": "checkboxes",
+                  "required": false,
+                  "width": "full",
+                  "options": "January - March\nApril - May\nSeptember - October\nNovember - December\nFlexible"
+                },
+                {
+                  "label": "Would you be intrested in a live online sugarcraft workshop if an in person visit is not available?",
+                  "type": "checkboxes",
+                  "required": false,
+                  "width": "full",
+                  "options": "Yes\nNo\nPossibly"
+                },
+                {
+                  "label": "Any additional information or requirements?",
+                  "type": "textarea",
+                  "required": false,
+                  "width": "full"
+                }
+              ],
+              "submitLabel": "Submit"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

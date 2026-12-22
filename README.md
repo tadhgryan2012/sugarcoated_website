@@ -4,18 +4,100 @@ Next.js + Payload CMS + PostgreSQL + Stripe.
 
 ## Run it
 
-You need Node.js `^22.23.5`, `^24.22.3` or `>=26.13.1` (`engines` in `package.json`) and Docker.
+You need Node.js `^22.23.5`, `^24.22.3` or `>=26.13.1` (`engines` in `package.json`) and Docker. Docker Desktop must be running before you use any `docker` command below.
 
 1. `cp .env.example .env` and fill in the values (never commit `.env`)
 2. `docker run -d --name sugar-db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17` creates the database. On later runs, start it again with `docker start sugar-db`.
 3. `npm install`
-4. `npm run seed` loads the current home page content and images. It only fills empty sections, so it never overwrites your edits.
-5. `npm run dev`, then open `/admin` and create a login. Edit the Header, Footer and Home page there, and add products.
+4. `npm run seed` loads the site's pages, blog posts, products, header, footer, home page and pictures. It only adds what is missing, so it never overwrites your edits.
+5. `npm run dev`, then open http://localhost:3000 to see the site, or http://localhost:3000/admin to create a login and edit it.
+
+On Windows PowerShell, if `npm` is refused with "running scripts is disabled on this system", type `npm.cmd` wherever these instructions say `npm` (for example `npm.cmd run seed`).
+
+## Update a copy you already have
+
+Do this if you ran an earlier version of the site and want the new pages. It changes the layout of your database, and asks you some questions while doing it.
+
+**What you lose.** The old kind of page text and pictures (the "Sections" on a page in the admin) is replaced by rows and columns:
+
+- Headings and text you typed into page sections are **deleted**, including drafts and earlier versions.
+- Pictures you placed in page sections are no longer shown. The picture files stay under Media.
+- The pages themselves stay, but show only their title.
+
+Your products, orders, logins, Media, header, footer and home page are kept. If you typed anything into a page that you want to keep, open the page in the admin and copy it somewhere **before** you start.
+
+**Steps**, in PowerShell, in the project folder:
+
+1. If the site is running, click its window and press `Ctrl+C`.
+2. `git pull` gets the new version.
+3. Make sure Docker Desktop is running, then `docker start sugar-db` starts the database.
+4. Optional, to keep a backup of the database:
+
+       docker exec sugar-db pg_dump -U postgres -Fc -f /tmp/before-update.dump postgres
+       docker cp sugar-db:/tmp/before-update.dump "$HOME/before-update.dump"
+
+   This saves `before-update.dump` in your user folder, outside the project. It holds private data (customer orders and login password hashes): never commit it, send it or put it in the project folder. It does not include your pictures and files, which are in the `media` folder; copy that folder somewhere safe too if you want them backed up.
+
+   **To restore it**, only if something went wrong. This replaces the whole database with the backup, so anything added since is lost. Stop the site first (`Ctrl+C`), then:
+
+       docker cp "$HOME/before-update.dump" sugar-db:/tmp/before-update.dump
+       docker exec sugar-db pg_restore -U postgres --clean --if-exists --create -d template1 /tmp/before-update.dump
+
+   The restored database has the old layout, so `npm run seed` will ask the questions below again.
+
+5. `npm install`
+6. `npm run seed`, and answer the questions below.
+
+**The questions.** First come many like this (about 80):
+
+    Is pages_blocks_heading table created or renamed from another table?
+    ❯ + pages_blocks_heading                        create table
+      ~ _pages_v_blocks_text › pages_blocks_heading rename table
+      ~ pages_blocks_text › pages_blocks_heading    rename table
+
+Every time, press `Enter`, which picks **create table**. The names change from question to question; the answer does not. Do not hold the key down: the last question needs a different answer. It looks like this (the number counts your own old sections):
+
+    Warnings detected during schema push:
+    · You're about to delete _pages_v_blocks_text table with 3 items
+    · You're about to delete pages_blocks_text table with 3 items
+    DATA LOSS WARNING: Possible data loss detected if schema is pushed.
+    Accept warnings and push schema to database? (y/N)
+
+This is the old page text described above. Type `y` to go on. If you press `n` or `Enter` instead, nothing is changed, and you can run `npm run seed` again later. You may not see this question if you never typed any page text. If it names any table without `blocks_text` in it, answer `n` and ask for help.
+
+When it has finished it prints how many pages, posts and products it added. Then `npm run dev` and open http://localhost:3000.
+
+**Pages you made yourself.** The seed never overwrites a page, post or product that is already there. If you had created a page at an address the site uses, such as `weddings` or `contact`, yours is kept, and it is now blank. To get the real one, delete yours under Pages in the admin, then run `npm run seed` again. A product you made by hand with the same name as a copied one, at a different address, will appear twice: delete one of them under Products. In the same way, later changes to the content that comes with the site do not reach pages you already have.
+
+## What is on the site
+
+The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and the cake school welcome post, 11 products, the blog list and the shop. It is kept in `src/seed` (words as JSON, pictures and PDFs beside them), so loading it needs no internet.
+
+Not built yet:
+
+- Forms (contact, enquiries, waiting list, newsletter) show their fields but send and store nothing.
+- Signing in, membership, member-only pages, basket, account and events management. Links to `/login` and `/membership-options` lead to "page not found".
+- Product choices such as flavour or delivery date are listed, but cannot be chosen when ordering.
+- The copied products have no Buy button, because their price is part of the text. Fill in Price in the admin to sell one.
+- No analytics or marketing scripts.
+
+Every file you upload in the admin is public: anyone can open it, and anyone can get a list of all of them. Do not add files you sell or members-only files.
+
+Left out on purpose, so the owner should check them:
+
+- Recipe packs that are for sale, and downloads meant for members, are not in this repository, which is public. Their buttons stay hidden. Adding a file to one makes that file public (see above).
+- Kid's Corner, Business Resources and Cake Decoration Guides are for members, so they only show a "Membership Required" notice, like Recipes. If your database already has an old copy of one, delete that page in the admin and run `npm run seed`. Deleting a page does not delete its files: remove the PDFs under Media too.
+- Some pictures that appear to be other people's work were not copied.
+- One blog post links to a wedding cake tasting box product that is missing on the live site too.
+
+## Copy pages from the live site again
+
+`npm run import -- weddings blog/some-post product/some-product` re-reads those addresses from the live site and replaces their files in `src/seed`. It stops if it finds something it cannot store. Check the changes with `git diff` before keeping them. This does not change a database that already has the page: delete it in the admin and run `npm run seed`.
 
 ## Going live
 
 - Payload only creates tables automatically outside production, and this repo has no migrations yet. `next start` (`npm start`) against an empty database makes every public page fail with a 500 error. The production database needs its tables first: run `npm run payload migrate:create`, commit the new files in `src/migrations`, then run `npm run payload migrate` against the production database on each deploy.
-- Uploaded images are saved in `media/`, which is gitignored. It must be on persistent storage, or uploads are lost on the next deploy.
+- Uploaded images and files are saved in `media/`, which is gitignored. It must be on persistent storage, or uploads are lost on the next deploy.
 - The `Dockerfile` left over from the Payload starter template will not work as is (it needs `output: 'standalone'` in `next.config.ts`).
 
 ## Shop payments

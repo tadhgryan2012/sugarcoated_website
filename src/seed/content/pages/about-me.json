@@ -1,0 +1,193 @@
+{
+  "slug": "about-me",
+  "title": "Birthday Cakes and Kids baking camps Tipperary",
+  "description": "I'm Lisa a bespoke cake designer based in Ardfinnan, Co-Tipperary, where I have a cake school that I teach all elements of cake decorating and design. All varieties of cakes such as birthdays cakes, christening cakes, wedding cakes, novelty cakes, dessert tables, sweet treats can be ordered for your special occasion.",
+  "rows": [
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "box": "white",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-lisa.jpg",
+                "alt": "About me"
+              },
+              "width": "small",
+              "shape": "round",
+              "behind": {
+                "file": "2020-07-sprinkles.jpg",
+                "alt": "About me"
+              }
+            },
+            {
+              "blockType": "heading",
+              "text": "About me",
+              "level": "3",
+              "size": "large",
+              "font": "heading",
+              "colour": "gold",
+              "align": "center"
+            },
+            {
+              "blockType": "heading",
+              "text": "I’m Lisa and happiest when sprinkled in icing sugar hence the name - \"Sugarcoated\"!",
+              "level": "2",
+              "smallOnPhone": true,
+              "size": "small",
+              "font": "heading",
+              "colour": "pink",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Welcome to Sugarcoated by Lisa, as the name suggests I’m Lisa and happiest when sprinkled in icing sugar hence the name – sugarcoated!",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Cake School",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h3"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "I have a cake school that I teach all elements of cake decorating and design. All varieties of cakes such as birthdays cakes, christening cakes, wedding cakes, novelty cakes, dessert tables, sweet treats can be ordered for your special occasion.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "About Me",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "heading",
+                      "version": 1,
+                      "tag": "h3"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "I grew up in London but the beautiful village of Ardfinnan Co. Tipperary became home shortly before my 10th birthday when we moved to Ireland and opened a shop. I started my baking journey there, supplying scones, cupcakes and apple tarts to the customers. That’s where it all began and now it has come full circle, my new cake studio is located on the premises that once was the shop.",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Mum to Aaron, Jessica and Tadhg my greatest accomplishments! All grown up but still occasionally lick the spoon before it hits the sink.",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "I love gardening, currently wrestling with a concrete yard which will eventually be a green oasis!! It’s very much a work in progress, though I have found a way of combining my love of flowers and cakes and pretty cakes covered in sugar flowers is a quicker fix than the garden for now.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "center"
+            }
+          ]
+        }
+      ],
+      "spacing": "large"
+    }
+  ]
+}

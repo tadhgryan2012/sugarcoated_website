@@ -1,0 +1,1956 @@
+{
+  "slug": "weddings",
+  "title": "Weddings",
+  "description": "One of the things I love most about making wedding cakes is that no two weddings are the same.",
+  "rows": [
+    {
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Bespoke Wedding Cakes",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "One of the things I love most about making wedding cakes is that no two weddings are the same.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "You might have a very clear idea of what you’d like, or you might have absolutely no idea where to start. Either is perfectly fine. That’s where I come in.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "We’ll chat about your wedding, your venue, the things you like and, just as importantly, the flavours you love.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Whether it’s a simple single-tier cake, a statement wedding cake or a table full of delicious sweet treats for your guests, I’d love to create something that’s right for you.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "All my cakes are designed and made by me in my cake studio in Ardfinnan, Co. Tipperary.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeBelow"
+    },
+    {
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2026-12-36045d45-734c-492b-bea2-0e48acb3d114.jpg",
+                "alt": "Personalised white iced heart-shaped wedding favour biscuits individually packaged with a white ribbon."
+              },
+              "width": "medium"
+            }
+          ],
+          "hideOnPhone": true
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Wedding Favours",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A little something sweet for your guests to take home and enjoy.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "My hand-iced biscuits can be personalised with your initials, names, wedding date or colours to tie in beautifully with the rest of your wedding day.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Individually packaged, they make a lovely little thank you for your guests and can even double up as personalised place settings.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Wedding favours are available as an optional addition to your wedding cake order.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Wedding Cake Flavours & Tastings",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Your wedding cake should taste every bit as good as it looks!",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "You can choose a different flavour for each tier, giving your guests a little more variety and allowing you both to have your favourites.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Cake Flavours",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Classic Vanilla",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Zesty Lemon",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Chocolate Fudge",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 3
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Chocolate & Salted Caramel",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 4
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Toffee & Caramel",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 5
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Red Velvet",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 6
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Irish Cream",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 7
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Mocha",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 8
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Coffee",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 9
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Belgian Chocolate Biscuit Cake",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 10
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Wedding Cake Tastings",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Wedding cake tasting boxes are available approximately three times a year, giving you the opportunity to sit down together, enjoy a selection of my cake flavours and decide on your favourites.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Tasting dates are announced in advance, and couples are encouraged to keep an eye out for upcoming dates and reserve their box. Tasting boxes are not available to order outside of these scheduled dates.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Tasting boxes are complimentary for couples who have secured their wedding date with a deposit and are available to purchase if you’re still deciding.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left",
+              "spacedList": true
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2026-03-20230630_135124168_ios.jpg",
+                "alt": "Wedding cake tasting box containing a selection of individually packaged cake flavours by Sugarcoated by Lisa."
+              },
+              "width": "medium"
+            }
+          ],
+          "hideOnPhone": true
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2026-12-e102a5d5-8bd0-4b02-b0db-3ab45be76f47.jpg",
+                "alt": "Bride and Groom cutting thheir 3 tier white wedding cake decorated with soft pink sugar flowers and pearls"
+              },
+              "width": "full"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Wedding Cake Pricing",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Every wedding cake I make is individually designed for each couple, so pricing will vary depending on the size, flavours, design and level of detail involved.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "To give you an idea of pricing when planning your wedding:",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Two-tier wedding cakes from €350",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Three-tier wedding cakes from €500",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Four-tier wedding cakes from €650",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Single-tier wedding cakes and alternative wedding cake styles can also be quoted individually.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Delivery and set-up at your wedding venue are priced separately, depending on location and requirements.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Once we’ve chatted about your wedding and what you have in mind, I can put together a personalised quote for you.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Wedding Dessert Tables",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A little something for everyone!",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "My wedding dessert tables bring together a beautiful selection of handcrafted sweet treats, allowing your guests to enjoy a little of what they fancy throughout your celebrations.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Available on their own or alongside your bespoke wedding cake, each dessert table offers a delicious variety of flavours, textures and treats.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The Classic Sweet Table – from €550",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Approximately 50–60 guests",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "136 sweet treats",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "6 varieties",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 3
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The Signature Sweet Table – from €895",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Approximately 80–100 guests",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "240 sweet treats",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "9 varieties",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 3
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "The Grand Sweet Table – from €1,295",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Approximately 120–150 guests",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "356 sweet treats",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "10 varieties",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 3
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Choose from a delicious selection of sweet treats, including brownie and blondie bites, mini cupcakes, chocolate biscuit cake bites, hand-iced biscuits and more.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "For something a little more indulgent, my Luxe Sweet Treats range includes stuffed cookies, individual cake jars and beautifully decorated miniature sponge cakes.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Your dessert table selection can be tailored to suit your tastes, wedding style and budget, with pricing reflecting your chosen treats.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Display stands, platters, styling and set-up are included, with delivery and collection arrangements confirmed when booking.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A bespoke wedding cake, from a single tier to a multi-tier design, can be added to any of these packages.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left",
+              "spacedList": true
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2026-12-wedding-dessert-table-collage.jpg",
+                "alt": "Wedding Dessert Tables"
+              },
+              "width": "full"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "How to Book Your Wedding Cake",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "1. Get in Touch",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Complete the wedding enquiry form with your wedding date, venue and any ideas or inspiration you have.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "We’ll chat about your wedding cake, explore design options and establish pricing. I believe it’s important that you know exactly what you’re booking and how much it will cost before paying a deposit.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Please note that I do not use fresh flowers on my cakes or offer tiered buttercream wedding cakes.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "2. Secure Your Date",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Once you’re happy with your design and quotation, a non-refundable booking deposit of €100 will secure your wedding date.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "We can fine-tune the smaller details closer to your wedding, with the remaining balance due two weeks before your wedding date.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "3. Delivery & Set-Up",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Where delivery and set-up are arranged, I’ll liaise directly with your wedding venue, leaving you with one less thing to think about on your special day.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "From our very first conversation to the finishing touches on your wedding cake, it’s me personally taking care of it all.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": " ",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 2,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Please only pay your booking deposit once availability has been confirmed and you have accepted your quotation.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 2,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "button",
+              "label": "Pay Booking Deposit",
+              "href": "/product/wedding-cake-deposit-link/"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2026-12-img_9850.jpg",
+                "alt": "Cake designer arranging delicate pink and ivory wafer paper flowers on a three-tier burgundy wedding cake featuring sculptural bows, textured lace detailing and trailing foliage."
+              },
+              "width": "full"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Wedding Cake Gallery",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "gallery",
+              "columns": "3",
+              "shape": "natural",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-821a10b7-f9b6-40eb-9b60-f4730d6b34f8.jpg",
+                    "alt": "Three tier white wedding cake with the softest shade of pink sugar flowers and delicate peal piping"
+                  },
+                  "caption": "Elegant Pink Sugar"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_2502.jpg",
+                    "alt": "Romantic ivory wedding cake with blush pink and white floral decorations, displayed on a rose-coloured velvet table surrounded by abundant garden flowers at Raheen House Hotel, Clonmel, Co. Tipperary."
+                  },
+                  "caption": "Outdoor Floral Wedding Cake Display – Raheen House Hotel"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-e102a5d5-8bd0-4b02-b0db-3ab45be76f47.jpg",
+                    "alt": "Bride and Groom cutting thheir 3 tier white wedding cake decorated with soft pink sugar flowers and pearls"
+                  },
+                  "caption": "Bride and Groom Cutting Their Wedding Cake"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_3356.jpg",
+                    "alt": "Three-tier white wedding cake with an oversized white bow, displayed on a personalised silver cake stand surrounded by pink and ivory floral arrangements at Kilshane House, Tipperary."
+                  },
+                  "caption": "Elegant White Bow Wedding Cake at Kilshane House"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_5747-e1796812508881.jpg",
+                    "alt": "Bride and groom cutting their rectangular buttercream wedding cake topped with fresh raspberries, alongside six matching mini gluten-free cakes at Cashel Palace Hotel, Tipperary."
+                  },
+                  "caption": "Rectangular Raspberry Wedding Cake – Cashel Palace Hotel"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_4901.jpg",
+                    "alt": "Single-tier heart-shaped wedding cake decorated with intricate vintage-style buttercream piping in ivory and black lettering reading “Just Married”."
+                  },
+                  "caption": "Vintage Heart-Shaped Wedding Cake"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_1432.jpg",
+                    "alt": "Elegant two-tier white fondant wedding cake decorated with hand-piped pearl details, white roses and a personalised topper supplied by the couple."
+                  },
+                  "caption": "Classic White Wedding Cake with Roses and Pearl Details"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_2505.jpg",
+                    "alt": "Ivory wedding cake with delicate vintage piping, blush pink and white flowers, trailing greenery and passion fruit details, displayed outdoors at Raheen House Hotel, Co. Tipperary."
+                  },
+                  "caption": "Romantic Floral Wedding Cake – Raheen House, Clonmel"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_9880.jpg",
+                    "alt": "Three-tier blue marble wedding cake with a torn-edge white fondant wrap, decorated with abstract wafer paper and sugar floral elements."
+                  },
+                  "caption": "Blue Marble Wedding Cake with Abstract Floral Decorations"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_7641.jpg",
+                    "alt": "Close-up of delicate pink and ivory wafer paper flowers with green foliage on a white wedding cake featuring a textured, torn-edge fondant wrap."
+                  },
+                  "caption": "Wafer Paper Flowers and Textured Fondant Wedding Cake"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_4992.jpg",
+                    "alt": "Elegant three-tier ivory fondant wedding cake decorated with delicate pearl details and artificial white roses, displayed on a rustic wooden cake stand at the Talbot Hotel."
+                  },
+                  "caption": "Three-Tier Pearl and Rose Wedding Cake – Talbot Hotel Clonmel"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-f4a7a930-95a1-4779-8542-23f325d6f74e.jpg",
+                    "alt": "Three-tier white wedding cake featuring delicate wafer paper ruffles on the bottom tier, a ribbed middle tier and cascading handmade wafer paper flowers."
+                  },
+                  "caption": "Contemporary White Wedding Cake with Wafer Paper Flowers"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_6922.jpg",
+                    "alt": "Two-tier white wedding cake decorated with pink sugar flowers"
+                  },
+                  "caption": "two tier wedding cake with sugar flowers"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_2504.jpg",
+                    "alt": "Bride and groom beside their romantic floral wedding cake, displayed on a beautifully styled outdoor cake table at Raheen House Hotel, Clonmel, Co. Tipperary."
+                  },
+                  "caption": "Bride and Groom with Floral Wedding Cake – Raheen House Hotel"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_3355.jpg",
+                    "alt": "Three-tier white wedding cake with an oversized white bow, displayed on a personalised silver cake stand surrounded by pink and ivory floral arrangements at Kilshane House, Tipperary."
+                  },
+                  "caption": "Elegant White Bow Wedding Cake at Kilshane House"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_6742.jpg",
+                    "alt": "Close-up of a contemporary white wedding cake featuring delicate tattoo-inspired floral line drawings, enhanced with three-dimensional wafer paper petals."
+                  },
+                  "caption": "Contemporary Fine Line Floral Wedding Cake"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_9364.jpg",
+                    "alt": "Single-tier wedding cake with a textured ganache finish, edible flowers, botanical details and delicate gold leaf accents in rich autumnal tones, perfect for an intimate wedding."
+                  },
+                  "caption": "Autumnal Botanical Wedding Cake with Gold Leaf"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_9345-scaled-e1796813382786.jpg",
+                    "alt": "Elegant two-tier white wedding cake decorated with delicate pearls and finished with a heart-shaped clay topper handmade by the bride."
+                  },
+                  "caption": "Two-Tier Pearl Wedding Cake"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_6035.jpg",
+                    "alt": "Two-tier white wedding cake featuring delicate pressed flowers in shades of pink, purple and cream, with textured, torn-edge detailing for a romantic botanical finish."
+                  },
+                  "caption": "Two-Tier Pressed Flower Wedding Cake"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_7632.jpg",
+                    "alt": "Close up of white wedding cake decorated with soft pink roses and delicate iviry flowers"
+                  },
+                  "caption": "Romantic Wedding Cake with Handcrafted Floral Details"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_9882.jpg",
+                    "alt": "Three-tier blue marble wedding cake with a torn-edge white fondant wrap, decorated with abstract wafer paper and sugar floral elements, displayed alongside gluten-free cupcakes for wedding guests."
+                  },
+                  "caption": "Blue Marble Wedding Cake with Abstract Floral Decorations"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_4623-scaled-e1796815066959.jpg",
+                    "alt": "Elegant three-tier white wedding cake featuring cascading gold leaf detailing, white roses, scattered petals and a handmade personalised gold monogram topper."
+                  },
+                  "caption": "Three-Tier White and Gold Wedding Cake"
+                },
+                {
+                  "image": {
+                    "file": "2026-12-img_1110.jpg",
+                    "alt": "Single tier Birch bark effect wedding cake with floral decorations and personalised initials"
+                  },
+                  "caption": "Birch Bark Effect Wedding cake"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Contact Questionnaire",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "form",
+              "fields": [
+                {
+                  "label": "Name (Yours & Partners)",
+                  "type": "text",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Name"
+                },
+                {
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Email"
+                },
+                {
+                  "label": "Phone",
+                  "type": "tel",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Date of Wedding",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Wedding Venue",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Ceremony Venue",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Ceremony Time",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Number of Guests",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Number of Tiers",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Flavour Preference",
+                  "type": "select",
+                  "required": true,
+                  "width": "half",
+                  "options": "Vanilla\nLemon\nChocolate Fudge\nIrish Cream\nMocha\nToffee & Carmel\nSalted Carmel\nRed Velvet\nChocolate Biscuit Cake\nRich Fruit Cake\nMixture (reference in styling information)"
+                },
+                {
+                  "label": "Relevant Information Regarding Style",
+                  "type": "textarea",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "Link To Reference Photo",
+                  "type": "text",
+                  "required": false,
+                  "width": "half"
+                },
+                {
+                  "label": "Where did you hear about me",
+                  "type": "text",
+                  "required": false,
+                  "width": "half"
+                }
+              ],
+              "submitLabel": "Submit"
+            }
+          ]
+        }
+      ],
+      "spacing": "large"
+    }
+  ]
+}

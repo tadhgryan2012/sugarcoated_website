@@ -1,0 +1,100 @@
+{
+  "slug": "membership-waitlist-form",
+  "title": "Membership Waitlist Form",
+  "description": "Join the waitlist to reserve your spot to join Lisa's membership for exclusive recipes, baking tips and other exciting content!",
+  "rows": [
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Membership Waitlist Form",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Join the waitlist to reserve your spot to join Lisa’s membership for exclusive recipes, baking tips and other exciting content! ",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "form",
+              "fields": [
+                {
+                  "label": "Name",
+                  "type": "text",
+                  "required": false,
+                  "width": "full",
+                  "placeholder": "Name"
+                },
+                {
+                  "label": "Email",
+                  "type": "email",
+                  "required": false,
+                  "width": "full",
+                  "placeholder": "Email"
+                }
+              ],
+              "submitLabel": "Submit"
+            },
+            {
+              "blockType": "heading",
+              "text": "Already a Member?",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "button",
+              "label": "Click here",
+              "href": "/login/?redirect_to=%2F2024%2F08%2F23%2Fmembers-area%2F",
+              "colour": "blush"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "faq",
+  "title": "Faq",
+  "description": "Yes im registered with the HSE and operate in compliance with HACCP principles. I havecompleted course in the principles and practises of food safety. I am…",
+  "rows": [
+    {
+      "width": "narrow",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "faq",
+              "items": [
+                {
+                  "question": "Is your premises HSE approved?",
+                  "answer": "Yes im registered with the HSE and operate in compliance with HACCP principles. I have\ncompleted course in the principles and practises of food safety. I am also fully insured to\nsupply cakes and teach classes and workshops."
+                },
+                {
+                  "question": "How soon do I need to order my cake?",
+                  "answer": "As soon as possible really. I take orders on a first come first served basis and have limited\navailability. For wedding cakes its not unusual to have booking in diary up to two years in\nadvance. For celebration cakes 2/3 week’s notice although I can only take a limited number\nof orders each week so best to get booked in as soon as you can. All bookings are only\nsecure on payment of a deposit."
+                },
+                {
+                  "question": "Do you cater for special diets/food allergies?",
+                  "answer": "I can but my kitchen handles wheat, dairy, nuts ect. so I can not guarantee traces of these\nwill not be found in my cakes."
+                },
+                {
+                  "question": "Can you make the same cake I’ve seen on Instagram/Pinterest?",
+                  "answer": "I can take inspiration from other designs but will not offer an exact copy. Id much prefer to offer you an unique design induvial to you."
+                },
+                {
+                  "question": "How should I store my cake after collection?",
+                  "answer": "Decorated cakes should not be stored in the fridge. If the cake is not to be displayed straight away, it should be stored in the box it came in a cool room away from direct sunlight. (and out of the reach of children and pets…..i can tell you stories)"
+                },
+                {
+                  "question": "How should I transport my cake?",
+                  "answer": "If you are collecting your cake you are responsible for transporting the cake safely. It should be placed in the footwell or flat in the boot of car. It is not advisable to hold the cake on someone’s lap or on the car seat."
+                },
+                {
+                  "question": "Do you offer delivery?",
+                  "answer": "Delivery is advisable on all wedding cakes or celebration cakes of 3 tiers or more. Cost is calculated on distance to venue/time involved in set up requirements."
+                },
+                {
+                  "question": "Do you have cake stands to hire?",
+                  "answer": "Most venues have stands for use but if you’d like to hire one of my stands I do offer rental, a small rental fee and a security deposit which will be returned on the safe return of the stand to my premises (3 days)"
+                },
+                {
+                  "question": "How much cake do I need?",
+                  "images": [
+                    {
+                      "image": {
+                        "file": "2020-08-servingguide.jpg",
+                        "alt": "How much cake do I need?"
+                      }
+                    },
+                    {
+                      "image": {
+                        "file": "2020-09-spoongcakesguide.jpg",
+                        "alt": "How much cake do I need?"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "question": "What age group are Parties/Classes suitable for?",
+                  "answer": "I can cater for children from the age of 5 up."
+                },
+                {
+                  "question": "Do you hold classes / camps / workshops?",
+                  "answer": "Yes I hold individual classes and camps throughout the year please follow me on Instagram/Facebook to keep updated of upcoming events."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

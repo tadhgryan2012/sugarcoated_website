@@ -1,0 +1,304 @@
+{
+  "slug": "sugarcoated-recipes",
+  "title": "Let’s Cook, Create, and Stay Organised!",
+  "description": "Looking for easy, family-friendly recipes, baking tips, and kitchen inspiration? You’re in the right place.",
+  "rows": [
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Let’s Cook, Create, and Stay Organised!",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Looking for easy, family-friendly recipes, baking tips, and kitchen inspiration? You’re in the right place.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Here you’ll find my full range of digital resources, including back-to-school recipe packs, baking guides, and more. ",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Click any item below to view full details and download instantly to your device.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "align": "top",
+      "columns": [
+        {
+          "width": "third",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2025-07-sugarcoated-by-lisa-logos_sm-logo-kids-events.jpg",
+                "alt": "Limited Time Offer! Recipe Bundle"
+              },
+              "width": "small",
+              "align": "left",
+              "href": "/product/limited-time-offer-recipe-bundle/"
+            },
+            {
+              "blockType": "heading",
+              "text": "Limited Time Offer! Recipe Bundle",
+              "level": "3",
+              "size": "large",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Get both our popular recipe pack and baking tips in one easy download. A great-value bundle available for a limited time only!",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              }
+            },
+            {
+              "blockType": "button",
+              "label": "€7.35 – Buy Now",
+              "href": "/product/limited-time-offer-recipe-bundle/",
+              "align": "left"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2025-07-summer-bakes-1.jpg",
+                "alt": "Sugarcoated Summer Bakes Pack"
+              },
+              "width": "small",
+              "align": "left",
+              "href": "/product/sugarcoated-summer-bakes-pack/"
+            },
+            {
+              "blockType": "heading",
+              "text": "Sugarcoated Summer Bakes Pack",
+              "level": "3",
+              "size": "large",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Turn kitchen time into fun family time! These simple, mess-friendly tips make baking with little ones safer, easier, and more enjoyable for everyone involved.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              }
+            },
+            {
+              "blockType": "button",
+              "label": "€4.90 – Buy Now",
+              "href": "/product/sugarcoated-summer-bakes-pack/",
+              "align": "left"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "edd-2025-07-backtoschool-1.jpg",
+                "alt": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack"
+              },
+              "width": "small",
+              "align": "left",
+              "href": "/product/bake-ahead-freeze-lunchbox-treats-recipe-pack/"
+            },
+            {
+              "blockType": "heading",
+              "text": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack",
+              "level": "3",
+              "size": "large",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Quick, delicious lunchbox and snack ideas to help make school mornings easier. Designed for busy families who want healthy meals kids will actually eat.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              }
+            },
+            {
+              "blockType": "button",
+              "label": "€4.90 – Buy Now",
+              "href": "/product/bake-ahead-freeze-lunchbox-treats-recipe-pack/",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

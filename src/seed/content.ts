@@ -66,8 +66,6 @@ export const footer = {
   address: 'Barrack Street, Ardfinnan, Clonmel, Co. Tipperary, E91PT97',
 }
 
-export type SeedImage = { file: string; alt: string }
-
 export const intro = {
   headingTop: 'Made For You',
   headingBottom: 'With Love',

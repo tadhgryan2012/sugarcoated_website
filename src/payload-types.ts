@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    posts: Post;
     products: Product;
     orders: Order;
     media: Media;
@@ -80,6 +81,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -137,24 +139,58 @@ export interface UserAuthOperations {
  */
 export interface Page {
   id: number;
+  seedKey?: string | null;
   title: string;
+  /**
+   * What comes after the site name, without a / at the start or end, e.g. weddings
+   */
   slug: string;
-  sections?:
-    | (
-        | {
-            heading?: string | null;
-            body?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'text';
-          }
-        | {
-            image: number | Media;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'image';
-          }
-      )[]
+  /**
+   * A sentence or two shown under the page title in search results
+   */
+  description?: string | null;
+  /**
+   * For a page about one event, with its own banner
+   */
+  plainPage?: boolean | null;
+  /**
+   * Rows run down the page. Each row holds one to four columns.
+   */
+  rows?:
+    | {
+        background?: ('none' | 'blush' | 'pink' | 'plum' | 'grey' | 'silver' | 'image') | null;
+        backgroundImage?: (number | null) | Media;
+        backgroundFit?: ('cover' | 'whole') | null;
+        spacing?: ('none' | 'normal' | 'large' | 'largeAbove' | 'largeBelow') | null;
+        width?: ('normal' | 'wide' | 'narrow') | null;
+        edge?: ('none' | 'zigzag' | 'clouds') | null;
+        align?: ('middle' | 'top') | null;
+        reverseOnPhone?: boolean | null;
+        /**
+         * Side by side on a computer, one under another on a phone
+         */
+        columns: {
+          width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
+          box?: ('none' | 'pink' | 'white') | null;
+          hideOnPhone?: boolean | null;
+          blocks?:
+            | (
+                | HeadingBlock
+                | RichTextBlock
+                | ImageBlock
+                | GalleryBlock
+                | ButtonBlock
+                | FeaturesBlock
+                | FaqBlock
+                | TestimonialsBlock
+                | FormBlock
+                | TableBlock
+              )[]
+            | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
     | null;
   updatedAt: string;
   createdAt: string;
@@ -166,6 +202,7 @@ export interface Page {
  */
 export interface Media {
   id: number;
+  seedKey?: string | null;
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -181,21 +218,380 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeadingBlock".
+ */
+export interface HeadingBlock {
+  text?: string | null;
+  level?: ('1' | '2' | '3') | null;
+  size?: ('small' | 'normal' | 'large' | 'xlarge') | null;
+  font?: ('body' | 'heading' | 'card') | null;
+  colour?: ('default' | 'pink' | 'rose' | 'plum' | 'white' | 'dark' | 'gold') | null;
+  align?: ('left' | 'center' | 'right') | null;
+  smallOnPhone?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'heading';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock".
+ */
+export interface RichTextBlock {
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  size?: ('small' | 'normal' | 'large' | 'xlarge') | null;
+  font?: ('body' | 'heading' | 'card') | null;
+  colour?: ('default' | 'pink' | 'rose' | 'plum' | 'white' | 'dark' | 'gold') | null;
+  align?: ('left' | 'center' | 'right') | null;
+  bullets?: ('dots' | 'arrows' | 'arrowsInline') | null;
+  spacedList?: boolean | null;
+  indent?: boolean | null;
+  smallOnPhone?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageBlock".
+ */
+export interface ImageBlock {
+  image?: (number | null) | Media;
+  width?: ('icon' | 'tiny' | 'small' | 'thumb' | 'medium' | 'full') | null;
+  shape?: ('natural' | 'round') | null;
+  behind?: (number | null) | Media;
+  align?: ('center' | 'left') | null;
+  /**
+   * A page on this site, e.g. /contact/, or a full web address
+   */
+  href?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'image';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock".
+ */
+export interface GalleryBlock {
+  images?:
+    | {
+        image?: (number | null) | Media;
+        /**
+         * Shown when the mouse is over the picture
+         */
+        caption?: string | null;
+        /**
+         * Pictures with the same words here share a tab above the gallery. Leave empty for no tabs.
+         */
+        group?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  columns?: ('2' | '3' | '4' | '5') | null;
+  shape?: ('natural' | 'square' | 'tall' | 'wide') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ButtonBlock".
+ */
+export interface ButtonBlock {
+  label?: string | null;
+  /**
+   * A page on this site, e.g. /contact/, or a full web address
+   */
+  href?: string | null;
+  /**
+   * For example a PDF. Used instead of the link. Every uploaded file is public and listed to anyone: do not add files you sell or members-only files.
+   */
+  file?: (number | null) | Media;
+  colour?: ('pink' | 'blush') | null;
+  align?: ('center' | 'left') | null;
+  fullWidth?: boolean | null;
+  small?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'button';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturesBlock".
+ */
+export interface FeaturesBlock {
+  style?: ('plain' | 'boxes') | null;
+  items?:
+    | {
+        image?: (number | null) | Media;
+        title?: string | null;
+        text?: string | null;
+        /**
+         * A page on this site, e.g. /contact/, or a full web address
+         */
+        href?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'features';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock".
+ */
+export interface FaqBlock {
+  items?:
+    | {
+        question?: string | null;
+        answer?: string | null;
+        images?:
+          | {
+              image?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock".
+ */
+export interface TestimonialsBlock {
+  items?:
+    | {
+        quote?: string | null;
+        name?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'testimonials';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FormBlock".
+ */
+export interface FormBlock {
+  note?: string | null;
+  fields?:
+    | {
+        label?: string | null;
+        type?:
+          | ('text' | 'name' | 'email' | 'tel' | 'textarea' | 'select' | 'checkbox' | 'checkboxes' | 'date' | 'number')
+          | null;
+        required?: boolean | null;
+        /**
+         * For "Pick from a list" and "Several tick boxes". Put each choice on its own line.
+         */
+        options?: string | null;
+        ticked?: boolean | null;
+        help?: string | null;
+        placeholder?: string | null;
+        width?: ('full' | 'half') | null;
+        id?: string | null;
+      }[]
+    | null;
+  submitLabel?: string | null;
+  width?: ('full' | 'narrow') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'form';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TableBlock".
+ */
+export interface TableBlock {
+  rows?:
+    | {
+        /**
+         * Put the words for each column on their own line
+         */
+        cells?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'table';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  seedKey?: string | null;
+  title: string;
+  /**
+   * What comes after the site name, without a / at the start or end, e.g. blog/my-new-cake
+   */
+  slug: string;
+  date: string;
+  category?: ('blog' | 'cakeschool') | null;
+  author?: string | null;
+  /**
+   * Shown when the post is shared, e.g. on Facebook
+   */
+  image?: (number | null) | Media;
+  /**
+   * Shown in the list of posts
+   */
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  spacedList?: boolean | null;
+  /**
+   * Only for a post with pictures side by side or buttons. Shown under the post text.
+   */
+  rows?:
+    | {
+        background?: ('none' | 'blush' | 'pink' | 'plum' | 'grey' | 'silver' | 'image') | null;
+        backgroundImage?: (number | null) | Media;
+        backgroundFit?: ('cover' | 'whole') | null;
+        spacing?: ('none' | 'normal' | 'large' | 'largeAbove' | 'largeBelow') | null;
+        width?: ('normal' | 'wide' | 'narrow') | null;
+        edge?: ('none' | 'zigzag' | 'clouds') | null;
+        align?: ('middle' | 'top') | null;
+        reverseOnPhone?: boolean | null;
+        /**
+         * Side by side on a computer, one under another on a phone
+         */
+        columns: {
+          width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
+          box?: ('none' | 'pink' | 'white') | null;
+          hideOnPhone?: boolean | null;
+          blocks?:
+            | (
+                | HeadingBlock
+                | RichTextBlock
+                | ImageBlock
+                | GalleryBlock
+                | ButtonBlock
+                | FeaturesBlock
+                | FaqBlock
+                | TestimonialsBlock
+                | FormBlock
+                | TableBlock
+              )[]
+            | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A sentence or two shown under the post title in search results
+   */
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products".
  */
 export interface Product {
   id: number;
+  seedKey?: string | null;
   name: string;
+  /**
+   * What comes after /product/, e.g. gift-card
+   */
+  slug?: string | null;
   description?: string | null;
   /**
-   * In euro, e.g. 8.50
+   * In euro, e.g. 8.50. Leave empty to show no Buy button.
    */
-  price: number;
+  price?: number | null;
   /**
    * Leave empty for unlimited
    */
   stock?: number | null;
+  categories?: ('booking-links' | 'workshops' | 'products' | 'downloads' | 'gift-card')[] | null;
+  /**
+   * 1 comes first. Products without a number come last, newest first.
+   */
+  position?: number | null;
   image?: (number | null) | Media;
+  gallery?:
+    | {
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown beside the pictures. To show a price without a Buy button, leave Price empty and start with a line that has only the price, e.g. €25.00
+   */
+  details?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Shown under the pictures
+   */
+  moreDetails?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -267,6 +663,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
         relationTo: 'products';
         value: number | Product;
       } | null)
@@ -329,27 +729,272 @@ export interface PayloadMigration {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  seedKey?: T;
   title?: T;
   slug?: T;
-  sections?:
+  description?: T;
+  plainPage?: T;
+  rows?:
     | T
     | {
-        text?:
+        background?: T;
+        backgroundImage?: T;
+        backgroundFit?: T;
+        spacing?: T;
+        width?: T;
+        edge?: T;
+        align?: T;
+        reverseOnPhone?: T;
+        columns?:
           | T
           | {
-              heading?: T;
-              body?: T;
+              width?: T;
+              box?: T;
+              hideOnPhone?: T;
+              blocks?:
+                | T
+                | {
+                    heading?: T | HeadingBlockSelect<T>;
+                    richText?: T | RichTextBlockSelect<T>;
+                    image?: T | ImageBlockSelect<T>;
+                    gallery?: T | GalleryBlockSelect<T>;
+                    button?: T | ButtonBlockSelect<T>;
+                    features?: T | FeaturesBlockSelect<T>;
+                    faq?: T | FaqBlockSelect<T>;
+                    testimonials?: T | TestimonialsBlockSelect<T>;
+                    form?: T | FormBlockSelect<T>;
+                    table?: T | TableBlockSelect<T>;
+                  };
               id?: T;
-              blockName?: T;
             };
-        image?:
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeadingBlock_select".
+ */
+export interface HeadingBlockSelect<T extends boolean = true> {
+  text?: T;
+  level?: T;
+  size?: T;
+  font?: T;
+  colour?: T;
+  align?: T;
+  smallOnPhone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock_select".
+ */
+export interface RichTextBlockSelect<T extends boolean = true> {
+  content?: T;
+  size?: T;
+  font?: T;
+  colour?: T;
+  align?: T;
+  bullets?: T;
+  spacedList?: T;
+  indent?: T;
+  smallOnPhone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageBlock_select".
+ */
+export interface ImageBlockSelect<T extends boolean = true> {
+  image?: T;
+  width?: T;
+  shape?: T;
+  behind?: T;
+  align?: T;
+  href?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock_select".
+ */
+export interface GalleryBlockSelect<T extends boolean = true> {
+  images?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        group?: T;
+        id?: T;
+      };
+  columns?: T;
+  shape?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ButtonBlock_select".
+ */
+export interface ButtonBlockSelect<T extends boolean = true> {
+  label?: T;
+  href?: T;
+  file?: T;
+  colour?: T;
+  align?: T;
+  fullWidth?: T;
+  small?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeaturesBlock_select".
+ */
+export interface FeaturesBlockSelect<T extends boolean = true> {
+  style?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        text?: T;
+        href?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock_select".
+ */
+export interface FaqBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        images?:
           | T
           | {
               image?: T;
               id?: T;
-              blockName?: T;
             };
+        id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock_select".
+ */
+export interface TestimonialsBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FormBlock_select".
+ */
+export interface FormBlockSelect<T extends boolean = true> {
+  note?: T;
+  fields?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        required?: T;
+        options?: T;
+        ticked?: T;
+        help?: T;
+        placeholder?: T;
+        width?: T;
+        id?: T;
+      };
+  submitLabel?: T;
+  width?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TableBlock_select".
+ */
+export interface TableBlockSelect<T extends boolean = true> {
+  rows?:
+    | T
+    | {
+        cells?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  seedKey?: T;
+  title?: T;
+  slug?: T;
+  date?: T;
+  category?: T;
+  author?: T;
+  image?: T;
+  excerpt?: T;
+  body?: T;
+  spacedList?: T;
+  rows?:
+    | T
+    | {
+        background?: T;
+        backgroundImage?: T;
+        backgroundFit?: T;
+        spacing?: T;
+        width?: T;
+        edge?: T;
+        align?: T;
+        reverseOnPhone?: T;
+        columns?:
+          | T
+          | {
+              width?: T;
+              box?: T;
+              hideOnPhone?: T;
+              blocks?:
+                | T
+                | {
+                    heading?: T | HeadingBlockSelect<T>;
+                    richText?: T | RichTextBlockSelect<T>;
+                    image?: T | ImageBlockSelect<T>;
+                    gallery?: T | GalleryBlockSelect<T>;
+                    button?: T | ButtonBlockSelect<T>;
+                    features?: T | FeaturesBlockSelect<T>;
+                    faq?: T | FaqBlockSelect<T>;
+                    testimonials?: T | TestimonialsBlockSelect<T>;
+                    form?: T | FormBlockSelect<T>;
+                    table?: T | TableBlockSelect<T>;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  description?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -359,11 +1004,23 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "products_select".
  */
 export interface ProductsSelect<T extends boolean = true> {
+  seedKey?: T;
   name?: T;
+  slug?: T;
   description?: T;
   price?: T;
   stock?: T;
+  categories?: T;
+  position?: T;
   image?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  details?: T;
+  moreDetails?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -384,6 +1041,7 @@ export interface OrdersSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  seedKey?: T;
   alt?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -6,6 +6,7 @@ export async function POST(req: Request) {
   const id = String((await req.formData()).get('id'))
   const payload = await getPayload({ config })
   const product = await payload.findByID({ collection: 'products', id })
+  if (typeof product.price !== 'number') return new Response('Not for sale', { status: 409 })
   if (product.stock === 0) return new Response('Sold out', { status: 409 })
 
   const url = process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'

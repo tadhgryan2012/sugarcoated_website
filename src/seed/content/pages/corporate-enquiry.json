@@ -1,0 +1,461 @@
+{
+  "slug": "corporate-enquiry",
+  "title": "Corporate Baking & Sugarcraft Experiences",
+  "description": "Bring your team together for a creative, hands-on experience that offers something a little different from the traditional corporate event.",
+  "rows": [
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Corporate Baking & Sugarcraft Experiences",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Bring your team together for a creative, hands-on experience that offers something a little different from the traditional corporate event.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "At Sugarcoated by Lisa, I offer a range of baking, cake decorating and sugarcraft experiences designed to encourage creativity, collaboration and connection in a relaxed and enjoyable setting.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Whether you’re planning a team-building activity, staff appreciation event or simply an opportunity for your colleagues to spend time together outside the workplace, experiences can be tailored to suit your group, time and budget.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Join me at my dedicated baking studio in Ardfinnan, Co. Tipperary, or arrange for me to bring the experience to your workplace or chosen venue.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "heading",
+              "text": "Explore Our Corporate Experiences",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Cupcake Decorating & Sugarcraft Experience",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "A creative, hands-on workshop combining cupcake decorating with sugarcraft techniques. Participants learn piping, modelling and decorative skills before taking home their own box of beautifully decorated cupcakes.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Cake Decorating Experience",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Each participant decorates their own cake, learning practical techniques and developing new skills while adding their own creative touches.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Bake Together Experience",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Bring your team together in the kitchen for a relaxed, hands-on baking experience that encourages teamwork, conversation and creativity.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "No previous experience is necessary. Workshops can be tailored to suit your group size, available time and budget, with bespoke experiences also available.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": ".",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "button",
+              "label": "Download Our Corporate Brochure",
+              "file": {
+                "file": "2026-12-corporate-group-experiences-brochure.pdf",
+                "alt": "Download Our Corporate Brochure"
+              }
+            },
+            {
+              "blockType": "heading",
+              "text": "Let's Plan Your Corporate Experience",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "I’d love to help you create an experience that works for your team. Whether you have a particular workshop in mind or are simply exploring ideas, please complete the enquiry form below.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "I’ll be in touch to discuss your requirements, availability and the options best suited to your group.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "form",
+              "fields": [
+                {
+                  "label": "Name",
+                  "type": "name",
+                  "required": true,
+                  "width": "full"
+                },
+                {
+                  "label": "Company",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Phone",
+                  "type": "tel",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Number of Participants",
+                  "type": "number",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Preferred Date or Timeframe",
+                  "type": "text",
+                  "required": false,
+                  "width": "half",
+                  "placeholder": "e.g. March 2027, a specific date or flexible"
+                },
+                {
+                  "label": "Preferred Workshop Duration",
+                  "type": "select",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Please select",
+                  "options": "2-hour experience\nHalf-day experience\nFull-day experience\nFlexible – open to suggestions"
+                },
+                {
+                  "label": "Which experience are you interested in?",
+                  "type": "select",
+                  "required": true,
+                  "width": "full",
+                  "placeholder": "Please select an experience",
+                  "options": "Cupcake Decorating & Sugarcraft Experience\nCake Decorating Experience\nBake Together Experience\nBespoke Corporate Experience\nUnsure – open to suggestions"
+                },
+                {
+                  "label": "Where would you like your experience to take place?",
+                  "type": "select",
+                  "required": true,
+                  "width": "full",
+                  "placeholder": "Please select a location",
+                  "options": "Sugarcoated by Lisa Studio, Ardfinnan\nAt our workplace\nAt an alternative venue\nUnsure – open to suggestions"
+                },
+                {
+                  "label": "Tell me a little more about your event",
+                  "type": "textarea",
+                  "required": false,
+                  "width": "full",
+                  "placeholder": "Please include any additional information, proposed venue location, approximate budget or specific requirements you may have."
+                }
+              ],
+              "submitLabel": "Submit"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

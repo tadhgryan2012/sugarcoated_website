@@ -1,19 +1,42 @@
 import type { CollectionConfig } from 'payload'
 
+import { rows } from '../fields/rows'
+import { copySlug, publishedOnly, validatePath } from '../lib/content'
+import { seedKey } from '../lib/seedKey'
+
 export const Pages: CollectionConfig = {
   slug: 'pages',
-  admin: { useAsTitle: 'title' },
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'slug', '_status'] },
+  access: { read: publishedOnly },
   versions: { drafts: true },
   fields: [
-    { name: 'title', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true },
+    seedKey,
+    { name: 'title', type: 'text', required: true, label: 'Page title' },
     {
-      name: 'sections',
-      type: 'blocks',
-      blocks: [
-        { slug: 'text', fields: [{ name: 'heading', type: 'text' }, { name: 'body', type: 'textarea' }] },
-        { slug: 'image', fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }] },
-      ],
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      label: 'Web address',
+      validate: validatePath,
+      hooks: { beforeDuplicate: [copySlug] },
+      admin: {
+        description:
+          'What comes after the site name, without a / at the start or end, e.g. weddings',
+      },
     },
+    {
+      name: 'description',
+      type: 'textarea',
+      label: 'Summary for search engines',
+      admin: { description: 'A sentence or two shown under the page title in search results' },
+    },
+    {
+      name: 'plainPage',
+      type: 'checkbox',
+      label: 'Without the site menu and footer',
+      admin: { description: 'For a page about one event, with its own banner' },
+    },
+    rows,
   ],
 }

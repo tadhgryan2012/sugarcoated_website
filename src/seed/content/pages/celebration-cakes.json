@@ -1,0 +1,940 @@
+{
+  "slug": "celebration-cakes",
+  "title": "Celebration cakes",
+  "description": "Creating cakes that memories are made of, whether it’s a Christening, birthday, engagement, baby shower or graduation a bespoke cake to mark the occasion will…",
+  "rows": [
+    {
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Special days deserve a special cake!",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "pink",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Creating cakes that memories are made of, whether it’s a Christening, birthday, engagement, baby shower or graduation a bespoke cake to mark the occasion will make it a date to remember.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "largeAbove"
+    },
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-pg-st.jpg",
+                "alt": "Price Guide - Celebration Cakes"
+              },
+              "width": "full"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Price Guide - Celebration Cakes",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "As all cakes are designed and created to your requirement the prices will reflect level of details requested.",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Celebration cake",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "6” from €125",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "8” from €165",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "2 Tiers from €200",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "3D / Carved Cakes from €220",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Models/Characters",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": " are extremely time consuming to create and add to cost from ",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 1,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "€10 to €20 each",
+                          "type": "text",
+                          "version": 1
+                        },
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": ".",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 1,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Price Guide - Sweet Treats",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Cupcakes from €45 per dozen",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 1
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Mini cupcakes from €25 per dozen",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 2
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Iced Biscuits from €45 per dozen",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 3
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Cake pops from €45 per dozen",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 4
+                        },
+                        {
+                          "children": [
+                            {
+                              "detail": 0,
+                              "format": 0,
+                              "mode": "normal",
+                              "style": "",
+                              "text": "Meringue pops from €45 per dozen",
+                              "type": "text",
+                              "version": 1
+                            }
+                          ],
+                          "direction": null,
+                          "format": "",
+                          "indent": 0,
+                          "type": "listitem",
+                          "version": 1,
+                          "value": 5
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "list",
+                      "version": 1,
+                      "listType": "bullet",
+                      "start": 1,
+                      "tag": "ul"
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "normal",
+              "font": "body",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "heading",
+              "text": "Deposits are required on bookings!",
+              "level": "3",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "button",
+              "label": "Pay Deposit",
+              "href": "/product/celebration-cake-deposit-link/"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2020-08-st-pg.jpg",
+                "alt": "Price Guide - Sweet Treats"
+              },
+              "width": "full"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Celebration Cakes Gallery",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "gallery",
+              "columns": "4",
+              "shape": "tall",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-image0.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-image1.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-image2.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-image3.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-image4.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-image5.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-image6.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-image7.jpg",
+                    "alt": "Communion / Confirmation"
+                  },
+                  "group": "Communion / Confirmation"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower1.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower2.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower3.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower4.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower5.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower6.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower7.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower8.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower9.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-christening-baby-shower10.jpg",
+                    "alt": "Christening / Baby Shower"
+                  },
+                  "group": "Christening / Baby Shower"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday1.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday2.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday3.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday4.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday5.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday6.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday7.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday8.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday9.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-childrens-birthday10.jpg",
+                    "alt": "Children's Birthday"
+                  },
+                  "group": "Children's Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday1.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday2.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday3.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday4.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday5.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday6.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday7.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday8.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-adult-birthday9.jpg",
+                    "alt": "Adult Birthday"
+                  },
+                  "group": "Adult Birthday"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "background": "pink",
+      "width": "wide",
+      "edge": "zigzag",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Flavours",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "features",
+              "items": [
+                {
+                  "image": {
+                    "file": "2020-08-madagasca-vanilla.jpg",
+                    "alt": "Classic Vanilla"
+                  },
+                  "title": "Classic Vanilla",
+                  "text": "Madagascan vanilla sponge cake with vanilla buttercream and choice of strawberry or raspberry conserve."
+                },
+                {
+                  "image": {
+                    "file": "2020-08-lemon2.jpg",
+                    "alt": "Zesty Lemon"
+                  },
+                  "title": "Zesty Lemon",
+                  "text": "Refreshing lemon sponge infused with lemon drizzle and filled with lemon curd and buttercream."
+                },
+                {
+                  "image": {
+                    "file": "2020-08-cfudge.jpg",
+                    "alt": "Chocolate fudge"
+                  },
+                  "title": "Chocolate fudge",
+                  "text": "A very chocolatey moist fudge cake filled with layers of chocolate buttercream."
+                },
+                {
+                  "image": {
+                    "file": "2020-08-irish-cream.jpg",
+                    "alt": "Irish Cream"
+                  },
+                  "title": "Irish Cream",
+                  "text": "Chocolate sponge infused with Irish cream liqueur and layered with Irish cream infused buttercream"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-mocha-java-blend.jpg",
+                    "alt": "Mocha"
+                  },
+                  "title": "Mocha",
+                  "text": "Chocolate sponge infused with expresso and layered with a coffee buttercream"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-toffe.jpg",
+                    "alt": "Toffee & Caramel"
+                  },
+                  "title": "Toffee & Caramel",
+                  "text": "Toffee sponge cake sandwiched with layers of caramel and buttercream."
+                },
+                {
+                  "image": {
+                    "file": "2020-08-saltedcaramel.jpg",
+                    "alt": "Salted Caramel"
+                  },
+                  "title": "Salted Caramel",
+                  "text": "Chocolate sponge cake layered with a chocolate buttercream and salted caramel sauce."
+                },
+                {
+                  "image": {
+                    "file": "2020-08-redvelvet2.jpg",
+                    "alt": "Red Velvet"
+                  },
+                  "title": "Red Velvet",
+                  "text": "Deep red coloured light chocolate sponge with velvet crumb layered with vanilla buttercream."
+                },
+                {
+                  "image": {
+                    "file": "2020-08-belgianchocolate.jpg",
+                    "alt": "Belgian Chocolate"
+                  },
+                  "title": "Belgian Chocolate",
+                  "text": "Always a favourite rich Belgium chocolate biscuit cake"
+                },
+                {
+                  "image": {
+                    "file": "2020-08-fruitcake.jpg",
+                    "alt": "Rich Fruit Cake"
+                  },
+                  "title": "Rich Fruit Cake",
+                  "text": "Classic rich dark spiced fruit cake generously soaked in brandy"
+                }
+              ]
+            },
+            {
+              "blockType": "heading",
+              "text": "If you have a wished for flavour not listed above just ask, listed are my most requested flavours but the list is not exclusive and I’m always working on new flavour combinations.",
+              "level": "3",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Contact Questionnaire",
+              "level": "2",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "form",
+              "fields": [
+                {
+                  "label": "Name",
+                  "type": "text",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Name"
+                },
+                {
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Email"
+                },
+                {
+                  "label": "Phone",
+                  "type": "tel",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Date of Event",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Date of Pickup",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Flavour",
+                  "type": "select",
+                  "required": true,
+                  "width": "half",
+                  "options": "Vanilla\nLemon\nChocolate Fudge\nIrish Cream\nMocha\nToffee and Carmel\nSalted Carmel\nRed Velvet\nMixture (reference in styling information)\nChocolate Biscuit Cake (+€15)"
+                },
+                {
+                  "label": "Size",
+                  "type": "select",
+                  "required": true,
+                  "width": "half",
+                  "options": "6\"\n8\"\nTwo Tier\nOther"
+                },
+                {
+                  "label": "Style",
+                  "type": "text",
+                  "required": true,
+                  "width": "half",
+                  "placeholder": "Design Details"
+                },
+                {
+                  "label": "Occassion",
+                  "type": "select",
+                  "required": true,
+                  "width": "half",
+                  "options": "Birthday\nChristening\nBaby Shower\nCommunion\nConfirmation\nAnniversary\nEngagement\nGraduation\nOther"
+                },
+                {
+                  "label": "Name, Age and Message Required",
+                  "type": "text",
+                  "required": true,
+                  "width": "half"
+                },
+                {
+                  "label": "Link to reference image",
+                  "type": "text",
+                  "required": true,
+                  "width": "full",
+                  "placeholder": "URL/Link to reference image"
+                }
+              ],
+              "submitLabel": "Submit"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}

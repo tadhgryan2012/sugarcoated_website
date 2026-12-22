@@ -1,0 +1,208 @@
+{
+  "slug": "free-cupcake-decorating-workshop-registration",
+  "title": "Free Cupcake Decorating Workshop Registration",
+  "description": "Sign up for my FREE Live Cupcake Decorating Workshop - Friday 25th April at 7.30pm by Zoom!",
+  "rows": [
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Free Cupcake Decorating Workshop Registration",
+              "level": "1",
+              "size": "normal",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "align": "top",
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-42.jpg",
+                "alt": "Free Cupcake Decorating Workshop Registration"
+              },
+              "width": "full"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-43.jpg",
+                "alt": "Free Cupcake Decorating Workshop Registration"
+              },
+              "width": "full"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "heading",
+              "text": "Free Cupcake Decorating Workshop",
+              "level": "3",
+              "size": "xlarge",
+              "font": "heading",
+              "colour": "default",
+              "align": "left"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Sign up for my FREE Live Cupcake Decorating Workshop - Friday 25th April at 7.30pm by Zoom!",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "Want to decorate cupcakes that look like they came from a bakery — even if you’re a beginner?",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    },
+                    {
+                      "children": [
+                        {
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "text": "By filling in details below you are subscribing to my email list and will be sent a Cupcake & Buttercream recipe, Piping Template, Equipment List and Zoom link to the Free Cupcake Decorating Workshop!",
+                          "type": "text",
+                          "version": 1
+                        }
+                      ],
+                      "direction": null,
+                      "format": "",
+                      "indent": 0,
+                      "type": "paragraph",
+                      "version": 1,
+                      "textFormat": 0,
+                      "textStyle": ""
+                    }
+                  ],
+                  "direction": null,
+                  "format": "",
+                  "indent": 0,
+                  "type": "root",
+                  "version": 1
+                }
+              },
+              "size": "small"
+            },
+            {
+              "blockType": "form",
+              "fields": [
+                {
+                  "label": "Name",
+                  "type": "text",
+                  "required": true,
+                  "width": "full",
+                  "placeholder": "Name"
+                },
+                {
+                  "label": "Email",
+                  "type": "email",
+                  "required": true,
+                  "width": "full",
+                  "placeholder": "Email"
+                }
+              ],
+              "submitLabel": "Submit"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    },
+    {
+      "width": "wide",
+      "align": "top",
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-43-1.jpg",
+                "alt": "Free Cupcake Decorating Workshop Registration"
+              },
+              "width": "full"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "image",
+              "image": {
+                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-44.jpg",
+                "alt": "Free Cupcake Decorating Workshop Registration"
+              },
+              "width": "full"
+            }
+          ]
+        }
+      ],
+      "spacing": "normal"
+    }
+  ]
+}
