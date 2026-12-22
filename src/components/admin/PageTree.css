@@ -1,0 +1,68 @@
+.page-tree {
+  max-width: 900px;
+  padding-bottom: 60px;
+}
+
+.page-tree header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-tree input {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-input-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.page-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The lines of the tree */
+.page-tree ul ul {
+  margin-left: 6px;
+  padding-left: 18px;
+  border-left: 1px solid var(--theme-elevation-200);
+}
+
+.page-tree summary {
+  cursor: pointer;
+}
+
+.page-tree-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 4px;
+}
+
+.page-tree-name {
+  font-weight: 600;
+}
+
+.page-tree-group {
+  font-weight: 600;
+  color: var(--theme-elevation-600);
+}
+
+.page-tree-address,
+.page-tree-settings {
+  color: var(--theme-elevation-500);
+  font-size: 12px;
+}
+
+.page-tree-draft {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--theme-warning-100);
+  color: var(--theme-warning-750);
+  font-size: 12px;
+}

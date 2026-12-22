@@ -11,6 +11,8 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status'],
     components: {
+      // A tree that follows the site menu, instead of a table.
+      views: { list: { Component: '/components/admin/PageTree#PageTree' } },
       edit: { beforeDocumentControls: ['/components/admin/VisualEditorLink#VisualEditorLink'] },
     },
   },
@@ -24,8 +26,6 @@ export const Pages: CollectionConfig = {
       type: 'text',
       required: true,
       label: 'Page title',
-      // Clicking a page in the list goes straight to the page itself.
-      admin: { components: { Cell: '/components/admin/PageTitleCell#PageTitleCell' } },
     },
     {
       name: 'slug',

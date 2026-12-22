@@ -58,6 +58,12 @@ test.describe('Visual editor', () => {
     await login({ page, user: editor })
     // The list of pages opens the page itself.
     await page.goto(`${url}/admin/collections/pages`)
+    // They are a tree that follows the site menu.
+    await expect(page.locator('.page-tree summary').filter({ hasText: 'SERVICES' })).toBeVisible()
+    await expect(
+      page.locator('.page-tree summary').filter({ hasText: 'Not in the menu' }),
+    ).toBeVisible()
+    await page.getByRole('searchbox', { name: 'Find a page' }).fill('visual-test')
     await page.getByRole('link', { name: 'Visual page' }).click()
 
     const canvas = page.frameLocator('iframe#preview-frame')
