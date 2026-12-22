@@ -28,21 +28,11 @@ const starters: Record<string, Record<string, unknown>> = {
   testimonials: { items: [{ quote: 'What a customer said', name: 'Their name' }] },
 }
 
-const slide = (title: string) => ({ title, text: 'A few words about it' })
-
 const choices: { name: string; type: string; about: string; props?: Record<string, unknown> }[] = [
   { name: 'Text', type: 'richText', about: 'A title or a paragraph' },
   { name: 'Pictures', type: 'gallery', about: 'One picture, or several' },
   { name: 'Button', type: 'button', about: 'Takes people to another page' },
-  {
-    name: 'Carousel',
-    type: 'features',
-    about: 'Slides through one thing at a time',
-    props: {
-      style: 'carousel',
-      items: ['First slide', 'Second slide', 'Third slide'].map(slide),
-    },
-  },
+  { name: 'Carousel', type: 'carousel', about: 'Slides that move along' },
   { name: 'Cards', type: 'features', about: 'Boxes side by side' },
   { name: 'Questions and answers', type: 'faq', about: 'Answers open when clicked' },
   { name: 'Customer comments', type: 'testimonials', about: 'What people have said' },
@@ -55,9 +45,62 @@ const newBlock = (type: string, props: Record<string, unknown> = {}): Item => ({
     id: id(type),
     ...defaults(blockDefinitions.find((b) => b.slug === type)!.fields),
     ...starters[type],
+    // Three empty slides, side by side.
+    ...(type === 'carousel' ? { perView: '3', slides: [slide(), slide(), slide()] } : {}),
     ...props,
   }),
 })
+
+const slide = (blocks: Item[] = []): Item => ({
+  type: 'slide',
+  props: { id: id('slide'), blocks },
+})
+
+/** What fits in a slide. */
+const inSlides = ['richText', 'gallery', 'button']
+
+/** Changes the one item with this id, however deep it is. */
+function update(items: Item[], wanted: string, change: (item: Item) => Item): Item[] {
+  return items.map((item) => {
+    if (item.props.id === wanted) return change(item)
+    const inside = ['columns', 'blocks', 'slides'].flatMap((slot) =>
+      Array.isArray(item.props[slot]) && item.props[slot][0]?.type
+        ? [[slot, update(item.props[slot], wanted, change)]]
+        : [],
+    )
+    return inside.length
+      ? { ...item, props: { ...item.props, ...Object.fromEntries(inside) } }
+      : item
+  })
+}
+
+/** Fills a carousel with a slide for each picture, in place of any empty ones. */
+export function useSlidesFromPictures() {
+  const getPuck = useGetPuck()
+  const change = useChange()
+
+  return (pictures: unknown[]) => {
+    const carousel = getPuck().selectedItem?.props.id
+    if (!carousel) return
+    const made = pictures.map((image) =>
+      slide([newBlock('gallery', { images: [{ image, caption: '', group: '' }] })]),
+    )
+    change(
+      (rows) =>
+        update(rows, carousel, (item) => ({
+          ...item,
+          props: {
+            ...item.props,
+            slides: [
+              ...(item.props.slides ?? []).filter((s: Item) => s.props.blocks?.length),
+              ...made,
+            ],
+          },
+        })),
+      carousel,
+    )
+  }
+}
 
 const column = (width: string, blocks: Item[]): Item => ({
   type: 'column',
@@ -147,19 +190,29 @@ export function BoxActions() {
   const getPuck = useGetPuck()
   const change = useChange()
   const { selectedItem: item, getParentById } = getPuck()
-  // Picking an empty box asks straight away what to put in it. The bar is made anew for each
-  // box that is picked, so this happens once for each pick.
+  // Picking an empty box or slide asks straight away what to put in it. The bar is made anew
+  // for each one that is picked, so this happens once for each pick.
   const [choosing, setChoosing] = useState(
-    () => item?.type === 'column' && !(item.props as Item['props']).blocks?.length,
+    () =>
+      (item?.type === 'column' || item?.type === 'slide') &&
+      !(item.props as Item['props']).blocks?.length,
   )
   if (!item) return null
 
   const selected = item as unknown as Item
-  const parent = (of: Item) => getParentById(of.props.id) as unknown as Item | undefined
-  // The row, column and words or picture that were clicked on, as far down as the click went.
-  const block = selected.type === 'row' || selected.type === 'column' ? undefined : selected
-  const inColumn = block ? parent(block) : selected.type === 'column' ? selected : undefined
-  const inRow = inColumn ? parent(inColumn) : selected
+  // What was clicked, then everything it is inside, out to the row.
+  const chain = [selected]
+  for (let next; (next = getParentById(chain[chain.length - 1].props.id));) {
+    chain.push(next as unknown as Item)
+  }
+  const around = (type: string) => chain.find((each) => each.type === type)
+  const inSlide = around('slide')
+  const carousel = around('carousel')
+  const inColumn = around('column')
+  const inRow = around('row')
+  // Where new things go, and the words or picture that were clicked on, if any.
+  const container = inSlide ?? inColumn
+  const block = ['row', 'column', 'slide'].includes(selected.type) ? undefined : selected
   if (!inRow) return null
 
   const columns: Item[] = inRow.props.columns ?? []
@@ -172,12 +225,25 @@ export function BoxActions() {
 
   const addBlock = (type: string, props?: Record<string, unknown>) => {
     const made = newBlock(type, props)
-    const blocks: Item[] = [...(inColumn!.props.blocks ?? [])]
+    const blocks: Item[] = [...(container!.props.blocks ?? [])]
     const after = blocks.findIndex((b) => b.props.id === block?.props.id)
     blocks.splice(after < 0 ? blocks.length : after + 1, 0, made)
-    changeRow(
-      columns.map((c, i) => (i === at ? { ...c, props: { ...c.props, blocks } } : c)),
+    change(
+      (rows) => update(rows, container!.props.id, (c) => ({ ...c, props: { ...c.props, blocks } })),
       made.props.id,
+    )
+  }
+
+  const addSlide = () => {
+    change(
+      (rows) =>
+        update(rows, carousel!.props.id, (c) => {
+          const slides: Item[] = [...(c.props.slides ?? [])]
+          const after = slides.findIndex((s) => s.props.id === inSlide?.props.id)
+          slides.splice(after < 0 ? slides.length : after + 1, 0, slide())
+          return { ...c, props: { ...c.props, slides } }
+        }),
+      selected.props.id,
     )
   }
 
@@ -217,28 +283,36 @@ export function BoxActions() {
 
   return (
     <>
-      {/* Four columns are as many as a row holds. */}
-      {columns.length < 4 && (
-        <ActionBar.Group>
-          {action('Add a column on the left', '+ Left', () => addColumn(Math.max(at, 0)))}
-          {action('Add a column on the right', '+ Right', () =>
-            addColumn(at < 0 ? columns.length : at + 1),
+      {/* Inside a carousel there are slides to add; rows and columns are the page's. */}
+      {!inSlide && (
+        <>
+          {/* Four columns are as many as a row holds. */}
+          {columns.length < 4 && (
+            <ActionBar.Group>
+              {action('Add a column on the left', '+ Left', () => addColumn(Math.max(at, 0)))}
+              {action('Add a column on the right', '+ Right', () =>
+                addColumn(at < 0 ? columns.length : at + 1),
+              )}
+            </ActionBar.Group>
           )}
-        </ActionBar.Group>
+          <ActionBar.Group>
+            {action('Add a row above', '+ Above', () => addRow(0))}
+            {action('Add a row below', '+ Below', () => addRow(1))}
+          </ActionBar.Group>
+        </>
       )}
-      <ActionBar.Group>
-        {action('Add a row above', '+ Above', () => addRow(0))}
-        {action('Add a row below', '+ Below', () => addRow(1))}
-      </ActionBar.Group>
-      {inColumn && (
+      {carousel && <ActionBar.Group>{action('Add a slide', '+ Slide', addSlide)}</ActionBar.Group>}
+      {container && (
         <ActionBar.Group>{action('Add', '+ Add', () => setChoosing(true))}</ActionBar.Group>
       )}
-      {choosing && inColumn && (
+      {choosing && container && (
         <Chooser close={() => setChoosing(false)}>
-          <div className="tiles">{choices.map(tile)}</div>
+          <div className="tiles">
+            {choices.filter((c) => !inSlide || inSlides.includes(c.type)).map(tile)}
+          </div>
         </Chooser>
       )}
-      {inColumn && columns.length > 1 && (
+      {!inSlide && inColumn && columns.length > 1 && (
         <ActionBar.Group>
           {action('Remove column', '✕ Column', () => changeRow(columns.filter((_, i) => i !== at)))}
         </ActionBar.Group>

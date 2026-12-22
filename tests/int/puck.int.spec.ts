@@ -32,6 +32,39 @@ describe('Page layout in the visual editor', () => {
     expect(checked).toBeGreaterThan(20)
   })
 
+  it('keeps a carousel, its slides and what is in them', () => {
+    const rows = [
+      {
+        columns: [
+          {
+            blocks: [
+              {
+                blockType: 'carousel',
+                id: 'a'.repeat(24),
+                perView: '2',
+                auto: 'slow',
+                slides: [
+                  {
+                    id: 'b'.repeat(24),
+                    blocks: [{ blockType: 'button', id: 'c'.repeat(24), label: 'Go', href: '/' }],
+                  },
+                  { id: 'd'.repeat(24), blocks: [] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ]
+    const data = toPuck(rows)
+    const carousel = data.content[0].props.columns[0].props.blocks[0]
+    expect(carousel.props.slides.map((slide: { type: string }) => slide.type)).toEqual([
+      'slide',
+      'slide',
+    ])
+    expect(fromPuck(data)[0].columns[0].blocks[0]).toMatchObject(rows[0].columns[0].blocks[0])
+  })
+
   it('offers size and lettering as one choice', () => {
     const rows = [
       {

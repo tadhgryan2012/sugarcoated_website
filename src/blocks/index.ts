@@ -277,7 +277,8 @@ const features: Block = {
       [
         { label: 'Plain', value: 'plain' },
         { label: 'Pink boxes with a white border', value: 'boxes' },
-        { label: 'Carousel, one at a time', value: 'carousel' },
+        // Carousels are their own thing now. The value stays so that nothing saved breaks.
+        { label: 'Carousel (now shown as cards)', value: 'carousel' },
       ],
       'plain',
     ),
@@ -382,6 +383,44 @@ const table: Block = {
   ],
 }
 
+const carousel: Block = {
+  slug: 'carousel',
+  interfaceName: 'CarouselBlock',
+  labels: { singular: 'Carousel', plural: 'Carousels' },
+  fields: [
+    select(
+      'perView',
+      'How many on the screen',
+      ['1', '2', '3', '4'].map((value) => ({ label: value, value })),
+      '1',
+    ),
+    select(
+      'auto',
+      'Move by itself',
+      [
+        { label: 'No', value: 'off' },
+        { label: 'Slowly', value: 'slow' },
+        { label: 'Normally', value: 'normal' },
+        { label: 'Quickly', value: 'fast' },
+      ],
+      'normal',
+    ),
+    {
+      name: 'slides',
+      type: 'array',
+      labels: { singular: 'Slide', plural: 'Slides' },
+      fields: [
+        {
+          name: 'blocks',
+          type: 'blocks',
+          label: 'In this slide',
+          blocks: [heading, richText, picture, gallery, button],
+        },
+      ],
+    },
+  ],
+}
+
 export const blocks: Block[] = [
   heading,
   richText,
@@ -393,4 +432,5 @@ export const blocks: Block[] = [
   testimonials,
   form,
   table,
+  carousel,
 ]

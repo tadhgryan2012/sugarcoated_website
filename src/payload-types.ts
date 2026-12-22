@@ -191,6 +191,7 @@ export interface Page {
                 | TestimonialsBlock
                 | FormBlock
                 | TableBlock
+                | CarouselBlock
               )[]
             | null;
           id?: string | null;
@@ -468,6 +469,23 @@ export interface TableBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarouselBlock".
+ */
+export interface CarouselBlock {
+  perView?: ('1' | '2' | '3' | '4') | null;
+  auto?: ('off' | 'slow' | 'normal' | 'fast') | null;
+  slides?:
+    | {
+        blocks?: (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'carousel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
@@ -541,6 +559,7 @@ export interface Post {
                 | TestimonialsBlock
                 | FormBlock
                 | TableBlock
+                | CarouselBlock
               )[]
             | null;
           id?: string | null;
@@ -806,6 +825,7 @@ export interface PagesSelect<T extends boolean = true> {
                     testimonials?: T | TestimonialsBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
                     table?: T | TableBlockSelect<T>;
+                    carousel?: T | CarouselBlockSelect<T>;
                   };
               id?: T;
             };
@@ -977,6 +997,30 @@ export interface TableBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarouselBlock_select".
+ */
+export interface CarouselBlockSelect<T extends boolean = true> {
+  perView?: T;
+  auto?: T;
+  slides?:
+    | T
+    | {
+        blocks?:
+          | T
+          | {
+              heading?: T | HeadingBlockSelect<T>;
+              richText?: T | RichTextBlockSelect<T>;
+              image?: T | ImageBlockSelect<T>;
+              gallery?: T | GalleryBlockSelect<T>;
+              button?: T | ButtonBlockSelect<T>;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
@@ -1021,6 +1065,7 @@ export interface PostsSelect<T extends boolean = true> {
                     testimonials?: T | TestimonialsBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
                     table?: T | TableBlockSelect<T>;
+                    carousel?: T | CarouselBlockSelect<T>;
                   };
               id?: T;
             };

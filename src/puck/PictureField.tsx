@@ -21,7 +21,7 @@ async function send(file: File): Promise<Media | null> {
 }
 
 /** Buttons for bringing pictures in: from the computer, or ones already on the site. */
-function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) => void }) {
+export function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) => void }) {
   const [choices, setChoices] = useState<Media[]>()
   const [status, setStatus] = useState('')
   const [page, setPage] = useState(1)

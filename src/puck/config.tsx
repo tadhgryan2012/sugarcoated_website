@@ -9,7 +9,7 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Block, columnClasses, rowClasses, rowStyle } from '@/components/Rows'
 
-import { AddFirstRow } from './add'
+import { AddFirstRow, useSlidesFromPictures } from './add'
 import {
   blockDefinitions,
   columnFields,
@@ -18,7 +18,7 @@ import {
   rowFields,
   withStyle,
 } from './convert'
-import { CropButton, PictureField, PicturesField } from './PictureField'
+import { Bring, CropButton, PictureField, PicturesField } from './PictureField'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -79,6 +79,19 @@ const spacing: PuckField = {
   type: 'custom',
   render: ({ value, onChange }) => <Spacing value={value as string} onChange={onChange as never} />,
 }
+
+/** A quick way to fill a carousel with pictures. */
+function PictureSlides() {
+  const add = useSlidesFromPictures()
+  return (
+    <div className="picture-field">
+      <strong>A slide for each picture</strong>
+      <Bring many add={add} />
+    </div>
+  )
+}
+
+const pictureSlides: PuckField = { type: 'custom', render: () => <PictureSlides /> }
 
 /** The Crop button of a single picture, which needs to know which picture it is. */
 function CropPicture({ value, onChange }: { value: string; onChange: (value: string) => void }) {
@@ -188,7 +201,11 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
             // Headings are typed onto the page too.
             return { type: 'textarea', contentEditable: field.name === 'text' && !!only }
           case 'select':
-            return { type: 'select', options: field.options }
+            return {
+              type: 'select',
+              // Carousels are their own thing now, not a look for cards.
+              options: field.options.filter((o: any) => o.value !== 'carousel'),
+            }
           case 'checkbox':
             return {
               type: 'radio',
@@ -226,10 +243,18 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
 }
 
 /** The fields of one kind of item, with the text style after its words. */
-function fieldsFor(block: (typeof blockDefinitions)[number]) {
+function fieldsFor(block: (typeof blockDefinitions)[number]): Record<string, PuckField> {
   const fields = puckFields(block.fields, offered[block.slug])
   // A set of pictures is filled many at a time, not one box after another.
   if (block.slug === 'gallery') return { images: pictures, gap: spacing, shape: fields.shape }
+  if (block.slug === 'carousel') {
+    return {
+      pictures: pictureSlides,
+      perView: fields.perView,
+      auto: fields.auto,
+      slides: { type: 'slot', allow: ['slide'] },
+    }
+  }
   if (block.slug === 'image') {
     const { image, ...rest } = fields
     return { image, crop: cropping, ...rest }
@@ -245,7 +270,7 @@ const itemComponents = Object.fromEntries(
     const names: Record<string, string> = {
       image: 'Picture',
       gallery: 'Pictures',
-      features: 'Cards or carousel',
+      features: 'Cards',
     }
     const name = names[block.slug] ?? text(block.labels?.singular, block.slug)
     return [
@@ -256,6 +281,19 @@ const itemComponents = Object.fromEntries(
         defaultProps: withStyle(block.slug, defaults(block.fields)),
         render: ({ puck: _puck, ...picked }: any) => {
           const props = fromStyle(block.slug, picked)
+          // In the editor every slide is laid out, so that each can be clicked and filled.
+          if (block.slug === 'carousel') {
+            const Slides = props.slides
+            return (
+              <div className="puck-item" data-name={name}>
+                <Slides
+                  className="carousel-editing"
+                  style={{ '--per': props.perView || 1 }}
+                  allow={['slide']}
+                />
+              </div>
+            )
+          }
           return (
             // An item with nothing in it yet is still something to click on.
             <div className="puck-item" data-name={name}>
@@ -338,5 +376,16 @@ export const config: Config = {
       ),
     },
     ...itemComponents,
+    slide: {
+      label: 'Slide',
+      inline: true,
+      fields: { blocks: { type: 'slot', disallow: ['row', 'column', 'slide', 'carousel'] } },
+      defaultProps: { blocks: [] },
+      render: ({ blocks: Items, puck }: any) => (
+        <div ref={puck.dragRef} className="carousel-slide">
+          <Items className="puck-items" disallow={['row', 'column', 'slide', 'carousel']} />
+        </div>
+      ),
+    },
   },
 }

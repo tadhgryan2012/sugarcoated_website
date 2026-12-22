@@ -144,6 +144,74 @@ test.describe('Visual editor', () => {
     await request.delete(`${url}/api/media?where[alt][equals]=Visual tall`, { headers })
   })
 
+  test('a carousel holds what is put in each slide, and moves', async ({ page, request }) => {
+    test.setTimeout(150_000)
+    const made = await request.post(`${url}/api/pages`, {
+      headers,
+      data: {
+        title: 'Visual carousel',
+        slug: 'visual-carousel',
+        _status: 'published',
+        rows: [{ columns: [{ blocks: [] }] }],
+      },
+    })
+    const pageId = (await made.json()).doc.id
+    await login({ page, user: editor })
+    await page.goto(`${url}/visual-editor/${pageId}`)
+    const canvas = page.frameLocator('iframe#preview-frame')
+    const dialog = page.getByRole('dialog')
+    const tile = (name: string) => dialog.getByRole('button', { name, exact: true })
+    const slides = canvas.locator('.carousel-slide')
+
+    await canvas.locator('.column').first().click({ timeout: 60_000 })
+    await tile('Carousel').click()
+    await expect(slides).toHaveCount(3)
+
+    // An empty slide asks what goes in it, and offers only what suits a slide.
+    await slides.first().click()
+    await expect(tile('Carousel')).toHaveCount(0)
+    await expect(tile('Form')).toHaveCount(0)
+    await tile('Button').click()
+    await expect(slides.first().getByRole('link', { name: 'Contact me' })).toBeVisible()
+
+    await canvas.getByTitle('Add a slide', { exact: true }).click()
+    await expect(slides).toHaveCount(4)
+    await slides.nth(1).click()
+    await tile('Text').click()
+    await slides.nth(1).locator('.ProseMirror').click()
+    await page.keyboard.type('Second slide words')
+
+    await page.getByText('Publish', { exact: true }).click()
+    await expect(page.locator('span[role=status]')).toHaveText('Published')
+    const saved = await (await request.get(`${url}/api/pages/${pageId}?depth=0`)).json()
+    const carousel = saved.rows[0].columns[0].blocks[0]
+    expect(carousel.blockType).toBe('carousel')
+    expect(carousel.slides).toHaveLength(4)
+    expect(carousel.slides[0].blocks[0].blockType).toBe('button')
+
+    // One on the screen, so that there is somewhere to move to.
+    await request.patch(`${url}/api/pages/${pageId}`, {
+      headers,
+      data: {
+        _status: 'published',
+        rows: [{ columns: [{ blocks: [{ ...carousel, perView: '1', auto: 'fast' }] }] }],
+      },
+    })
+    await page.goto(`${url}/visual-carousel`)
+    const track = page.locator('.carousel-track')
+    const at = () => track.evaluate((element) => element.scrollLeft)
+    // Slides with nothing in them are left out.
+    await expect(page.locator('.carousel-slide')).toHaveCount(2)
+    // It moves by itself.
+    await expect.poll(at, { timeout: 8000 }).toBeGreaterThan(100)
+    await page.getByRole('button', { name: 'Pause' }).click()
+    // And by hand, going round at the end.
+    await page.getByRole('button', { name: 'Previous slide' }).click()
+    await expect.poll(at).toBeLessThan(5)
+    await page.getByRole('button', { name: 'Next slide' }).click()
+    await expect.poll(at).toBeGreaterThan(100)
+  })
+
   test('boxes are added and removed from the bar over the one that is clicked', async ({
     page,
     request,
@@ -269,21 +337,12 @@ test.describe('Visual editor', () => {
     await add('Questions and answers')
     await expect(canvas.getByText('Your question')).toBeVisible()
     await add('Customer comments')
-    await add('Carousel')
-    await expect(canvas.getByRole('heading', { name: 'First slide' })).toBeVisible()
-    await expect(canvas.getByRole('heading', { name: 'Second slide' })).toBeHidden()
     await page.getByText('Publish', { exact: true }).click()
     await expect(page.locator('span[role=status]')).toHaveText('Published')
     const after = await (await request.get(`${url}/api/pages/${id}?depth=0`)).json()
     expect(after.rows[1].columns[0].blocks.map((b: { blockType: string }) => b.blockType)).toEqual(
       expect.arrayContaining(['button', 'features', 'faq', 'testimonials']),
     )
-
-    // On the site the carousel goes round its slides.
-    await page.goto(`${url}/visual-test`)
-    await page.getByRole('button', { name: 'Next slide' }).click()
-    await expect(page.getByRole('heading', { name: 'Second slide' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'First slide' })).toBeHidden()
 
     // Changing the title under Page settings leaves the layout alone.
     await page.goto(`${url}/admin/collections/pages/${id}`)

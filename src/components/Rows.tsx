@@ -3,6 +3,7 @@ import React from 'react'
 import type { Page } from '@/payload-types'
 
 import { Button } from './blocks/Button'
+import { Carousel } from './blocks/Carousel'
 import { Faq } from './blocks/Faq'
 import { Features } from './blocks/Features'
 import { Form } from './blocks/Form'
@@ -39,6 +40,22 @@ export function Block({ block }: { block: BlockData }) {
       return <Form {...block} />
     case 'table':
       return <Table {...block} />
+    case 'carousel': {
+      // A slide with nothing in it yet is not shown.
+      const slides = (block.slides ?? []).filter((slide) => slide.blocks?.length)
+      if (!slides.length) return null
+      return (
+        <Carousel
+          perView={block.perView}
+          auto={block.auto}
+          slides={slides.map((slide) =>
+            slide.blocks!.map((inside, i) => (
+              <Block key={inside.id ?? i} block={inside as BlockData} />
+            )),
+          )}
+        />
+      )
+    }
     default:
       return null
   }

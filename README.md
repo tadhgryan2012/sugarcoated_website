@@ -38,6 +38,7 @@ On this branch, **Pages** in the admin is a tree that follows the site menu, wit
 - Click words to type on them. **Text style** (title, heading, ordinary text and so on) and colour are chosen at the side, from the site's own.
 - Click a box and a black bar appears above it. **+ Left** and **+ Right** add a column beside it, **+ Above** and **+ Below** add a row. It can also copy or delete the box, or remove a column (the others widen to fill the row). Undo brings it back.
 - Click an empty box, or **+ Add**, to choose what goes in it: text, pictures, a button, a carousel, cards, questions and answers, customer comments or a form.
+- A **carousel** is a line of slides. Click a slide to put text, pictures or a button in it, or use **A slide for each picture** at the side. Choose how many are on the screen and whether it moves by itself. The editor shows every slide; they move on the site.
 - **Pictures** takes any number: upload several at once, or choose ones already on the site. They fill full rows without being cut off, and one on its own is centred. With more than one you can choose the space between them. **Crop** lets you drag the sides in; the picture itself stays whole.
 - **Save draft** keeps changes private. **Publish** makes them live.
 - **Page settings** holds the title, web address and search engine choices.

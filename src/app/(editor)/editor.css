@@ -54,11 +54,13 @@
 }
 
 /* An empty box says what to do with it. */
-.column:not(:has(.puck-item)) > .puck-items {
+.column:not(:has(.puck-item)) > .puck-items,
+.carousel-slide:not(:has(.puck-item)) > .puck-items {
   min-height: 80px;
 }
 
-.column:not(:has(.puck-item)) > .puck-items::before {
+.column:not(:has(.puck-item)) > .puck-items::before,
+.carousel-slide:not(:has(.puck-item)) > .puck-items::before {
   content: 'Empty box, click to fill it';
   display: block;
   padding: 30px 12px;
@@ -272,4 +274,18 @@ main:has(section.row) .add-first {
 .picture-more {
   grid-column: 1 / -1;
   padding: 8px;
+}
+
+/* A carousel while it is edited: every slide, as many across as will be on the screen */
+.carousel-editing {
+  display: grid;
+  grid-template-columns: repeat(var(--per, 1), minmax(0, 1fr));
+  gap: 20px;
+}
+
+.carousel-slide {
+  border: 1px dashed #bbb;
+  border-radius: 4px;
+  padding: 8px;
+  min-width: 0;
 }
