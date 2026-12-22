@@ -28,11 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await find((await params).path.join('/'))
   if (!found) return { title: 'Page not found' }
 
-  const { title, description } = found.page ?? found.post
+  const { title, description, hideFromSearch } = found.page ?? found.post
   const summary = description || found.post?.excerpt
   const shared = loaded(found.post?.image)?.url
   return {
     title,
+    ...(hideFromSearch && { robots: { index: false } }),
     // Without a summary the site's own description stays.
     ...(summary && { description: summary }),
     ...(shared && { openGraph: { title, images: [shared] } }),

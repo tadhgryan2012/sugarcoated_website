@@ -442,6 +442,48 @@ test.describe('Content pages', () => {
     await cleanupTestUser(author)
   })
 
+  test('the Hide from search engines box asks search engines to leave it out', async ({
+    page,
+    request,
+  }) => {
+    const create = async (collection: string, data: object) => {
+      const response = await request.post(`${url}/api/${collection}`, { headers, data })
+      expect(response.ok(), await response.text()).toBe(true)
+    }
+    const hidden = { hideFromSearch: true }
+    await create('pages', {
+      title: 'E2E hidden',
+      slug: 'e2e-hidden',
+      _status: 'published',
+      ...hidden,
+    })
+    await create('posts', {
+      title: 'E2E hidden post',
+      slug: 'cakeschool/e2e-hidden-post',
+      date: '2026-01-08T00:00:00.000Z',
+      category: 'cakeschool',
+      _status: 'published',
+      ...hidden,
+    })
+    await create('products', { name: 'E2E hidden product', slug: 'e2e-hidden-product', ...hidden })
+
+    const robots = page.locator('meta[name="robots"]')
+    for (const path of [
+      '/e2e-hidden',
+      '/cakeschool/e2e-hidden-post',
+      '/product/e2e-hidden-product',
+    ]) {
+      // Still open to anyone with the link.
+      expect((await page.goto(url + path))!.status(), path).toBe(200)
+      await expect(robots, path).toHaveAttribute('content', 'noindex')
+    }
+    for (const path of ['/blog/e2e-post', '/weddings']) {
+      await page.goto(url + path)
+      await expect(robots, path).toHaveCount(0)
+    }
+    await request.delete(`${url}/api/products?where[slug][equals]=e2e-hidden-product`, { headers })
+  })
+
   const box = async (page: Page, name: string) =>
     (await page.getByRole('heading', { name }).boundingBox())!
 

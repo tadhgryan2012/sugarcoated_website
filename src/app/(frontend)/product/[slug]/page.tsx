@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shared = loaded(product.image)?.url
   return {
     title: product.name,
+    ...(product.hideFromSearch && { robots: { index: false } }),
     ...(product.description && { description: product.description }),
     ...(shared && { openGraph: { title: product.name, images: [shared] } }),
   }

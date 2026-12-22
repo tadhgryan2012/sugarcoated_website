@@ -140,6 +140,10 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   seedKey?: string | null;
+  /**
+   * Google and other search engines are asked not to show it. Anyone with the link can still open it.
+   */
+  hideFromSearch?: boolean | null;
   title: string;
   /**
    * What comes after the site name, without a / at the start or end, e.g. weddings
@@ -444,6 +448,10 @@ export interface TableBlock {
 export interface Post {
   id: number;
   seedKey?: string | null;
+  /**
+   * Google and other search engines are asked not to show it. Anyone with the link can still open it.
+   */
+  hideFromSearch?: boolean | null;
   title: string;
   /**
    * What comes after the site name, without a / at the start or end, e.g. blog/my-new-cake
@@ -530,6 +538,10 @@ export interface Post {
 export interface Product {
   id: number;
   seedKey?: string | null;
+  /**
+   * Google and other search engines are asked not to show it. Anyone with the link can still open it.
+   */
+  hideFromSearch?: boolean | null;
   name: string;
   /**
    * What comes after /product/, e.g. gift-card
@@ -730,6 +742,7 @@ export interface PayloadMigration {
  */
 export interface PagesSelect<T extends boolean = true> {
   seedKey?: T;
+  hideFromSearch?: T;
   title?: T;
   slug?: T;
   description?: T;
@@ -950,6 +963,7 @@ export interface TableBlockSelect<T extends boolean = true> {
  */
 export interface PostsSelect<T extends boolean = true> {
   seedKey?: T;
+  hideFromSearch?: T;
   title?: T;
   slug?: T;
   date?: T;
@@ -1005,6 +1019,7 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface ProductsSelect<T extends boolean = true> {
   seedKey?: T;
+  hideFromSearch?: T;
   name?: T;
   slug?: T;
   description?: T;

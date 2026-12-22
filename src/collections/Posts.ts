@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { copySlug, publishedOnly, validatePath } from '../lib/content'
 import { rows } from '../fields/rows'
+import { hideFromSearch } from '../fields/hideFromSearch'
 import { seedKey } from '../lib/seedKey'
 
 export const Posts: CollectionConfig = {
@@ -12,6 +13,7 @@ export const Posts: CollectionConfig = {
   versions: { drafts: true },
   fields: [
     seedKey,
+    hideFromSearch,
     { name: 'title', type: 'text', required: true, label: 'Post title' },
     {
       name: 'slug',

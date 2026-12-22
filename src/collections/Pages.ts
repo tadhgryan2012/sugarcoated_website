@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { rows } from '../fields/rows'
 import { copySlug, publishedOnly, validatePath } from '../lib/content'
+import { hideFromSearch } from '../fields/hideFromSearch'
 import { seedKey } from '../lib/seedKey'
 
 export const Pages: CollectionConfig = {
@@ -11,6 +12,7 @@ export const Pages: CollectionConfig = {
   versions: { drafts: true },
   fields: [
     seedKey,
+    hideFromSearch,
     { name: 'title', type: 'text', required: true, label: 'Page title' },
     {
       name: 'slug',

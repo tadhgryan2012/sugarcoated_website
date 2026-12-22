@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { copySlug, validateProductSlug } from '../lib/content'
+import { hideFromSearch } from '../fields/hideFromSearch'
 import { seedKey } from '../lib/seedKey'
 import { shopSections } from '../lib/shop'
 
@@ -10,6 +11,7 @@ export const Products: CollectionConfig = {
   access: { read: () => true },
   fields: [
     seedKey,
+    hideFromSearch,
     { name: 'name', type: 'text', required: true, label: 'Product name' },
     {
       name: 'slug',
