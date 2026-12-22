@@ -111,7 +111,9 @@ describe('Rows', () => {
       { blockType: 'features', items: [{}, { image: null, href: '/a/' }] },
       { blockType: 'faq', items: [{}, { answer: 'no question' }] },
       { blockType: 'testimonials', items: [{}, { name: 'no quote' }] },
-      { blockType: 'form', fields: [{}] },
+      { blockType: 'form', form: { fields: [{}] } },
+      { blockType: 'form', form: null },
+      { blockType: 'form', form: 3 },
       { blockType: 'table', rows: [{}, { cells: ' ' }] },
       { blockType: 'image', image: null, href: '/a/' },
     ] as Block[]
@@ -221,12 +223,14 @@ describe('Rows', () => {
   it('a form sends nothing and says it is not available', () => {
     const { container } = show({
       blockType: 'form',
-      submitLabel: null,
-      fields: [
-        { label: 'Your name', type: null, required: true },
-        { label: 'Flavour', type: 'select', options: 'Vanilla\r\n\nLemon\n' },
-        { label: 'Message', type: 'textarea' },
-      ],
+      form: {
+        submitLabel: null,
+        fields: [
+          { label: 'Your name', type: null, required: true },
+          { label: 'Flavour', type: 'select', options: 'Vanilla\r\n\nLemon\n' },
+          { label: 'Message', type: 'textarea' },
+        ],
+      } as never,
     })
 
     expect(screen.getByRole('textbox', { name: /Your name/ }).hasAttribute('required')).toBe(true)
@@ -306,14 +310,16 @@ describe('Rows', () => {
   it('shows every kind of form question', () => {
     const { container } = show({
       blockType: 'form',
-      fields: [
-        { label: 'Contact', type: 'name', required: true },
-        { label: 'Date', type: 'text', help: 'Two weeks ahead' },
-        { label: 'Year', type: 'checkboxes', required: true, options: 'Junior\nSenior' },
-        { label: 'I understand', type: 'checkbox', ticked: true },
-        { label: 'Level', type: 'select', placeholder: 'Please choose', options: 'New' },
-        { label: 'No choices', type: 'checkboxes' },
-      ],
+      form: {
+        fields: [
+          { label: 'Contact', type: 'name', required: true },
+          { label: 'Date', type: 'text', help: 'Two weeks ahead' },
+          { label: 'Year', type: 'checkboxes', required: true, options: 'Junior\nSenior' },
+          { label: 'I understand', type: 'checkbox', ticked: true },
+          { label: 'Level', type: 'select', placeholder: 'Please choose', options: 'New' },
+          { label: 'No choices', type: 'checkboxes' },
+        ],
+      } as never,
     })
 
     const group = screen.getByRole('group', { name: /Contact/ })

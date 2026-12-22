@@ -7,9 +7,15 @@ const paidPages = ['childrens-corner', 'business-resources', 'cake-decoration-gu
 export const isPaidPage = (path: string) => paidPages.includes(path)
 
 /**
- * Pages of the live site that are out of date and were meant to be deleted. They are not imported.
+ * Pages of the live site that are not wanted: one is out of date, and the others only repeated a
+ * form that is on another page. They are not imported.
  */
-const removedPages = ['cakeschool/sugarcoated-cake-school']
+const removedPages = [
+  'cakeschool/sugarcoated-cake-school',
+  'wedding-cake-enquiry',
+  'celebration-cake-enquiry',
+  'party-enquiry',
+]
 
 export const isRemovedPage = (path: string) => removedPages.includes(path)
 

@@ -1,0 +1,20 @@
+{
+  "title": "Membership waiting list",
+  "fields": [
+    {
+      "label": "Name",
+      "type": "text",
+      "required": false,
+      "width": "full",
+      "placeholder": "Name"
+    },
+    {
+      "label": "Email",
+      "type": "email",
+      "required": false,
+      "width": "full",
+      "placeholder": "Email"
+    }
+  ],
+  "submitLabel": "Submit"
+}

@@ -15,6 +15,7 @@ import { isPaidPage, isRemovedPage } from './import/restricted'
 import { contentDir } from '../src/seed/documents'
 import { imageDir } from '../src/seed/upload'
 import { convertDocument, type ImageRequest } from './import/convert'
+import { shareForms } from './import/forms'
 import { fetchLive, fetchOnce, site } from './import/fetch'
 import { claimName, type PictureNames } from './import/pictures'
 import { parseStyles } from './import/styles'
@@ -90,7 +91,7 @@ for (const address of paths) {
   names = fs.existsSync(namesFile) ? JSON.parse(fs.readFileSync(namesFile, 'utf8')) : {}
   try {
     if (isPaidPage(address)) throw new Error('This page is for paying members, so it is not copied')
-    if (isRemovedPage(address)) throw new Error('This page is out of date, so it is not copied')
+    if (isRemovedPage(address)) throw new Error('This page is not wanted, so it is not copied')
     const html = (await fetchLive(`${site}/${address}/`)).toString()
     let css = ''
     for (const [, url] of html.matchAll(
@@ -111,13 +112,28 @@ for (const address of paths) {
 
     const folder = path.join(contentDir, collection)
     fs.mkdirSync(folder, { recursive: true })
+    const target = path.join(folder, `${data.slug.replaceAll('/', '--')}.json`)
+    const forms = path.join(contentDir, 'forms')
+    fs.mkdirSync(forms, { recursive: true })
+    const existing = Object.fromEntries(
+      fs
+        .readdirSync(forms)
+        .map((name) => [
+          path.parse(name).name,
+          JSON.parse(fs.readFileSync(path.join(forms, name), 'utf8')),
+        ]),
+    )
+    const previous = fs.existsSync(target)
+      ? [...fs.readFileSync(target, 'utf8').matchAll(/"formKey": "([^"]+)"/g)].map((m) => m[1])
+      : []
+    const shared = shareForms(data, data.slug, existing, previous)
+    for (const [key, form] of Object.entries(shared.added)) {
+      fs.writeFileSync(path.join(forms, `${key}.json`), `${JSON.stringify(form, null, 2)}\n`)
+    }
     const sorted = Object.fromEntries(Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1)))
     fs.writeFileSync(namesFile, `${JSON.stringify(sorted, null, 2)}\n`)
     for (const [file, content] of pictures) fs.writeFileSync(path.join(imageDir, file), content)
-    fs.writeFileSync(
-      path.join(folder, `${data.slug.replaceAll('/', '--')}.json`),
-      `${JSON.stringify(data, null, 2)}\n`,
-    )
+    fs.writeFileSync(target, `${JSON.stringify(shared.data, null, 2)}\n`)
     const size = [...pictures.values()].reduce((sum, { length }) => sum + length, 0)
     console.log(
       `  saved to ${collection}, ${pictures.size} new files, ${Math.round(size / 1024)} KB`,

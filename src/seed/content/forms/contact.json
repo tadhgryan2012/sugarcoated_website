@@ -1,0 +1,27 @@
+{
+  "title": "Contact",
+  "fields": [
+    {
+      "label": "Name",
+      "type": "text",
+      "required": true,
+      "width": "full",
+      "placeholder": "Name"
+    },
+    {
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "width": "full",
+      "placeholder": "Email"
+    },
+    {
+      "label": "Message",
+      "type": "textarea",
+      "required": true,
+      "width": "full",
+      "placeholder": "Message"
+    }
+  ],
+  "submitLabel": "Submit"
+}

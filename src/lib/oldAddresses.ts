@@ -4,4 +4,8 @@ export const oldAddresses: Record<string, string> = {
     '/product/limited-time-offer-recipe-bundle',
   '/downloads/sugarcoated-summer-bakes-pack': '/product/sugarcoated-summer-bakes-pack',
   '/downloads/back-to-school-recipes': '/product/bake-ahead-freeze-lunchbox-treats-recipe-pack',
+  // Pages that only repeated a form.
+  '/wedding-cake-enquiry': '/weddings',
+  '/celebration-cake-enquiry': '/celebration-cakes',
+  '/party-enquiry': '/birthday-parties-camps-classes',
 }

@@ -146,28 +146,9 @@
             },
             {
               "blockType": "form",
-              "note": "* indicates required",
-              "fields": [
-                {
-                  "label": "First Name",
-                  "type": "text",
-                  "required": false,
-                  "width": "full"
-                },
-                {
-                  "label": "Last Name",
-                  "type": "text",
-                  "required": false,
-                  "width": "full"
-                },
-                {
-                  "label": "Email Address",
-                  "type": "email",
-                  "required": true,
-                  "width": "full"
-                }
-              ],
-              "submitLabel": "Register"
+              "form": {
+                "formKey": "turtle-cake-workshop-sign-up"
+              }
             }
           ]
         }
@@ -641,28 +622,9 @@
             },
             {
               "blockType": "form",
-              "note": "* indicates required",
-              "fields": [
-                {
-                  "label": "First Name",
-                  "type": "text",
-                  "required": false,
-                  "width": "full"
-                },
-                {
-                  "label": "Last Name",
-                  "type": "text",
-                  "required": false,
-                  "width": "full"
-                },
-                {
-                  "label": "Email Address",
-                  "type": "email",
-                  "required": true,
-                  "width": "full"
-                }
-              ],
-              "submitLabel": "Register",
+              "form": {
+                "formKey": "turtle-cake-workshop-sign-up"
+              },
               "width": "narrow"
             }
           ]
@@ -1596,28 +1558,9 @@
             },
             {
               "blockType": "form",
-              "note": "* indicates required",
-              "fields": [
-                {
-                  "label": "First Name",
-                  "type": "text",
-                  "required": false,
-                  "width": "full"
-                },
-                {
-                  "label": "Last Name",
-                  "type": "text",
-                  "required": false,
-                  "width": "full"
-                },
-                {
-                  "label": "Email Address",
-                  "type": "email",
-                  "required": true,
-                  "width": "full"
-                }
-              ],
-              "submitLabel": "Register",
+              "form": {
+                "formKey": "turtle-cake-workshop-sign-up"
+              },
               "width": "narrow"
             },
             {

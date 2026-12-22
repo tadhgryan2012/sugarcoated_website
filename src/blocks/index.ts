@@ -2,7 +2,12 @@ import type { Block, Field, Option } from 'payload'
 
 // Style choices are presets only, taken from the site's own design.
 
-const select = (name: string, label: string, options: Option[], defaultValue: string): Field => ({
+export const select = (
+  name: string,
+  label: string,
+  options: Option[],
+  defaultValue: string,
+): Field => ({
   name,
   type: 'select',
   label,
@@ -314,61 +319,14 @@ const form: Block = {
   interfaceName: 'FormBlock',
   labels: { singular: 'Form', plural: 'Forms' },
   fields: [
-    { name: 'note', type: 'text', label: 'Small print above the questions' },
     {
-      name: 'fields',
-      type: 'array',
-      label: 'Questions on the form',
-      labels: { singular: 'Question', plural: 'Questions' },
-      fields: [
-        { name: 'label', type: 'text', label: 'Question' },
-        select(
-          'type',
-          'Kind of answer',
-          [
-            { label: 'Short answer', value: 'text' },
-            { label: 'First and last name', value: 'name' },
-            { label: 'Email address', value: 'email' },
-            { label: 'Phone number', value: 'tel' },
-            { label: 'Long answer', value: 'textarea' },
-            { label: 'Pick from a list', value: 'select' },
-            { label: 'Tick box', value: 'checkbox' },
-            { label: 'Several tick boxes', value: 'checkboxes' },
-            { label: 'Date', value: 'date' },
-            { label: 'Number', value: 'number' },
-          ],
-          'text',
-        ),
-        { name: 'required', type: 'checkbox', label: 'Must be answered' },
-        {
-          name: 'options',
-          type: 'textarea',
-          label: 'Choices',
-          admin: {
-            description:
-              'For "Pick from a list" and "Several tick boxes". Put each choice on its own line.',
-          },
-        },
-        {
-          name: 'ticked',
-          type: 'checkbox',
-          label: 'Already ticked',
-          admin: { condition: (_, question) => question?.type === 'checkbox' },
-        },
-        { name: 'help', type: 'textarea', label: 'Small print under the box' },
-        { name: 'placeholder', type: 'text', label: 'Example shown inside the empty box' },
-        select(
-          'width',
-          'Box width',
-          [
-            { label: 'Full', value: 'full' },
-            { label: 'Half, two side by side', value: 'half' },
-          ],
-          'full',
-        ),
-      ],
+      name: 'form',
+      type: 'relationship',
+      relationTo: 'forms',
+      required: true,
+      label: 'Which form',
+      admin: { description: 'Forms are made and edited under Forms in the menu' },
     },
-    { name: 'submitLabel', type: 'text', label: 'Words on the send button' },
     select(
       'width',
       'Form width',

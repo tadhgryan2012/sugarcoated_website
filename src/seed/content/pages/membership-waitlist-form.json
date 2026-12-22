@@ -58,23 +58,9 @@
             },
             {
               "blockType": "form",
-              "fields": [
-                {
-                  "label": "Name",
-                  "type": "text",
-                  "required": false,
-                  "width": "full",
-                  "placeholder": "Name"
-                },
-                {
-                  "label": "Email",
-                  "type": "email",
-                  "required": false,
-                  "width": "full",
-                  "placeholder": "Email"
-                }
-              ],
-              "submitLabel": "Submit"
+              "form": {
+                "formKey": "membership-waiting-list"
+              }
             },
             {
               "blockType": "heading",

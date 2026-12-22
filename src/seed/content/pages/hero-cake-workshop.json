@@ -156,23 +156,9 @@
             },
             {
               "blockType": "form",
-              "fields": [
-                {
-                  "label": "Name",
-                  "type": "text",
-                  "required": true,
-                  "width": "full",
-                  "placeholder": "Name"
-                },
-                {
-                  "label": "Email",
-                  "type": "email",
-                  "required": true,
-                  "width": "full",
-                  "placeholder": "Email"
-                }
-              ],
-              "submitLabel": "Submit"
+              "form": {
+                "formKey": "hero-cake-workshop-sign-up"
+              }
             }
           ]
         }
@@ -658,23 +644,9 @@
             },
             {
               "blockType": "form",
-              "fields": [
-                {
-                  "label": "Name",
-                  "type": "text",
-                  "required": true,
-                  "width": "full",
-                  "placeholder": "Name"
-                },
-                {
-                  "label": "Email",
-                  "type": "email",
-                  "required": true,
-                  "width": "full",
-                  "placeholder": "Email"
-                }
-              ],
-              "submitLabel": "Submit",
+              "form": {
+                "formKey": "hero-cake-workshop-sign-up"
+              },
               "width": "narrow"
             }
           ]
@@ -1596,23 +1568,9 @@
             },
             {
               "blockType": "form",
-              "fields": [
-                {
-                  "label": "Name",
-                  "type": "text",
-                  "required": true,
-                  "width": "full",
-                  "placeholder": "Name"
-                },
-                {
-                  "label": "Email",
-                  "type": "email",
-                  "required": true,
-                  "width": "full",
-                  "placeholder": "Email"
-                }
-              ],
-              "submitLabel": "Submit",
+              "form": {
+                "formKey": "hero-cake-workshop-sign-up"
+              },
               "width": "narrow"
             },
             {

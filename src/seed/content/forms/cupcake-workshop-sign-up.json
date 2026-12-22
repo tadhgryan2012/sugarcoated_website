@@ -1,0 +1,20 @@
+{
+  "title": "Cupcake workshop sign-up",
+  "fields": [
+    {
+      "label": "Name",
+      "type": "text",
+      "required": true,
+      "width": "full",
+      "placeholder": "Name"
+    },
+    {
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "width": "full",
+      "placeholder": "Email"
+    }
+  ],
+  "submitLabel": "Submit"
+}

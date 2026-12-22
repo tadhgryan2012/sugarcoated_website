@@ -1,0 +1,74 @@
+{
+  "title": "Corporate enquiry",
+  "fields": [
+    {
+      "label": "Name",
+      "type": "name",
+      "required": true,
+      "width": "full"
+    },
+    {
+      "label": "Company",
+      "type": "text",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Number of Participants",
+      "type": "number",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Preferred Date or Timeframe",
+      "type": "text",
+      "required": false,
+      "width": "half",
+      "placeholder": "e.g. March 2027, a specific date or flexible"
+    },
+    {
+      "label": "Preferred Workshop Duration",
+      "type": "select",
+      "required": true,
+      "width": "half",
+      "placeholder": "Please select",
+      "options": "2-hour experience\nHalf-day experience\nFull-day experience\nFlexible – open to suggestions"
+    },
+    {
+      "label": "Which experience are you interested in?",
+      "type": "select",
+      "required": true,
+      "width": "full",
+      "placeholder": "Please select an experience",
+      "options": "Cupcake Decorating & Sugarcraft Experience\nCake Decorating Experience\nBake Together Experience\nBespoke Corporate Experience\nUnsure – open to suggestions"
+    },
+    {
+      "label": "Where would you like your experience to take place?",
+      "type": "select",
+      "required": true,
+      "width": "full",
+      "placeholder": "Please select a location",
+      "options": "Sugarcoated by Lisa Studio, Ardfinnan\nAt our workplace\nAt an alternative venue\nUnsure – open to suggestions"
+    },
+    {
+      "label": "Tell me a little more about your event",
+      "type": "textarea",
+      "required": false,
+      "width": "full",
+      "placeholder": "Please include any additional information, proposed venue location, approximate budget or specific requirements you may have."
+    }
+  ],
+  "submitLabel": "Submit"
+}

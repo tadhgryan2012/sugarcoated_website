@@ -1,0 +1,67 @@
+{
+  "title": "Private workshop enquiry",
+  "fields": [
+    {
+      "label": "Name",
+      "type": "text",
+      "required": true,
+      "width": "full",
+      "placeholder": "Name"
+    },
+    {
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "width": "full"
+    },
+    {
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "width": "full",
+      "placeholder": "Email"
+    },
+    {
+      "label": "Which workshop are you interested in?",
+      "type": "select",
+      "required": true,
+      "width": "full",
+      "placeholder": "Please select a workshop",
+      "options": "Baking for Life\nButtercream Cake Masterclass\nFondant Cake Masterclass\nAdvanced Wedding Cake Masterclass\nAdvanced Wedding Cake Masterclass with Baking Demonstration\nThe Young Baker\nBaking Together\nCupcake Decorating Workshop\nSugarcraft Workshop\nBespoke Private Tuition\nNot sure – I'd like some guidance"
+    },
+    {
+      "label": "Number of participants",
+      "type": "number",
+      "required": true,
+      "width": "full"
+    },
+    {
+      "label": "Preferred date(s)",
+      "type": "text",
+      "required": false,
+      "width": "full"
+    },
+    {
+      "label": "What is your current baking or cake decorating experience?",
+      "type": "select",
+      "required": false,
+      "width": "full",
+      "placeholder": "Please choose",
+      "options": "Complete beginner\nHome baker / hobby baker\nSome cake decorating experience\nExperienced cake decorator\nCake business owner\nMixed experience levels within our group\nNot applicable – booking a social experience"
+    },
+    {
+      "label": "Age(s) of participants, if under 18.",
+      "type": "text",
+      "required": false,
+      "width": "full"
+    },
+    {
+      "label": "Tell me a little more about what you're looking for",
+      "type": "textarea",
+      "required": false,
+      "width": "full",
+      "placeholder": "Are there particular skills or techniques you would like to learn, a special occasion you are celebrating, or anything else you would like me to know?"
+    }
+  ],
+  "submitLabel": "Submit"
+}

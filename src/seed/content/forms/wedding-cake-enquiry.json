@@ -1,0 +1,87 @@
+{
+  "title": "Wedding cake enquiry",
+  "fields": [
+    {
+      "label": "Name (Yours & Partners)",
+      "type": "text",
+      "required": true,
+      "width": "half",
+      "placeholder": "Name"
+    },
+    {
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "width": "half",
+      "placeholder": "Email"
+    },
+    {
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Date of Wedding",
+      "type": "text",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Wedding Venue",
+      "type": "text",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Ceremony Venue",
+      "type": "text",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Ceremony Time",
+      "type": "text",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Number of Guests",
+      "type": "text",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Number of Tiers",
+      "type": "text",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "label": "Flavour Preference",
+      "type": "select",
+      "required": true,
+      "width": "half",
+      "options": "Vanilla\nLemon\nChocolate Fudge\nIrish Cream\nMocha\nToffee & Carmel\nSalted Carmel\nRed Velvet\nChocolate Biscuit Cake\nRich Fruit Cake\nMixture (reference in styling information)"
+    },
+    {
+      "label": "Relevant Information Regarding Style",
+      "type": "textarea",
+      "required": true,
+      "width": "full"
+    },
+    {
+      "label": "Link To Reference Photo",
+      "type": "text",
+      "required": false,
+      "width": "half"
+    },
+    {
+      "label": "Where did you hear about me",
+      "type": "text",
+      "required": false,
+      "width": "half"
+    }
+  ],
+  "submitLabel": "Submit"
+}

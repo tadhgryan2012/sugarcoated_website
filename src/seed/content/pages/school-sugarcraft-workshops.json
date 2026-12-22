@@ -278,73 +278,9 @@
             },
             {
               "blockType": "form",
-              "fields": [
-                {
-                  "label": "Contact name",
-                  "type": "name",
-                  "required": true,
-                  "width": "full"
-                },
-                {
-                  "label": "School name",
-                  "type": "text",
-                  "required": true,
-                  "width": "full"
-                },
-                {
-                  "label": "School location and county",
-                  "type": "text",
-                  "required": true,
-                  "width": "full"
-                },
-                {
-                  "label": "School Eircode",
-                  "type": "text",
-                  "required": true,
-                  "width": "full"
-                },
-                {
-                  "label": "Email",
-                  "type": "email",
-                  "required": true,
-                  "width": "full"
-                },
-                {
-                  "label": "Year Group / Workshop Type.",
-                  "type": "checkboxes",
-                  "required": true,
-                  "width": "full",
-                  "options": "Junior Cycle\nTransition Year\nLeaving Cert\nPrimary School\nHSCL – Parent Workshops"
-                },
-                {
-                  "label": "Approximate number of participants,",
-                  "type": "checkboxes",
-                  "required": true,
-                  "width": "full",
-                  "options": "Up to 20\n21-40\n41-60\nUndecided"
-                },
-                {
-                  "label": "Preferred time of year",
-                  "type": "checkboxes",
-                  "required": false,
-                  "width": "full",
-                  "options": "January - March\nApril - May\nSeptember - October\nNovember - December\nFlexible"
-                },
-                {
-                  "label": "Would you be intrested in a live online sugarcraft workshop if an in person visit is not available?",
-                  "type": "checkboxes",
-                  "required": false,
-                  "width": "full",
-                  "options": "Yes\nNo\nPossibly"
-                },
-                {
-                  "label": "Any additional information or requirements?",
-                  "type": "textarea",
-                  "required": false,
-                  "width": "full"
-                }
-              ],
-              "submitLabel": "Submit"
+              "form": {
+                "formKey": "school-workshop-enquiry"
+              }
             }
           ]
         }

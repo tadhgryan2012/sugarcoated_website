@@ -10,7 +10,10 @@ export { imageDir }
 /** One JSON file per document, in a folder named after its collection. */
 export const contentDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'content')
 
-/** A copy of the value with every `{ file, alt }` replaced by the id of the uploaded picture. */
+/**
+ * A copy of the value with every `{ file, alt }` replaced by the id of the uploaded picture, and
+ * every `{ formKey }` by the id of that form.
+ */
 async function withUploads(payload: Payload, value: unknown): Promise<unknown> {
   // One at a time: parallel uploads can collide on file names.
   if (Array.isArray(value)) {
@@ -22,11 +25,33 @@ async function withUploads(payload: Payload, value: unknown): Promise<unknown> {
   if ('file' in value && 'alt' in value) {
     return upload(payload, { file: String(value.file), alt: String(value.alt) })
   }
+  if ('formKey' in value) {
+    const where = { seedKey: { equals: value.formKey } }
+    const [form] = (await payload.find({ collection: 'forms', where, limit: 1, depth: 0 })).docs
+    if (!form) throw new Error(`There is no form "${String(value.formKey)}"`)
+    return form.id
+  }
   const entries: [string, unknown][] = []
   for (const [key, item] of Object.entries(value)) {
     entries.push([key, await withUploads(payload, item)])
   }
   return Object.fromEntries(entries)
+}
+
+/** Adds the forms that are not there yet. Pages link to them, so they come first. */
+async function seedForms(payload: Payload, folder: string) {
+  let created = 0
+  if (!fs.existsSync(folder)) return created
+  for (const name of fs.readdirSync(folder).sort()) {
+    if (!name.endsWith('.json')) continue
+    const key = path.parse(name).name
+    const where = { seedKey: { equals: key } }
+    if ((await payload.count({ collection: 'forms', where })).totalDocs) continue
+    const data = JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8'))
+    await payload.create({ collection: 'forms', data: { ...data, seedKey: key } })
+    created++
+  }
+  return created
 }
 
 /** Whether the document was seeded before, or its address is in use, even only in a draft. */
@@ -51,9 +76,10 @@ async function exists(payload: Payload, collection: CollectionSlug, slug: string
   return false
 }
 
-/** Adds the pages, posts and products that are not there yet. Returns how many were added. */
+/** Adds the forms, pages, posts and products that are not there yet. Returns how many were added. */
 export async function seedDocuments(payload: Payload, dir = contentDir) {
-  const created = { pages: 0, posts: 0, products: 0 }
+  const created = { forms: 0, pages: 0, posts: 0, products: 0 }
+  created.forms = await seedForms(payload, path.join(dir, 'forms'))
 
   for (const collection of ['pages', 'posts', 'products'] as const) {
     const folder = path.join(dir, collection)

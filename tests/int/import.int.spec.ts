@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { shareForms } from '../../scripts/import/forms'
 import { convertDocument, type ImageRequest } from '../../scripts/import/convert'
 import { liveAddress } from '../../scripts/import/fetch'
 import { claimName } from '../../scripts/import/pictures'
@@ -44,6 +45,46 @@ const css = (id: string, rest: string) =>
   `.elementor-1 .elementor-element.elementor-element-${id}${rest}`
 
 afterEach(() => vi.restoreAllMocks())
+
+describe('Forms taken out of an imported page', () => {
+  const block = (label: string, width?: string) => ({
+    blockType: 'form',
+    ...(width && { width }),
+    fields: [{ label }],
+    submitLabel: 'Send',
+  })
+  const page = (...blocks: object[]) => ({ title: 'Cakes', rows: [{ columns: [{ blocks }] }] })
+  const linked = (formKey: string, width?: string) => ({
+    blockType: 'form',
+    form: { formKey },
+    ...(width && { width }),
+  })
+
+  it('keeps one form for blocks that ask the same', () => {
+    const { data, added } = shareForms(page(block('A'), block('A', 'narrow')), 'cakes', {})
+    expect(data.rows[0].columns[0].blocks).toEqual([linked('cakes'), linked('cakes', 'narrow')])
+    expect(added).toEqual({
+      cakes: { title: 'Cakes', fields: [{ label: 'A' }], submitLabel: 'Send' },
+    })
+  })
+
+  it('links a form another page already has', () => {
+    const existing = { other: { title: 'Other', fields: [{ label: 'A' }], submitLabel: 'Send' } }
+    const { data, added } = shareForms(page(block('A')), 'cakes', existing)
+    expect(data.rows[0].columns[0].blocks).toEqual([linked('other')])
+    expect(added).toEqual({})
+  })
+
+  it('keeps the form the page had, and gives different forms different names', () => {
+    const same = { fields: [{ label: 'A' }], submitLabel: 'Send' }
+    const existing = { first: { title: '1', ...same }, mine: { title: '2', ...same } }
+    const kept = shareForms(page(block('A')), 'cakes', existing, ['mine'])
+    expect(kept.data.rows[0].columns[0].blocks).toEqual([linked('mine')])
+
+    const two = shareForms(page(block('B'), block('C')), 'blog/cakes', {})
+    expect(Object.keys(two.added)).toEqual(['blog--cakes', 'blog--cakes-2'])
+  })
+})
 
 describe('Importer', () => {
   it('fails on a widget it does not know', async () => {

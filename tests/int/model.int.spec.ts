@@ -58,6 +58,27 @@ afterAll(async () => {
 describe('Content model', () => {
   it('a page saves and reads back rows, columns and every block', async () => {
     const style = { size: 'large', font: 'card', colour: 'plum', align: 'center' } as const
+    const { id: formId } = await payload.create({
+      collection: 'forms',
+      data: {
+        title: 'Every question',
+        note: '* needed',
+        submitLabel: 'Send',
+        fields: (
+          [
+            ...(['text', 'name', 'email', 'tel', 'textarea', 'select', 'checkbox'] as const),
+            ...(['checkboxes', 'date', 'number'] as const),
+          ] as const
+        ).map((type) => ({
+          label: type,
+          type,
+          required: true,
+          help: 'A hint',
+          ticked: type === 'checkbox',
+          options: type === 'select' ? 'One\nTwo' : null,
+        })),
+      },
+    })
     const blocks = [
       { blockType: 'heading' as const, text: 'Hello', level: '1' as const, ...style },
       { blockType: 'richText' as const, content: richText('Words'), ...style },
@@ -100,25 +121,7 @@ describe('Content model', () => {
         items: [{ question: 'Q?', answer: 'A.', images: [{ image: mediaId }] }],
       },
       { blockType: 'testimonials' as const, items: [{ quote: 'Lovely', name: 'Ann' }] },
-      {
-        blockType: 'form' as const,
-        note: '* needed',
-        submitLabel: 'Send',
-        width: 'narrow' as const,
-        fields: (
-          [
-            ...(['text', 'name', 'email', 'tel', 'textarea', 'select', 'checkbox'] as const),
-            ...(['checkboxes', 'date', 'number'] as const),
-          ] as const
-        ).map((type) => ({
-          label: type,
-          type,
-          required: true,
-          help: 'A hint',
-          ticked: type === 'checkbox',
-          options: type === 'select' ? 'One\nTwo' : null,
-        })),
-      },
+      { blockType: 'form' as const, form: formId, width: 'narrow' as const },
     ]
 
     const { id } = await payload.create({

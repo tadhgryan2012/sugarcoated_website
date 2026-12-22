@@ -256,9 +256,6 @@ test.describe('Copied pages', () => {
     '/adults-classes': 'Private Baking & Cake Decorating Workshops',
     '/school-sugarcraft-workshops': 'School Sugarcraft Workshops',
     '/corporate-enquiry': 'Corporate Baking & Sugarcraft Experiences',
-    '/party-enquiry': 'Party Enquiry',
-    '/celebration-cake-enquiry': 'Celebration Cake Enquiry',
-    '/wedding-cake-enquiry': 'Wedding Cake Enquiry',
     '/contact': 'Contact',
     '/about-me':
       'I’m Lisa and happiest when sprinkled in icing sugar hence the name - "Sugarcoated"!',
@@ -324,6 +321,18 @@ test.describe('Copied pages', () => {
     }
   })
 
+  test('the enquiry addresses lead to the page that holds the form', async ({ page }) => {
+    for (const [old, now] of [
+      ['/wedding-cake-enquiry', '/weddings'],
+      ['/celebration-cake-enquiry', '/celebration-cakes'],
+      ['/party-enquiry', '/birthday-parties-camps-classes'],
+    ]) {
+      await page.goto(url + old)
+      expect(new URL(page.url()).pathname, old).toBe(now)
+      await expect(page.getByRole('main').locator('form.block-form')).toBeVisible()
+    }
+  })
+
   test('a download button opens its PDF', async ({ page, request }) => {
     await page.goto(`${url}/corporate-enquiry`)
     const link = page.getByRole('main').locator('a[href$=".pdf"]').first()
@@ -356,13 +365,29 @@ test.describe('Content pages', () => {
     headers = { Authorization: `JWT ${(await login.json()).token}` }
 
     // Left over if an earlier run was stopped.
-    for (const collection of ['pages', 'posts']) {
+    for (const collection of ['pages', 'posts', 'forms']) {
       await request.delete(`${url}/api/${collection}?where[title][like]=E2E`, { headers })
     }
     const create = async (collection: string, data: object) => {
       const response = await request.post(`${url}/api/${collection}`, { headers, data })
       expect(response.ok(), await response.text()).toBe(true)
     }
+
+    const form = await request.post(`${url}/api/forms`, {
+      headers,
+      data: {
+        title: 'E2E form',
+        submitLabel: 'Send',
+        fields: [
+          { label: 'Your name', type: 'text', required: true },
+          { label: longWord, type: 'select', options: longWord },
+          { label: 'Date', type: 'date' },
+          { label: 'I agree', type: 'checkbox' },
+        ],
+      },
+    })
+    expect(form.ok(), await form.text()).toBe(true)
+    const formId = (await form.json()).doc.id
 
     await create('pages', {
       title: 'E2E page',
@@ -381,16 +406,7 @@ test.describe('Content pages', () => {
               { blockType: 'features', items: [{ title: longWord, text: longWord }] },
               { blockType: 'testimonials', items: [{ quote: longWord, name: longWord }] },
             ),
-            column({
-              blockType: 'form',
-              submitLabel: 'Send',
-              fields: [
-                { label: 'Your name', type: 'text', required: true },
-                { label: longWord, type: 'select', options: longWord },
-                { label: 'Date', type: 'date' },
-                { label: 'I agree', type: 'checkbox' },
-              ],
-            }),
+            column({ blockType: 'form', form: formId }),
           ],
         },
       ],

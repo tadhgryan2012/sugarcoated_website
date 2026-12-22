@@ -2,9 +2,9 @@
 
 import React, { useId, useState } from 'react'
 
-import type { FormBlock } from '@/payload-types'
+import type { Form as FormData, FormBlock } from '@/payload-types'
 
-type Question = NonNullable<FormBlock['fields']>[number]
+type Question = NonNullable<FormData['fields']>[number]
 
 const choices = (question: Question) =>
   (question.options ?? '')
@@ -71,9 +71,12 @@ function Answers({ question, id }: { question: Question; id: string }) {
 }
 
 /** Shows the questions only: the inputs have no names and nothing is stored or sent. */
-export function Form({ note, fields, submitLabel, width }: FormBlock) {
+export function Form({ form, width }: FormBlock) {
   const [submitted, setSubmitted] = useState(false)
   const prefix = useId()
+  // Only an id if the form was not loaded, and nothing if it has been deleted.
+  const { note, fields, submitLabel }: Partial<FormData> =
+    typeof form === 'object' ? (form ?? {}) : {}
   const questions = (fields ?? []).filter(
     (question) => question.label && (question.type !== 'checkboxes' || choices(question).length),
   )

@@ -44,7 +44,11 @@ const paragraph = (text: string) => ({
   },
 })
 
+const form = { title: 'Seeded form', fields: [{ label: 'Name', type: 'text' }] }
+const formBlock = { blockType: 'form', form: { formKey: 'one' } }
+
 const documents = {
+  forms: form,
   pages: {
     slug: 'seeded-page',
     title: 'Seeded page',
@@ -56,6 +60,7 @@ const documents = {
           {
             blocks: [
               { blockType: 'heading', text: 'Hello' },
+              formBlock,
               { blockType: 'image', image: picture },
               {
                 blockType: 'gallery',
@@ -81,11 +86,11 @@ const documents = {
   products: { slug: 'seeded-product', name: 'Seeded product', image: picture },
 }
 
-const nothing = { pages: 0, posts: 0, products: 0 }
-const everything = { pages: 1, posts: 1, products: 1 }
+const nothing = { forms: 0, pages: 0, posts: 0, products: 0 }
+const everything = { forms: 1, pages: 1, posts: 1, products: 1 }
 
 async function clear() {
-  for (const collection of ['pages', 'posts', 'products', 'media'] as const) {
+  for (const collection of ['pages', 'posts', 'products', 'forms', 'media'] as const) {
     await payload.delete({ collection, where: { id: { exists: true } } })
   }
 }
@@ -117,8 +122,8 @@ describe('Seeding pages, posts and products', () => {
     expect(page).toMatchObject({ slug: 'seeded-page', title: 'Seeded page', _status: 'published' })
     expect(page.rows?.[0].backgroundImage).toMatchObject({ alt: 'A cake' })
     const blocks = page.rows?.[0].columns[0].blocks
-    expect(blocks?.[1]).toMatchObject({ image: { alt: 'A cake' } })
-    const [first, second] = (blocks?.[2] as { images: { image: { id: number } }[] }).images
+    expect(blocks?.[2]).toMatchObject({ image: { alt: 'A cake' } })
+    const [first, second] = (blocks?.[3] as { images: { image: { id: number } }[] }).images
     expect(first.image.id).not.toBe(second.image.id)
 
     const [post] = (await payload.find({ collection: 'posts', overrideAccess: false })).docs
@@ -126,6 +131,24 @@ describe('Seeding pages, posts and products', () => {
     expect(post.body?.root.children[1]).toMatchObject({ value: { alt: 'A cake' } })
     const [product] = (await payload.find({ collection: 'products', overrideAccess: false })).docs
     expect(product).toMatchObject({ name: 'Seeded product', image: { alt: 'A cake' } })
+  })
+
+  it('a page links to its form, which is kept in one place', async () => {
+    await seedDocuments(payload, dir)
+    const [saved] = (await payload.find({ collection: 'forms' })).docs
+    await payload.update({ collection: 'forms', id: saved.id, data: { title: 'Changed once' } })
+
+    const [page] = (await payload.find({ collection: 'pages', overrideAccess: false })).docs
+    expect(page.rows?.[0].columns[0].blocks?.[1]).toMatchObject({
+      blockType: 'form',
+      form: { id: saved.id, title: 'Changed once' },
+    })
+    // Adding the page again links the same form and keeps the change.
+    await payload.delete({ collection: 'pages', id: page.id })
+    await expect(seedDocuments(payload, dir)).resolves.toEqual({ ...nothing, pages: 1 })
+    expect((await payload.find({ collection: 'forms' })).docs).toMatchObject([
+      { title: 'Changed once' },
+    ])
   })
 
   it('second run creates nothing', async () => {
@@ -180,7 +203,11 @@ describe('Seeding pages, posts and products', () => {
     // Pages and posts share addresses.
     await payload.create({ collection: 'pages', data: { title: 'P', slug: 'blog/seeded-post' } })
 
-    await expect(seedDocuments(payload, dir)).resolves.toEqual({ ...nothing, products: 1 })
+    await expect(seedDocuments(payload, dir)).resolves.toEqual({
+      ...nothing,
+      forms: 1,
+      products: 1,
+    })
   })
 
   it('images are not uploaded twice', async () => {
@@ -236,6 +263,24 @@ describe('Committed content', () => {
     }
     for (const file of fs.readdirSync(imageDir).filter((name) => name.endsWith('.pdf'))) {
       expect(Object.keys(names)).toContain(file.slice(0, -4))
+    }
+  })
+
+  it('every form a page asks for is there, and each one is used', () => {
+    const forms = fs.readdirSync(path.join(contentDir, 'forms')).map((f) => path.parse(f).name)
+    const used = files.flatMap((file) =>
+      [...fs.readFileSync(file, 'utf8').matchAll(/"formKey": "([^"]+)"/g)].map((m) => m[1]),
+    )
+    expect([...new Set(used)].sort()).toEqual(forms.sort())
+    for (const file of files) {
+      // No page holds questions of its own: each form block only links.
+      JSON.parse(fs.readFileSync(file, 'utf8'), (key, value) => {
+        if (value?.blockType === 'form') {
+          expect(value, file).toHaveProperty('form.formKey')
+          expect(value, file).not.toHaveProperty('fields')
+        }
+        return value
+      })
     }
   })
 

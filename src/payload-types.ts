@@ -70,6 +70,7 @@ export interface Config {
     pages: Page;
     posts: Post;
     products: Product;
+    forms: Form;
     orders: Order;
     media: Media;
     users: User;
@@ -83,6 +84,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
+    forms: FormsSelect<false> | FormsSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -398,6 +400,28 @@ export interface TestimonialsBlock {
  * via the `definition` "FormBlock".
  */
 export interface FormBlock {
+  /**
+   * Forms are made and edited under Forms in the menu
+   */
+  form: number | Form;
+  width?: ('full' | 'narrow') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'form';
+}
+/**
+ * A change to a form shows on every page that uses it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms".
+ */
+export interface Form {
+  id: number;
+  seedKey?: string | null;
+  /**
+   * Only you see this, when you choose a form for a page
+   */
+  title: string;
   note?: string | null;
   fields?:
     | {
@@ -418,10 +442,8 @@ export interface FormBlock {
       }[]
     | null;
   submitLabel?: string | null;
-  width?: ('full' | 'narrow') | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'form';
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -683,6 +705,10 @@ export interface PayloadLockedDocument {
         value: number | Product;
       } | null)
     | ({
+        relationTo: 'forms';
+        value: number | Form;
+      } | null)
+    | ({
         relationTo: 'orders';
         value: number | Order;
       } | null)
@@ -924,21 +950,7 @@ export interface TestimonialsBlockSelect<T extends boolean = true> {
  * via the `definition` "FormBlock_select".
  */
 export interface FormBlockSelect<T extends boolean = true> {
-  note?: T;
-  fields?:
-    | T
-    | {
-        label?: T;
-        type?: T;
-        required?: T;
-        options?: T;
-        ticked?: T;
-        help?: T;
-        placeholder?: T;
-        width?: T;
-        id?: T;
-      };
-  submitLabel?: T;
+  form?: T;
   width?: T;
   id?: T;
   blockName?: T;
@@ -1036,6 +1048,31 @@ export interface ProductsSelect<T extends boolean = true> {
       };
   details?: T;
   moreDetails?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms_select".
+ */
+export interface FormsSelect<T extends boolean = true> {
+  seedKey?: T;
+  title?: T;
+  note?: T;
+  fields?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        required?: T;
+        options?: T;
+        ticked?: T;
+        help?: T;
+        placeholder?: T;
+        width?: T;
+        id?: T;
+      };
+  submitLabel?: T;
   updatedAt?: T;
   createdAt?: T;
 }

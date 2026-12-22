@@ -854,82 +854,9 @@
             },
             {
               "blockType": "form",
-              "fields": [
-                {
-                  "label": "Name",
-                  "type": "text",
-                  "required": true,
-                  "width": "half",
-                  "placeholder": "Name"
-                },
-                {
-                  "label": "Email",
-                  "type": "email",
-                  "required": true,
-                  "width": "half",
-                  "placeholder": "Email"
-                },
-                {
-                  "label": "Phone",
-                  "type": "tel",
-                  "required": true,
-                  "width": "half"
-                },
-                {
-                  "label": "Date of Event",
-                  "type": "text",
-                  "required": true,
-                  "width": "half"
-                },
-                {
-                  "label": "Date of Pickup",
-                  "type": "text",
-                  "required": true,
-                  "width": "half"
-                },
-                {
-                  "label": "Flavour",
-                  "type": "select",
-                  "required": true,
-                  "width": "half",
-                  "options": "Vanilla\nLemon\nChocolate Fudge\nIrish Cream\nMocha\nToffee and Carmel\nSalted Carmel\nRed Velvet\nMixture (reference in styling information)\nChocolate Biscuit Cake (+€15)"
-                },
-                {
-                  "label": "Size",
-                  "type": "select",
-                  "required": true,
-                  "width": "half",
-                  "options": "6\"\n8\"\nTwo Tier\nOther"
-                },
-                {
-                  "label": "Style",
-                  "type": "text",
-                  "required": true,
-                  "width": "half",
-                  "placeholder": "Design Details"
-                },
-                {
-                  "label": "Occassion",
-                  "type": "select",
-                  "required": true,
-                  "width": "half",
-                  "options": "Birthday\nChristening\nBaby Shower\nCommunion\nConfirmation\nAnniversary\nEngagement\nGraduation\nOther"
-                },
-                {
-                  "label": "Name, Age and Message Required",
-                  "type": "text",
-                  "required": true,
-                  "width": "half"
-                },
-                {
-                  "label": "Link to reference image",
-                  "type": "text",
-                  "required": true,
-                  "width": "full",
-                  "placeholder": "URL/Link to reference image"
-                }
-              ],
-              "submitLabel": "Submit"
+              "form": {
+                "formKey": "celebration-cake-enquiry"
+              }
             }
           ]
         }

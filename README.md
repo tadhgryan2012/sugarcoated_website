@@ -17,6 +17,16 @@ That one command does everything, the first time and every time after: it create
 
 To take payments, put your Stripe keys in `.env` (never commit it).
 
+## If you loaded the site before Forms were added
+
+Forms moved to their own place, which an older database cannot be changed into cleanly. If you have not made edits you want to keep, start again. **This deletes your database, including your login**:
+
+    docker rm -f -v sugar-db
+    docker volume rm sugar-db-data
+    make
+
+The second command may say there is no such volume, which is fine.
+
 ## Update a copy you already have
 
 Do this if you ran an earlier version of the site and want the new pages. It changes the layout of your database, and asks you some questions while doing it.
@@ -80,6 +90,7 @@ Not built yet:
 
 - Forms (contact, enquiries, waiting list, newsletter) show their fields but send and store nothing.
 - Signing in, membership, member-only pages, basket, account and events management. Links to `/login` and `/membership-options` lead to "page not found".
+- Forms are edited under **Forms** in the admin. A page shows one with a Form item that links to it, so a change shows everywhere the form is used.
 - Product choices such as flavour or delivery date are listed, but cannot be chosen when ordering.
 - The copied products have no Buy button, because their price is part of the text. Fill in Price in the admin to sell one.
 - No analytics or marketing scripts.
