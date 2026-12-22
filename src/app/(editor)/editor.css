@@ -274,70 +274,62 @@ main:has(section.row) .add-first {
   padding: 8px;
 }
 
-/* A carousel while it is edited: the same line of slides as on the site. It has a scrollbar
-   here, and each slide a strip along the top to pick it by. */
-.block-carousel.editing .carousel-track {
-  align-items: stretch;
-  scrollbar-width: thin;
-  padding-bottom: 4px;
-  counter-reset: slide;
+/* A carousel while it is edited looks as it does on the site. Only an empty slide, which the
+   site leaves out, is marked, and holds its choices. */
+.carousel-slide > .puck-items > * {
+  margin-block: 0 16px;
 }
 
-.block-carousel.editing .carousel-track > .carousel-slide {
+.carousel-slide > .puck-items > :last-child {
+  margin-bottom: 0;
+}
+
+.block-carousel.sized .carousel-slide > .puck-items,
+.block-carousel.sized .carousel-slide > .puck-items > div,
+.block-carousel.sized .carousel-slide > .puck-items .puck-item {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  border: 1px dashed #bbb;
-  border-radius: 4px;
-  counter-increment: slide;
-}
-
-.block-carousel.editing .carousel-track > .carousel-slide::before {
-  content: 'Slide ' counter(slide);
-  flex-shrink: 0;
-  padding: 4px 8px;
-  background: #eee;
-  color: #555;
-  font: 12px sans-serif;
-  cursor: pointer;
-}
-
-.block-carousel.editing .carousel-track > .carousel-slide > .puck-items {
   flex: 1;
-  display: flex;
   flex-direction: column;
   justify-content: center;
   min-height: 0;
-  margin: 0;
 }
 
-.block-carousel.editing.sized .carousel-track > .carousel-slide > .puck-items > div,
-.block-carousel.editing.sized .carousel-track > .carousel-slide > .puck-items .puck-item {
+.block-carousel .carousel-slide > .slide-add {
+  display: none;
+}
+
+.block-carousel .carousel-slide:not(:has(.puck-item)) {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  min-height: 0;
+  align-self: stretch;
+  justify-content: center;
+  min-height: 140px;
+  outline: 1px dashed #bbb;
+  outline-offset: -1px;
 }
 
-.block-carousel.editing .carousel-track > .carousel-slide > .slide-add {
+.block-carousel .carousel-slide:not(:has(.puck-item)) > .puck-items {
   display: none;
 }
 
-.block-carousel.editing .carousel-track > .carousel-slide:not(:has(.puck-item)) > .slide-add {
+.block-carousel .carousel-slide:not(:has(.puck-item)) > .slide-add {
   display: flex;
-  flex: 1;
-  align-items: center;
-  min-height: 90px;
-}
-
-.block-carousel.editing .carousel-track > .carousel-slide:not(:has(.puck-item)) > .puck-items {
-  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
 }
 
 .slide-add button {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 24px;
+  padding: 8px 14px;
+  border: 1px solid #0158ad;
+  border-radius: 20px;
+  background: #fff;
+  color: #0158ad;
+  font: 14px/1 sans-serif;
+  cursor: pointer;
+}
+
+.carousel-controls.editor-only {
+  opacity: 0.45;
 }

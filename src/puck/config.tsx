@@ -17,6 +17,7 @@ import { Header } from '@/components/Header'
 import { Block, columnClasses, rowClasses, rowStyle } from '@/components/Rows'
 
 import { AddFirstRow, AddToSlide } from './add'
+import { inCarousels, inColumns, inPage, inRows, inSlides } from './allowed'
 import {
   blockDefinitions,
   columnFields,
@@ -132,27 +133,48 @@ const sizeField = (
   },
 })
 
-/** Moves the line of slides while it is edited, where the site's own buttons will be. */
-function EditorArrows() {
+/**
+ * The site's buttons, drawn in the editor where they will be, so that it is laid out the same.
+ * The arrows work, to reach slides further along.
+ */
+function EditorControls({
+  carousel,
+  per,
+  arrows,
+  moving,
+}: {
+  carousel: string
+  per: number
+  arrows?: string
+  moving: boolean
+}) {
+  const count = usePuck((s) => (s.getItemById(carousel)?.props.slides ?? []).length)
+  const none = arrows === 'none'
+  // With no buttons on the site there are still arrows here, if some slides are out of view.
+  if (count <= per) return null
+
+  const arrow = (by: 1 | -1) => (
+    <button
+      ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
+      type="button"
+      className={by < 0 ? 'carousel-previous' : 'carousel-next'}
+      aria-label={by < 0 ? 'Show earlier slides' : 'Show later slides'}
+      onClick={(e) =>
+        slideAlong(e.currentTarget.closest('.block-carousel')?.querySelector('.carousel-track'), by)
+      }
+    >
+      {by < 0 ? '‹' : '›'}
+    </button>
+  )
   return (
-    <div className="carousel-controls">
-      {([-1, 1] as const).map((by) => (
-        <button
-          key={by}
-          ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
-          type="button"
-          className={by < 0 ? 'carousel-previous' : 'carousel-next'}
-          aria-label={by < 0 ? 'Show earlier slides' : 'Show later slides'}
-          onClick={(e) =>
-            slideAlong(
-              e.currentTarget.closest('.block-carousel')?.querySelector('.carousel-track'),
-              by,
-            )
-          }
-        >
-          {by < 0 ? '‹' : '›'}
+    <div className={`carousel-controls${none ? ' editor-only' : ''}`}>
+      {arrow(-1)}
+      {moving && !none && (
+        <button type="button" className="carousel-pause" tabIndex={-1}>
+          ❚❚
         </button>
-      ))}
+      )}
+      {arrow(1)}
     </div>
   )
 }
@@ -324,7 +346,7 @@ function fieldsFor(block: (typeof blockDefinitions)[number]): Record<string, Puc
       ),
       width: sizeField('Carousel width', { min: 30, max: 100, step: 5, unit: '%' }, 100),
       fill: fields.fill,
-      slides: { type: 'slot', allow: ['slide'] },
+      slides: { type: 'slot', allow: inCarousels },
     }
   }
   if (block.slug === 'image') {
@@ -349,6 +371,11 @@ const itemComponents = Object.fromEntries(
       block.slug,
       {
         label: name,
+        // A carousel, and what is in its slides, stay where they are put. They are moved with
+        // the buttons on the black bar, so that nothing slips out by accident.
+        ...(block.slug === 'carousel' ? { permissions: { drag: false } } : {}),
+        resolvePermissions: (_data: unknown, { parent, permissions }: any) =>
+          parent?.type === 'slide' ? { ...permissions, drag: false } : permissions,
         fields: fieldsFor(block),
         defaultProps: withStyle(block.slug, defaults(block.fields)),
         render: ({ puck: _puck, ...picked }: any) => {
@@ -359,9 +386,17 @@ const itemComponents = Object.fromEntries(
             const { className, style } = carouselLook(props)
             return (
               <div className="puck-item" data-name={name}>
-                <div className={`${className} editing`} style={style}>
-                  <Slides className="carousel-track" allow={['slide']} />
-                  {props.arrows !== 'none' && <EditorArrows />}
+                <div
+                  className={`${className} editing${props.arrows === 'none' ? ' arrows-inside' : ''}`}
+                  style={style}
+                >
+                  <Slides className="carousel-track" allow={inCarousels} />
+                  <EditorControls
+                    carousel={props.id}
+                    per={Number(props.perView) || 1}
+                    arrows={props.arrows}
+                    moving={Boolean(props.auto) && props.auto !== 'off'}
+                  />
                 </div>
               </div>
             )
@@ -391,7 +426,7 @@ export const config: Config = {
         render: () => <p style={{ margin: 0 }}>Click something on the page to change it.</p>,
       },
     },
-    render: ({ children, puck }: any) => {
+    render: ({ puck }: any) => {
       const { header, footer, plain } = puck.metadata
       return (
         <>
@@ -402,7 +437,9 @@ export const config: Config = {
             </div>
           )}
           <main className={plain ? 'plain-page' : undefined}>
-            <div className="rows">{children}</div>
+            <div className="rows">
+              <puck.renderDropZone zone="default-zone" allow={inPage} />
+            </div>
             <div className="add-first">
               <AddFirstRow />
             </div>
@@ -420,30 +457,32 @@ export const config: Config = {
     row: {
       label: 'Row',
       inline: true,
+      // Moved with the buttons on the black bar, so that a drag cannot carry a section off.
+      permissions: { drag: false },
       fields: {
         ...puckFields(rowFields, offered.row),
-        columns: { type: 'slot', allow: ['column'] },
+        columns: { type: 'slot', allow: inRows },
       },
       defaultProps: { ...defaults(rowFields), columns: [] },
       render: ({ columns: Columns, puck, ...row }: any) => (
         <section ref={puck.dragRef} className={rowClasses(row)} style={rowStyle(row)}>
-          <Columns className="row-inner" allow={['column']} />
+          <Columns className="row-inner" allow={inRows} />
         </section>
       ),
     },
     column: {
       label: 'Column',
       inline: true,
-      // Removed and added from the black bar, which keeps the row shared out evenly.
-      permissions: { delete: false, duplicate: false },
+      // Removed, added and moved from the black bar, which keeps the row in order.
+      permissions: { delete: false, duplicate: false, drag: false },
       fields: {
         ...puckFields(columnFields, offered.column),
-        blocks: { type: 'slot', disallow: ['row', 'column'] },
+        blocks: { type: 'slot', allow: inColumns },
       },
       defaultProps: { ...defaults(columnFields), blocks: [] },
       render: ({ blocks: Items, puck, ...column }: any) => (
         <div ref={puck.dragRef} className={columnClasses(column)}>
-          <Items className="puck-items" disallow={['row', 'column']} />
+          <Items className="puck-items" allow={inColumns} />
         </div>
       ),
     },
@@ -451,13 +490,13 @@ export const config: Config = {
     slide: {
       label: 'Slide',
       inline: true,
-      // Removed from the bar, from anything inside the slide.
-      permissions: { delete: false },
-      fields: { blocks: { type: 'slot', disallow: ['row', 'column', 'slide', 'carousel'] } },
+      // Removed and moved from the bar, from anything inside the slide. Never dragged.
+      permissions: { delete: false, drag: false },
+      fields: { blocks: { type: 'slot', allow: inSlides } },
       defaultProps: { blocks: [] },
       render: ({ blocks: Items, puck, id }: any) => (
         <div ref={puck.dragRef} className="carousel-slide" data-slide={id}>
-          <Items className="puck-items" disallow={['row', 'column', 'slide', 'carousel']} />
+          <Items className="puck-items" allow={inSlides} />
           <AddToSlide slide={id} />
         </div>
       ),

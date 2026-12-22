@@ -67,6 +67,8 @@ test.describe('Visual editor', () => {
     await page.getByRole('searchbox', { name: 'Find a page' }).fill('visual-test')
     await page.getByRole('link', { name: 'Visual page' }).click()
 
+    // Rows, columns and slides are not dragged, so Puck marks them disabled. They are still clicked,
+    // which is why clicks on the page below are forced.
     const canvas = page.frameLocator('iframe#preview-frame')
     const heading = canvas.getByRole('heading', { name: 'Old words' })
     await expect(heading).toBeVisible({ timeout: 60_000 })
@@ -78,7 +80,7 @@ test.describe('Visual editor', () => {
     const hint = page.getByText('Click something on the page to change it.')
     await expect(hint.filter({ visible: true })).toBeVisible()
     const width = (await page.locator('iframe#preview-frame').boundingBox())!.width
-    await heading.click()
+    await heading.click({ force: true })
     await expect(page.getByLabel('Text style').filter({ visible: true })).toHaveValue(
       '2/heading/normal',
     )
@@ -152,7 +154,14 @@ test.describe('Visual editor', () => {
         title: 'Visual carousel',
         slug: 'visual-carousel',
         _status: 'published',
-        rows: [{ columns: [{ blocks: [] }] }],
+        rows: [
+          {
+            columns: [
+              { width: 'half', blocks: [] },
+              { width: 'half', blocks: [] },
+            ],
+          },
+        ],
       },
     })
     const pageId = (await made.json()).doc.id
@@ -163,7 +172,11 @@ test.describe('Visual editor', () => {
     const tile = (name: string) => dialog.getByRole('button', { name, exact: true })
     const slides = canvas.locator('.carousel-slide')
 
-    await canvas.locator('.column').first().click({ timeout: 60_000 })
+    // Again until the editor, which is still waking up, takes the click.
+    await expect(async () => {
+      await canvas.locator('.column').first().click({ force: true })
+      await expect(tile('Carousel')).toBeVisible({ timeout: 2000 })
+    }).toPass({ timeout: 60_000 })
     await tile('Carousel').click()
     await expect(slides).toHaveCount(3)
 
@@ -172,27 +185,56 @@ test.describe('Visual editor', () => {
       new Set(await slides.evaluateAll((all) => all.map((e) => e.getBoundingClientRect().top))).size
     expect(await tops()).toBe(1)
 
-    // Clicking a slide only picks it, so that it can be removed without a chooser in the way.
-    await slides.first().click({ position: { x: 10, y: 8 } })
-    await expect(canvas.getByTitle('Remove slide', { exact: true })).toBeVisible()
-    await expect(dialog).toHaveCount(0)
+    // Nothing is drawn on the carousel that the site does not have.
+    const scrollbar = () =>
+      canvas.locator('.carousel-track').evaluate((e) => getComputedStyle(e).scrollbarWidth)
+    expect(await scrollbar()).toBe('none')
+    expect(await slides.first().evaluate((e) => getComputedStyle(e, '::before').content)).toBe(
+      'none',
+    )
 
-    // The + in an empty slide asks what goes in it, and offers only what suits a slide.
-    await slides.first().getByRole('button', { name: 'Add to this slide' }).click()
-    await expect(dialog.locator('.tiles button')).toHaveCount(3)
-    await tile('Card').click()
+    // A slide cannot be dragged out of its carousel.
+    const from = (await slides.nth(1).boundingBox())!
+    await page.mouse.move(from.x + 8, from.y + 8)
+    await page.mouse.down()
+    const other = (await canvas.locator('.column').nth(1).boundingBox())!
+    await page.mouse.move(other.x + other.width / 2, other.y + other.height / 2, { steps: 30 })
+    await page.waitForTimeout(500)
+    await page.mouse.up()
+    await expect(canvas.locator('.column > .puck-items > .carousel-slide')).toHaveCount(0)
+    // Nor does the carousel go along with it.
+    await expect(canvas.locator('.column').first().locator('.carousel-slide')).toHaveCount(3)
+
+    // An empty slide offers, right inside it, only what suits a slide. No chooser is opened.
+    const offer = (slide: number, name: string) =>
+      slides.nth(slide).getByRole('button', { name: `Add ${name} to this slide` })
+    await expect(slides.first().locator('button')).toHaveText(['Text', 'Picture', 'Card'])
+    await offer(0, 'Card').click({ force: true })
     await expect(slides.first().locator('.block-features li')).toHaveCount(1)
+    await expect(dialog).toHaveCount(0)
+    // The card keeps inside its slide.
+    const over = await slides.first().evaluate((e) => {
+      const card = e.querySelector('li')!.getBoundingClientRect()
+      return card.width - e.getBoundingClientRect().width
+    })
+    expect(over).toBeLessThanOrEqual(0)
 
-    await canvas.getByTitle('Add a slide', { exact: true }).click()
+    await canvas.getByTitle('Add a slide', { exact: true }).click({ force: true })
     await expect(slides).toHaveCount(4)
     expect(await tops()).toBe(1)
-    await canvas.getByTitle('Remove slide', { exact: true }).click()
+    await canvas.getByTitle('Remove slide', { exact: true }).click({ force: true })
     await expect(slides).toHaveCount(3)
 
-    await slides.nth(1).getByRole('button', { name: 'Add to this slide' }).click()
-    await tile('Text').click()
-    await slides.nth(1).locator('.ProseMirror').click()
+    await offer(1, 'Text').click({ force: true })
+    await slides.nth(1).locator('.ProseMirror').click({ force: true })
     await page.keyboard.type('Second slide words')
+    // Slides change places from the bar.
+    // Straight after typing, with the cursor still in the words.
+    await expect(canvas.getByTitle('Bold', { exact: true })).toBeVisible()
+    await canvas.getByTitle('Move slide left', { exact: true }).click({ force: true })
+    await expect(slides.first()).toContainText('Second slide words')
+    await canvas.getByTitle('Move slide right', { exact: true }).click({ force: true })
+    await expect(slides.nth(1)).toContainText('Second slide words')
 
     await page.getByText('Publish', { exact: true }).click()
     await expect(page.locator('span[role=status]')).toHaveText('Published')
@@ -244,27 +286,21 @@ test.describe('Visual editor', () => {
     expect(button.y).toBeGreaterThan(box.y)
     expect(button.y + button.height).toBeLessThan(box.y + box.height)
 
-    // Buttons over the slides do not stop them being picked in the editor.
-    await page.goto(`${url}/visual-editor/${pageId}`)
-    const strip = slides.first()
-    // Again until the editor, which is still waking up, takes the click.
-    await expect(async () => {
-      await strip.click({ position: { x: 10, y: 8 } })
-      await expect(canvas.getByTitle('Remove slide', { exact: true })).toBeVisible({
-        timeout: 2000,
+    // The editor lays it out as the site does.
+    const shape = (frame: typeof canvas | typeof page) =>
+      frame.locator('.carousel-track').evaluate((e) => {
+        const room = e.closest('.column')!.getBoundingClientRect().width
+        const slides = [...e.querySelectorAll('.carousel-slide')].slice(0, 2)
+        return slides.flatMap((slide) => {
+          const box = slide.getBoundingClientRect()
+          const picture = slide.querySelector('img')?.getBoundingClientRect()
+          return [box.width / room, box.height, picture?.height ?? 0].map((n) => Math.round(n * 10))
+        })
       })
-    }).toPass({ timeout: 60_000 })
-    const [outer, label] = await strip.evaluate((e) => [
-      e.getBoundingClientRect().height,
-      e.querySelector('.puck-items')!.getBoundingClientRect().top - e.getBoundingClientRect().top,
-    ])
-    expect(outer).toBeCloseTo(300, 0)
-    expect(label).toBeGreaterThan(15)
-    // Nothing in a slide of a set height spills out of it.
-    const spill = await slides.evaluateAll((all) =>
-      Math.max(...all.map((e) => e.scrollHeight - e.clientHeight)),
-    )
-    expect(spill).toBeLessThanOrEqual(1)
+    const onSite = await shape(page)
+    await page.goto(`${url}/visual-editor/${pageId}`)
+    await expect(canvas.locator('.carousel-slide img')).toBeVisible({ timeout: 60_000 })
+    await expect.poll(() => shape(canvas)).toEqual(onSite)
 
     await show({ auto: 'off', arrows: 'none' })
     await expect(page.locator('.carousel-slide')).toHaveCount(2)
@@ -285,13 +321,13 @@ test.describe('Visual editor', () => {
     const tile = (what: string) =>
       page.getByRole('dialog').getByRole('button', { name: what, exact: true })
     const add = async (what: string) => {
-      await bar('Add').click()
+      await bar('Add').click({ force: true })
       await tile(what).click()
       await expect(page.getByRole('dialog')).toHaveCount(0)
     }
     // Clicking an empty box asks straight away what to put in it.
     const fill = async (box: Locator, what: string) => {
-      await box.click()
+      await box.click({ force: true })
       await tile(what).click()
       await expect(page.getByRole('dialog')).toHaveCount(0)
     }
@@ -301,13 +337,17 @@ test.describe('Visual editor', () => {
     // Nothing is offered until something is clicked.
     await expect(bar('Add')).toHaveCount(0)
 
-    await heading.click()
+    // Again until the editor, which is still waking up, takes the click.
+    await expect(async () => {
+      await heading.click({ force: true })
+      await expect(bar('Add a row below')).toBeVisible({ timeout: 2000 })
+    }).toPass({ timeout: 60_000 })
     // Rows and columns come straight from the bar, with nothing to choose.
-    await bar('Add a row below').click()
+    await bar('Add a row below').click({ force: true })
     await expect(rows).toHaveCount(2)
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await fill(empty, 'Text')
-    await canvas.locator('.ProseMirror').last().click()
+    await canvas.locator('.ProseMirror').last().click({ force: true })
     await page.keyboard.type('Plain and ')
     await page.keyboard.press('Control+b')
     await page.keyboard.type('bold')
@@ -318,11 +358,11 @@ test.describe('Visual editor', () => {
       .selectOption({ label: 'Subheading' })
     await expect(page.getByTitle(/heading/i)).toHaveCount(0)
 
-    await bar('Add a row below').click()
-    await empty.click()
+    await bar('Add a row below').click({ force: true })
+    await empty.click({ force: true })
     // Closing the chooser leaves the box picked, with its bar.
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
-    await bar('Add a column on the right').click()
+    await bar('Add a column on the right').click({ force: true })
     await expect(rows.nth(2).locator('.column-half')).toHaveCount(2)
     await fill(empty.last(), 'Pictures')
     await page
@@ -362,32 +402,44 @@ test.describe('Visual editor', () => {
 
     // Take a column away again, and the one left has the whole row.
     const last = rows.last()
-    await empty.first().click()
+    await empty.first().click({ force: true })
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
-    await bar('Remove column').click()
+    await bar('Remove column').click({ force: true })
     await expect(last.locator('.column')).toHaveCount(1)
     await expect(last.locator('.column')).toHaveClass(/column-full/)
 
     // A column is added on either side of the one that is clicked.
-    await canvas.locator('.puck-item[data-name=Pictures]').click()
-    await bar('Add a column on the left').click()
+    await canvas.locator('.puck-item[data-name=Pictures]').click({ force: true })
+    await bar('Add a column on the left').click({ force: true })
     await expect(last.locator('.column-half')).toHaveCount(2)
     await expect(last.locator('.column').first().locator('.puck-item')).toHaveCount(0)
-    await bar('Add a column on the right').click()
+    await bar('Add a column on the right').click({ force: true })
     await expect(last.locator('.column-third')).toHaveCount(3)
 
     // A row with one column left is removed as a whole, and one can go above.
-    await rows.nth(1).locator('.puck-item').click()
-    await bar('Add a row above').click()
+    await rows.nth(1).locator('.puck-item').click({ force: true })
+    await bar('Add a row above').click({ force: true })
     await expect(rows).toHaveCount(4)
-    await empty.first().click()
+    await empty.first().click({ force: true })
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
-    await bar('Remove row').click()
+    await bar('Remove row').click({ force: true })
     await expect(rows).toHaveCount(3)
 
+    // Rows are moved from the bar. Select parent goes from what was clicked out to its row.
+    const rowText = () => rows.evaluateAll((all) => all.map((e) => (e as HTMLElement).innerText))
+    const before = await rowText()
+    await rows.nth(1).locator('.puck-item').click({ force: true })
+    await bar('Select parent').click({ force: true })
+    await expect(bar('Remove row')).toBeVisible()
+    await bar('Select parent').click({ force: true })
+    await bar('Move row up').click({ force: true })
+    await expect.poll(rowText).toEqual([before[1], before[0], before[2]])
+    await bar('Move row down').click({ force: true })
+    await expect.poll(rowText).toEqual(before)
+
     // The other things the pages are made of can be added too. Tables are not offered.
-    await rows.nth(1).locator('.puck-item').click()
-    await bar('Add').click()
+    await rows.nth(1).locator('.puck-item').click({ force: true })
+    await bar('Add').click({ force: true })
     await expect(tile('Table')).toHaveCount(0)
     await tile('Button').click()
     await expect(canvas.getByRole('link', { name: 'Contact me' })).toBeVisible()

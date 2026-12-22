@@ -2251,6 +2251,21 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   margin-top: 16px;
 }
 
+/* Cards keep inside their slide, with less room around the words */
+.carousel-slide .boxes {
+  margin-inline: 0;
+  padding: 6px;
+}
+
+.carousel-slide .boxes li {
+  padding: 20px 12px;
+}
+
+.carousel-slide .boxes h3 {
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
 /* A chosen height: every slide is that high, and pictures shrink to fit in it */
 .block-carousel.sized .carousel-slide {
   display: flex;

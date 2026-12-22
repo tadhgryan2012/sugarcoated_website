@@ -4,7 +4,6 @@ import { ActionBar, registerOverlayPortal, useGetPuck } from '@puckeditor/core'
 import React, { useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { ask, useAsked } from './ask'
 import {
   columnFields,
   defaults,
@@ -108,32 +107,51 @@ const withColumns = (of: Item, columns: Item[]): Item => ({
   },
 })
 
-/** The + in the middle of an empty slide. Clicking elsewhere on a slide only picks it. */
+/** The choices inside an empty slide. Clicking elsewhere on the slide only picks it. */
 export function AddToSlide({ slide: slideId }: { slide: string }) {
-  const getPuck = useGetPuck()
+  const change = useChange()
+
+  const add = (type: string, props?: Record<string, unknown>) => {
+    const made = newBlock(type, props)
+    // After Puck has finished with the click, which would otherwise undo the pick.
+    setTimeout(() => {
+      change(
+        (rows) => update(rows, slideId, (s) => ({ ...s, props: { ...s.props, blocks: [made] } })),
+        made.props.id,
+      )
+    }, 0)
+  }
 
   return (
     <div
-      className="add slide-add"
+      className="slide-add"
       ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
     >
-      <button
-        type="button"
-        aria-label="Add to this slide"
-        onClick={(event) => {
-          event.stopPropagation()
-          ask(slideId)
-          // After Puck has finished with the click, which would otherwise undo the pick.
-          setTimeout(() => {
-            const itemSelector = getPuck().getSelectorForId(slideId)
-            getPuck().dispatch({ type: 'setUi', ui: { itemSelector: itemSelector ?? null } })
-          }, 0)
-        }}
-      >
-        +
-      </button>
+      {slideChoices.map(({ name, type, props }) => (
+        <button
+          key={name}
+          type="button"
+          aria-label={`Add ${name} to this slide`}
+          onClick={(event) => {
+            event.stopPropagation()
+            add(type, props)
+          }}
+        >
+          {name}
+        </button>
+      ))}
     </div>
   )
+}
+
+/** The list with the item of this id moved one place along, if there is a place for it. */
+function moved(items: Item[], wanted: string, by: 1 | -1): Item[] {
+  const at = items.findIndex((item) => item.props.id === wanted)
+  const to = at + by
+  if (at < 0 || to < 0 || to >= items.length) return items
+  const next = [...items]
+  next.splice(to, 0, ...next.splice(at, 1))
+  return next
 }
 
 /** Changes the page, then picks what was made, so that its own buttons are there at once. */
@@ -201,18 +219,12 @@ export function BoxActions() {
   const change = useChange()
   const { selectedItem: item, getParentById } = getPuck()
   // Picking an empty box asks straight away what to put in it. The bar is made anew for each
-  // one that is picked, so this happens once for each pick. A slide waits to be asked, so that
-  // it can be picked and removed.
-  const [picked, setPicked] = useState(
+  // one that is picked, so this happens once for each pick. A slide has its choices inside it,
+  // so that it can be picked and removed.
+  const [choosing, setChoosing] = useState(
     () => item?.type === 'column' && !(item.props as Item['props']).blocks?.length,
   )
-  const asked = useAsked()
   if (!item) return null
-  const choosing = picked || asked === item.props.id
-  const setChoosing = (open: boolean) => {
-    setPicked(open)
-    if (!open) ask(null)
-  }
 
   const selected = item as unknown as Item
   // What was clicked, then everything it is inside, out to the row.
@@ -284,6 +296,36 @@ export function BoxActions() {
     )
   }
 
+  // Nothing but single words, pictures and the like is dragged. The rest is moved from here: a
+  // slide or a column that was clicked among its neighbours, and a row or a carousel up and
+  // down.
+  const movable =
+    inSlide ?? (['row', 'column', 'carousel'].includes(selected.type) ? selected : undefined)
+  const upright = movable?.type === 'row' || movable?.type === 'carousel'
+  const [list, slot] = inSlide
+    ? [carousel, 'slides']
+    : movable?.type === 'carousel'
+      ? [inColumn, 'blocks']
+      : [inRow, 'columns']
+  // The page's own rows are not inside anything.
+  const siblings = (
+    movable?.type === 'row'
+      ? getPuck().appState.data.content
+      : ((movable && list?.props[slot]) ?? [])
+  ) as Item[]
+  const place = siblings.findIndex((each) => each.props.id === movable?.props.id)
+  const move = (by: 1 | -1) =>
+    change(
+      (rows) =>
+        movable!.type === 'row'
+          ? moved(rows, movable!.props.id, by)
+          : update(rows, list!.props.id, (p) => ({
+              ...p,
+              props: { ...p.props, [slot]: moved(p.props[slot], movable!.props.id, by) },
+            })),
+      movable!.props.id,
+    )
+
   // The box that was picked stays picked, so that several can be added one after another.
   const addColumn = (where: number) => {
     const made = column('full', [])
@@ -337,6 +379,22 @@ export function BoxActions() {
             {action('Add a row below', '+ Below', () => addRow(1))}
           </ActionBar.Group>
         </>
+      )}
+      {movable && siblings.length > 1 && (
+        <ActionBar.Group>
+          {place > 0 &&
+            action(
+              `Move ${movable.type} ${upright ? 'up' : 'left'}`,
+              upright ? '↑ Move' : '← Move',
+              () => move(-1),
+            )}
+          {place < siblings.length - 1 &&
+            action(
+              `Move ${movable.type} ${upright ? 'down' : 'right'}`,
+              upright ? '↓ Move' : 'Move →',
+              () => move(1),
+            )}
+        </ActionBar.Group>
       )}
       {carousel && (
         <ActionBar.Group>

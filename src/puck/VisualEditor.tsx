@@ -33,14 +33,16 @@ function BoxBar({
   parentAction?: React.ReactNode
 }) {
   return (
-    <ActionBar>
-      {/* What is picked is named at the side, which leaves the bar narrow enough to fit. */}
-      <ActionBar.Group>{parentAction}</ActionBar.Group>
-      <ActionBar.Group>{children}</ActionBar.Group>
-      {/* Last, at the fixed end of the bar: B, I and U come and go before it, and it must not
-          move as it is being clicked. */}
-      <BoxActions />
-    </ActionBar>
+    // Pressing on the bar leaves the cursor in the words being typed. Otherwise B, I and U go as
+    // the button is pressed, the bar shifts, and the press lands on nothing.
+    <div onMouseDown={(event) => event.preventDefault()}>
+      <ActionBar>
+        {/* What is picked is named at the side, which leaves the bar narrow enough to fit. */}
+        <ActionBar.Group>{parentAction}</ActionBar.Group>
+        <ActionBar.Group>{children}</ActionBar.Group>
+        <BoxActions />
+      </ActionBar>
+    </div>
   )
 }
 
