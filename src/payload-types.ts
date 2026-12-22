@@ -276,6 +276,7 @@ export interface RichTextBlock {
  */
 export interface ImageBlock {
   image?: (number | null) | Media;
+  crop?: string | null;
   width?: ('icon' | 'tiny' | 'small' | 'thumb' | 'medium' | 'full') | null;
   shape?: ('natural' | 'round') | null;
   behind?: (number | null) | Media;
@@ -296,6 +297,7 @@ export interface GalleryBlock {
   images?:
     | {
         image?: (number | null) | Media;
+        crop?: string | null;
         /**
          * Shown when the mouse is over the picture
          */
@@ -307,7 +309,7 @@ export interface GalleryBlock {
         id?: string | null;
       }[]
     | null;
-  columns?: ('2' | '3' | '4' | '5') | null;
+  columns?: ('auto' | '2' | '3' | '4' | '5') | null;
   shape?: ('natural' | 'square' | 'tall' | 'wide') | null;
   id?: string | null;
   blockName?: string | null;
@@ -850,6 +852,7 @@ export interface RichTextBlockSelect<T extends boolean = true> {
  */
 export interface ImageBlockSelect<T extends boolean = true> {
   image?: T;
+  crop?: T;
   width?: T;
   shape?: T;
   behind?: T;
@@ -867,6 +870,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        crop?: T;
         caption?: T;
         group?: T;
         id?: T;

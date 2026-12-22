@@ -1,6 +1,6 @@
 'use client'
 
-import { type Config, type Field as PuckField, RichTextMenu } from '@puckeditor/core'
+import { type Config, createUsePuck, type Field as PuckField, RichTextMenu } from '@puckeditor/core'
 import type { Field } from 'payload'
 import React from 'react'
 
@@ -18,7 +18,7 @@ import {
   rowFields,
   withStyle,
 } from './convert'
-import { PictureField, PicturesField } from './PictureField'
+import { CropButton, PictureField, PicturesField } from './PictureField'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -48,6 +48,21 @@ const pictures: PuckField = {
       <legend style={{ fontWeight: 600, marginBottom: 8 }}>Pictures</legend>
       <PicturesField value={value as never} onChange={onChange as never} />
     </fieldset>
+  ),
+}
+
+const usePuck = createUsePuck()
+
+/** The Crop button of a single picture, which needs to know which picture it is. */
+function CropPicture({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const media = usePuck((puck) => (puck.selectedItem?.props as any)?.image)
+  return media?.url ? <CropButton media={media} value={value} onChange={onChange} /> : null
+}
+
+const cropping: PuckField = {
+  type: 'custom',
+  render: ({ value, onChange }) => (
+    <CropPicture value={value as string} onChange={onChange as never} />
   ),
 }
 
@@ -128,7 +143,7 @@ const offered: Record<string, string[]> = {
   column: ['width', 'box'],
   heading: ['text', 'colour', 'align'],
   richText: ['content', 'colour', 'align'],
-  image: ['image', 'width', 'align'],
+  image: ['image', 'crop', 'width', 'align'],
   button: ['label', 'href', 'colour', 'align', 'fullWidth', 'small'],
 }
 
@@ -188,6 +203,10 @@ function fieldsFor(block: (typeof blockDefinitions)[number]) {
   const fields = puckFields(block.fields, offered[block.slug])
   // A set of pictures is filled many at a time, not one box after another.
   if (block.slug === 'gallery') return { ...fields, images: pictures }
+  if (block.slug === 'image') {
+    const { image, ...rest } = fields
+    return { image, crop: cropping, ...rest }
+  }
   const choices = styles[block.slug]
   if (!choices) return fields
   const [first, ...rest] = Object.entries(fields)

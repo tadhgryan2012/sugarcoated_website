@@ -2289,3 +2289,40 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   grid-template-columns: 1fr;
   columns: 1;
 }
+
+/* A trimmed picture: a frame that shows only the wanted part of it */
+.cropped {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.shape-round .cropped {
+  border-radius: 50%;
+}
+
+.width-icon .cropped {
+  width: auto;
+  height: 50px;
+  margin-inline: auto;
+}
+
+/* Any number of pictures, in full rows of one height each */
+.block-gallery ul.justified {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 auto 10px;
+}
+
+.block-gallery ul.justified > li {
+  min-width: 0;
+}
+
+.block-gallery ul.justified img {
+  display: block;
+}
+
+.block-gallery ul.justified:not(.shape-natural) > li > img {
+  height: auto;
+}

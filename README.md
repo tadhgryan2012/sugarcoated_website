@@ -38,7 +38,7 @@ On this branch, **Pages** in the admin is a tree that follows the site menu, wit
 - Click words to type on them. **Text style** (title, heading, ordinary text and so on) and colour are chosen at the side, from the site's own.
 - Click a box and a black bar appears above it. **+ Left** and **+ Right** add a column beside it, **+ Above** and **+ Below** add a row. It can also copy or delete the box, or remove a column (the others widen to fill the row). Undo brings it back.
 - Click an empty box, or **+ Add**, to choose what goes in it: text, pictures, a button, a carousel, cards, questions and answers, customer comments or a form.
-- Click a picture to upload one or choose one already on the site.
+- **Pictures** takes any number: upload several at once, or choose ones already on the site. They fill full rows without being cut off. **Crop** trims a little off any side; the picture itself stays whole.
 - **Save draft** keeps changes private. **Publish** makes them live.
 - **Page settings** holds the title, web address and search engine choices.
 

@@ -1,6 +1,10 @@
 'use client'
 
 import React, { useState } from 'react'
+import { createPortal } from 'react-dom'
+
+import { Picture } from '@/components/blocks/Picture'
+import { mostCrop, shownRatio } from '@/lib/crop'
 
 import type { Media } from '@/payload-types'
 
@@ -19,21 +23,31 @@ async function send(file: File): Promise<Media | null> {
 function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) => void }) {
   const [choices, setChoices] = useState<Media[]>()
   const [status, setStatus] = useState('')
+  const [page, setPage] = useState(1)
+  const [more, setMore] = useState(false)
 
   async function upload(files: File[]) {
     setStatus('Uploading…')
-    const sent = await Promise.all(files.map(send))
-    const made = sent.filter((media) => media !== null)
+    // One after another, so that a great many do not all arrive at once.
+    const made: Media[] = []
+    for (const [i, file] of files.entries()) {
+      setStatus(`Uploading ${i + 1} of ${files.length}…`)
+      const media = await send(file)
+      if (media) made.push(media)
+    }
     if (made.length) add(made)
     setStatus(made.length < files.length ? 'A picture could not be uploaded' : '')
     setChoices(undefined)
   }
 
-  async function choose() {
+  async function choose(next = 1) {
     const response = await fetch(
-      '/api/media?limit=60&depth=0&sort=-createdAt&where[mimeType][like]=image',
+      `/api/media?limit=60&page=${next}&depth=0&sort=-createdAt&where[mimeType][like]=image`,
     )
-    setChoices((await response.json()).docs)
+    const found = await response.json()
+    setChoices((before) => (next === 1 ? found.docs : [...(before ?? []), ...found.docs]))
+    setPage(next)
+    setMore(found.hasNextPage)
   }
 
   return (
@@ -71,6 +85,11 @@ function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) => void
               <img src={media.url!} alt={media.alt} loading="lazy" />
             </button>
           ))}
+          {more && (
+            <button type="button" className="picture-more" onClick={() => void choose(page + 1)}>
+              Show more
+            </button>
+          )}
         </div>
       )}
     </>
@@ -98,7 +117,90 @@ export function PictureField({
   )
 }
 
-type Entry = { image?: Media | null; caption?: string | null; group?: string | null }
+/** Trim a little off any side. The picture itself is kept whole. */
+export function CropButton({
+  media,
+  value,
+  onChange,
+}: {
+  media: Media
+  value?: string | null
+  onChange: (value: string) => void
+}) {
+  const [sides, setSides] = useState<number[]>()
+  const open = () => {
+    const now = value?.split(',').map(Number)
+    setSides(now?.length === 4 ? now : [0, 0, 0, 0])
+  }
+  const done = (to: number[]) => {
+    onChange(to.some(Boolean) ? to.join(',') : '')
+    setSides(undefined)
+  }
+
+  return (
+    <>
+      <button type="button" className="picture-button" onClick={open}>
+        Crop
+      </button>
+      {sides &&
+        createPortal(
+          <dialog
+            className="chooser crop"
+            aria-label="Crop the picture"
+            ref={(dialog) => {
+              if (dialog && !dialog.open) dialog.showModal()
+            }}
+            onClose={() => setSides(undefined)}
+          >
+            <header>
+              <h2>Crop the picture</h2>
+              <button type="button" onClick={() => setSides(undefined)}>
+                Cancel
+              </button>
+            </header>
+            <div
+              className="crop-preview"
+              style={{
+                width: `min(100%, ${45 * shownRatio(media.width || 800, media.height || 600, sides.join(','))}vh)`,
+              }}
+            >
+              <Picture media={media} crop={sides.join(',')} sizes="600px" />
+            </div>
+            {['top', 'right', 'bottom', 'left'].map((side, i) => (
+              <label key={side}>
+                Trim the {side}
+                <input
+                  type="range"
+                  min={0}
+                  max={mostCrop}
+                  value={sides[i]}
+                  onChange={(e) =>
+                    setSides(sides.map((now, j) => (j === i ? Number(e.target.value) : now)))
+                  }
+                />
+              </label>
+            ))}
+            <footer>
+              <button type="button" onClick={() => done([0, 0, 0, 0])}>
+                Whole picture
+              </button>
+              <button type="button" onClick={() => done(sides)}>
+                Done
+              </button>
+            </footer>
+          </dialog>,
+          document.body,
+        )}
+    </>
+  )
+}
+
+type Entry = {
+  image?: Media | null
+  crop?: string | null
+  caption?: string | null
+  group?: string | null
+}
 
 /** The pictures of a set: add several at once, and take any of them out. */
 export function PicturesField({
@@ -118,6 +220,13 @@ export function PicturesField({
       {entries.map((entry, i) => (
         <div className="picture-entry" key={`${entry.image?.id}-${i}`}>
           {entry.image?.url && <img src={entry.image.url} alt={entry.image.alt} />}
+          {entry.image?.url && (
+            <CropButton
+              media={entry.image}
+              value={entry.crop}
+              onChange={(crop) => change(i, { crop })}
+            />
+          )}
           <button type="button" onClick={() => onChange(entries.filter((_, j) => j !== i))}>
             Remove
           </button>

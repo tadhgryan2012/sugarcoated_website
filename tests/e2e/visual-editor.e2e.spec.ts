@@ -161,6 +161,11 @@ test.describe('Visual editor', () => {
       .last()
       .setInputFiles({ name: 'Visual-upload.png', mimeType: 'image/png', buffer: dot })
     await expect(canvas.locator('.block-gallery img')).toBeVisible({ timeout: 20_000 })
+    // A little can be trimmed off, without changing the picture itself.
+    await page.getByRole('button', { name: 'Crop' }).filter({ visible: true }).click()
+    await page.getByRole('slider', { name: 'Trim the top' }).fill('20')
+    await page.getByRole('button', { name: 'Done' }).click()
+    await expect(canvas.locator('.block-gallery .cropped')).toHaveCount(1)
 
     await page.getByText('Publish', { exact: true }).click()
     await expect(page.locator('span[role=status]')).toHaveText('Published')
@@ -174,6 +179,8 @@ test.describe('Visual editor', () => {
     expect(saved.rows[1].columns[0].blocks[0]).toMatchObject({ font: 'heading', size: 'normal' })
     expect(saved.rows[2].columns).toHaveLength(2)
     expect(saved.rows[2].columns[1].blocks[0].images[0].image.alt).toBe('Visual upload')
+    expect(saved.rows[2].columns[1].blocks[0].images[0].crop).toBe('20,0,0,0')
+    expect(saved.rows[2].columns[1].blocks[0].columns).toBe('auto')
 
     // Take a column away again, and the one left has the whole row.
     const last = rows.last()

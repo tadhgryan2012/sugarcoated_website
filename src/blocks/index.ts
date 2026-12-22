@@ -77,6 +77,9 @@ const textStyle = (font: 'body' | 'heading'): Field[] => [
   ),
 ]
 
+// How much is trimmed off each side, set with the Crop button in the page editor.
+const crop: Field = { name: 'crop', type: 'text', admin: { hidden: true } }
+
 const placeAlign = select(
   'align',
   'Place',
@@ -137,6 +140,7 @@ const picture: Block = {
   labels: { singular: 'Picture', plural: 'Pictures' },
   fields: [
     image(),
+    crop,
     select(
       'width',
       'Picture size',
@@ -176,6 +180,7 @@ const gallery: Block = {
       labels: { singular: 'Picture', plural: 'Pictures' },
       fields: [
         image(),
+        crop,
         {
           name: 'caption',
           type: 'text',
@@ -195,9 +200,12 @@ const gallery: Block = {
     },
     select(
       'columns',
-      'Pictures side by side',
-      ['2', '3', '4', '5'].map((value) => ({ label: value, value })),
-      '4',
+      'Arrangement',
+      [
+        { label: 'Automatic, fits any number', value: 'auto' },
+        ...['2', '3', '4', '5'].map((value) => ({ label: `${value} side by side`, value })),
+      ],
+      'auto',
     ),
     select(
       'shape',
