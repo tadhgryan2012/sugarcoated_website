@@ -44,6 +44,10 @@ On this branch, **Pages** in the admin is a tree that follows the site menu, wit
 
 Posts and products are still edited in forms. The editor is [Puck](https://puckeditor.com); its own lettering is loaded from puck.run, which visitors never load.
 
+## Feature cards, customer comments, tables and carousels are gone
+
+Start the site with `make` after updating. If your database still holds any of these, it saves a copy of the database in `backups/`, then rebuilds them out of columns and text. Older versions of a page in its history lose them. Do not use `npm run dev` for the first start: it would ask to delete the old content.
+
 ## Update a copy you already have
 
 Do this if you ran an earlier version of the site and want the new pages. It changes the layout of your database, and asks you some questions while doing it.
