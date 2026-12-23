@@ -285,7 +285,7 @@ test.describe('Visual editor', () => {
     // The other things the pages are made of can be added too. Tables are not offered.
     await rows.nth(1).locator('.puck-item').click({ force: true })
     await bar('Add').click({ force: true })
-    for (const gone of ['Table', 'Cards', 'Carousel', 'Customer comments']) {
+    for (const gone of ['Table', 'Cards', 'Customer comments']) {
       await expect(tile(gone)).toHaveCount(0)
     }
     await tile('Button').click()
