@@ -16,7 +16,7 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Block, columnClasses, rowClasses, rowStyle, slideClasses } from '@/components/Rows'
 
-import { AddFirstRow } from './add'
+import { AddFirstRow, AddHere } from './add'
 import { inCarousels, inColumns, inPage, inRows, inSlides } from './allowed'
 import {
   blockDefinitions,
@@ -515,6 +515,7 @@ export const config: Config = {
       render: ({ blocks: Items, puck, ...column }: any) => (
         <div ref={puck.dragRef} className={columnClasses(column)}>
           <Items className="puck-items" allow={inColumns} />
+          <AddHere box={column.id} />
         </div>
       ),
     },
@@ -532,6 +533,7 @@ export const config: Config = {
       render: ({ blocks: Items, puck, id, box }: any) => (
         <div ref={puck.dragRef} className={slideClasses({ box })} data-slide={id}>
           <Items className="puck-items" allow={inSlides} />
+          <AddHere box={id} slide />
         </div>
       ),
     },

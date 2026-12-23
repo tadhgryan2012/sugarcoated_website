@@ -1,0 +1,3 @@
+# The same line endings on every computer. Without this, files that the app writes again when it
+# starts, such as src/payload-types.ts, show as changed on Windows.
+* text=auto eol=lf

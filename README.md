@@ -40,7 +40,7 @@ On this branch, **Pages** in the admin is a tree that follows the site menu, wit
 - Click an empty box, or **+ Add**, to choose what goes in it: text, pictures, a button, questions and answers or a form. A button can open a file instead of a page. A picture can be round or link somewhere, and one on its own can be given a size. For a card or a customer's comment, give a column a box and put text in it.
 - **Pictures** takes any number: upload several at once, or choose ones already on the site. They fill full rows without being cut off, and one on its own is centred. With more than one you can choose the space between them. **Arrangement** chooses fitted rows or large pictures in columns, as on the wedding page. **Picture shape** can make them round. **Crop** lets you drag the sides in; the picture itself stays whole.
 
-A **Carousel** is added like anything else. Click an empty slide to put text, pictures or buttons in it; **+ Slide** and **✕ Slide** on the black bar add and remove them. At the side you choose how many show at once, where the arrows go, whether it moves by itself and its size. A slide can have a pink or white box around it, to look like a card.
+A **Carousel** is added like anything else. Click an empty slide, or **+ Add** under one, to put text, pictures or buttons in it; **+ Slide** and **✕ Slide** on the black bar add and remove them. At the side you choose how many show at once, where the arrows go, whether it moves by itself and its size. A slide can have a pink or white box around it, to look like a card.
 
 To make words clickable, select them and press **Link**.
 - **Save draft** keeps changes private. **Publish** makes them live.

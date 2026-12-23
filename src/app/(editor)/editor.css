@@ -53,19 +53,34 @@
   white-space: nowrap;
 }
 
-/* An empty box says what to do with it. */
-.column:not(:has(.puck-item)) > .puck-items {
+/* The button in a slide, and in an empty box */
+.add-here {
+  display: block;
+  margin: 0 auto;
+  padding: 4px 14px;
+  border: 1px solid #0158ad;
+  border-radius: 20px;
+  background: #fff;
+  color: #0158ad;
+  font: 14px/1.4 sans-serif;
+  cursor: pointer;
+}
+
+/* Where there is nothing yet, the whole of the box or slide is the button. */
+:is(.column, .carousel-slide):not(:has(.puck-item)) {
+  position: relative;
   min-height: 80px;
 }
 
-.column:not(:has(.puck-item)) > .puck-items::before {
-  content: 'Empty box, click to fill it';
-  display: block;
-  padding: 30px 12px;
-  color: #777;
-  font: 14px sans-serif;
-  text-align: center;
-  pointer-events: none;
+.add-here.empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed #777;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 70%);
 }
 
 /* The button on a page with nothing on it */
@@ -294,25 +309,30 @@ main:has(section.row) .add-first {
   min-height: 0;
 }
 
-.block-carousel .carousel-slide:not(:has(.puck-item)) {
+/* The button sits in the room under what is in the slide. */
+.block-carousel .carousel-slide {
+  position: relative;
+}
+
+.block-carousel .carousel-slide:has(.puck-item) {
+  padding-bottom: 36px;
+}
+
+.carousel-slide > .add-here:not(.empty) {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.carousel-slide:not(:has(.puck-item)) {
   align-self: stretch;
   min-height: 140px;
-  outline: 1px dashed #999;
-  outline-offset: -1px;
 }
 
 .carousel-slide:not(:has(.puck-item)) > .puck-items {
-  min-height: 140px;
-}
-
-.carousel-slide:not(:has(.puck-item)) > .puck-items::before {
-  content: 'Empty slide, click to fill it';
-  display: block;
-  padding: 50px 8px;
-  color: #777;
-  font: 14px sans-serif;
-  text-align: center;
-  pointer-events: none;
+  display: none;
 }
 
 .carousel-controls.editor-only {

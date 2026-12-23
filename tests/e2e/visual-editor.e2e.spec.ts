@@ -376,11 +376,26 @@ test.describe('Visual editor', () => {
     await expect(canvas.locator('.column > .puck-items > .carousel-slide')).toHaveCount(0)
     await expect(slides).toHaveCount(3)
 
-    // Clicking an empty slide asks what goes in it, and only what suits a slide.
-    await slides.first().click({ force: true })
-    await expect(tile('Text')).toBeVisible()
-    await expect(tile('Carousel')).toHaveCount(0)
-    await expect(tile('Form')).toHaveCount(0)
+    // The mouse is put where a person would put it, on whatever is on top there.
+    const click = async (target: Locator, fromTop = 0.5) => {
+      await target.scrollIntoViewIfNeeded()
+      const box = (await target.boundingBox())!
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height * fromTop)
+    }
+    const addHere = slides.first().locator('.add-here')
+
+    // Every click on an empty slide asks what goes in it, and only what suits a slide. These
+    // are real clicks, as a person makes them.
+    for (let time = 0; time < 2; time++) {
+      // In the middle the first time, near the top the next.
+      await click(slides.first(), time ? 0.15 : 0.5)
+      await expect(tile('Text')).toBeVisible()
+      await expect(tile('Carousel')).toHaveCount(0)
+      await expect(tile('Form')).toHaveCount(0)
+      await tile('Cancel').click()
+      await expect(dialog).toHaveCount(0)
+    }
+    await click(slides.first())
     await tile('Text').click()
     await slides.first().locator('.ProseMirror').click({ force: true })
     await page.keyboard.type('See my classes')
@@ -397,14 +412,15 @@ test.describe('Visual editor', () => {
     await page.getByRole('button', { name: 'Save link' }).click()
     await expect(slides.first().locator('a[href="/contact"]')).toHaveText('See my classes')
 
-    // More than one thing goes in a slide.
-    await canvas.getByTitle('Add', { exact: true }).click({ force: true })
+    // More goes in a slide that has something, from the button under it.
+    await click(addHere)
     await tile('Button').click()
     await expect(slides.first().locator('.puck-item')).toHaveCount(2)
+    // And again, with the new button picked.
+    await click(addHere)
+    await tile('Cancel').click()
 
     await canvas.getByTitle('Add a slide', { exact: true }).click({ force: true })
-    // The new one is empty, so it asks straight away.
-    await tile('Cancel').click()
     await expect(slides).toHaveCount(4)
     await canvas.getByTitle('Remove slide', { exact: true }).click({ force: true })
     await expect(slides).toHaveCount(3)

@@ -1,6 +1,6 @@
 'use client'
 
-import { ActionBar, registerOverlayPortal, useGetPuck } from '@puckeditor/core'
+import { ActionBar, createUsePuck, registerOverlayPortal, useGetPuck } from '@puckeditor/core'
 import React, { useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -117,6 +117,90 @@ function useChange() {
   }
 }
 
+const usePuck = createUsePuck()
+
+/** Puts a new item in a column or slide: after the one given, or at the end. */
+function useAddBlock() {
+  const getPuck = useGetPuck()
+  const change = useChange()
+
+  return (box: string, type: string, props?: Record<string, unknown>, after?: string) => {
+    const made = newBlock(type, props)
+    const container = getPuck().getItemById(box) as unknown as Item
+    const blocks: Item[] = [...(container.props.blocks ?? [])]
+    const at = blocks.findIndex((b) => b.props.id === after)
+    blocks.splice(at < 0 ? blocks.length : at + 1, 0, made)
+    change(
+      (rows) => update(rows, box, (c) => ({ ...c, props: { ...c.props, blocks } })),
+      made.props.id,
+    )
+  }
+}
+
+/** The tiles of what can be added. */
+function Tiles({
+  options,
+  pick,
+}: {
+  options: typeof choices
+  pick: (type: string, props?: Record<string, unknown>) => void
+}) {
+  return (
+    <div className="tiles">
+      {options.map(({ name, type, about, props }) => (
+        <button key={name} type="button" aria-label={name} onClick={() => pick(type, props)}>
+          <strong>{name}</strong>
+          <span>{about}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * The button inside a slide or an empty column. Clicking words edits them, so adding more
+ * needs somewhere of its own to click. An empty one is all button.
+ */
+export function AddHere({ box, slide: inSlide }: { box: string; slide?: boolean }) {
+  const getPuck = useGetPuck()
+  const add = useAddBlock()
+  const [choosing, setChoosing] = useState(false)
+  const count = usePuck((puck) => (puck.getItemById(box)?.props as any)?.blocks?.length ?? 0)
+  // A column with something in it is added to from the black bar.
+  if (!inSlide && count) return null
+
+  return (
+    <>
+      <button
+        type="button"
+        ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
+        className={count ? 'add-here' : 'add-here empty'}
+        aria-label={inSlide ? 'Add to this slide' : 'Add to this box'}
+        onClick={(event) => {
+          event.stopPropagation()
+          // Picked as well, so that the black bar can remove or move it.
+          const itemSelector = getPuck().getSelectorForId(box)
+          if (itemSelector) getPuck().dispatch({ type: 'setUi', ui: { itemSelector } })
+          setChoosing(true)
+        }}
+      >
+        + Add
+      </button>
+      {choosing && (
+        <Chooser close={() => setChoosing(false)}>
+          <Tiles
+            options={inSlide ? slideChoices : choices}
+            pick={(type, props) => {
+              setChoosing(false)
+              add(box, type, props)
+            }}
+          />
+        </Chooser>
+      )}
+    </>
+  )
+}
+
 /** The one button on a page with nothing on it. */
 export function AddFirstRow() {
   const change = useChange()
@@ -167,13 +251,8 @@ export function BoxActions() {
   const getPuck = useGetPuck()
   const change = useChange()
   const { selectedItem: item, getParentById } = getPuck()
-  // Picking an empty box asks straight away what to put in it. The bar is made anew for each
-  // one that is picked, so this happens once for each pick.
-  const [choosing, setChoosing] = useState(
-    () =>
-      ['column', 'slide'].includes(item?.type ?? '') &&
-      !(item!.props as Item['props']).blocks?.length,
-  )
+  const [choosing, setChoosing] = useState(false)
+  const add = useAddBlock()
   if (!item) return null
 
   const selected = item as unknown as Item
@@ -200,17 +279,6 @@ export function BoxActions() {
       (rows) => rows.map((r) => (r.props.id === inRow.props.id ? withColumns(r, next) : r)),
       pick,
     )
-
-  const addBlock = (type: string, props?: Record<string, unknown>) => {
-    const made = newBlock(type, props)
-    const blocks: Item[] = [...(container!.props.blocks ?? [])]
-    const after = blocks.findIndex((b) => b.props.id === block?.props.id)
-    blocks.splice(after < 0 ? blocks.length : after + 1, 0, made)
-    change(
-      (rows) => update(rows, container!.props.id, (c) => ({ ...c, props: { ...c.props, blocks } })),
-      made.props.id,
-    )
-  }
 
   const addSlide = () => {
     const made = slide()
@@ -296,21 +364,6 @@ export function BoxActions() {
     </ActionBar.Action>
   )
 
-  const tile = ({ name, type, about, props }: (typeof choices)[number]) => (
-    <button
-      key={name}
-      type="button"
-      aria-label={name}
-      onClick={() => {
-        setChoosing(false)
-        addBlock(type, props)
-      }}
-    >
-      <strong>{name}</strong>
-      <span>{about}</span>
-    </button>
-  )
-
   return (
     <>
       {/* Inside a carousel there are slides to add; rows and columns are the page's. */}
@@ -358,7 +411,13 @@ export function BoxActions() {
       )}
       {choosing && container && (
         <Chooser close={() => setChoosing(false)}>
-          <div className="tiles">{(inSlide ? slideChoices : choices).map(tile)}</div>
+          <Tiles
+            options={inSlide ? slideChoices : choices}
+            pick={(type, props) => {
+              setChoosing(false)
+              add(container.props.id, type, props, block?.props.id)
+            }}
+          />
         </Chooser>
       )}
       {!inSlide && inColumn && columns.length > 1 && (
