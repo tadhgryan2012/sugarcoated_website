@@ -1470,6 +1470,27 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   object-fit: cover;
 }
 
+.gallery-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap, 10px);
+}
+
+.block-gallery .gallery-columns ul {
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.gallery-columns li {
+  width: 100%;
+}
+
+.width-thumb {
+  max-width: 300px;
+}
+
 .shape-square img {
   aspect-ratio: 1;
 }

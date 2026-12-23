@@ -401,4 +401,12 @@ describe('Rows', () => {
     )
     expect(container.querySelectorAll('.hide-on-phone')).toHaveLength(3)
   })
+
+  it('stacks a gallery set to large columns into three, keeping every picture', () => {
+    const images = Array.from({ length: 7 }, () => ({ image: media }))
+    const { container } = show({ blockType: 'gallery', images, layout: 'columns' })
+    const columns = container.querySelectorAll('.gallery-columns ul')
+    expect(columns).toHaveLength(3)
+    expect([...columns].map((column) => column.children.length)).toEqual([3, 2, 2])
+  })
 })

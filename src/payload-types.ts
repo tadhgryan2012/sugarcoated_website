@@ -284,6 +284,7 @@ export interface GalleryBlock {
   columns?: ('auto' | '2' | '3' | '4' | '5') | null;
   gap?: ('none' | 'small' | 'medium' | 'large') | null;
   shape?: ('natural' | 'square' | 'tall' | 'wide' | 'round') | null;
+  layout?: ('rows' | 'columns') | null;
   width?: ('auto' | 'full' | 'medium' | 'thumb' | 'small' | 'tiny' | 'icon') | null;
   align?: ('center' | 'left') | null;
   hideOnPhone?: boolean | null;
@@ -765,6 +766,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
   columns?: T;
   gap?: T;
   shape?: T;
+  layout?: T;
   width?: T;
   align?: T;
   hideOnPhone?: T;

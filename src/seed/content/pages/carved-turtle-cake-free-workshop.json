@@ -20,7 +20,7 @@
                   }
                 }
               ],
-              "width": "medium",
+              "width": "thumb",
               "shape": "natural",
               "align": "center"
             }
@@ -54,9 +54,18 @@
                       "children": [
                         {
                           "type": "text",
-                          "text": "Carved cakes are not as scary as you think",
+                          "text": "Carved cakes are not as scary as ",
                           "detail": 0,
                           "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "you think",
+                          "detail": 0,
+                          "format": 2,
                           "mode": "normal",
                           "style": "",
                           "version": 1

@@ -210,6 +210,15 @@ const gallery: Block = {
       ],
       'natural',
     ),
+    select(
+      'layout',
+      'Arrangement',
+      [
+        { label: 'Fitted rows', value: 'rows' },
+        { label: 'Large, in columns', value: 'columns' },
+      ],
+      'rows',
+    ),
     // The size and place of a picture on its own.
     select(
       'width',

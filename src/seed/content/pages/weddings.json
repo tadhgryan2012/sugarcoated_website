@@ -2069,7 +2069,8 @@
                   },
                   "caption": "Birch Bark Effect Wedding cake"
                 }
-              ]
+              ],
+              "layout": "columns"
             }
           ]
         }

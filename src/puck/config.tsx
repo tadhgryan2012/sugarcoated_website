@@ -237,8 +237,8 @@ function fieldsFor(block: (typeof blockDefinitions)[number]): Record<string, Puc
   const fields = puckFields(block.fields, offered[block.slug])
   // A set of pictures is filled many at a time, not one box after another.
   if (block.slug === 'gallery') {
-    const { shape, width, align, hideOnPhone } = fields
-    return { images: pictures, gap: spacing, shape, width, align, hideOnPhone }
+    const { layout, shape, width, align, hideOnPhone } = fields
+    return { images: pictures, gap: spacing, layout, shape, width, align, hideOnPhone }
   }
   if (block.slug === 'image') {
     const { image, ...rest } = fields
@@ -266,7 +266,10 @@ const itemComponents = Object.fromEntries(
         ...(block.slug === 'gallery'
           ? {
               resolveFields: (data: any, { fields }: any) => {
-                if ((data.props.images?.length ?? 0) === 1) return fields
+                if ((data.props.images?.length ?? 0) === 1) {
+                  const { layout: _layout, gap: _gap, ...rest } = fields
+                  return rest
+                }
                 const { width: _width, align: _align, ...rest } = fields
                 return rest
               },

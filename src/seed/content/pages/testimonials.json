@@ -55,16 +55,7 @@
               "align": "center"
             }
           ]
-        }
-      ]
-    },
-    {
-      "background": "none",
-      "backgroundImage": null,
-      "backgroundFit": "whole",
-      "edge": "none",
-      "spacing": "normal",
-      "columns": [
+        },
         {
           "width": "third",
           "box": "pink",
