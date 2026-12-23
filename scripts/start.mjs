@@ -104,11 +104,19 @@ const ask = (sql) =>
   docker('exec', container, 'psql', '-h', '127.0.0.1', '-U', user, '-d', name, '-tAc', sql)
 // A database made before some kinds of content were removed is brought up to date, after a
 // copy of it is saved.
-const old = ask(
-  "select 1 from pg_tables where schemaname = 'public' and tablename ~ " +
-    "'^(pages|posts)_blocks_(features|testimonials|table|carousel)$' limit 1",
-)
-if (old.status === 0 && old.stdout.trim() === '1') {
+const found = (sql) => {
+  const answer = ask(sql)
+  return answer.status === 0 && answer.stdout.trim() === '1'
+}
+const old =
+  found(
+    "select 1 from pg_tables where schemaname = 'public' and tablename ~ " +
+      "'^(pages|posts)_blocks_(features|testimonials|table|carousel)$' limit 1",
+  ) ||
+  ['pages', 'posts'].some((of) =>
+    found(`select 1 from ${of}_blocks_image where behind_id is null limit 1`),
+  )
+if (old) {
   fs.mkdirSync('backups', { recursive: true })
   const copy = path.join('backups', `before-upgrade-${Date.now()}.sql`)
   say(`Saving a copy of your database to ${copy}`)
@@ -118,7 +126,7 @@ if (old.status === 0 && old.stdout.trim() === '1') {
   })
   fs.closeSync(file)
   if (dumped.status !== 0) fail('The copy could not be saved, so nothing was changed.')
-  say('Rebuilding cards, comments and carousels out of columns and text')
+  say('Rebuilding old content out of columns, text and pictures')
   npm('run upgrade-content')
 }
 

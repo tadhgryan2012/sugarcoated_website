@@ -132,12 +132,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-bp1-1.jpg",
-                "alt": "Birthday Parties Camps and Classes"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-bp1-1.jpg",
+                    "alt": "Birthday Parties Camps and Classes"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -152,12 +158,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-bp2.jpg",
-                "alt": "Birthday Parties Camps and Classes"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-bp2.jpg",
+                    "alt": "Birthday Parties Camps and Classes"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -844,12 +856,18 @@
               "align": "left"
             },
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-cupcake-icon.png",
-                "alt": "THE SIGNATURE BAKING PARTYPizza & Cupcake Party"
-              },
-              "width": "tiny"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-cupcake-icon.png",
+                    "alt": "THE SIGNATURE BAKING PARTYPizza & Cupcake Party"
+                  }
+                }
+              ],
+              "width": "tiny",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -1526,12 +1544,18 @@
               "align": "left"
             },
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-cookie-icon.png",
-                "alt": "THE CUPCAKE DECORATING PARTY"
-              },
-              "width": "tiny"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-cookie-icon.png",
+                    "alt": "THE CUPCAKE DECORATING PARTY"
+                  }
+                }
+              ],
+              "width": "tiny",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -2134,12 +2158,18 @@
           "width": "full",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-cookie-icon.png",
-                "alt": "THE MINI CAKE DECORATING PARTY (AGES 10+)"
-              },
-              "width": "tiny"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-cookie-icon.png",
+                    "alt": "THE MINI CAKE DECORATING PARTY (AGES 10+)"
+                  }
+                }
+              ],
+              "width": "tiny",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",

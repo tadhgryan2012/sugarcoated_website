@@ -181,12 +181,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-cookie-bite.png",
-                "alt": "cookie bite"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-cookie-bite.png",
+                    "alt": "cookie bite"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -277,12 +283,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-birthday-cake.png",
-                "alt": "birthday cake"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-birthday-cake.png",
+                    "alt": "birthday cake"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -393,12 +405,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-birthday-cake.png",
-                "alt": "birthday cake"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-birthday-cake.png",
+                    "alt": "birthday cake"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -515,12 +533,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-gem.png",
-                "alt": "gem"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-gem.png",
+                    "alt": "gem"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -751,12 +775,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-utensil-spoon.png",
-                "alt": "utensil spoon"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-utensil-spoon.png",
+                    "alt": "utensil spoon"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -887,12 +917,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-user-friends.png",
-                "alt": "user friends"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-user-friends.png",
+                    "alt": "user friends"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -1088,12 +1124,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-birthday-cake.png",
-                "alt": "birthday cake"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-birthday-cake.png",
+                    "alt": "birthday cake"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -1204,12 +1246,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-palette.png",
-                "alt": "palette"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-palette.png",
+                    "alt": "palette"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",
@@ -1320,12 +1368,18 @@
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-user-graduate.png",
-                "alt": "user graduate"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-user-graduate.png",
+                    "alt": "user graduate"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "heading",

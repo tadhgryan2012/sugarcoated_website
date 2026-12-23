@@ -25,7 +25,7 @@ import {
   rowFields,
   withStyle,
 } from './convert'
-import { CropButton, PictureField, PicturesField } from './PictureField'
+import { CropButton, FileField, PictureField, PicturesField } from './PictureField'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -85,6 +85,13 @@ function Spacing({ value, onChange }: { value: string; onChange: (value: string)
 const spacing: PuckField = {
   type: 'custom',
   render: ({ value, onChange }) => <Spacing value={value as string} onChange={onChange as never} />,
+}
+
+const file: PuckField = {
+  type: 'custom',
+  render: ({ value, onChange }) => (
+    <FileField value={value as never} onChange={onChange as never} />
+  ),
 }
 
 /** The Crop button of a single picture, which needs to know which picture it is. */
@@ -178,7 +185,7 @@ const offered: Record<string, string[]> = {
   heading: ['text', 'colour', 'align'],
   richText: ['content', 'colour', 'align'],
   image: ['image', 'crop', 'width', 'align'],
-  button: ['label', 'href', 'colour', 'align', 'fullWidth', 'small'],
+  button: ['label', 'href', 'file', 'colour', 'align', 'fullWidth', 'small'],
 }
 
 /** Payload's own description of the fields, so that both editors offer the same things. */
@@ -205,7 +212,7 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
               ],
             }
           case 'upload':
-            return picture
+            return field.name === 'file' ? file : picture
           case 'relationship':
             return forms
           case 'richText':
@@ -236,7 +243,10 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
 function fieldsFor(block: (typeof blockDefinitions)[number]): Record<string, PuckField> {
   const fields = puckFields(block.fields, offered[block.slug])
   // A set of pictures is filled many at a time, not one box after another.
-  if (block.slug === 'gallery') return { images: pictures, gap: spacing, shape: fields.shape }
+  if (block.slug === 'gallery') {
+    const { shape, width, align } = fields
+    return { images: pictures, gap: spacing, shape, width, align }
+  }
   if (block.slug === 'image') {
     const { image, ...rest } = fields
     return { image, crop: cropping, ...rest }
@@ -259,6 +269,16 @@ const itemComponents = Object.fromEntries(
       {
         label: name,
         fields: fieldsFor(block),
+        // Size and place are for a picture on its own.
+        ...(block.slug === 'gallery'
+          ? {
+              resolveFields: (data: any, { fields }: any) => {
+                if ((data.props.images?.length ?? 0) === 1) return fields
+                const { width: _width, align: _align, ...rest } = fields
+                return rest
+              },
+            }
+          : {}),
         defaultProps: withStyle(block.slug, defaults(block.fields)),
         render: ({ puck: _puck, ...picked }: any) => {
           const props = fromStyle(block.slug, picked)

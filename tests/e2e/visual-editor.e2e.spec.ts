@@ -12,6 +12,8 @@ const dot = Buffer.from(
 )
 const editor = { email: 'visual@example.com', password: 'test' }
 
+const pdf = '%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF'
+
 test.describe('Visual editor', () => {
   let headers: Record<string, string>
   let id: number
@@ -284,6 +286,17 @@ test.describe('Visual editor', () => {
     }
     await tile('Button').click()
     await expect(canvas.getByRole('link', { name: 'Contact me' })).toBeVisible()
+    // A heading made here is a real one.
+    await add('Heading')
+    await expect(canvas.locator('h2.block-heading', { hasText: 'Your heading' })).toBeVisible()
+    // A button can open a file instead of going to a page, and one picture can be round.
+    await add('Button')
+    await page
+      .locator('input[type=file][accept*=pdf]')
+      .filter({ visible: false })
+      .last()
+      .setInputFiles({ name: 'menu.pdf', mimeType: 'application/pdf', buffer: Buffer.from(pdf) })
+    await expect(page.getByText('menu.pdf').filter({ visible: true })).toBeVisible()
     await add('Questions and answers')
     await expect(canvas.getByText('Your question')).toBeVisible()
     await page.getByText('Publish', { exact: true }).click()
@@ -292,6 +305,10 @@ test.describe('Visual editor', () => {
     expect(after.rows[1].columns[0].blocks.map((b: { blockType: string }) => b.blockType)).toEqual(
       expect.arrayContaining(['button', 'faq']),
     )
+
+    expect(JSON.stringify(after.rows[1])).toContain('"blockType":"heading"')
+    expect(after.rows[1].columns[0].blocks.some((b: { file?: number }) => b.file)).toBe(true)
+    await request.delete(`${url}/api/media?where[alt][equals]=menu`, { headers })
 
     // Changing the title under Page settings leaves the layout alone.
     await page.goto(`${url}/admin/collections/pages/${id}`)

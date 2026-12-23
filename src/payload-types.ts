@@ -287,6 +287,10 @@ export interface GalleryBlock {
         image?: (number | null) | Media;
         crop?: string | null;
         /**
+         * A page on this site, e.g. /contact/, or a full web address
+         */
+        href?: string | null;
+        /**
          * Shown when the mouse is over the picture
          */
         caption?: string | null;
@@ -299,7 +303,9 @@ export interface GalleryBlock {
     | null;
   columns?: ('auto' | '2' | '3' | '4' | '5') | null;
   gap?: ('none' | 'small' | 'medium' | 'large') | null;
-  shape?: ('natural' | 'square' | 'tall' | 'wide') | null;
+  shape?: ('natural' | 'square' | 'tall' | 'wide' | 'round') | null;
+  width?: ('auto' | 'full' | 'medium' | 'thumb' | 'small' | 'tiny' | 'icon') | null;
+  align?: ('center' | 'left') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'gallery';
@@ -789,6 +795,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
     | {
         image?: T;
         crop?: T;
+        href?: T;
         caption?: T;
         group?: T;
         id?: T;
@@ -796,6 +803,8 @@ export interface GalleryBlockSelect<T extends boolean = true> {
   columns?: T;
   gap?: T;
   shape?: T;
+  width?: T;
+  align?: T;
   id?: T;
   blockName?: T;
 }

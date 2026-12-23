@@ -31,12 +31,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-42.jpg",
-                "alt": "Free Cupcake Decorating Workshop Registration"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-42.jpg",
+                    "alt": "Free Cupcake Decorating Workshop Registration"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -44,12 +50,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-43.jpg",
-                "alt": "Free Cupcake Decorating Workshop Registration"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-43.jpg",
+                    "alt": "Free Cupcake Decorating Workshop Registration"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -165,12 +177,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-43-1.jpg",
-                "alt": "Free Cupcake Decorating Workshop Registration"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-43-1.jpg",
+                    "alt": "Free Cupcake Decorating Workshop Registration"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -178,12 +196,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-44.jpg",
-                "alt": "Free Cupcake Decorating Workshop Registration"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-04-whatsapp-image-2025-04-08-at-10-27-44.jpg",
+                    "alt": "Free Cupcake Decorating Workshop Registration"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }

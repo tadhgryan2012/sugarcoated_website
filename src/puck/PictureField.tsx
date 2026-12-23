@@ -21,7 +21,15 @@ async function send(file: File): Promise<Media | null> {
 }
 
 /** Buttons for bringing pictures in: from the computer, or ones already on the site. */
-export function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) => void }) {
+export function Bring({
+  many,
+  files: documents,
+  add,
+}: {
+  many?: boolean
+  files?: boolean
+  add: (pictures: Media[]) => void
+}) {
   const [choices, setChoices] = useState<Media[]>()
   const [status, setStatus] = useState('')
   const [page, setPage] = useState(1)
@@ -43,7 +51,8 @@ export function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) 
 
   async function choose(next = 1) {
     const response = await fetch(
-      `/api/media?limit=60&page=${next}&depth=0&sort=-createdAt&where[mimeType][like]=image`,
+      `/api/media?limit=60&page=${next}&depth=0&sort=-createdAt` +
+        `&where[mimeType][${documents ? 'not_like' : 'like'}]=image`,
     )
     const found = await response.json()
     setChoices((before) => (next === 1 ? found.docs : [...(before ?? []), ...found.docs]))
@@ -54,10 +63,10 @@ export function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) 
   return (
     <>
       <label className="picture-button">
-        {many ? 'Upload pictures' : 'Upload a picture'}
+        {documents ? 'Upload a file' : many ? 'Upload pictures' : 'Upload a picture'}
         <input
           type="file"
-          accept="image/*"
+          accept={documents ? '.pdf,.doc,.docx,.xls,.xlsx,.txt' : 'image/*'}
           hidden
           multiple={many}
           onChange={(e) => {
@@ -83,7 +92,7 @@ export function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) 
                 if (!many) setChoices(undefined)
               }}
             >
-              <img src={media.url!} alt={media.alt} loading="lazy" />
+              {documents ? media.filename : <img src={media.url!} alt={media.alt} loading="lazy" />}
             </button>
           ))}
           {more && (
@@ -94,6 +103,29 @@ export function Bring({ many, add }: { many?: boolean; add: (pictures: Media[]) 
         </div>
       )}
     </>
+  )
+}
+
+/** A file for a button to open, such as a brochure. */
+export function FileField({
+  value,
+  onChange,
+}: {
+  value: Media | null
+  onChange: (value: Media | null) => void
+}) {
+  return (
+    <div className="picture-field">
+      <strong>Or a file to open, used instead of the link</strong>
+      <small>Anyone can see every uploaded file. Never add one that is sold or members-only.</small>
+      {value?.filename && <span>{value.filename}</span>}
+      <Bring files add={([media]) => onChange(media)} />
+      {value && (
+        <button type="button" className="picture-button" onClick={() => onChange(null)}>
+          Remove the file
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -207,6 +239,7 @@ type Entry = {
   crop?: string | null
   caption?: string | null
   group?: string | null
+  href?: string | null
 }
 
 /** The pictures of a set: add several at once, and take any of them out. */
@@ -238,7 +271,14 @@ export function PicturesField({
             Remove
           </button>
           <details>
-            <summary>Title and tab</summary>
+            <summary>Link, title and tab</summary>
+            <label>
+              Where a click goes, e.g. /contact/
+              <input
+                value={entry.href ?? ''}
+                onChange={(e) => change(i, { href: e.target.value })}
+              />
+            </label>
             <label>
               Title, shown when pointed at
               <input

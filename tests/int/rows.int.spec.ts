@@ -346,4 +346,28 @@ describe('Rows', () => {
     expect(container.querySelectorAll('img')).toHaveLength(3)
     expect(screen.getAllByRole('img', { name: 'Gold dust' })).toHaveLength(1)
   })
+
+  it('shows one picture of Pictures at its size, round, on the left and linking', () => {
+    const { container } = show({
+      blockType: 'gallery',
+      images: [{ image: media, href: '/a/' }],
+      width: 'small',
+      align: 'left',
+      shape: 'round',
+    })
+    expect(container.querySelector('.block-image.width-small.shape-round.place-left')).toBeTruthy()
+    expect(container.querySelector('a')!.getAttribute('href')).toBe('/a/')
+  })
+
+  it('links a picture among several, but never to a javascript: address', () => {
+    const { container } = show({
+      blockType: 'gallery',
+      images: [
+        { image: media, href: '/a/' },
+        { image: media, href: 'javascript:alert(1)' },
+      ],
+    })
+    expect([...container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/a/'])
+    expect(container.querySelectorAll('img')).toHaveLength(2)
+  })
 })

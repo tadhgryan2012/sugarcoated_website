@@ -1,5 +1,5 @@
 /**
- * Brings a database made before cards, customer comments, tables and carousels were removed up
+ * Brings a database made before cards, customer comments, tables and carousels were removed, or single pictures became Pictures, up
  * to date: what used them is rebuilt from columns and text, and their tables are dropped.
  * "make" runs it when it is needed, after saving a copy of the database.
  */

@@ -156,12 +156,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-36045d45-734c-492b-bea2-0e48acb3d114.jpg",
-                "alt": "Personalised white iced heart-shaped wedding favour biscuits individually packaged with a white ribbon."
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-36045d45-734c-492b-bea2-0e48acb3d114.jpg",
+                    "alt": "Personalised white iced heart-shaped wedding favour biscuits individually packaged with a white ribbon."
+                  }
+                }
+              ],
+              "width": "medium",
+              "shape": "natural",
+              "align": "center"
             }
           ],
           "hideOnPhone": true
@@ -662,12 +668,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-03-20230630_135124168_ios.jpg",
-                "alt": "Wedding cake tasting box containing a selection of individually packaged cake flavours by Sugarcoated by Lisa."
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-03-20230630_135124168_ios.jpg",
+                    "alt": "Wedding cake tasting box containing a selection of individually packaged cake flavours by Sugarcoated by Lisa."
+                  }
+                }
+              ],
+              "width": "medium",
+              "shape": "natural",
+              "align": "center"
             }
           ],
           "hideOnPhone": true
@@ -681,12 +693,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-e102a5d5-8bd0-4b02-b0db-3ab45be76f47.jpg",
-                "alt": "Bride and Groom cutting thheir 3 tier white wedding cake decorated with soft pink sugar flowers and pearls"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-e102a5d5-8bd0-4b02-b0db-3ab45be76f47.jpg",
+                    "alt": "Bride and Groom cutting thheir 3 tier white wedding cake decorated with soft pink sugar flowers and pearls"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -1351,12 +1369,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-wedding-dessert-table-collage.jpg",
-                "alt": "Wedding Dessert Tables"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-wedding-dessert-table-collage.jpg",
+                    "alt": "Wedding Dessert Tables"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -1646,12 +1670,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-img_9850.jpg",
-                "alt": "Cake designer arranging delicate pink and ivory wafer paper flowers on a three-tier burgundy wedding cake featuring sculptural bows, textured lace detailing and trailing foliage."
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-img_9850.jpg",
+                    "alt": "Cake designer arranging delicate pink and ivory wafer paper flowers on a three-tier burgundy wedding cake featuring sculptural bows, textured lace detailing and trailing foliage."
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }

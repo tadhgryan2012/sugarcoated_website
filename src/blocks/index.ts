@@ -181,6 +181,7 @@ const gallery: Block = {
       fields: [
         image(),
         crop,
+        linkField('Link when the picture is clicked'),
         {
           name: 'caption',
           type: 'text',
@@ -228,9 +229,26 @@ const gallery: Block = {
         { label: 'All square', value: 'square' },
         { label: 'All tall', value: 'tall' },
         { label: 'All wide', value: 'wide' },
+        { label: 'Round', value: 'round' },
       ],
       'natural',
     ),
+    // The size and place of a picture on its own.
+    select(
+      'width',
+      'Picture size',
+      [
+        { label: 'As it fits', value: 'auto' },
+        { label: 'Full width', value: 'full' },
+        { label: 'Medium', value: 'medium' },
+        { label: 'At most 300 pixels wide or high', value: 'thumb' },
+        { label: 'Small', value: 'small' },
+        { label: 'Very small', value: 'tiny' },
+        { label: 'Icon', value: 'icon' },
+      ],
+      'auto',
+    ),
+    placeAlign,
   ],
 }
 

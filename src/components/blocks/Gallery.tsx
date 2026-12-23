@@ -3,14 +3,16 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 import { pictureRows, shownRatio } from '@/lib/crop'
+import { safeHref } from '@/lib/links'
 import type { GalleryBlock } from '@/payload-types'
 
+import { ImageView } from './ImageView'
 import { loaded, Picture } from './Picture'
 
 /** Pictures, under tabs when they are given any. */
 const gaps: Record<string, number> = { none: 0, small: 10, medium: 24, large: 48 }
 
-export function Gallery({ images, gap, shape }: GalleryBlock) {
+export function Gallery({ images, gap, shape, width, align }: GalleryBlock) {
   const [chosen, setChosen] = useState<string>()
   // How many landscape-and-a-bit pictures fit across, going by the room the gallery has.
   const [target, setTarget] = useState(3)
@@ -25,16 +27,32 @@ export function Gallery({ images, gap, shape }: GalleryBlock) {
     watch.observe(element)
     return () => watch.disconnect()
   }, [])
-  const pictures = (images ?? []).flatMap(({ image, caption, group, crop }) => {
+  const pictures = (images ?? []).flatMap(({ image, caption, group, crop, href }) => {
     const media = loaded(image)
-    return media ? [{ media, caption, crop, group: group?.trim() ?? '' }] : []
+    return media ? [{ media, caption, crop, href, group: group?.trim() ?? '' }] : []
   })
   if (!pictures.length) return null
+
+  // A picture on its own can be given a size, and then stands where it is put.
+  const [only] = pictures
+  if (pictures.length === 1 && !only.caption && width && width !== 'auto') {
+    return (
+      <ImageView
+        blockType="image"
+        image={only.media}
+        crop={only.crop}
+        href={only.href}
+        width={width}
+        align={align}
+        shape={shape === 'round' ? 'round' : 'natural'}
+      />
+    )
+  }
 
   const groups = [...new Set(pictures.map((picture) => picture.group))]
   const current = chosen !== undefined && groups.includes(chosen) ? chosen : groups[0]
 
-  const shapes: Record<string, number> = { square: 1, tall: 9 / 16, wide: 4 / 3 }
+  const shapes: Record<string, number> = { square: 1, round: 1, tall: 9 / 16, wide: 4 / 3 }
   const frame = shapes[shape ?? '']
   const shown = pictures
     .filter((picture) => picture.group === current)
@@ -78,10 +96,10 @@ export function Gallery({ images, gap, shape }: GalleryBlock) {
           // sits in the middle.
           <ul key={r} className={`shape-${shape || 'natural'}`} style={{ maxWidth: sum * 600 }}>
             {row.map((i) => {
-              const { media, caption, crop } = shown[i]
-              return (
-                // Times a thousand: shares that add up to less than one would not fill the row.
-                <li key={`${current}-${i}`} style={{ flex: `${shown[i].ratio * 1000} 1 0` }}>
+              const { media, caption, crop, href } = shown[i]
+              const link = safeHref(href)
+              const inside = (
+                <>
                   <Picture
                     media={media}
                     crop={crop}
@@ -89,6 +107,12 @@ export function Gallery({ images, gap, shape }: GalleryBlock) {
                     sizes="(max-width: 767px) 100vw, 600px"
                   />
                   {caption && <span>{caption}</span>}
+                </>
+              )
+              return (
+                // Times a thousand: shares that add up to less than one would not fill the row.
+                <li key={`${current}-${i}`} style={{ flex: `${shown[i].ratio * 1000} 1 0` }}>
+                  {link ? <a href={link}>{inside}</a> : inside}
                 </li>
               )
             })}

@@ -325,12 +325,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "whatsapp-image-2025-03-03-at-18-46-42-3-r2f7jykbnt87dw3kidzchxrrzhngfeqyxw5igdym6e.jpg",
-                "alt": "WhatsApp Image 2025-03-03 at 18.46.42 (3)"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "whatsapp-image-2025-03-03-at-18-46-42-3-r2f7jykbnt87dw3kidzchxrrzhngfeqyxw5igdym6e.jpg",
+                    "alt": "WhatsApp Image 2025-03-03 at 18.46.42 (3)"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -338,12 +344,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "whatsapp-image-2025-03-03-at-18-46-42-e1741194985240-r2f7rufkzs0x2tac2rt3en2a9k9dyu621cq3evfv6g.jpg",
-                "alt": "WhatsApp Image 2025-03-03 at 18.46.42"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "whatsapp-image-2025-03-03-at-18-46-42-e1741194985240-r2f7rufkzs0x2tac2rt3en2a9k9dyu621cq3evfv6g.jpg",
+                    "alt": "WhatsApp Image 2025-03-03 at 18.46.42"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -536,12 +548,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-03-whatsapp-image-2025-03-03-at-18-46-42-1.jpg",
-                "alt": "Cupcakes: The Fun, Underrated Treat That Deserves More Love"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-03-whatsapp-image-2025-03-03-at-18-46-42-1.jpg",
+                    "alt": "Cupcakes: The Fun, Underrated Treat That Deserves More Love"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -549,12 +567,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-03-whatsapp-image-2025-03-03-at-18-46-43.jpg",
-                "alt": "Cupcakes: The Fun, Underrated Treat That Deserves More Love"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-03-whatsapp-image-2025-03-03-at-18-46-43.jpg",
+                    "alt": "Cupcakes: The Fun, Underrated Treat That Deserves More Love"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }

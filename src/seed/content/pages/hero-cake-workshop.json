@@ -12,12 +12,18 @@
           "width": "full",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-07-2sugarcoated-by-lisa-logos_the-membership-logo-pink-bg.jpg",
-                "alt": "Hero Cake Workshop"
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-07-2sugarcoated-by-lisa-logos_the-membership-logo-pink-bg.jpg",
+                    "alt": "Hero Cake Workshop"
+                  }
+                }
+              ],
+              "width": "medium",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -102,12 +108,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-12-inac-sugar-4.jpg",
-                "alt": "Hero Cake Workshop"
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-12-inac-sugar-4.jpg",
+                    "alt": "Hero Cake Workshop"
+                  }
+                }
+              ],
+              "width": "medium",
+              "shape": "natural",
+              "align": "center"
             }
           ],
           "hideOnPhone": true
@@ -596,12 +608,18 @@
               "smallOnPhone": true
             },
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-arrow-alt-circle-down-ffffff.png",
-                "alt": "arrow alt circle down"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-arrow-alt-circle-down-ffffff.png",
+                    "alt": "arrow alt circle down"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "richText",
@@ -1255,12 +1273,18 @@
           "width": "quarter",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-lisa.jpg",
-                "alt": "Hero Cake Workshop"
-              },
-              "width": "small"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-lisa.jpg",
+                    "alt": "Hero Cake Workshop"
+                  }
+                }
+              ],
+              "width": "small",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },

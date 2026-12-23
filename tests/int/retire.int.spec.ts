@@ -63,8 +63,36 @@ describe('taking out cards, comments, tables and carousels', () => {
     expect(rows[0].columns[0].blocks[0]).toEqual({
       blockType: 'gallery',
       images: [{ image: 1 }],
-      shape: 'square',
+      shape: 'round',
+      width: 'tiny',
+      align: 'center',
     })
+  })
+
+  it('makes a single picture into Pictures, as it looked and linking where it did', () => {
+    const rows = [
+      {
+        columns: [
+          {
+            blocks: [
+              { blockType: 'image', image: 1, width: 'small', shape: 'round', href: '/a/' },
+              { blockType: 'image', image: 2, behind: 3 },
+            ],
+          },
+        ],
+      },
+    ]
+    expect(needsUpgrade(rows)).toBe(true)
+    const [picture, layered] = withoutRetired(rows)[0].columns[0].blocks
+    expect(picture).toEqual({
+      blockType: 'gallery',
+      images: [{ image: 1, crop: undefined, href: '/a/' }],
+      width: 'small',
+      shape: 'round',
+      align: 'center',
+    })
+    // Nothing else can put one picture behind another, so that one stays.
+    expect(layered.blockType).toBe('image')
   })
 
   it('keeps one card, or cards beside other columns, where they are', () => {

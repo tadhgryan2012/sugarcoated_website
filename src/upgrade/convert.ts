@@ -9,7 +9,10 @@ type Values = Record<string, any>
 
 export const retiredBlocks = ['features', 'testimonials', 'table', 'carousel']
 
-const retired = (block: Values) => retiredBlocks.includes(block.blockType)
+/** A single picture is Pictures now, unless it has another behind it, which only it can. */
+const single = (block: Values) => block.blockType === 'image' && !block.behind
+
+const retired = (block: Values) => retiredBlocks.includes(block.blockType) || single(block)
 
 export const needsUpgrade = (rows: Values[] | null | undefined) =>
   Boolean(rows?.some((row) => row.columns?.some((column: Values) => column.blocks?.some(retired))))
@@ -53,7 +56,15 @@ function contents(type: string, item: Values): Values[] {
   if (type === 'testimonials') return [...words(item.quote, centred), ...words(item.name, title)]
   return [
     ...(item.image
-      ? [{ blockType: 'gallery', images: [{ image: item.image }], shape: 'square' }]
+      ? [
+          {
+            blockType: 'gallery',
+            images: [{ image: item.image }],
+            shape: 'round',
+            width: 'tiny',
+            align: 'center',
+          },
+        ]
       : []),
     ...words(item.title, title),
     ...words(item.text, { ...centred, size: 'small' }),
@@ -66,6 +77,19 @@ function contents(type: string, item: Values): Values[] {
 /** The same block as things that can be made in the editor, one under another. */
 function stacked(block: Values): Values[] {
   if (!retired(block)) return [block]
+  if (block.blockType === 'image') {
+    return block.image
+      ? [
+          {
+            blockType: 'gallery',
+            images: [{ image: block.image, crop: block.crop, href: block.href }],
+            width: block.width ?? 'full',
+            shape: block.shape === 'round' ? 'round' : 'natural',
+            align: block.align ?? 'center',
+          },
+        ]
+      : []
+  }
   if (block.blockType === 'carousel') {
     return (block.slides ?? []).flatMap((slide: Values) => (slide.blocks ?? []).flatMap(stacked))
   }

@@ -67,12 +67,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-pg-st.jpg",
-                "alt": "Price Guide - Celebration Cakes"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-pg-st.jpg",
+                    "alt": "Price Guide - Celebration Cakes"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -423,12 +429,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-st-pg.jpg",
-                "alt": "Price Guide - Sweet Treats"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-st-pg.jpg",
+                    "alt": "Price Guide - Sweet Treats"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
