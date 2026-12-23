@@ -330,4 +330,97 @@ test.describe('Visual editor', () => {
     }).toPass()
     await request.delete(`${url}/api/media?where[alt][equals]=Visual upload`, { headers })
   })
+
+  test('a carousel is filled slide by slide, and words can be made a link', async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(150_000)
+    const made = await request.post(`${url}/api/pages`, {
+      headers,
+      data: {
+        title: 'Visual carousel',
+        slug: 'visual-carousel',
+        _status: 'published',
+        rows: [{ columns: [{ blocks: [] }] }],
+      },
+    })
+    const pageId = (await made.json()).doc.id
+    await login({ page, user: editor })
+    await page.goto(`${url}/visual-editor/${pageId}`)
+    const canvas = page.frameLocator('iframe#preview-frame')
+    const dialog = page.getByRole('dialog')
+    const tile = (name: string) => dialog.getByRole('button', { name, exact: true })
+    const slides = canvas.locator('.carousel-slide')
+
+    // Again until the editor, which is still waking up, takes the click.
+    await expect(async () => {
+      await canvas.locator('.column').first().click({ force: true })
+      await expect(tile('Carousel')).toBeVisible({ timeout: 2000 })
+    }).toPass({ timeout: 60_000 })
+    await tile('Carousel').click()
+    await expect(slides).toHaveCount(3)
+    // They are in one line, as on the site.
+    const tops = new Set(
+      await slides.evaluateAll((all) => all.map((e) => e.getBoundingClientRect().top)),
+    )
+    expect(tops.size).toBe(1)
+
+    // A slide cannot be dragged out of its carousel.
+    const from = (await slides.nth(1).boundingBox())!
+    await page.mouse.move(from.x + 8, from.y + 8)
+    await page.mouse.down()
+    await page.mouse.move(from.x + 8, from.y + 300, { steps: 20 })
+    await page.waitForTimeout(500)
+    await page.mouse.up()
+    await expect(canvas.locator('.column > .puck-items > .carousel-slide')).toHaveCount(0)
+    await expect(slides).toHaveCount(3)
+
+    // Clicking an empty slide asks what goes in it, and only what suits a slide.
+    await slides.first().click({ force: true })
+    await expect(tile('Text')).toBeVisible()
+    await expect(tile('Carousel')).toHaveCount(0)
+    await expect(tile('Form')).toHaveCount(0)
+    await tile('Text').click()
+    await slides.first().locator('.ProseMirror').click({ force: true })
+    await page.keyboard.type('See my classes')
+
+    // The words are selected and made a link.
+    await page.keyboard.press('Shift+Home')
+    await canvas
+      .getByTitle('Link', { exact: true })
+      .or(page.getByTitle('Link', { exact: true }))
+      .filter({ visible: true })
+      .first()
+      .click()
+    await page.getByRole('textbox', { name: 'Or a web address' }).fill('contact')
+    await page.getByRole('button', { name: 'Save link' }).click()
+    await expect(slides.first().locator('a[href="/contact"]')).toHaveText('See my classes')
+
+    // More than one thing goes in a slide.
+    await canvas.getByTitle('Add', { exact: true }).click({ force: true })
+    await tile('Button').click()
+    await expect(slides.first().locator('.puck-item')).toHaveCount(2)
+
+    await canvas.getByTitle('Add a slide', { exact: true }).click({ force: true })
+    // The new one is empty, so it asks straight away.
+    await tile('Cancel').click()
+    await expect(slides).toHaveCount(4)
+    await canvas.getByTitle('Remove slide', { exact: true }).click({ force: true })
+    await expect(slides).toHaveCount(3)
+
+    await page.getByText('Publish', { exact: true }).click()
+    await expect(page.locator('span[role=status]')).toHaveText('Published')
+    const saved = await (await request.get(`${url}/api/pages/${pageId}?depth=0`)).json()
+    const carousel = saved.rows[0].columns[0].blocks[0]
+    expect(carousel.blockType).toBe('slider')
+    const words = JSON.stringify(carousel.slides[0])
+    expect(words).toContain('"url":"/contact"')
+    expect(words).toContain('"newTab":false')
+
+    // On the site: one slide is filled, so one is shown.
+    await page.goto(`${url}/visual-carousel`)
+    await expect(page.locator('.carousel-slide')).toHaveCount(1)
+    await expect(page.locator('.carousel-slide a:not(.button)')).toHaveText('See my classes')
+  })
 })

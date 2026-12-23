@@ -3,6 +3,7 @@ import React from 'react'
 import type { Page } from '@/payload-types'
 
 import { Button } from './blocks/Button'
+import { Carousel } from './blocks/Carousel'
 import { Faq } from './blocks/Faq'
 import { Form } from './blocks/Form'
 import { Gallery } from './blocks/Gallery'
@@ -27,12 +28,38 @@ export function Block({ block }: { block: BlockData }) {
       return <Faq {...block} />
     case 'form':
       return <Form {...block} />
+    case 'slider': {
+      // A slide with nothing in it yet is not shown.
+      const slides = (block.slides ?? []).filter((slide) => slide.blocks?.length)
+      if (!slides.length) return null
+      return (
+        <Carousel
+          perView={block.perView}
+          arrows={block.arrows}
+          height={block.height}
+          width={block.width}
+          fill={block.fill}
+          auto={block.auto}
+          slides={slides.map((slide) => ({
+            className: slideClasses(slide),
+            content: slide.blocks!.map((inside, i) => (
+              <Block key={inside.id ?? i} block={inside as BlockData} />
+            )),
+          }))}
+        />
+      )
+    }
     default:
       return null
   }
 }
 
 type Column = Row['columns'][number]
+
+export const slideClasses = (slide: { box?: string | null }) =>
+  ['carousel-slide', ['pink', 'white'].includes(slide.box ?? '') && `box box-${slide.box}`]
+    .filter(Boolean)
+    .join(' ')
 
 const rowPicture = (row: Row) => (row.background === 'image' ? loaded(row.backgroundImage) : null)
 

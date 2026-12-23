@@ -11,20 +11,23 @@ import type { Field } from 'payload'
 import React from 'react'
 
 import { textClass as textClasses } from '@/components/blocks/textClass'
+import { carouselLook, slideAlong } from '@/components/blocks/Carousel'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-import { Block, columnClasses, rowClasses, rowStyle } from '@/components/Rows'
+import { Block, columnClasses, rowClasses, rowStyle, slideClasses } from '@/components/Rows'
 
 import { AddFirstRow } from './add'
-import { inColumns, inPage, inRows } from './allowed'
+import { inCarousels, inColumns, inPage, inRows, inSlides } from './allowed'
 import {
   blockDefinitions,
   columnFields,
   defaults,
   fromStyle,
   rowFields,
+  slideFields,
   withStyle,
 } from './convert'
+import { LinkButton } from './LinkButton'
 import { CropButton, FileField, PictureField, PicturesField } from './PictureField'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -87,6 +90,97 @@ const spacing: PuckField = {
   render: ({ value, onChange }) => <Spacing value={value as string} onChange={onChange as never} />,
 }
 
+/** A size dragged to taste. */
+const sizeField = (
+  label: string,
+  { min, max, step, unit }: { min: number; max: number; step: number; unit: string },
+  usual: number,
+  auto?: string,
+): PuckField => ({
+  type: 'custom',
+  render: ({ value, onChange }) => {
+    const set = onChange as (value: number | null) => void
+    const now = typeof value === 'number' ? value : null
+    return (
+      <div style={{ display: 'grid', gap: 8 }}>
+        <strong>{label}</strong>
+        {auto && (
+          <label>
+            <input
+              type="checkbox"
+              checked={now === null}
+              onChange={(e) => set(e.target.checked ? null : usual)}
+            />{' '}
+            {auto}
+          </label>
+        )}
+        {(now !== null || !auto) && (
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input
+              type="range"
+              aria-label={label}
+              style={{ flex: 1 }}
+              min={min}
+              max={max}
+              step={step}
+              value={now ?? usual}
+              onChange={(e) => set(Number(e.target.value))}
+            />
+            {now ?? usual}
+            {unit}
+          </label>
+        )}
+      </div>
+    )
+  },
+})
+
+/**
+ * The site's buttons, drawn in the editor where they will be, so that it is laid out the same.
+ * The arrows work, to reach slides further along.
+ */
+function EditorControls({
+  carousel,
+  per,
+  arrows,
+  moving,
+}: {
+  carousel: string
+  per: number
+  arrows?: string
+  moving: boolean
+}) {
+  const count = usePuck((s) => (s.getItemById(carousel)?.props.slides ?? []).length)
+  const none = arrows === 'none'
+  // With no buttons on the site there are still arrows here, if some slides are out of view.
+  if (count <= per) return null
+
+  const arrow = (by: 1 | -1) => (
+    <button
+      ref={(element) => void registerOverlayPortal(element, { disableDrag: true })}
+      type="button"
+      className={by < 0 ? 'carousel-previous' : 'carousel-next'}
+      aria-label={by < 0 ? 'Show earlier slides' : 'Show later slides'}
+      onClick={(e) =>
+        slideAlong(e.currentTarget.closest('.block-carousel')?.querySelector('.carousel-track'), by)
+      }
+    >
+      {by < 0 ? '‹' : '›'}
+    </button>
+  )
+  return (
+    <div className={`carousel-controls${none ? ' editor-only' : ''}`}>
+      {arrow(-1)}
+      {moving && !none && (
+        <button type="button" className="carousel-pause" tabIndex={-1}>
+          ❚❚
+        </button>
+      )}
+      {arrow(1)}
+    </div>
+  )
+}
+
 const file: PuckField = {
   type: 'custom',
   render: ({ value, onChange }) => (
@@ -146,6 +240,22 @@ const textStyle = (choices: { label: string; value: string }[]): PuckField => ({
   ),
 })
 
+function WordsMenu({ editor }: { editor: unknown }) {
+  return (
+    <RichTextMenu>
+      <RichTextMenu.Group>
+        <RichTextMenu.Bold />
+        <RichTextMenu.Italic />
+        <RichTextMenu.Underline />
+        <LinkButton editor={editor} />
+      </RichTextMenu.Group>
+      <RichTextMenu.Group>
+        <RichTextMenu.ListSelect />
+      </RichTextMenu.Group>
+    </RichTextMenu>
+  )
+}
+
 // Typed straight onto the page, with only what the site's own text uses.
 const writing: PuckField = {
   type: 'richtext',
@@ -157,20 +267,13 @@ const writing: PuckField = {
     horizontalRule: false,
     textAlign: false,
     heading: { levels: [2, 3] },
+    // As the link was saved: the editor's own habit is to open every link in a new tab.
+    link: { openOnClick: false, HTMLAttributes: { target: null, rel: null, class: null } },
   },
   // No menu of headings: the text style above is the one place to choose how words look.
-  renderMenu: () => (
-    <RichTextMenu>
-      <RichTextMenu.Group>
-        <RichTextMenu.Bold />
-        <RichTextMenu.Italic />
-        <RichTextMenu.Underline />
-      </RichTextMenu.Group>
-      <RichTextMenu.Group>
-        <RichTextMenu.ListSelect />
-      </RichTextMenu.Group>
-    </RichTextMenu>
-  ),
+  renderMenu: ({ editor }) => <WordsMenu editor={editor} />,
+  // The same on the black bar over the words.
+  renderInlineMenu: ({ editor }) => <WordsMenu editor={editor} />,
 }
 
 /** What can be changed on the page. The rest keeps what it has. */
@@ -179,6 +282,8 @@ const offered: Record<string, string[]> = {
   column: ['width', 'box', 'hideOnPhone'],
   richText: ['content', 'colour', 'align', 'hideOnPhone'],
   image: ['image', 'crop', 'width', 'align', 'hideOnPhone'],
+  slider: ['perView', 'arrows', 'auto', 'height', 'width', 'fill', 'slides', 'hideOnPhone'],
+  slide: ['box'],
   button: ['label', 'href', 'file', 'colour', 'align', 'fullWidth', 'small', 'hideOnPhone'],
 }
 
@@ -244,6 +349,23 @@ function fieldsFor(block: (typeof blockDefinitions)[number]): Record<string, Puc
     const { image, ...rest } = fields
     return { image, crop: cropping, ...rest }
   }
+  if (block.slug === 'slider') {
+    return {
+      slides: { type: 'slot', allow: inCarousels },
+      perView: fields.perView,
+      arrows: fields.arrows,
+      auto: fields.auto,
+      height: sizeField(
+        'Slide height',
+        { min: 150, max: 800, step: 10, unit: 'px' },
+        350,
+        'As high as what is in it',
+      ),
+      width: sizeField('Carousel width', { min: 30, max: 100, step: 5, unit: '%' }, 100),
+      fill: fields.fill,
+      hideOnPhone: fields.hideOnPhone,
+    }
+  }
   const choices = styles[block.slug]
   if (!choices) return fields
   const [first, ...rest] = Object.entries(fields)
@@ -255,12 +377,18 @@ const itemComponents = Object.fromEntries(
     const names: Record<string, string> = {
       image: 'Picture',
       gallery: 'Pictures',
+      slider: 'Carousel',
     }
     const name = names[block.slug] ?? text(block.labels?.singular, block.slug)
     return [
       block.slug,
       {
         label: name,
+        // A carousel, and what is in its slides, stay where they are put. They are moved with
+        // the buttons on the black bar, so that nothing slips out by accident.
+        ...(block.slug === 'slider' ? { permissions: { drag: false } } : {}),
+        resolvePermissions: (_data: unknown, { parent, permissions }: any) =>
+          parent?.type === 'slide' ? { ...permissions, drag: false } : permissions,
         fields: fieldsFor(block),
         // Size and place are for a picture on its own.
         ...(block.slug === 'gallery'
@@ -278,6 +406,27 @@ const itemComponents = Object.fromEntries(
         defaultProps: withStyle(block.slug, defaults(block.fields)),
         render: ({ puck: _puck, ...picked }: any) => {
           const props = fromStyle(block.slug, picked)
+          // In the editor every slide is laid out, so that each can be clicked and filled.
+          if (block.slug === 'slider') {
+            const Slides = props.slides
+            const { className, style } = carouselLook(props)
+            return (
+              <div className="puck-item" data-name={name}>
+                <div
+                  className={`${className} editing${props.arrows === 'none' ? ' arrows-inside' : ''}`}
+                  style={style}
+                >
+                  <Slides className="carousel-track" allow={inCarousels} />
+                  <EditorControls
+                    carousel={props.id}
+                    per={Number(props.perView) || 1}
+                    arrows={props.arrows}
+                    moving={Boolean(props.auto) && props.auto !== 'off'}
+                  />
+                </div>
+              </div>
+            )
+          }
           return (
             // An item with nothing in it yet is still something to click on.
             <div className="puck-item" data-name={name}>
@@ -370,5 +519,21 @@ export const config: Config = {
       ),
     },
     ...itemComponents,
+    slide: {
+      label: 'Slide',
+      inline: true,
+      // Removed and moved from the bar, from anything inside the slide. Never dragged.
+      permissions: { delete: false, duplicate: false, drag: false },
+      fields: {
+        ...puckFields(slideFields, offered.slide),
+        blocks: { type: 'slot', allow: inSlides },
+      },
+      defaultProps: { ...defaults(slideFields), blocks: [] },
+      render: ({ blocks: Items, puck, id, box }: any) => (
+        <div ref={puck.dragRef} className={slideClasses({ box })} data-slide={id}>
+          <Items className="puck-items" allow={inSlides} />
+        </div>
+      ),
+    },
   },
 }

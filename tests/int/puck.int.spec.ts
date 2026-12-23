@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 import { describe, expect, it } from 'vitest'
 
 import { fromPuck, toPuck } from '../../src/puck/convert'
+import { address } from '../../src/lib/links'
 import { htmlToLexical, lexicalToHtml } from '../../src/puck/richText'
 
 const content = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src/seed/content')
@@ -108,5 +109,42 @@ describe('Page layout in the visual editor', () => {
       '<h2>Title</h2><p><strong>Bold</strong> and <a href="/contact">a link</a></p>' +
       '<ul><li><p>one</p><ul><li><p>under one</p></li></ul></li></ul><ol><li><p>first</p></li></ol>'
     expect(lexicalToHtml(htmlToLexical(html))).toBe(html)
+  })
+})
+
+describe('Carousels and links in the visual editor', () => {
+  it('keeps the slides of a carousel, with their boxes and what is in them', () => {
+    const rows = [
+      {
+        columns: [
+          {
+            blocks: [
+              {
+                blockType: 'slider',
+                perView: '2',
+                arrows: 'inside',
+                slides: [
+                  { box: 'pink', blocks: [{ blockType: 'button', label: 'One', href: '/a' }] },
+                  { box: 'none', blocks: [] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ]
+    const data = toPuck(rows)
+    const carousel = data.content[0].props.columns[0].props.blocks[0]
+    expect(carousel.props.slides.map((s: any) => s.type)).toEqual(['slide', 'slide'])
+    expect(fromPuck(data)).toMatchObject(rows)
+  })
+
+  it('completes a web address typed by hand', () => {
+    expect(address(' www.example.ie/a ')).toBe('https://www.example.ie/a')
+    expect(address('contact')).toBe('/contact')
+    expect(address('/contact/')).toBe('/contact/')
+    expect(address('lisa@example.ie')).toBe('mailto:lisa@example.ie')
+    expect(address('https://example.ie')).toBe('https://example.ie')
+    expect(address('   ')).toBe('')
   })
 })

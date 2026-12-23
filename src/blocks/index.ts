@@ -325,7 +325,75 @@ export const hideOnPhone: Field = {
   label: 'Hide on phones',
 }
 
-export const blocks: Block[] = [richText, picture, gallery, button, faq, form].map((block) => ({
+const single: Block[] = [richText, picture, gallery, button, faq, form].map((block) => ({
   ...block,
   fields: [...block.fields, hideOnPhone],
 }))
+
+/** What a slide of a carousel can hold. */
+const inSlide = single.filter((block) => ['richText', 'gallery', 'button'].includes(block.slug))
+
+const slider: Block = {
+  slug: 'slider',
+  interfaceName: 'SliderBlock',
+  labels: { singular: 'Carousel', plural: 'Carousels' },
+  fields: [
+    select(
+      'perView',
+      'How many on the screen',
+      ['1', '2', '3', '4', '5'].map((value) => ({ label: value, value })),
+      '1',
+    ),
+    select(
+      'arrows',
+      'Buttons',
+      [
+        { label: 'Below the slides', value: 'below' },
+        { label: 'On the slides', value: 'inside' },
+        { label: 'No buttons', value: 'none' },
+      ],
+      'below',
+    ),
+    select(
+      'auto',
+      'Move by itself',
+      [
+        { label: 'No', value: 'off' },
+        { label: 'Slowly', value: 'slow' },
+        { label: 'Normally', value: 'normal' },
+        { label: 'Quickly', value: 'fast' },
+      ],
+      'normal',
+    ),
+    // Left empty, a slide is as high as what is in it.
+    { name: 'height', type: 'number', label: 'Slide height' },
+    { name: 'width', type: 'number', label: 'Carousel width', defaultValue: 100 },
+    { name: 'fill', type: 'checkbox', label: 'Pictures fill the slide (trims their edges)' },
+    {
+      name: 'slides',
+      type: 'array',
+      labels: { singular: 'Slide', plural: 'Slides' },
+      fields: [
+        select(
+          'box',
+          'Box around this slide',
+          [
+            { label: 'None', value: 'none' },
+            { label: 'Pink with a white border', value: 'pink' },
+            { label: 'White with a shadow', value: 'white' },
+          ],
+          'none',
+        ),
+        {
+          name: 'blocks',
+          type: 'blocks',
+          label: 'In this slide',
+          blocks: inSlide,
+        },
+      ],
+    },
+    hideOnPhone,
+  ],
+}
+
+export const blocks: Block[] = [...single, slider]

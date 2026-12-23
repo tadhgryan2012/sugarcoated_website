@@ -23,6 +23,15 @@ const columnsField = named(rowsField.fields).find((f) => f.name === 'columns') a
 export const columnFields = named(columnsField.fields).filter((f) => f.name !== 'blocks')
 export const blockDefinitions: Block[] = blocks
 
+const slidesField = named(blocks.find((b) => b.slug === 'slider')!.fields).find(
+  (f) => f.name === 'slides',
+) as unknown as { fields: Field[] }
+export const slideFields = named(slidesField.fields).filter((f) => f.name !== 'blocks')
+
+/** The fields of a kind of item, without the slides of a carousel. */
+const ownFields = (type: string) =>
+  named(blocks.find((b) => b.slug === type)!.fields).filter((f) => f.name !== 'slides')
+
 /** Ids that the database made. Others are Puck's own, for items added in the editor. */
 const stored = (id: unknown) => typeof id === 'string' && /^[a-f0-9]{24}$/.test(id)
 
@@ -117,8 +126,18 @@ export function toPuck(rows: readonly Values[] | null | undefined): PuckData {
     type: blockType,
     props: withStyle(blockType, {
       id: id ?? newId(blockType),
-      ...into(blocks.find((b) => b.slug === blockType)!.fields, data),
+      ...into(ownFields(blockType), data),
+      // Slides hold items of their own, which are edited on the page like any others.
+      ...(blockType === 'slider' ? { slides: (data.slides ?? []).map(slide) } : {}),
     }),
+  })
+  const slide = (data: Values): Item => ({
+    type: 'slide',
+    props: {
+      id: data.id ?? newId('slide'),
+      ...into(slideFields, data),
+      blocks: (data.blocks ?? []).map(block),
+    },
   })
   const column = (data: Values): Item => ({
     type: 'column',
@@ -171,7 +190,13 @@ export function fromPuck(data: PuckData): Values[] {
   const block = ({ type, props }: Item): Values => ({
     blockType: type,
     ...keepId(props.id),
-    ...out(blocks.find((b) => b.slug === type)!.fields, fromStyle(type, props)),
+    ...out(ownFields(type), fromStyle(type, props)),
+    ...(type === 'slider' ? { slides: (props.slides ?? []).map(slide) } : {}),
+  })
+  const slide = ({ props }: Item): Values => ({
+    ...keepId(props.id),
+    ...out(slideFields, props),
+    blocks: (props.blocks ?? []).map(block),
   })
   return holding(data.content, 'row', newRow).map(({ props }) => ({
     ...keepId(props.id),

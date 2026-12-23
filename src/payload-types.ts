@@ -177,7 +177,8 @@ export interface Page {
           width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
           box?: ('none' | 'pink' | 'white') | null;
           hideOnPhone?: boolean | null;
-          blocks?: (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
+          blocks?:
+            (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock | SliderBlock)[] | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -391,6 +392,29 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SliderBlock".
+ */
+export interface SliderBlock {
+  perView?: ('1' | '2' | '3' | '4' | '5') | null;
+  arrows?: ('below' | 'inside' | 'none') | null;
+  auto?: ('off' | 'slow' | 'normal' | 'fast') | null;
+  height?: number | null;
+  width?: number | null;
+  fill?: boolean | null;
+  slides?:
+    | {
+        box?: ('none' | 'pink' | 'white') | null;
+        blocks?: (RichTextBlock | GalleryBlock | ButtonBlock)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  hideOnPhone?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'slider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
@@ -450,7 +474,8 @@ export interface Post {
           width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
           box?: ('none' | 'pink' | 'white') | null;
           hideOnPhone?: boolean | null;
-          blocks?: (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
+          blocks?:
+            (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock | SliderBlock)[] | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -708,6 +733,7 @@ export interface PagesSelect<T extends boolean = true> {
                     button?: T | ButtonBlockSelect<T>;
                     faq?: T | FaqBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
+                    slider?: T | SliderBlockSelect<T>;
                   };
               id?: T;
             };
@@ -824,6 +850,34 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SliderBlock_select".
+ */
+export interface SliderBlockSelect<T extends boolean = true> {
+  perView?: T;
+  arrows?: T;
+  auto?: T;
+  height?: T;
+  width?: T;
+  fill?: T;
+  slides?:
+    | T
+    | {
+        box?: T;
+        blocks?:
+          | T
+          | {
+              richText?: T | RichTextBlockSelect<T>;
+              gallery?: T | GalleryBlockSelect<T>;
+              button?: T | ButtonBlockSelect<T>;
+            };
+        id?: T;
+      };
+  hideOnPhone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
@@ -862,6 +916,7 @@ export interface PostsSelect<T extends boolean = true> {
                     button?: T | ButtonBlockSelect<T>;
                     faq?: T | FaqBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
+                    slider?: T | SliderBlockSelect<T>;
                   };
               id?: T;
             };

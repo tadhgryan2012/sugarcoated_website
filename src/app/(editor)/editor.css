@@ -273,3 +273,82 @@ main:has(section.row) .add-first {
   grid-column: 1 / -1;
   padding: 8px;
 }
+
+/* A carousel while it is edited looks as it does on the site. Only an empty slide, which the
+   site leaves out, is marked. */
+.carousel-slide > .puck-items > * {
+  margin-block: 0 16px;
+}
+
+.carousel-slide > .puck-items > :last-child {
+  margin-bottom: 0;
+}
+
+.block-carousel.sized .carousel-slide > .puck-items,
+.block-carousel.sized .carousel-slide > .puck-items > div,
+.block-carousel.sized .carousel-slide > .puck-items .puck-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.block-carousel .carousel-slide:not(:has(.puck-item)) {
+  align-self: stretch;
+  min-height: 140px;
+  outline: 1px dashed #999;
+  outline-offset: -1px;
+}
+
+.carousel-slide:not(:has(.puck-item)) > .puck-items {
+  min-height: 140px;
+}
+
+.carousel-slide:not(:has(.puck-item)) > .puck-items::before {
+  content: 'Empty slide, click to fill it';
+  display: block;
+  padding: 50px 8px;
+  color: #777;
+  font: 14px sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.carousel-controls.editor-only {
+  opacity: 0.45;
+}
+
+.link-dialog form {
+  display: grid;
+  gap: 16px;
+  padding: 16px 0 0;
+  font: 14px sans-serif;
+}
+
+.link-dialog label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.link-dialog label.tick {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+}
+
+.link-dialog :is(input[type='text'], select) {
+  padding: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.link-dialog .buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.link-dialog .buttons button {
+  padding: 8px 14px;
+}

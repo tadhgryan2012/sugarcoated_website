@@ -2074,6 +2074,152 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   align-self: stretch;
 }
 
+/* A carousel: slides in a line, scrolled through */
+.block-carousel {
+  position: relative;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.block-carousel .carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.block-carousel .carousel-slide {
+  flex: 0 0 calc((100% - (var(--per) - 1) * 20px) / var(--per));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.carousel-slide > * + * {
+  margin-top: 16px;
+}
+
+/* Boxed slides are all as tall as each other */
+.carousel-slide.box {
+  align-self: stretch;
+  margin: 0;
+  padding: 30px 20px;
+}
+
+/* A chosen height: every slide is that high, and pictures shrink to fit in it */
+.block-carousel.sized .carousel-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--height);
+  overflow: hidden auto;
+}
+
+.sized .carousel-slide :is(.block-gallery, .block-image),
+.sized .carousel-slide :is(.block-gallery, .block-image) :is(ul, li, a) {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  max-width: none !important;
+}
+
+.sized .carousel-slide :is(.block-gallery, .block-image) img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* A trimmed picture keeps its own shape inside the space */
+.sized .carousel-slide .cropped {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  margin-inline: auto;
+}
+
+.sized.filled .carousel-slide :is(.block-gallery, .block-image) img {
+  object-fit: cover;
+}
+
+.sized.filled .carousel-slide .cropped {
+  width: 100%;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.carousel-controls button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-controls .carousel-pause {
+  font-size: 13px;
+}
+
+/* Buttons over the slides: the arrows at the sides, pause at the foot */
+.arrows-inside .carousel-controls {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.arrows-inside .carousel-controls button {
+  position: absolute;
+  top: calc(50% - 22px);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 35%);
+  pointer-events: auto;
+}
+
+.arrows-inside .carousel-previous {
+  left: 8px;
+}
+
+.arrows-inside .carousel-next {
+  right: 8px;
+}
+
+.arrows-inside .carousel-controls .carousel-pause {
+  top: auto;
+  right: 8px;
+  bottom: 8px;
+}
+
+@media (max-width: 767px) {
+  .block-carousel {
+    width: 100% !important;
+  }
+
+  .block-carousel .carousel-slide {
+    flex-basis: 100%;
+  }
+}
+
+/* Nothing to move when every slide is already on the screen */
+@media (min-width: 768px) {
+  .block-carousel.fits .carousel-controls {
+    display: none;
+  }
+}
+
 /* A trimmed picture: a frame that shows only the wanted part of it */
 .cropped {
   display: block;
