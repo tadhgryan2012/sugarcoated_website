@@ -2,6 +2,7 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 
 import { login } from '../helpers/login'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
+import { heading } from '../helpers/heading'
 
 const url = 'http://localhost:3000'
 const editor = { email: 'preview@example.com', password: 'test' }
@@ -35,7 +36,7 @@ test.describe('Live preview', () => {
         date: '2026-01-01',
         slug: 'preview-test',
         _status: 'published',
-        rows: [{ columns: [{ blocks: [{ blockType: 'heading', text: 'Old words' }] }] }],
+        rows: [{ columns: [{ blocks: [heading('Old words')] }] }],
       },
     })
     expect(response.ok(), await response.text()).toBe(true)
@@ -69,7 +70,8 @@ test.describe('Live preview', () => {
     for (const id of ['rows-row-0', 'rows-0-columns-row-0', 'rows-0-columns-0-blocks-row-0']) {
       await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: 'start' }))
     }
-    await page.locator('#field-rows__0__columns__0__blocks__0__text').fill('New words')
+    const words = page.locator('#rows-0-columns-0-blocks-row-0 [contenteditable=true]').first()
+    await words.fill('New words')
     await expect(preview.getByRole('heading', { name: 'New words' })).toBeVisible({
       timeout: 20_000,
     })
@@ -118,7 +120,7 @@ test.describe('Live preview', () => {
   }) => {
     test.setTimeout(150_000)
     const rows = Array.from({ length: 8 }, (_, i) => ({
-      columns: [{ blocks: [{ blockType: 'heading', text: `Part ${i + 1}` }] }],
+      columns: [{ blocks: [heading(`Part ${i + 1}`)] }],
     }))
     const response = await request.post(`${url}/api/posts`, {
       headers,
@@ -175,11 +177,11 @@ test.describe('Live preview', () => {
 
     // Clicking words in the preview opens them in the form.
     await preview.getByRole('heading', { name: 'Part 7' }).click()
-    const field = page.locator('#field-rows__6__columns__0__blocks__0__text')
+    const field = page.locator('#rows-6-columns-0-blocks-row-0')
     await expect(field).toBeInViewport()
 
     // Clicking in the form brings the preview to the same place.
-    const second = page.locator('#field-rows__1__columns__0__blocks__0__text')
+    const second = page.locator('#rows-1-columns-0-blocks-row-0 [contenteditable=true]').first()
     // The form draws fields as they are scrolled to, so scroll there as a person would.
     for (const id of ['rows-row-1', 'rows-1-columns-row-0', 'rows-1-columns-0-blocks-row-0']) {
       await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: 'start' }))

@@ -109,19 +109,14 @@ const cropping: PuckField = {
 
 const styles: Record<string, { label: string; value: string }[]> = {
   richText: [
-    { label: 'Large title', value: 'heading/xlarge' },
-    { label: 'Heading', value: 'heading/large' },
-    { label: 'Subheading', value: 'heading/normal' },
-    { label: 'Extra large text', value: 'body/xlarge' },
-    { label: 'Large text', value: 'body/large' },
-    { label: 'Ordinary text', value: 'body/normal' },
-    { label: 'Small text', value: 'body/small' },
-  ],
-  heading: [
     { label: 'Page title', value: '1/heading/normal' },
     { label: 'Heading', value: '2/heading/normal' },
     { label: 'Subheading', value: '3/heading/normal' },
     { label: 'Small heading', value: '3/heading/small' },
+    { label: 'Extra large text', value: '/body/xlarge' },
+    { label: 'Large text', value: '/body/large' },
+    { label: 'Ordinary text', value: '/body/normal' },
+    { label: 'Small text', value: '/body/small' },
   ],
 }
 
@@ -180,12 +175,11 @@ const writing: PuckField = {
 
 /** What can be changed on the page. The rest keeps what it has. */
 const offered: Record<string, string[]> = {
-  row: ['background', 'backgroundImage', 'spacing'],
-  column: ['width', 'box'],
-  heading: ['text', 'colour', 'align'],
-  richText: ['content', 'colour', 'align'],
-  image: ['image', 'crop', 'width', 'align'],
-  button: ['label', 'href', 'file', 'colour', 'align', 'fullWidth', 'small'],
+  row: ['background', 'backgroundImage', 'backgroundFit', 'edge', 'spacing', 'hideOnPhone'],
+  column: ['width', 'box', 'hideOnPhone'],
+  richText: ['content', 'colour', 'align', 'hideOnPhone'],
+  image: ['image', 'crop', 'width', 'align', 'hideOnPhone'],
+  button: ['label', 'href', 'file', 'colour', 'align', 'fullWidth', 'small', 'hideOnPhone'],
 }
 
 /** Payload's own description of the fields, so that both editors offer the same things. */
@@ -199,8 +193,7 @@ function puckFields(fields: Field[], only?: string[]): Record<string, PuckField>
           case 'text':
             return { type: 'text' }
           case 'textarea':
-            // Headings are typed onto the page too.
-            return { type: 'textarea', contentEditable: field.name === 'text' && !!only }
+            return { type: 'textarea' }
           case 'select':
             return { type: 'select', options: field.options }
           case 'checkbox':
@@ -244,8 +237,8 @@ function fieldsFor(block: (typeof blockDefinitions)[number]): Record<string, Puc
   const fields = puckFields(block.fields, offered[block.slug])
   // A set of pictures is filled many at a time, not one box after another.
   if (block.slug === 'gallery') {
-    const { shape, width, align } = fields
-    return { images: pictures, gap: spacing, shape, width, align }
+    const { shape, width, align, hideOnPhone } = fields
+    return { images: pictures, gap: spacing, shape, width, align, hideOnPhone }
   }
   if (block.slug === 'image') {
     const { image, ...rest } = fields
@@ -286,7 +279,13 @@ const itemComponents = Object.fromEntries(
             // An item with nothing in it yet is still something to click on.
             <div className="puck-item" data-name={name}>
               {block.slug === 'richText' ? (
-                <div className={`prose ${textClasses(props, 'body')}`}>{props.content}</div>
+                // One box whatever the style, so that the words being typed stay put.
+                <div
+                  className={`${props.level ? `block-heading level-${props.level}` : 'prose'} ${textClasses(props, 'body')}`}
+                  {...(props.level ? { role: 'heading', 'aria-level': Number(props.level) } : {})}
+                >
+                  {props.content}
+                </div>
               ) : (
                 <Block block={{ ...props, blockType: block.slug } as never} />
               )}

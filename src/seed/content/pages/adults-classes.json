@@ -4,17 +4,45 @@
   "description": "I can provide adults cake decorating and baking classes and fun workshops for beginners or those looking to upskill. You can pick any area of cake decorating or baking you wish to improve. I also do fun group classes for any occasion such as hen parties, baby showers, birthdays.",
   "rows": [
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Private Baking & Cake Decorating Workshops",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Private Baking & Cake Decorating Workshops",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -175,7 +203,6 @@
       "spacing": "normal"
     },
     {
-      "align": "top",
       "columns": [
         {
           "width": "third",
@@ -195,11 +222,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Baking for Life – From €320",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Baking for Life – From €320",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -277,7 +333,8 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
@@ -297,11 +354,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Buttercream Cake Masterclass – From €320",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Buttercream Cake Masterclass – From €320",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -399,7 +485,8 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
@@ -419,11 +506,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Fondant Cake Masterclass – From €350",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Fondant Cake Masterclass – From €350",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -521,13 +637,13 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         }
       ],
       "spacing": "large"
     },
     {
-      "align": "top",
       "columns": [
         {
           "width": "third",
@@ -547,11 +663,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Advanced Wedding Cake Masterclass – From €695",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Advanced Wedding Cake Masterclass – From €695",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -769,7 +914,8 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
@@ -789,11 +935,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "The Young Baker – From €320",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "The Young Baker – From €320",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -911,7 +1086,8 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
@@ -931,11 +1107,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Baking Together – From €320",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Baking Together – From €320",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -1112,13 +1317,13 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         }
       ],
       "spacing": "large"
     },
     {
-      "align": "top",
       "columns": [
         {
           "width": "third",
@@ -1138,11 +1343,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Buttercream Cupcake Masterclass – From €150",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Buttercream Cupcake Masterclass – From €150",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -1240,7 +1474,8 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
@@ -1260,11 +1495,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Sugarcraft & Fondant Toppers – From €150",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Sugarcraft & Fondant Toppers – From €150",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -1362,7 +1626,8 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
@@ -1382,11 +1647,40 @@
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "Bespoke Private Tuition – From €320",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Bespoke Private Tuition – From €320",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -1504,23 +1798,52 @@
                 }
               }
             }
-          ]
+          ],
+          "box": "white"
         }
       ],
       "spacing": "large"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Additional Workshop Information",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Additional Workshop Information",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1767,11 +2090,40 @@
               "align": "left"
             },
             {
-              "blockType": "heading",
-              "text": "Private Baking & Cake Decorating Enquiry",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Private Baking & Cake Decorating Enquiry",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "xlarge",
               "font": "heading",
+              "size": "xlarge",
               "colour": "default",
               "align": "left"
             },

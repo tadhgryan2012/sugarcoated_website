@@ -4,17 +4,45 @@
   "description": "Join the waitlist to reserve your spot to join Lisa's membership for exclusive recipes, baking tips and other exciting content!",
   "rows": [
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Membership Waitlist Form",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Membership Waitlist Form",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -63,11 +91,40 @@
               }
             },
             {
-              "blockType": "heading",
-              "text": "Already a Member?",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Already a Member?",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },

@@ -6,6 +6,7 @@ import Shop from '@/app/(frontend)/shop/page'
 import { ShopList } from '@/components/ShopList'
 import { POST as checkout } from '@/app/api/checkout/route'
 import config from '@/payload.config'
+import { heading } from '../helpers/heading'
 
 const createSession = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/stripe', () => ({
@@ -80,15 +81,13 @@ describe('Content model', () => {
       },
     })
     const blocks = [
-      { blockType: 'heading' as const, text: 'Hello', level: '1' as const, ...style },
+      heading('Hello', '1', style),
       { blockType: 'richText' as const, content: richText('Words'), ...style },
       {
         blockType: 'richText' as const,
         content: richText('Words'),
-        bullets: 'arrows' as const,
-        spacedList: true,
-        indent: true,
-        smallOnPhone: true,
+        level: '3' as const,
+        hideOnPhone: true,
       },
       { blockType: 'image' as const, image: mediaId, width: 'medium' as const, href: '/a/' },
       {
@@ -131,9 +130,7 @@ describe('Content model', () => {
             backgroundImage: mediaId,
             backgroundFit: 'whole',
             edge: 'clouds',
-            width: 'narrow',
-            align: 'top',
-            reverseOnPhone: true,
+            hideOnPhone: true,
             spacing: 'large',
             columns: [
               { width: 'twoThirds', blocks },
@@ -157,9 +154,7 @@ describe('Content model', () => {
       backgroundImage: mediaId,
       backgroundFit: 'whole',
       edge: 'clouds',
-      width: 'narrow',
-      align: 'top',
-      reverseOnPhone: true,
+      hideOnPhone: true,
       spacing: 'large',
     })
     expect(page.rows![0].columns[1].box).toBe('white')
@@ -279,9 +274,7 @@ describe('Content model', () => {
           _status: 'published',
           rows: [
             {
-              columns: [
-                { blocks: [{ blockType: 'heading', text: 'x', colour: '#ff0000' as 'pink' }] },
-              ],
+              columns: [{ blocks: [heading('x', '2', { colour: '#ff0000' })] }],
             },
           ],
         },

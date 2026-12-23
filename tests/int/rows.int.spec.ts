@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Rows } from '@/components/Rows'
 import { safeHref } from '@/lib/links'
 import type { Media, Page } from '@/payload-types'
+import { heading } from '../helpers/heading'
 
 type Block = NonNullable<NonNullable<Page['rows']>[number]['columns'][number]['blocks']>[number]
 
@@ -94,7 +95,7 @@ describe('Rows', () => {
   })
 
   it('copes with empty rows, columns, blocks and blank items', () => {
-    const blank = ['heading', 'richText', 'image', 'gallery', 'button', 'faq', 'form'].map(
+    const blank = ['richText', 'image', 'gallery', 'button', 'faq', 'form'].map(
       (blockType) => ({ blockType }) as Block,
     )
     const blankItems = [
@@ -197,10 +198,10 @@ describe('Rows', () => {
 
   it('empty style values fall back to the usual ones', () => {
     const none = { level: null, size: null, font: null, colour: null, align: null }
-    const { container } = show({ blockType: 'heading', text: 'Hello', ...none })
+    const { container } = show({ ...heading('Hello'), ...none, level: '2' })
 
     expect(screen.getByRole('heading', { level: 2, name: 'Hello' }).className).toContain(
-      'font-heading',
+      'font-body',
     )
     expect(container.innerHTML).not.toContain('null')
   })
@@ -272,7 +273,7 @@ describe('Rows', () => {
           { background: 'pink', edge: 'zigzag', columns: [] },
           { background: 'none', edge: 'zigzag', columns: [] },
           { background: 'image', backgroundImage: null, edge: 'zigzag', columns: [] },
-          { background: 'pink', edge: null, width: null, columns: [{ box: null, blocks: [] }] },
+          { background: 'pink', edge: null, columns: [{ box: null, blocks: [] }] },
         ],
       }),
     )
@@ -369,5 +370,35 @@ describe('Rows', () => {
     })
     expect([...container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/a/'])
     expect(container.querySelectorAll('img')).toHaveLength(2)
+  })
+
+  it('gives words in a heading style real heading tags, for search engines', () => {
+    const words = (more: object) => ({ ...heading('One\nTwo'), level: null, ...more })
+    const { container } = show(
+      heading('Title\nof the page', '1'),
+      words({ font: 'card' }),
+      words({ font: 'body' }),
+    )
+    const title = container.querySelector('h1.block-heading.level-1')!
+    expect(title.querySelectorAll('br')).toHaveLength(1)
+    expect(container.querySelectorAll('h3.as-heading')).toHaveLength(1)
+    expect(container.querySelectorAll('.prose p')).toHaveLength(1)
+  })
+
+  it('hides on phones whatever is asked to be, row, column or item', () => {
+    const { container } = render(
+      createElement(Rows, {
+        rows: [
+          {
+            hideOnPhone: true,
+            columns: [
+              { hideOnPhone: true, blocks: [{ ...heading('A'), hideOnPhone: true }] },
+              { blocks: [heading('B')] },
+            ],
+          },
+        ],
+      }),
+    )
+    expect(container.querySelectorAll('.hide-on-phone')).toHaveLength(3)
   })
 })

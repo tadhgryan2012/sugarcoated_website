@@ -35,16 +35,20 @@ Open a post or product in the admin and press the eye button at the top right. T
 
 On this branch, **Pages** in the admin is a tree that follows the site menu, with a box to find one. Clicking a page opens the page itself, header and footer and all.
 
-- Click words to type on them. **Text style** (title, heading, ordinary text and so on) and colour are chosen at the side, from the site's own.
+- Click words to type on them. **Text style** (title, heading, ordinary text and so on) and colour are chosen at the side, from the site's own. The title and heading styles are real headings, which search engines look for.
 - Click a box and a black bar appears above it. **+ Left** and **+ Right** add a column beside it, **+ Above** and **+ Below** add a row. It can also copy or delete the box, or remove a column (the others widen to fill the row). Undo brings it back.
-- Click an empty box, or **+ Add**, to choose what goes in it: a heading, text, pictures, a button, questions and answers or a form. A button can open a file instead of a page. A picture can be round or link somewhere, and one on its own can be given a size. For a card or a customer's comment, give a column a box and put text in it.
+- Click an empty box, or **+ Add**, to choose what goes in it: text, pictures, a button, questions and answers or a form. A button can open a file instead of a page. A picture can be round or link somewhere, and one on its own can be given a size. For a card or a customer's comment, give a column a box and put text in it.
 - **Pictures** takes any number: upload several at once, or choose ones already on the site. They fill full rows without being cut off, and one on its own is centred. With more than one you can choose the space between them. **Crop** lets you drag the sides in; the picture itself stays whole.
 - **Save draft** keeps changes private. **Publish** makes them live.
 - **Page settings** holds the title, web address and search engine choices.
 
 Posts and products are still edited in forms. The editor is [Puck](https://puckeditor.com); its own lettering is loaded from puck.run, which visitors never load.
 
+- A coloured row can have a zigzag or cloud **Border style**, and a background picture can be shown whole. Any row, column or item can be set to **Hide on phones**. Words are a size down on phones all over the site.
+
 ## Feature cards, customer comments, tables and carousels are gone
+
+Headings are now Text in a heading style, and some settings were dropped (row width, lining columns up, last column first, arrow lists and text margins). `make` upgrades your database for this in the same way.
 
 Start the site with `make` after updating. If your database still holds any of these, it saves a copy of the database in `backups/`, then rebuilds them out of columns and text. Older versions of a page in its history lose them. Do not use `npm run dev` for the first start: it would ask to delete the old content.
 

@@ -3,6 +3,7 @@ import sharp from 'sharp'
 
 import { login } from '../helpers/login'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
+import { heading as titled } from '../helpers/heading'
 
 const url = 'http://localhost:3000'
 // The smallest possible picture.
@@ -35,7 +36,7 @@ test.describe('Visual editor', () => {
         rows: [
           {
             background: 'blush',
-            columns: [{ blocks: [{ blockType: 'heading', text: 'Old words' }] }],
+            columns: [{ blocks: [titled('Old words')] }],
           },
         ],
       },
@@ -87,7 +88,10 @@ test.describe('Visual editor', () => {
       '2/heading/normal',
     )
     expect((await page.locator('iframe#preview-frame').boundingBox())!.width).toBe(width)
-    await page.getByRole('textbox', { name: 'Heading words' }).fill('New words')
+    // A heading is typed onto the page like any other words.
+    await canvas.locator('.ProseMirror').click({ force: true })
+    await page.keyboard.press('Control+a')
+    await page.keyboard.type('New words')
     await expect(canvas.getByRole('heading', { name: 'New words' })).toBeVisible()
 
     const visitor = await (await browser.newContext()).newPage()
@@ -173,7 +177,7 @@ test.describe('Visual editor', () => {
       await expect(page.getByRole('dialog')).toHaveCount(0)
     }
     const empty = canvas.locator('.column:not(:has(.puck-item))')
-    const heading = canvas.locator('.puck-item[data-name=Heading]')
+    const heading = canvas.locator('.puck-item[data-name=Text]').first()
     await expect(heading).toBeVisible({ timeout: 60_000 })
     // Nothing is offered until something is clicked.
     await expect(bar('Add')).toHaveCount(0)
@@ -286,9 +290,11 @@ test.describe('Visual editor', () => {
     }
     await tile('Button').click()
     await expect(canvas.getByRole('link', { name: 'Contact me' })).toBeVisible()
-    // A heading made here is a real one.
-    await add('Heading')
-    await expect(canvas.locator('h2.block-heading', { hasText: 'Your heading' })).toBeVisible()
+    // There is no separate heading: Text takes a heading style.
+    await rows.nth(1).locator('.puck-item').first().click({ force: true })
+    await bar('Add').click({ force: true })
+    await expect(tile('Heading')).toHaveCount(0)
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
     // A button can open a file instead of going to a page, and one picture can be round.
     await add('Button')
     await page
@@ -296,7 +302,7 @@ test.describe('Visual editor', () => {
       .filter({ visible: false })
       .last()
       .setInputFiles({ name: 'menu.pdf', mimeType: 'application/pdf', buffer: Buffer.from(pdf) })
-    await expect(page.getByText('menu.pdf').filter({ visible: true })).toBeVisible()
+    await expect(page.getByText(/menu(-\d+)?\.pdf/).filter({ visible: true })).toBeVisible()
     await add('Questions and answers')
     await expect(canvas.getByText('Your question')).toBeVisible()
     await page.getByText('Publish', { exact: true }).click()
@@ -306,7 +312,7 @@ test.describe('Visual editor', () => {
       expect.arrayContaining(['button', 'faq']),
     )
 
-    expect(JSON.stringify(after.rows[1])).toContain('"blockType":"heading"')
+    expect(JSON.stringify(after.rows[1])).toContain('"level":"3"')
     expect(after.rows[1].columns[0].blocks.some((b: { file?: number }) => b.file)).toBe(true)
     await request.delete(`${url}/api/media?where[alt][equals]=menu`, { headers })
 

@@ -9,11 +9,40 @@
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Bespoke Wedding Cakes",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Bespoke Wedding Cakes",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             }
@@ -176,11 +205,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Favours",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Favours",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -293,11 +351,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Cake Flavours & Tastings",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Cake Flavours & Tastings",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -659,8 +746,7 @@
               "size": "normal",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "spacedList": true
+              "align": "left"
             }
           ]
         },
@@ -712,11 +798,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Cake Pricing",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Cake Pricing",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -909,11 +1024,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Dessert Tables",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Dessert Tables",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1360,8 +1504,7 @@
               "size": "normal",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "spacedList": true
+              "align": "left"
             }
           ]
         },
@@ -1393,11 +1536,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "How to Book Your Wedding Cake",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "How to Book Your Wedding Cake",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1689,17 +1861,45 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Cake Gallery",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Cake Gallery",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -1882,11 +2082,40 @@
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Contact Questionnaire",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Contact Questionnaire",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },

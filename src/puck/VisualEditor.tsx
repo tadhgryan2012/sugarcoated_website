@@ -1,7 +1,7 @@
 'use client'
 
 import { ActionBar, Puck } from '@puckeditor/core'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 
 import { BoxActions } from './add'
 import { config } from './config'
@@ -55,15 +55,20 @@ type Props = {
 
 export function VisualEditor({ id, title, data, metadata }: Props) {
   const latest = useRef<PuckData>(data)
-  const [status, setStatus] = useState('')
-  const [unsaved, setUnsaved] = useState(false)
+  // Nothing here is state: redrawing the editor takes the cursor out of the words being typed.
+  const unsaved = useRef(false)
+  const message = useRef<HTMLSpanElement>(null)
+  const setStatus = (status: string) => {
+    if (message.current) message.current.textContent = status
+  }
 
   useEffect(() => {
-    if (!unsaved) return
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault()
+    const warn = (event: BeforeUnloadEvent) => {
+      if (unsaved.current) event.preventDefault()
+    }
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
-  }, [unsaved])
+  }, [])
 
   async function save(publish: boolean) {
     setStatus('Saving…')
@@ -81,7 +86,7 @@ export function VisualEditor({ id, title, data, metadata }: Props) {
       setStatus(`Not saved: ${problem}`)
       return
     }
-    setUnsaved(false)
+    unsaved.current = false
     setStatus(publish ? 'Published' : 'Draft saved')
   }
 
@@ -99,7 +104,7 @@ export function VisualEditor({ id, title, data, metadata }: Props) {
           return
         }
         latest.current = next as never
-        setUnsaved(true)
+        unsaved.current = true
         setStatus('')
       }}
       onPublish={() => void save(true)}
@@ -112,7 +117,7 @@ export function VisualEditor({ id, title, data, metadata }: Props) {
         actionBar: BoxBar,
         headerActions: ({ children }) => (
           <>
-            <span role="status">{status}</span>
+            <span role="status" ref={message} />
             {/* Full page loads, so that the admin reads what has just been saved. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/admin/collections/pages">All pages</a>

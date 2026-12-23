@@ -93,12 +93,11 @@ function out(fields: Field[], data: Values): Values {
 const keepId = (id: unknown) => (stored(id) ? { id: id as string } : {})
 
 /*
- * Size and lettering are one choice on the page: "Text style". A heading's importance is part
- * of it, since that sets its usual size.
+ * Size and lettering are one choice on the page: "Text style". Whether the words are a heading,
+ * and how important a one, is part of it, since that sets their usual size.
  */
 const styled: Record<string, string[]> = {
-  heading: ['level', 'font', 'size'],
-  richText: ['font', 'size'],
+  richText: ['level', 'font', 'size'],
 }
 
 export function withStyle(type: string, props: Values): Values {
@@ -110,7 +109,7 @@ export function fromStyle(type: string, props: Values): Values {
   const parts = styled[type]
   if (!parts || !props.style) return props
   const chosen = String(props.style).split('/')
-  return { ...props, ...Object.fromEntries(parts.map((part, i) => [part, chosen[i]])) }
+  return { ...props, ...Object.fromEntries(parts.map((part, i) => [part, chosen[i] || null])) }
 }
 
 export function toPuck(rows: readonly Values[] | null | undefined): PuckData {

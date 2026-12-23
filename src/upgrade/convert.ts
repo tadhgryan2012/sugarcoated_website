@@ -12,19 +12,39 @@ export const retiredBlocks = ['features', 'testimonials', 'table', 'carousel']
 /** A single picture is Pictures now, unless it has another behind it, which only it can. */
 const single = (block: Values) => block.blockType === 'image' && !block.behind
 
-const retired = (block: Values) => retiredBlocks.includes(block.blockType) || single(block)
+/** A heading is Text in a heading style now. */
+const retired = (block: Values) =>
+  retiredBlocks.includes(block.blockType) || block.blockType === 'heading' || single(block)
+
+/** Three or more columns of writing that were lined up by their tops, which boxes now do. */
+const cardsByTop = (row: Values) =>
+  row.align === 'top' &&
+  row.columns?.length >= 3 &&
+  row.columns.every(
+    (column: Values) =>
+      (column.box ?? 'none') === 'none' &&
+      column.blocks?.some((block: Values) => ['heading', 'richText'].includes(block.blockType)),
+  )
 
 export const needsUpgrade = (rows: Values[] | null | undefined) =>
-  Boolean(rows?.some((row) => row.columns?.some((column: Values) => column.blocks?.some(retired))))
+  Boolean(
+    rows?.some(
+      (row) =>
+        cardsByTop(row) || row.columns?.some((column: Values) => column.blocks?.some(retired)),
+    ),
+  )
 
-/** Words as the rich text editor keeps them. A new line stays a new line. */
-function lexical(words: string) {
+/**
+ * Words as the rich text editor keeps them. A new line stays a new line, and an empty one
+ * starts a paragraph unless the words are all one heading.
+ */
+function lexical(words: string, whole = false) {
   const base = { direction: 'ltr', format: '', indent: 0, version: 1 }
   return {
     root: {
       ...base,
       type: 'root',
-      children: words.split(/\n{2,}/).map((paragraph) => ({
+      children: (whole ? [words] : words.split(/\n{2,}/)).map((paragraph) => ({
         ...base,
         type: 'paragraph',
         textFormat: 0,
@@ -49,7 +69,7 @@ const words = (value: string | null | undefined, look: Values = {}) =>
   value?.trim() ? [{ blockType: 'richText', content: lexical(value.trim()), ...look }] : []
 
 const centred = { align: 'center' }
-const title = { font: 'heading', size: 'normal', align: 'center' }
+const title = { level: '3', font: 'heading', size: 'small', align: 'center' }
 
 /** What one card or comment holds. */
 function contents(type: string, item: Values): Values[] {
@@ -77,6 +97,23 @@ function contents(type: string, item: Values): Values[] {
 /** The same block as things that can be made in the editor, one under another. */
 function stacked(block: Values): Values[] {
   if (!retired(block)) return [block]
+  if (block.blockType === 'heading') {
+    const { text, level, font, size, colour, align, hideOnPhone } = block
+    return text?.trim()
+      ? [
+          {
+            blockType: 'richText',
+            content: lexical(text.trim(), true),
+            level: level ?? '2',
+            font: font ?? 'heading',
+            size: size ?? 'normal',
+            colour: colour ?? 'default',
+            align: align ?? 'left',
+            ...(hideOnPhone ? { hideOnPhone } : {}),
+          },
+        ]
+      : []
+  }
   if (block.blockType === 'image') {
     return block.image
       ? [
@@ -123,6 +160,19 @@ function columnsOf(block: Values): Values[][] {
 /** One row as the rows that take its place. */
 function upgradeRow(row: Values): Values[] {
   if (!needsUpgrade([row])) return [row]
+  if (cardsByTop(row)) {
+    // A box leaves less room across, so its title is a size down to keep words whole.
+    const smaller = (block: Values) =>
+      block.blockType === 'heading' ? { ...block, level: '3', size: 'normal' } : block
+    row = {
+      ...row,
+      columns: row.columns.map((column: Values) => ({
+        ...column,
+        box: 'white',
+        blocks: column.blocks.map(smaller),
+      })),
+    }
+  }
   const only: Values | undefined = row.columns.length === 1 ? row.columns[0] : undefined
   // A column already in a box, or among others, keeps its cards inside it.
   const split = only && (only.box ?? 'none') === 'none' && only.blocks.some(several)

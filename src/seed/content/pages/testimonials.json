@@ -4,7 +4,6 @@
   "description": "Testimonials Lisa made our wedding cake it was stunning! I honestly don’t know how she makes such stunning creations. She did exactly as we wanted and the…",
   "rows": [
     {
-      "width": "wide",
       "background": "image",
       "backgroundImage": {
         "file": "2020-08-testimonials-2.jpg",
@@ -18,12 +17,40 @@
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Testimonials",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Testimonials",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "smallOnPhone": true,
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "pink",
               "align": "center"
             }
@@ -32,7 +59,6 @@
       ]
     },
     {
-      "width": "wide",
       "background": "none",
       "backgroundImage": null,
       "backgroundFit": "whole",
@@ -270,7 +296,6 @@
       ]
     },
     {
-      "width": "wide",
       "background": "none",
       "backgroundImage": null,
       "backgroundFit": "whole",

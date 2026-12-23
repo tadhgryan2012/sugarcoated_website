@@ -29,7 +29,7 @@ export const image = (label = 'Picture'): Field => ({
   label,
 })
 
-const textStyle = (font: 'body' | 'heading'): Field[] => [
+export const textStyle = (font: 'body' | 'heading'): Field[] => [
   select(
     'size',
     'Text size',
@@ -90,27 +90,6 @@ const placeAlign = select(
   'center',
 )
 
-const heading: Block = {
-  slug: 'heading',
-  interfaceName: 'HeadingBlock',
-  labels: { singular: 'Heading', plural: 'Headings' },
-  fields: [
-    { name: 'text', type: 'textarea', label: 'Heading words' },
-    select(
-      'level',
-      'Importance',
-      [
-        { label: 'Main page heading', value: '1' },
-        { label: 'Section heading', value: '2' },
-        { label: 'Smaller heading', value: '3' },
-      ],
-      '2',
-    ),
-    ...textStyle('heading'),
-    { name: 'smallOnPhone', type: 'checkbox', label: 'Smaller on phones' },
-  ],
-}
-
 const richText: Block = {
   slug: 'richText',
   interfaceName: 'RichTextBlock',
@@ -118,19 +97,17 @@ const richText: Block = {
   fields: [
     { name: 'content', type: 'richText', label: 'Text' },
     ...textStyle('body'),
+    // Set for words that are a heading of the page, which search engines look for.
     select(
-      'bullets',
-      'Lists',
+      'level',
+      'Heading',
       [
-        { label: 'Dots', value: 'dots' },
-        { label: 'Arrows', value: 'arrows' },
-        { label: 'Arrows, side by side', value: 'arrowsInline' },
+        { label: 'Page title', value: '1' },
+        { label: 'Heading', value: '2' },
+        { label: 'Smaller heading', value: '3' },
       ],
-      'dots',
+      undefined as never,
     ),
-    { name: 'spacedList', type: 'checkbox', label: 'Space between the lines of a list' },
-    { name: 'indent', type: 'checkbox', label: 'Wide margins on computers' },
-    { name: 'smallOnPhone', type: 'checkbox', label: 'Smaller on phones' },
   ],
 }
 
@@ -333,4 +310,13 @@ const form: Block = {
   ],
 }
 
-export const blocks: Block[] = [heading, richText, picture, gallery, button, faq, form]
+export const hideOnPhone: Field = {
+  name: 'hideOnPhone',
+  type: 'checkbox',
+  label: 'Hide on phones',
+}
+
+export const blocks: Block[] = [richText, picture, gallery, button, faq, form].map((block) => ({
+  ...block,
+  fields: [...block.fields, hideOnPhone],
+}))

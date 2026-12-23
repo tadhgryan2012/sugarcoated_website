@@ -12,7 +12,6 @@
   "description": "Cupcakes often take a backseat to towering cakes and trendy desserts, but let’s be honest—there’s something special about them. They’re fun, easy to make, and…",
   "rows": [
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
@@ -318,8 +317,6 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
-      "align": "top",
       "columns": [
         {
           "width": "half",
@@ -363,7 +360,6 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
@@ -541,8 +537,6 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
-      "align": "top",
       "columns": [
         {
           "width": "half",

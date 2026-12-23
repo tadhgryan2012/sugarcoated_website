@@ -1,11 +1,45 @@
-import type { Block } from 'payload'
+import type { Block, Field } from 'payload'
 
-import { blocks, select, linkField, image } from '../blocks'
+import { blocks, select, linkField, image, textStyle } from '../blocks'
 
 /*
  * Blocks the site no longer has, as they were. Only the upgrade of an older database uses them,
  * to read what it holds.
  */
+
+const heading: Block = {
+  slug: 'heading',
+  labels: { singular: 'Heading', plural: 'Headings' },
+  fields: [
+    { name: 'text', type: 'textarea', label: 'Heading words' },
+    select(
+      'level',
+      'Importance',
+      [
+        { label: 'Main page heading', value: '1' },
+        { label: 'Section heading', value: '2' },
+        { label: 'Smaller heading', value: '3' },
+      ],
+      '2',
+    ),
+    ...textStyle('heading'),
+    { name: 'smallOnPhone', type: 'checkbox', label: 'Smaller on phones' },
+    { name: 'hideOnPhone', type: 'checkbox', label: 'Hide on phones' },
+  ],
+}
+
+/** Settings that were dropped. Without them here, the database would ask before losing them. */
+export const oldRowFields: Field[] = [
+  select('width', 'Row width', ['normal', 'wide', 'narrow'], 'normal'),
+  select('align', 'Line up columns', ['middle', 'top'], 'middle'),
+  { name: 'reverseOnPhone', type: 'checkbox' },
+]
+export const oldTextFields: Field[] = [
+  select('bullets', 'Lists', ['dots', 'arrows', 'arrowsInline'], 'dots'),
+  { name: 'spacedList', type: 'checkbox' },
+  { name: 'indent', type: 'checkbox' },
+  { name: 'smallOnPhone', type: 'checkbox' },
+]
 
 const features: Block = {
   slug: 'features',
@@ -120,9 +154,8 @@ const carousel: Block = {
           type: 'blocks',
           label: 'In this slide',
           blocks: [
-            ...blocks.filter((b) =>
-              ['heading', 'richText', 'image', 'gallery', 'button'].includes(b.slug),
-            ),
+            ...blocks.filter((b) => ['richText', 'image', 'gallery', 'button'].includes(b.slug)),
+            heading,
             features,
           ],
         },
@@ -131,4 +164,4 @@ const carousel: Block = {
   ],
 }
 
-export const retired: Block[] = [features, testimonials, table, carousel]
+export const retired: Block[] = [heading, features, testimonials, table, carousel]

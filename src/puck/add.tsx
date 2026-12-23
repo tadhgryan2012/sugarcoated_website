@@ -18,15 +18,13 @@ const id = (type: string) => `${type}-added-${Date.now()}-${made++}`
 
 /** What a new one starts with, so that there is something to see and type over. */
 const starters: Record<string, Record<string, unknown>> = {
-  heading: { text: 'Your heading' },
   richText: { content: '' },
   button: { label: 'Contact me', href: '/contact' },
   faq: { items: [{ question: 'Your question', answer: 'The answer' }] },
 }
 
 const choices: { name: string; type: string; about: string; props?: Record<string, unknown> }[] = [
-  { name: 'Heading', type: 'heading', about: 'The title of a page or a part of it' },
-  { name: 'Text', type: 'richText', about: 'Paragraphs and lists' },
+  { name: 'Text', type: 'richText', about: 'A heading, a paragraph or a list' },
   { name: 'Pictures', type: 'gallery', about: 'One picture, or several' },
   { name: 'Button', type: 'button', about: 'Takes people to another page' },
   { name: 'Questions and answers', type: 'faq', about: 'Answers open when clicked' },

@@ -95,6 +95,37 @@ describe('taking out cards, comments, tables and carousels', () => {
     expect(layered.blockType).toBe('image')
   })
 
+  it('makes a heading into Text in a heading style', () => {
+    const [{ columns }] = withoutRetired([
+      {
+        columns: [
+          { blocks: [{ blockType: 'heading', text: 'One\n\nTwo', level: '3', colour: 'pink' }] },
+        ],
+      },
+    ])
+    const [block] = columns[0].blocks
+    expect(block).toMatchObject({
+      blockType: 'richText',
+      level: '3',
+      font: 'heading',
+      colour: 'pink',
+    })
+    expect(block.content.root.children).toHaveLength(1)
+  })
+
+  it('boxes three columns of writing that were lined up by their tops', () => {
+    const column = { width: 'third', blocks: [{ blockType: 'richText' }] }
+    const row = { align: 'top', columns: [column, column, column] }
+    expect(needsUpgrade([row])).toBe(true)
+    const [after] = withoutRetired([row])
+    expect(after.columns.map((c: { box: string }) => c.box)).toEqual(['white', 'white', 'white'])
+    const titled = { ...column, blocks: [{ blockType: 'heading', text: 'A', level: '2' }] }
+    const [small] = withoutRetired([{ align: 'top', columns: [titled, titled, titled] }])
+    expect(small.columns[0].blocks[0].level).toBe('3')
+    const pair = { align: 'top', columns: [column, column] }
+    expect(needsUpgrade([pair])).toBe(false)
+  })
+
   it('keeps one card, or cards beside other columns, where they are', () => {
     const rows = withoutRetired([
       { columns: [{ box: 'pink', blocks: [cards(1)] }] },

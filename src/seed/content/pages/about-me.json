@@ -4,7 +4,6 @@
   "description": "I'm Lisa a bespoke cake designer based in Ardfinnan, Co-Tipperary, where I have a cake school that I teach all elements of cake decorating and design. All varieties of cakes such as birthdays cakes, christening cakes, wedding cakes, novelty cakes, dessert tables, sweet treats can be ordered for your special occasion.",
   "rows": [
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
@@ -24,21 +23,78 @@
               }
             },
             {
-              "blockType": "heading",
-              "text": "About me",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "About me",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "large",
               "font": "heading",
+              "size": "large",
               "colour": "gold",
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "I’m Lisa and happiest when sprinkled in icing sugar hence the name - \"Sugarcoated\"!",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "I’m Lisa and happiest when sprinkled in icing sugar hence the name - \"Sugarcoated\"!",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "small",
               "font": "heading",
+              "size": "small",
               "colour": "pink",
               "align": "center"
             },

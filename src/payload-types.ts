@@ -168,10 +168,8 @@ export interface Page {
         backgroundImage?: (number | null) | Media;
         backgroundFit?: ('cover' | 'whole') | null;
         spacing?: ('none' | 'normal' | 'large' | 'largeAbove' | 'largeBelow') | null;
-        width?: ('normal' | 'wide' | 'narrow') | null;
         edge?: ('none' | 'zigzag' | 'clouds') | null;
-        align?: ('middle' | 'top') | null;
-        reverseOnPhone?: boolean | null;
+        hideOnPhone?: boolean | null;
         /**
          * Side by side on a computer, one under another on a phone
          */
@@ -179,8 +177,7 @@ export interface Page {
           width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
           box?: ('none' | 'pink' | 'white') | null;
           hideOnPhone?: boolean | null;
-          blocks?:
-            (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
+          blocks?: (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -212,22 +209,6 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeadingBlock".
- */
-export interface HeadingBlock {
-  text?: string | null;
-  level?: ('1' | '2' | '3') | null;
-  size?: ('small' | 'normal' | 'large' | 'xlarge') | null;
-  font?: ('body' | 'heading' | 'card') | null;
-  colour?: ('default' | 'pink' | 'rose' | 'plum' | 'white' | 'dark' | 'gold') | null;
-  align?: ('left' | 'center' | 'right') | null;
-  smallOnPhone?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'heading';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "RichTextBlock".
  */
 export interface RichTextBlock {
@@ -250,10 +231,8 @@ export interface RichTextBlock {
   font?: ('body' | 'heading' | 'card') | null;
   colour?: ('default' | 'pink' | 'rose' | 'plum' | 'white' | 'dark' | 'gold') | null;
   align?: ('left' | 'center' | 'right') | null;
-  bullets?: ('dots' | 'arrows' | 'arrowsInline') | null;
-  spacedList?: boolean | null;
-  indent?: boolean | null;
-  smallOnPhone?: boolean | null;
+  level?: ('1' | '2' | '3') | null;
+  hideOnPhone?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'richText';
@@ -273,6 +252,7 @@ export interface ImageBlock {
    * A page on this site, e.g. /contact/, or a full web address
    */
   href?: string | null;
+  hideOnPhone?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'image';
@@ -306,6 +286,7 @@ export interface GalleryBlock {
   shape?: ('natural' | 'square' | 'tall' | 'wide' | 'round') | null;
   width?: ('auto' | 'full' | 'medium' | 'thumb' | 'small' | 'tiny' | 'icon') | null;
   align?: ('center' | 'left') | null;
+  hideOnPhone?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'gallery';
@@ -328,6 +309,7 @@ export interface ButtonBlock {
   align?: ('center' | 'left') | null;
   fullWidth?: boolean | null;
   small?: boolean | null;
+  hideOnPhone?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'button';
@@ -350,6 +332,7 @@ export interface FaqBlock {
         id?: string | null;
       }[]
     | null;
+  hideOnPhone?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'faq';
@@ -364,6 +347,7 @@ export interface FormBlock {
    */
   form: number | Form;
   width?: ('full' | 'narrow') | null;
+  hideOnPhone?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'form';
@@ -456,10 +440,8 @@ export interface Post {
         backgroundImage?: (number | null) | Media;
         backgroundFit?: ('cover' | 'whole') | null;
         spacing?: ('none' | 'normal' | 'large' | 'largeAbove' | 'largeBelow') | null;
-        width?: ('normal' | 'wide' | 'narrow') | null;
         edge?: ('none' | 'zigzag' | 'clouds') | null;
-        align?: ('middle' | 'top') | null;
-        reverseOnPhone?: boolean | null;
+        hideOnPhone?: boolean | null;
         /**
          * Side by side on a computer, one under another on a phone
          */
@@ -467,8 +449,7 @@ export interface Post {
           width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
           box?: ('none' | 'pink' | 'white') | null;
           hideOnPhone?: boolean | null;
-          blocks?:
-            (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
+          blocks?: (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -709,10 +690,8 @@ export interface PagesSelect<T extends boolean = true> {
         backgroundImage?: T;
         backgroundFit?: T;
         spacing?: T;
-        width?: T;
         edge?: T;
-        align?: T;
-        reverseOnPhone?: T;
+        hideOnPhone?: T;
         columns?:
           | T
           | {
@@ -722,7 +701,6 @@ export interface PagesSelect<T extends boolean = true> {
               blocks?:
                 | T
                 | {
-                    heading?: T | HeadingBlockSelect<T>;
                     richText?: T | RichTextBlockSelect<T>;
                     image?: T | ImageBlockSelect<T>;
                     gallery?: T | GalleryBlockSelect<T>;
@@ -740,21 +718,6 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeadingBlock_select".
- */
-export interface HeadingBlockSelect<T extends boolean = true> {
-  text?: T;
-  level?: T;
-  size?: T;
-  font?: T;
-  colour?: T;
-  align?: T;
-  smallOnPhone?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "RichTextBlock_select".
  */
 export interface RichTextBlockSelect<T extends boolean = true> {
@@ -763,10 +726,8 @@ export interface RichTextBlockSelect<T extends boolean = true> {
   font?: T;
   colour?: T;
   align?: T;
-  bullets?: T;
-  spacedList?: T;
-  indent?: T;
-  smallOnPhone?: T;
+  level?: T;
+  hideOnPhone?: T;
   id?: T;
   blockName?: T;
 }
@@ -782,6 +743,7 @@ export interface ImageBlockSelect<T extends boolean = true> {
   behind?: T;
   align?: T;
   href?: T;
+  hideOnPhone?: T;
   id?: T;
   blockName?: T;
 }
@@ -805,6 +767,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
   shape?: T;
   width?: T;
   align?: T;
+  hideOnPhone?: T;
   id?: T;
   blockName?: T;
 }
@@ -820,6 +783,7 @@ export interface ButtonBlockSelect<T extends boolean = true> {
   align?: T;
   fullWidth?: T;
   small?: T;
+  hideOnPhone?: T;
   id?: T;
   blockName?: T;
 }
@@ -841,6 +805,7 @@ export interface FaqBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  hideOnPhone?: T;
   id?: T;
   blockName?: T;
 }
@@ -851,6 +816,7 @@ export interface FaqBlockSelect<T extends boolean = true> {
 export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   width?: T;
+  hideOnPhone?: T;
   id?: T;
   blockName?: T;
 }
@@ -877,10 +843,8 @@ export interface PostsSelect<T extends boolean = true> {
         backgroundImage?: T;
         backgroundFit?: T;
         spacing?: T;
-        width?: T;
         edge?: T;
-        align?: T;
-        reverseOnPhone?: T;
+        hideOnPhone?: T;
         columns?:
           | T
           | {
@@ -890,7 +854,6 @@ export interface PostsSelect<T extends boolean = true> {
               blocks?:
                 | T
                 | {
-                    heading?: T | HeadingBlockSelect<T>;
                     richText?: T | RichTextBlockSelect<T>;
                     image?: T | ImageBlockSelect<T>;
                     gallery?: T | GalleryBlockSelect<T>;

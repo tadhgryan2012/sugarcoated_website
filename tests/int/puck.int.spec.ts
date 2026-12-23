@@ -38,7 +38,7 @@ describe('Page layout in the visual editor', () => {
         columns: [
           {
             blocks: [
-              { blockType: 'heading', text: 'A', level: '3', font: 'heading', size: 'xlarge' },
+              { blockType: 'richText', level: '3', font: 'heading', size: 'xlarge' },
               { blockType: 'richText', content: null, font: 'body', size: 'large' },
             ],
           },
@@ -48,12 +48,15 @@ describe('Page layout in the visual editor', () => {
     const data = toPuck(rows)
     const [heading, words] = data.content[0].props.columns[0].props.blocks
     expect(heading.props.style).toBe('3/heading/xlarge')
-    expect(words.props.style).toBe('body/large')
-    words.props.style = 'heading/xlarge'
+    expect(words.props.style).toBe('/body/large')
+    words.props.style = '2/heading/normal'
     expect(fromPuck(data)[0].columns[0].blocks[1]).toMatchObject({
+      level: '2',
       font: 'heading',
-      size: 'xlarge',
+      size: 'normal',
     })
+    words.props.style = '/body/small'
+    expect(fromPuck(data)[0].columns[0].blocks[1]).toMatchObject({ level: null, size: 'small' })
   })
 
   it('saves pictures and forms as links, and leaves new ids to the database', () => {

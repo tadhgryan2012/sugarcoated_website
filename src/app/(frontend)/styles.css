@@ -1169,22 +1169,6 @@ button {
   margin: 0 auto;
 }
 
-.line-up-top .row-inner {
-  align-items: start;
-}
-
-.row-narrow .row-inner {
-  width: min(920px, 100% - 60px);
-}
-
-.row-wide .row-inner {
-  width: min(1140px, 100% - 60px);
-}
-
-.row-wide .row-inner:where(:has(> .column + .column)) {
-  width: min(1220px, 100% - 60px);
-}
-
 .column {
   grid-column: span 12;
   min-width: 0;
@@ -1293,6 +1277,19 @@ button {
   --base: 24px;
 }
 
+.block-heading p {
+  margin: 0;
+}
+
+/* Words in heading lettering look as they are styled, whatever they are to a search engine. */
+.prose h3.as-heading {
+  margin: 0 0 0.9em;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 .colour-pink {
   color: var(--pink);
 }
@@ -1335,8 +1332,7 @@ button {
   display: flow-root;
 }
 
-.prose > *,
-.spaced-list li {
+.prose > * {
   margin: 0 0 0.9em;
 }
 
@@ -1371,7 +1367,7 @@ button {
   margin-bottom: 0;
 }
 
-.prose:not(.spaced-list) > :is(ul, ol):not(:last-child) {
+.prose > :is(ul, ol):not(:last-child) {
   margin-bottom: 0.9em;
 }
 
@@ -1382,36 +1378,6 @@ button {
 .prose table {
   display: block;
   overflow-x: auto;
-}
-
-/* White arrows in a circle, in the colour of the text, instead of dots */
-.arrows ul {
-  padding: 0;
-  list-style: none;
-}
-
-.prose.arrows li {
-  position: relative;
-  margin-bottom: 7px;
-  padding-left: 45px;
-}
-
-.arrows li::before {
-  content: '';
-  position: absolute;
-  top: 0.05em;
-  left: 0;
-  width: 29px;
-  height: 29px;
-  background: currentcolor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='10.5'/%3E%3Cpath d='M6 12h11M12.5 7.5 17 12l-4.5 4.5'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
-
-.arrows-inline ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
 }
 
 /* A page with its own banner, without the site's */
@@ -1559,16 +1525,6 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
 
 .tabs button[aria-pressed='true'] {
   border-color: var(--rose);
-}
-
-@media (min-width: 768px) {
-  .prose.indent {
-    margin-inline: 100px;
-  }
-
-  .prose.indent.arrows {
-    margin-inline: 150px 0;
-  }
 }
 
 .block-button {
@@ -2056,19 +2012,6 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
     grid-column: auto;
   }
 
-  .reverse-on-phone .column:last-child {
-    order: -1;
-  }
-
-  .small-on-phone {
-    --base: 28px;
-    --scale: 1;
-  }
-
-  .prose.small-on-phone {
-    --base: 16px;
-  }
-
   .button-full {
     padding-inline: 10px;
   }
@@ -2092,11 +2035,6 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
 
   .box-white {
     padding: 20px;
-  }
-
-  /* Pictures of a wider row reach nearly to the edge of the screen. */
-  .row-wide .block-gallery {
-    margin-inline: -20px;
   }
 
   .block-form > .field-half {
@@ -2131,4 +2069,59 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   width: auto;
   height: 50px;
   margin-inline: auto;
+}
+
+/* Words are a size down on phones, the headings most of all, so that more can be read at once. */
+@media (max-width: 767px) {
+  .block-heading {
+    --base: 30px;
+  }
+
+  .level-1 {
+    --base: 36px;
+  }
+
+  .level-3 {
+    --base: 22px;
+  }
+
+  .prose {
+    --base: 15px;
+  }
+
+  .prose.font-heading,
+  .prose.font-card {
+    --base: 20px;
+  }
+
+  .prose h2 {
+    font-size: 30px;
+  }
+
+  .prose h3 {
+    font-size: 26px;
+  }
+
+  .prose :is(h4, h5, h6) {
+    font-size: 22px;
+  }
+
+  .block-button .button {
+    font-size: 22px;
+  }
+
+  .intro h1,
+  .testimonials h2,
+  .blog h1,
+  .shop h1 {
+    font-size: 36px;
+  }
+
+  .shop section > h2 {
+    font-size: 30px;
+  }
+
+  .not-found h1 {
+    font-size: 30px;
+  }
 }

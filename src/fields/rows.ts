@@ -1,6 +1,6 @@
 import type { ArrayField } from 'payload'
 
-import { blocks } from '../blocks'
+import { blocks, hideOnPhone } from '../blocks'
 
 /** The layout of a page, or of a post that has more than text. */
 export const rows: ArrayField = {
@@ -35,11 +35,11 @@ export const rows: ArrayField = {
     {
       name: 'backgroundFit',
       type: 'select',
-      label: 'Background picture size',
+      label: 'Background picture shown',
       defaultValue: 'cover',
       options: [
         { label: 'Fill the row', value: 'cover' },
-        { label: 'Show all of it, with a hint of pink', value: 'whole' },
+        { label: 'The whole picture', value: 'whole' },
       ],
       admin: { condition: (_, row) => row?.background === 'image' },
     },
@@ -57,20 +57,9 @@ export const rows: ArrayField = {
       ],
     },
     {
-      name: 'width',
-      type: 'select',
-      label: 'Row width',
-      defaultValue: 'normal',
-      options: [
-        { label: 'Normal', value: 'normal' },
-        { label: 'A little wider', value: 'wide' },
-        { label: 'A little narrower', value: 'narrow' },
-      ],
-    },
-    {
       name: 'edge',
       type: 'select',
-      label: 'Upper edge',
+      label: 'Border style',
       defaultValue: 'none',
       options: [
         { label: 'Straight', value: 'none' },
@@ -79,21 +68,7 @@ export const rows: ArrayField = {
       ],
       admin: { condition: (_, row) => Boolean(row?.background && row.background !== 'none') },
     },
-    {
-      name: 'align',
-      type: 'select',
-      label: 'Line up columns',
-      defaultValue: 'middle',
-      options: [
-        { label: 'By their middle', value: 'middle' },
-        { label: 'By their top', value: 'top' },
-      ],
-    },
-    {
-      name: 'reverseOnPhone',
-      type: 'checkbox',
-      label: 'Show the last column first on phones',
-    },
+    hideOnPhone,
     {
       name: 'columns',
       type: 'array',
@@ -129,7 +104,7 @@ export const rows: ArrayField = {
             { label: 'White with a shadow', value: 'white' },
           ],
         },
-        { name: 'hideOnPhone', type: 'checkbox', label: 'Hide on phones' },
+        hideOnPhone,
         {
           name: 'blocks',
           type: 'blocks',

@@ -1,6 +1,7 @@
 import fs from 'fs'
 import { test, expect, type Page } from '@playwright/test'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
+import { heading } from '../helpers/heading'
 
 const url = 'http://localhost:3000'
 const phoneViewport = { width: 390, height: 844 }
@@ -358,7 +359,6 @@ test.describe('Content pages', () => {
   let headers: Record<string, string>
 
   const column = (...blocks: object[]) => ({ width: 'half', blocks })
-  const heading = (text: string, level = '2') => ({ blockType: 'heading', text, level })
 
   test.beforeAll(async ({ request }) => {
     await seedTestUser(author)
@@ -411,7 +411,7 @@ test.describe('Content pages', () => {
       ],
     })
     await create('pages', { title: 'E2E draft', slug: 'e2e-draft', _status: 'draft' })
-    const words = (text: string) => ({ blocks: [{ blockType: 'heading', text }] })
+    const words = (text: string) => ({ blocks: [heading(text)] })
     await create('posts', {
       title: 'E2E post',
       slug: 'blog/e2e-post',
@@ -635,7 +635,8 @@ test.describe('Blog', () => {
     const right = (await columns.nth(1).boundingBox())!
     expect(left.x).toBe(70)
     expect(right.x + right.width).toBe(1210)
-    expect(right.y).toBe(left.y)
+    // Level with each other through their middles.
+    expect(Math.abs(right.y + right.height / 2 - (left.y + left.height / 2))).toBeLessThan(1)
   })
 
   test('posts fit a phone, with their pictures', async ({ page }) => {

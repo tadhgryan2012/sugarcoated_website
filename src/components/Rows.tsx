@@ -6,7 +6,6 @@ import { Button } from './blocks/Button'
 import { Faq } from './blocks/Faq'
 import { Form } from './blocks/Form'
 import { Gallery } from './blocks/Gallery'
-import { Heading } from './blocks/Heading'
 import { ImageView } from './blocks/ImageView'
 import { loaded } from './blocks/Picture'
 import { Text } from './blocks/Text'
@@ -16,8 +15,6 @@ type BlockData = NonNullable<Row['columns'][number]['blocks']>[number]
 
 export function Block({ block }: { block: BlockData }) {
   switch (block.blockType) {
-    case 'heading':
-      return <Heading {...block} />
     case 'richText':
       return <Text {...block} />
     case 'image':
@@ -47,10 +44,8 @@ export function rowClasses(row: Row) {
     'row',
     `row-${background}`,
     `space-${row.spacing || 'normal'}`,
-    ['wide', 'narrow'].includes(row.width ?? '') && `row-${row.width}`,
     ['zigzag', 'clouds'].includes(row.edge ?? '') && background !== 'none' && `edge-${row.edge}`,
-    row.align === 'top' && 'line-up-top',
-    row.reverseOnPhone && 'reverse-on-phone',
+    row.hideOnPhone && 'hide-on-phone',
     picture && row.backgroundFit === 'whole' && 'fit-whole',
   ]
   return classes.filter(Boolean).join(' ')
@@ -89,7 +84,13 @@ export function Rows({ rows, editable }: { rows: Page['rows']; editable?: boolea
                     <React.Fragment key={block.id ?? b}>
                       {/* A template takes no room, so the page looks the same. */}
                       {editable && <template data-edit={`rows.${r}.columns.${c}.blocks.${b}`} />}
-                      <Block block={block} />
+                      {block.hideOnPhone ? (
+                        <div className="hide-on-phone">
+                          <Block block={block} />
+                        </div>
+                      ) : (
+                        <Block block={block} />
+                      )}
                     </React.Fragment>
                   ))}
                 </div>
