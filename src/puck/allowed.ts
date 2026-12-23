@@ -7,5 +7,3 @@ import { blocks } from '../blocks'
 export const inPage = ['row']
 export const inRows = ['column']
 export const inColumns = blocks.map((block) => block.slug)
-export const inCarousels = ['slide']
-export const inSlides = ['richText', 'heading', 'image', 'gallery', 'features', 'button']

@@ -12,6 +12,7 @@
       },
       "backgroundFit": "whole",
       "edge": "clouds",
+      "spacing": "largeAbove",
       "columns": [
         {
           "width": "full",
@@ -25,40 +26,486 @@
               "font": "heading",
               "colour": "pink",
               "align": "center"
-            },
-            {
-              "blockType": "testimonials",
-              "items": [
-                {
-                  "quote": "Lisa made our wedding cake it was stunning! I honestly don’t know how she makes such stunning creations. She did exactly as we wanted and the models were perfect! The cake itself tasted delicious. She was so lovely to deal with and nothing was a drama, I would definitely use Lisa again.",
-                  "name": "Michelle"
-                },
-                {
-                  "quote": "So talented…….we loved our cake",
-                  "name": "Jennifer"
-                },
-                {
-                  "quote": "Everyone was blown away by the cake it looked and tasted amazing.",
-                  "name": "Derek"
-                },
-                {
-                  "quote": "I wouldn’t go to anyone else for my cakes, Lisa is a talented lady. Every cake is perfection in design and taste.",
-                  "name": "Sarah"
-                },
-                {
-                  "quote": "Thanks so much Lisa, the cake was fab and unfortunately didn’t last long.",
-                  "name": "Bernie"
-                },
-                {
-                  "quote": "I don’t know where to start with this woman, the creation that appeared before us on our wedding day was just amazing! I didn’t see the cake until we arrived at hotel and I can honestly say it was one of the best surprises of the day! It was a serious talking point everyone wanted pictures.",
-                  "name": "Gemma"
-                }
-              ]
             }
           ]
         }
-      ],
-      "spacing": "large"
+      ]
+    },
+    {
+      "width": "wide",
+      "background": "none",
+      "backgroundImage": null,
+      "backgroundFit": "whole",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Lisa made our wedding cake it was stunning! I honestly don’t know how she makes such stunning creations. She did exactly as we wanted and the models were perfect! The cake itself tasted delicious. She was so lovely to deal with and nothing was a drama, I would definitely use Lisa again.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Michelle",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "So talented…….we loved our cake",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Jennifer",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Everyone was blown away by the cake it looked and tasted amazing.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Derek",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": "wide",
+      "background": "none",
+      "backgroundImage": null,
+      "backgroundFit": "whole",
+      "edge": "none",
+      "spacing": "largeBelow",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "I wouldn’t go to anyone else for my cakes, Lisa is a talented lady. Every cake is perfection in design and taste.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Sarah",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Thanks so much Lisa, the cake was fab and unfortunately didn’t last long.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Bernie",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "I don’t know where to start with this woman, the creation that appeared before us on our wedding day was just amazing! I didn’t see the cake until we arrived at hotel and I can honestly say it was one of the best surprises of the day! It was a serious talking point everyone wanted pictures.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Gemma",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

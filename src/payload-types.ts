@@ -180,20 +180,7 @@ export interface Page {
           box?: ('none' | 'pink' | 'white') | null;
           hideOnPhone?: boolean | null;
           blocks?:
-            | (
-                | HeadingBlock
-                | RichTextBlock
-                | ImageBlock
-                | GalleryBlock
-                | ButtonBlock
-                | FeaturesBlock
-                | FaqBlock
-                | TestimonialsBlock
-                | FormBlock
-                | TableBlock
-                | CarouselBlock
-              )[]
-            | null;
+            (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -341,28 +328,6 @@ export interface ButtonBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeaturesBlock".
- */
-export interface FeaturesBlock {
-  style?: ('plain' | 'boxes' | 'carousel') | null;
-  items?:
-    | {
-        image?: (number | null) | Media;
-        title?: string | null;
-        text?: string | null;
-        /**
-         * A page on this site, e.g. /contact/, or a full web address
-         */
-        href?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'features';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "FaqBlock".
  */
 export interface FaqBlock {
@@ -382,22 +347,6 @@ export interface FaqBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'faq';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TestimonialsBlock".
- */
-export interface TestimonialsBlock {
-  items?:
-    | {
-        quote?: string | null;
-        name?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'testimonials';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -448,45 +397,6 @@ export interface Form {
   submitLabel?: string | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TableBlock".
- */
-export interface TableBlock {
-  rows?:
-    | {
-        /**
-         * Put the words for each column on their own line
-         */
-        cells?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'table';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CarouselBlock".
- */
-export interface CarouselBlock {
-  perView?: ('1' | '2' | '3' | '4' | '5') | null;
-  arrows?: ('below' | 'inside' | 'none') | null;
-  auto?: ('off' | 'slow' | 'normal' | 'fast') | null;
-  height?: number | null;
-  width?: number | null;
-  fill?: boolean | null;
-  slides?:
-    | {
-        blocks?: (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | FeaturesBlock | ButtonBlock)[] | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'carousel';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -552,20 +462,7 @@ export interface Post {
           box?: ('none' | 'pink' | 'white') | null;
           hideOnPhone?: boolean | null;
           blocks?:
-            | (
-                | HeadingBlock
-                | RichTextBlock
-                | ImageBlock
-                | GalleryBlock
-                | ButtonBlock
-                | FeaturesBlock
-                | FaqBlock
-                | TestimonialsBlock
-                | FormBlock
-                | TableBlock
-                | CarouselBlock
-              )[]
-            | null;
+            (HeadingBlock | RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock)[] | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -824,12 +721,8 @@ export interface PagesSelect<T extends boolean = true> {
                     image?: T | ImageBlockSelect<T>;
                     gallery?: T | GalleryBlockSelect<T>;
                     button?: T | ButtonBlockSelect<T>;
-                    features?: T | FeaturesBlockSelect<T>;
                     faq?: T | FaqBlockSelect<T>;
-                    testimonials?: T | TestimonialsBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
-                    table?: T | TableBlockSelect<T>;
-                    carousel?: T | CarouselBlockSelect<T>;
                   };
               id?: T;
             };
@@ -923,24 +816,6 @@ export interface ButtonBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeaturesBlock_select".
- */
-export interface FeaturesBlockSelect<T extends boolean = true> {
-  style?: T;
-  items?:
-    | T
-    | {
-        image?: T;
-        title?: T;
-        text?: T;
-        href?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "FaqBlock_select".
  */
 export interface FaqBlockSelect<T extends boolean = true> {
@@ -962,69 +837,11 @@ export interface FaqBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TestimonialsBlock_select".
- */
-export interface TestimonialsBlockSelect<T extends boolean = true> {
-  items?:
-    | T
-    | {
-        quote?: T;
-        name?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "FormBlock_select".
  */
 export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   width?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TableBlock_select".
- */
-export interface TableBlockSelect<T extends boolean = true> {
-  rows?:
-    | T
-    | {
-        cells?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CarouselBlock_select".
- */
-export interface CarouselBlockSelect<T extends boolean = true> {
-  perView?: T;
-  arrows?: T;
-  auto?: T;
-  height?: T;
-  width?: T;
-  fill?: T;
-  slides?:
-    | T
-    | {
-        blocks?:
-          | T
-          | {
-              heading?: T | HeadingBlockSelect<T>;
-              richText?: T | RichTextBlockSelect<T>;
-              image?: T | ImageBlockSelect<T>;
-              gallery?: T | GalleryBlockSelect<T>;
-              features?: T | FeaturesBlockSelect<T>;
-              button?: T | ButtonBlockSelect<T>;
-            };
-        id?: T;
-      };
   id?: T;
   blockName?: T;
 }
@@ -1069,12 +886,8 @@ export interface PostsSelect<T extends boolean = true> {
                     image?: T | ImageBlockSelect<T>;
                     gallery?: T | GalleryBlockSelect<T>;
                     button?: T | ButtonBlockSelect<T>;
-                    features?: T | FeaturesBlockSelect<T>;
                     faq?: T | FaqBlockSelect<T>;
-                    testimonials?: T | TestimonialsBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
-                    table?: T | TableBlockSelect<T>;
-                    carousel?: T | CarouselBlockSelect<T>;
                   };
               id?: T;
             };

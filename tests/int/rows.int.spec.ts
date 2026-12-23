@@ -94,27 +94,15 @@ describe('Rows', () => {
   })
 
   it('copes with empty rows, columns, blocks and blank items', () => {
-    const blank = [
-      'heading',
-      'richText',
-      'image',
-      'gallery',
-      'button',
-      'features',
-      'faq',
-      'testimonials',
-      'form',
-      'table',
-    ].map((blockType) => ({ blockType }) as Block)
+    const blank = ['heading', 'richText', 'image', 'gallery', 'button', 'faq', 'form'].map(
+      (blockType) => ({ blockType }) as Block,
+    )
     const blankItems = [
       { blockType: 'gallery', images: [{}, { image: null }] },
-      { blockType: 'features', items: [{}, { image: null, href: '/a/' }] },
       { blockType: 'faq', items: [{}, { answer: 'no question' }] },
-      { blockType: 'testimonials', items: [{}, { name: 'no quote' }] },
       { blockType: 'form', form: { fields: [{}] } },
       { blockType: 'form', form: null },
       { blockType: 'form', form: 3 },
-      { blockType: 'table', rows: [{}, { cells: ' ' }] },
       { blockType: 'image', image: null, href: '/a/' },
     ] as Block[]
 
@@ -139,7 +127,6 @@ describe('Rows', () => {
     const { container } = show(
       { blockType: 'image', image: 7 },
       { blockType: 'gallery', images: [{ image: 7 }, { image: media }] },
-      { blockType: 'features', items: [{ image: 7, title: 'Vanilla' }] },
       {
         blockType: 'richText',
         content: {
@@ -160,7 +147,6 @@ describe('Rows', () => {
 
     expect(container.querySelectorAll('img')).toHaveLength(1)
     expect(screen.getByRole('img', { name: 'A cake' })).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Vanilla' })).toBeTruthy()
   })
 
   it('a javascript: address is never a link', () => {
@@ -168,7 +154,6 @@ describe('Rows', () => {
     const { container } = show(
       { blockType: 'image', image: media, href },
       { blockType: 'button', label: 'Press', href },
-      { blockType: 'features', items: [{ title: 'Box', href }] },
       {
         blockType: 'richText',
         content: richText(
@@ -360,22 +345,5 @@ describe('Rows', () => {
     )
     expect(container.querySelectorAll('img')).toHaveLength(3)
     expect(screen.getAllByRole('img', { name: 'Gold dust' })).toHaveLength(1)
-  })
-
-  it('shows a table, one cell for each line of words', () => {
-    show({ blockType: 'table', rows: [{ cells: 'Stage 1\nStage 2' }, { cells: 'Start\nGrow' }] })
-    expect(screen.getAllByRole('row')).toHaveLength(2)
-    expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual([
-      'Stage 1',
-      'Stage 2',
-      'Start',
-      'Grow',
-    ])
-  })
-
-  it('comments on a page have no heading of their own', () => {
-    show({ blockType: 'testimonials', items: [{ quote: 'Lovely', name: 'Ann' }] })
-    expect(screen.getByText('Lovely')).toBeTruthy()
-    expect(screen.queryByRole('heading')).toBeNull()
   })
 })

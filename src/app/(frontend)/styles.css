@@ -1093,8 +1093,7 @@ button {
 
 .row-pink,
 .row-plum,
-.box-pink,
-.boxes {
+.box-pink {
   --heading-colour: var(--blush);
   --text-colour: var(--blush);
   color: var(--text-colour);
@@ -1225,8 +1224,7 @@ button {
   padding: 30px;
 }
 
-.box-pink,
-.boxes li {
+.box-pink {
   border: 5px solid #fff;
   background: var(--pink);
   box-shadow: 0 0 10px rgb(0 0 0 / 50%);
@@ -1237,12 +1235,6 @@ button {
   padding: 60px;
   background: #fff;
   box-shadow: 0 13px 85px -17px rgb(0 0 0 / 50%);
-}
-
-/* The home page's slider leaves wide margins, too wide for a column. */
-.column .slider {
-  width: min(1045px, 100%);
-  text-align: center;
 }
 
 .column .slides figure {
@@ -1420,27 +1412,6 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
-}
-
-.block-table {
-  overflow-x: auto;
-}
-
-.block-table table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.block-table td {
-  padding: 15px;
-  border: 1px solid #b4b4b4;
-  overflow-wrap: normal;
-}
-
-.block-table tr:nth-child(odd) {
-  background: #f5f5f5;
 }
 
 /* A page with its own banner, without the site's */
@@ -1628,83 +1599,6 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
 
 .button-full {
   display: block;
-}
-
-.block-features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: 30px 20px;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-}
-
-.block-features li {
-  min-width: 0;
-}
-
-.block-features img {
-  width: 118px;
-  height: 118px;
-  margin: 0 auto 32px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.block-features h3 {
-  margin: 0 0 14px;
-  color: var(--heading-colour);
-  font-size: 32px;
-  line-height: 1.5;
-}
-
-.block-features p {
-  margin: 0;
-  font-weight: 300;
-  white-space: pre-line;
-}
-
-.block-features h3 {
-  white-space: pre-line;
-}
-
-.box-pink .block-features h3 {
-  font-size: 38px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.box-pink .block-features p {
-  font-size: 12px;
-}
-
-/* Side by side with a wide gap, a little beyond the text of the page */
-.boxes {
-  gap: 30px;
-  margin-inline: max(-60px, (100% - 100vw) / 2 + 20px);
-}
-
-.boxes li {
-  padding: 30px;
-}
-
-.boxes h3 {
-  font-size: 38px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.boxes p {
-  font-size: 12px;
-}
-
-/* Four or more leave less room. */
-.boxes:has(> :nth-child(4)) li {
-  padding: 25px 10px;
-}
-
-.boxes:has(> :nth-child(4)) h3 {
-  font-size: 32px;
 }
 
 .block-faq details {
@@ -2200,18 +2094,9 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
     padding: 20px;
   }
 
-  .boxes {
-    margin-inline: -5px;
-  }
-
   /* Pictures of a wider row reach nearly to the edge of the screen. */
   .row-wide .block-gallery {
     margin-inline: -20px;
-  }
-
-  .block-features img {
-    width: 67px;
-    height: 67px;
   }
 
   .block-form > .field-half {
@@ -2225,72 +2110,9 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   outline-offset: 4px;
 }
 
-/* A carousel: slides in a line, scrolled through */
-.block-carousel {
-  position: relative;
-  min-width: 0;
-  margin-inline: auto;
-}
-
-.block-carousel .carousel-track {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.block-carousel .carousel-slide {
-  flex: 0 0 calc((100% - (var(--per) - 1) * 20px) / var(--per));
-  min-width: 0;
-  scroll-snap-align: start;
-}
-
-.carousel-slide > * + * {
-  margin-top: 16px;
-}
-
-/* Cards keep inside their slide, with less room around the words */
-.carousel-slide .boxes {
-  margin-inline: 0;
-  padding: 6px;
-}
-
-.carousel-slide .boxes li {
-  padding: 20px 12px;
-}
-
-.carousel-slide .boxes h3 {
-  font-size: 26px;
-  overflow-wrap: anywhere;
-}
-
-/* A chosen height: every slide is that high, and pictures shrink to fit in it */
-.block-carousel.sized .carousel-slide {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: var(--height);
-  overflow: hidden auto;
-}
-
-.sized .carousel-slide :is(.block-gallery, .block-image),
-.sized .carousel-slide :is(.block-gallery, .block-image) :is(ul, li, a) {
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  min-height: 0;
-  height: 100%;
-  margin: 0;
-  max-width: none !important;
-}
-
-.sized .carousel-slide :is(.block-gallery, .block-image) img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: contain;
+/* Boxes side by side are as tall as the tallest of them */
+.row-inner > .box:not(:only-child) {
+  align-self: stretch;
 }
 
 /* A trimmed picture keeps its own shape inside the space */

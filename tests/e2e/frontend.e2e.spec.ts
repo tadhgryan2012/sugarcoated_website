@@ -343,7 +343,8 @@ test.describe('Copied pages', () => {
 
   test('gallery tabs change the pictures', async ({ page }) => {
     await page.goto(`${url}/celebration-cakes`, { waitUntil: 'networkidle' })
-    const pictures = page.locator('.block-gallery li')
+    // The one with tabs; the flavours have a picture each.
+    const pictures = page.locator('.block-gallery:has(.tabs) li')
 
     await expect(pictures).toHaveCount(8)
     await page.getByRole('button', { name: 'Adult Birthday' }).click()
@@ -403,8 +404,6 @@ test.describe('Content pages', () => {
               heading(longWord),
               { blockType: 'button', label: longWord, href: `https://example.com/${longWord}` },
               { blockType: 'faq', items: [{ question: longWord, answer: longWord }] },
-              { blockType: 'features', items: [{ title: longWord, text: longWord }] },
-              { blockType: 'testimonials', items: [{ quote: longWord, name: longWord }] },
             ),
             column({ blockType: 'form', form: formId }),
           ],
@@ -445,27 +444,6 @@ test.describe('Content pages', () => {
       await request.delete(`${url}/api/${collection}?where[title][like]=E2E`, { headers })
     }
     await cleanupTestUser(author)
-  })
-
-  test('a table wider than a phone scrolls by itself', async ({ page, request }) => {
-    const cells = [1, 2, 3, 4, 5].map((stage) => `Stage ${stage}`).join('\n')
-    const response = await request.post(`${url}/api/pages`, {
-      headers,
-      data: {
-        title: 'E2E table',
-        slug: 'e2e-table',
-        _status: 'published',
-        rows: [{ columns: [{ blocks: [{ blockType: 'table', rows: [{ cells }] }] }] }],
-      },
-    })
-    expect(response.ok(), await response.text()).toBe(true)
-    await page.setViewportSize(phoneViewport)
-    await page.goto(`${url}/e2e-table`)
-    await expect(page.getByRole('cell', { name: 'Stage 5' })).toBeAttached()
-    const wider = await page
-      .getByRole('region', { name: 'Table' })
-      .evaluate((table) => table.scrollWidth > table.clientWidth)
-    expect(wider).toBe(true)
   })
 
   test('the Hide from search engines box asks search engines to leave it out', async ({

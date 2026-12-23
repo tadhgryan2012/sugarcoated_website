@@ -15,14 +15,14 @@ export const select = (
   defaultValue,
 })
 
-const linkField = (label = 'Link'): Field => ({
+export const linkField = (label = 'Link'): Field => ({
   name: 'href',
   type: 'text',
   label,
   admin: { description: 'A page on this site, e.g. /contact/, or a full web address' },
 })
 
-const image = (label = 'Picture'): Field => ({
+export const image = (label = 'Picture'): Field => ({
   name: 'image',
   type: 'upload',
   relationTo: 'media',
@@ -266,36 +266,6 @@ const button: Block = {
   ],
 }
 
-const features: Block = {
-  slug: 'features',
-  interfaceName: 'FeaturesBlock',
-  labels: { singular: 'Feature boxes', plural: 'Feature boxes' },
-  fields: [
-    select(
-      'style',
-      'Look',
-      [
-        { label: 'Plain', value: 'plain' },
-        { label: 'Pink boxes with a white border', value: 'boxes' },
-        // Carousels are their own thing now. The value stays so that nothing saved breaks.
-        { label: 'Carousel (now shown as cards)', value: 'carousel' },
-      ],
-      'plain',
-    ),
-    {
-      name: 'items',
-      type: 'array',
-      labels: { singular: 'Box', plural: 'Boxes' },
-      fields: [
-        image(),
-        { name: 'title', type: 'textarea', label: 'Title' },
-        { name: 'text', type: 'textarea', label: 'Text' },
-        linkField(),
-      ],
-    },
-  ],
-}
-
 const faq: Block = {
   slug: 'faq',
   interfaceName: 'FaqBlock',
@@ -315,23 +285,6 @@ const faq: Block = {
           labels: { singular: 'Picture', plural: 'Pictures' },
           fields: [image()],
         },
-      ],
-    },
-  ],
-}
-
-const testimonials: Block = {
-  slug: 'testimonials',
-  interfaceName: 'TestimonialsBlock',
-  labels: { singular: 'Customer comments', plural: 'Customer comments' },
-  fields: [
-    {
-      name: 'items',
-      type: 'array',
-      labels: { singular: 'Comment', plural: 'Comments' },
-      fields: [
-        { name: 'quote', type: 'textarea', label: 'What they said' },
-        { name: 'name', type: 'text', label: 'Their name' },
       ],
     },
   ],
@@ -362,89 +315,4 @@ const form: Block = {
   ],
 }
 
-const table: Block = {
-  slug: 'table',
-  interfaceName: 'TableBlock',
-  labels: { singular: 'Table', plural: 'Tables' },
-  fields: [
-    {
-      name: 'rows',
-      type: 'array',
-      labels: { singular: 'Line', plural: 'Lines' },
-      fields: [
-        {
-          name: 'cells',
-          type: 'textarea',
-          label: 'Words in this line of the table',
-          admin: { description: 'Put the words for each column on their own line' },
-        },
-      ],
-    },
-  ],
-}
-
-const carousel: Block = {
-  slug: 'carousel',
-  interfaceName: 'CarouselBlock',
-  labels: { singular: 'Carousel', plural: 'Carousels' },
-  fields: [
-    select(
-      'perView',
-      'How many on the screen',
-      ['1', '2', '3', '4', '5'].map((value) => ({ label: value, value })),
-      '1',
-    ),
-    select(
-      'arrows',
-      'Buttons',
-      [
-        { label: 'Below the slides', value: 'below' },
-        { label: 'On the slides', value: 'inside' },
-        { label: 'No buttons', value: 'none' },
-      ],
-      'below',
-    ),
-    select(
-      'auto',
-      'Move by itself',
-      [
-        { label: 'No', value: 'off' },
-        { label: 'Slowly', value: 'slow' },
-        { label: 'Normally', value: 'normal' },
-        { label: 'Quickly', value: 'fast' },
-      ],
-      'normal',
-    ),
-    // Left empty, a slide is as high as what is in it.
-    { name: 'height', type: 'number', label: 'Slide height' },
-    { name: 'width', type: 'number', label: 'Carousel width', defaultValue: 100 },
-    { name: 'fill', type: 'checkbox', label: 'Pictures fill the slide (trims their edges)' },
-    {
-      name: 'slides',
-      type: 'array',
-      labels: { singular: 'Slide', plural: 'Slides' },
-      fields: [
-        {
-          name: 'blocks',
-          type: 'blocks',
-          label: 'In this slide',
-          blocks: [heading, richText, picture, gallery, features, button],
-        },
-      ],
-    },
-  ],
-}
-
-export const blocks: Block[] = [
-  heading,
-  richText,
-  picture,
-  gallery,
-  button,
-  features,
-  faq,
-  testimonials,
-  form,
-  table,
-  carousel,
-]
+export const blocks: Block[] = [heading, richText, picture, gallery, button, faq, form]

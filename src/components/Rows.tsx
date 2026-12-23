@@ -3,16 +3,12 @@ import React from 'react'
 import type { Page } from '@/payload-types'
 
 import { Button } from './blocks/Button'
-import { Carousel } from './blocks/Carousel'
 import { Faq } from './blocks/Faq'
-import { Features } from './blocks/Features'
 import { Form } from './blocks/Form'
 import { Gallery } from './blocks/Gallery'
 import { Heading } from './blocks/Heading'
 import { ImageView } from './blocks/ImageView'
 import { loaded } from './blocks/Picture'
-import { Table } from './blocks/Table'
-import { TestimonialSlider } from './blocks/TestimonialSlider'
 import { Text } from './blocks/Text'
 
 type Row = NonNullable<Page['rows']>[number]
@@ -30,36 +26,10 @@ export function Block({ block }: { block: BlockData }) {
       return <Gallery {...block} />
     case 'button':
       return <Button {...block} />
-    case 'features':
-      return <Features {...block} />
     case 'faq':
       return <Faq {...block} />
-    case 'testimonials':
-      return <TestimonialSlider {...block} />
     case 'form':
       return <Form {...block} />
-    case 'table':
-      return <Table {...block} />
-    case 'carousel': {
-      // A slide with nothing in it yet is not shown.
-      const slides = (block.slides ?? []).filter((slide) => slide.blocks?.length)
-      if (!slides.length) return null
-      return (
-        <Carousel
-          perView={block.perView}
-          arrows={block.arrows}
-          height={block.height}
-          width={block.width}
-          fill={block.fill}
-          auto={block.auto}
-          slides={slides.map((slide) =>
-            slide.blocks!.map((inside, i) => (
-              <Block key={inside.id ?? i} block={inside as BlockData} />
-            )),
-          )}
-        />
-      )
-    }
     default:
       return null
   }

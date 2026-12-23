@@ -724,6 +724,7 @@
       "background": "pink",
       "width": "wide",
       "edge": "zigzag",
+      "spacing": "normal",
       "columns": [
         {
           "width": "full",
@@ -736,92 +737,934 @@
               "font": "heading",
               "colour": "default",
               "align": "center"
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "pink",
+      "width": "wide",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
             {
-              "blockType": "features",
-              "items": [
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-madagasca-vanilla.jpg",
                     "alt": "Classic Vanilla"
-                  },
-                  "title": "Classic Vanilla",
-                  "text": "Madagascan vanilla sponge cake with vanilla buttercream and choice of strawberry or raspberry conserve."
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Classic Vanilla",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Madagascan vanilla sponge cake with vanilla buttercream and choice of strawberry or raspberry conserve.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-lemon2.jpg",
                     "alt": "Zesty Lemon"
-                  },
-                  "title": "Zesty Lemon",
-                  "text": "Refreshing lemon sponge infused with lemon drizzle and filled with lemon curd and buttercream."
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Zesty Lemon",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Refreshing lemon sponge infused with lemon drizzle and filled with lemon curd and buttercream.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-cfudge.jpg",
                     "alt": "Chocolate fudge"
-                  },
-                  "title": "Chocolate fudge",
-                  "text": "A very chocolatey moist fudge cake filled with layers of chocolate buttercream."
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Chocolate fudge",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A very chocolatey moist fudge cake filled with layers of chocolate buttercream.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-irish-cream.jpg",
                     "alt": "Irish Cream"
-                  },
-                  "title": "Irish Cream",
-                  "text": "Chocolate sponge infused with Irish cream liqueur and layered with Irish cream infused buttercream"
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Irish Cream",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Chocolate sponge infused with Irish cream liqueur and layered with Irish cream infused buttercream",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "pink",
+      "width": "wide",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-mocha-java-blend.jpg",
                     "alt": "Mocha"
-                  },
-                  "title": "Mocha",
-                  "text": "Chocolate sponge infused with expresso and layered with a coffee buttercream"
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Mocha",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Chocolate sponge infused with expresso and layered with a coffee buttercream",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-toffe.jpg",
                     "alt": "Toffee & Caramel"
-                  },
-                  "title": "Toffee & Caramel",
-                  "text": "Toffee sponge cake sandwiched with layers of caramel and buttercream."
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Toffee & Caramel",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Toffee sponge cake sandwiched with layers of caramel and buttercream.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-saltedcaramel.jpg",
                     "alt": "Salted Caramel"
-                  },
-                  "title": "Salted Caramel",
-                  "text": "Chocolate sponge cake layered with a chocolate buttercream and salted caramel sauce."
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Salted Caramel",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Chocolate sponge cake layered with a chocolate buttercream and salted caramel sauce.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-redvelvet2.jpg",
                     "alt": "Red Velvet"
-                  },
-                  "title": "Red Velvet",
-                  "text": "Deep red coloured light chocolate sponge with velvet crumb layered with vanilla buttercream."
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Red Velvet",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Deep red coloured light chocolate sponge with velvet crumb layered with vanilla buttercream.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "pink",
+      "width": "wide",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-belgianchocolate.jpg",
                     "alt": "Belgian Chocolate"
-                  },
-                  "title": "Belgian Chocolate",
-                  "text": "Always a favourite rich Belgium chocolate biscuit cake"
-                },
+                  }
+                }
+              ],
+              "shape": "square"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Belgian Chocolate",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Always a favourite rich Belgium chocolate biscuit cake",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "quarter",
+          "box": "none",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
                 {
                   "image": {
                     "file": "2020-08-fruitcake.jpg",
                     "alt": "Rich Fruit Cake"
-                  },
-                  "title": "Rich Fruit Cake",
-                  "text": "Classic rich dark spiced fruit cake generously soaked in brandy"
+                  }
                 }
-              ]
+              ],
+              "shape": "square"
             },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Rich Fruit Cake",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Classic rich dark spiced fruit cake generously soaked in brandy",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "pink",
+      "width": "wide",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
             {
               "blockType": "heading",
               "text": "If you have a wished for flavour not listed above just ask, listed are my most requested flavours but the list is not exclusive and I’m always working on new flavour combinations.",
@@ -833,8 +1676,7 @@
             }
           ]
         }
-      ],
-      "spacing": "normal"
+      ]
     },
     {
       "width": "wide",

@@ -102,6 +102,26 @@ npm('install')
 
 const ask = (sql) =>
   docker('exec', container, 'psql', '-h', '127.0.0.1', '-U', user, '-d', name, '-tAc', sql)
+// A database made before some kinds of content were removed is brought up to date, after a
+// copy of it is saved.
+const old = ask(
+  "select 1 from pg_tables where schemaname = 'public' and tablename ~ " +
+    "'^(pages|posts)_blocks_(features|testimonials|table|carousel)$' limit 1",
+)
+if (old.status === 0 && old.stdout.trim() === '1') {
+  fs.mkdirSync('backups', { recursive: true })
+  const copy = path.join('backups', `before-upgrade-${Date.now()}.sql`)
+  say(`Saving a copy of your database to ${copy}`)
+  const file = fs.openSync(copy, 'w')
+  const dumped = spawnSync('docker', ['exec', container, 'pg_dump', '-U', user, name], {
+    stdio: ['ignore', file, 'inherit'],
+  })
+  fs.closeSync(file)
+  if (dumped.status !== 0) fail('The copy could not be saved, so nothing was changed.')
+  say('Rebuilding cards, comments and carousels out of columns and text')
+  npm('run upgrade-content')
+}
+
 /**
  * Content is loaded only into a database that has none, so that pages you delete stay deleted.
  */

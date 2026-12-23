@@ -51,3 +51,6 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Copies of the local database
+/backups

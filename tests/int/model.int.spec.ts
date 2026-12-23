@@ -90,7 +90,6 @@ describe('Content model', () => {
         indent: true,
         smallOnPhone: true,
       },
-      { blockType: 'table' as const, rows: [{ cells: 'One\nTwo' }] },
       { blockType: 'image' as const, image: mediaId, width: 'medium' as const, href: '/a/' },
       {
         blockType: 'image' as const,
@@ -112,15 +111,9 @@ describe('Content model', () => {
         align: 'left' as const,
       },
       {
-        blockType: 'features' as const,
-        items: [{ image: mediaId, title: 'T', text: 'Body', href: '/b/' }],
-      },
-      { blockType: 'features' as const, style: 'boxes' as const, items: [{ title: 'One\nTwo' }] },
-      {
         blockType: 'faq' as const,
         items: [{ question: 'Q?', answer: 'A.', images: [{ image: mediaId }] }],
       },
-      { blockType: 'testimonials' as const, items: [{ quote: 'Lovely', name: 'Ann' }] },
       { blockType: 'form' as const, form: formId, width: 'narrow' as const },
     ]
 

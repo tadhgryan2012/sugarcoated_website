@@ -146,167 +146,6 @@ test.describe('Visual editor', () => {
     await request.delete(`${url}/api/media?where[alt][equals]=Visual tall`, { headers })
   })
 
-  test('a carousel holds what is put in each slide, and moves', async ({ page, request }) => {
-    test.setTimeout(150_000)
-    const made = await request.post(`${url}/api/pages`, {
-      headers,
-      data: {
-        title: 'Visual carousel',
-        slug: 'visual-carousel',
-        _status: 'published',
-        rows: [
-          {
-            columns: [
-              { width: 'half', blocks: [] },
-              { width: 'half', blocks: [] },
-            ],
-          },
-        ],
-      },
-    })
-    const pageId = (await made.json()).doc.id
-    await login({ page, user: editor })
-    await page.goto(`${url}/visual-editor/${pageId}`)
-    const canvas = page.frameLocator('iframe#preview-frame')
-    const dialog = page.getByRole('dialog')
-    const tile = (name: string) => dialog.getByRole('button', { name, exact: true })
-    const slides = canvas.locator('.carousel-slide')
-
-    // Again until the editor, which is still waking up, takes the click.
-    await expect(async () => {
-      await canvas.locator('.column').first().click({ force: true })
-      await expect(tile('Carousel')).toBeVisible({ timeout: 2000 })
-    }).toPass({ timeout: 60_000 })
-    await tile('Carousel').click()
-    await expect(slides).toHaveCount(3)
-
-    // They are in one line, as on the site.
-    const tops = async () =>
-      new Set(await slides.evaluateAll((all) => all.map((e) => e.getBoundingClientRect().top))).size
-    expect(await tops()).toBe(1)
-
-    // Nothing is drawn on the carousel that the site does not have.
-    const scrollbar = () =>
-      canvas.locator('.carousel-track').evaluate((e) => getComputedStyle(e).scrollbarWidth)
-    expect(await scrollbar()).toBe('none')
-    expect(await slides.first().evaluate((e) => getComputedStyle(e, '::before').content)).toBe(
-      'none',
-    )
-
-    // A slide cannot be dragged out of its carousel.
-    const from = (await slides.nth(1).boundingBox())!
-    await page.mouse.move(from.x + 8, from.y + 8)
-    await page.mouse.down()
-    const other = (await canvas.locator('.column').nth(1).boundingBox())!
-    await page.mouse.move(other.x + other.width / 2, other.y + other.height / 2, { steps: 30 })
-    await page.waitForTimeout(500)
-    await page.mouse.up()
-    await expect(canvas.locator('.column > .puck-items > .carousel-slide')).toHaveCount(0)
-    // Nor does the carousel go along with it.
-    await expect(canvas.locator('.column').first().locator('.carousel-slide')).toHaveCount(3)
-
-    // An empty slide offers, right inside it, only what suits a slide. No chooser is opened.
-    const offer = (slide: number, name: string) =>
-      slides.nth(slide).getByRole('button', { name: `Add ${name} to this slide` })
-    await expect(slides.first().locator('button')).toHaveText(['Text', 'Picture', 'Card'])
-    await offer(0, 'Card').click({ force: true })
-    await expect(slides.first().locator('.block-features li')).toHaveCount(1)
-    await expect(dialog).toHaveCount(0)
-    // The card keeps inside its slide.
-    const over = await slides.first().evaluate((e) => {
-      const card = e.querySelector('li')!.getBoundingClientRect()
-      return card.width - e.getBoundingClientRect().width
-    })
-    expect(over).toBeLessThanOrEqual(0)
-
-    await canvas.getByTitle('Add a slide', { exact: true }).click({ force: true })
-    await expect(slides).toHaveCount(4)
-    expect(await tops()).toBe(1)
-    await canvas.getByTitle('Remove slide', { exact: true }).click({ force: true })
-    await expect(slides).toHaveCount(3)
-
-    await offer(1, 'Text').click({ force: true })
-    await slides.nth(1).locator('.ProseMirror').click({ force: true })
-    await page.keyboard.type('Second slide words')
-    // Slides change places from the bar.
-    // Straight after typing, with the cursor still in the words.
-    await expect(canvas.getByTitle('Bold', { exact: true })).toBeVisible()
-    await canvas.getByTitle('Move slide left', { exact: true }).click({ force: true })
-    await expect(slides.first()).toContainText('Second slide words')
-    await canvas.getByTitle('Move slide right', { exact: true }).click({ force: true })
-    await expect(slides.nth(1)).toContainText('Second slide words')
-
-    await page.getByText('Publish', { exact: true }).click()
-    await expect(page.locator('span[role=status]')).toHaveText('Published')
-    const saved = await (await request.get(`${url}/api/pages/${pageId}?depth=0`)).json()
-    const carousel = saved.rows[0].columns[0].blocks[0]
-    expect(carousel.blockType).toBe('carousel')
-    expect(carousel.slides).toHaveLength(3)
-    expect(carousel.slides[0].blocks[0].blockType).toBe('features')
-
-    const show = async (changes: object) => {
-      await request.patch(`${url}/api/pages/${pageId}`, {
-        headers,
-        data: {
-          _status: 'published',
-          rows: [{ columns: [{ blocks: [{ ...carousel, perView: '1', ...changes }] }] }],
-        },
-      })
-      await page.goto(`${url}/visual-carousel`)
-    }
-    const track = page.locator('.carousel-track')
-    const at = () => track.evaluate((element) => element.scrollLeft)
-    const next = page.getByRole('button', { name: 'Next slide' })
-
-    await show({ auto: 'fast', arrows: 'below' })
-    // Slides with nothing in them are left out.
-    await expect(page.locator('.carousel-slide')).toHaveCount(2)
-    // It moves by itself.
-    await expect.poll(at, { timeout: 8000 }).toBeGreaterThan(100)
-    await page.getByRole('button', { name: 'Pause' }).click()
-    // And by hand, going round at the end.
-    await page.getByRole('button', { name: 'Previous slide' }).click()
-    await expect.poll(at).toBeLessThan(5)
-    await next.click()
-    await expect.poll(at).toBeGreaterThan(100)
-    expect((await next.boundingBox())!.y).toBeGreaterThan((await track.boundingBox())!.y + 50)
-
-    // Buttons over the slides, at a chosen size.
-    const picture = (await (await request.get(`${url}/api/media?limit=1&sort=-height`)).json())
-      .docs[0]
-    if (picture) {
-      carousel.slides[1].blocks = [{ blockType: 'gallery', images: [{ image: picture.id }] }]
-    }
-    await show({ auto: 'off', arrows: 'inside', height: 300, width: 50 })
-    const box = (await track.boundingBox())!
-    expect(box.height).toBeCloseTo(300, 0)
-    const room = (await page.locator('.column').first().boundingBox())!
-    expect(box.width).toBeCloseTo(room.width / 2, 0)
-    const button = (await next.boundingBox())!
-    expect(button.y).toBeGreaterThan(box.y)
-    expect(button.y + button.height).toBeLessThan(box.y + box.height)
-
-    // The editor lays it out as the site does.
-    const shape = (frame: typeof canvas | typeof page) =>
-      frame.locator('.carousel-track').evaluate((e) => {
-        const room = e.closest('.column')!.getBoundingClientRect().width
-        const slides = [...e.querySelectorAll('.carousel-slide')].slice(0, 2)
-        return slides.flatMap((slide) => {
-          const box = slide.getBoundingClientRect()
-          const picture = slide.querySelector('img')?.getBoundingClientRect()
-          return [box.width / room, box.height, picture?.height ?? 0].map((n) => Math.round(n * 10))
-        })
-      })
-    const onSite = await shape(page)
-    await page.goto(`${url}/visual-editor/${pageId}`)
-    await expect(canvas.locator('.carousel-slide img')).toBeVisible({ timeout: 60_000 })
-    await expect.poll(() => shape(canvas)).toEqual(onSite)
-
-    await show({ auto: 'off', arrows: 'none' })
-    await expect(page.locator('.carousel-slide')).toHaveCount(2)
-    await expect(page.locator('.block-carousel button')).toHaveCount(0)
-  })
-
   test('boxes are added and removed from the bar over the one that is clicked', async ({
     page,
     request,
@@ -440,19 +279,18 @@ test.describe('Visual editor', () => {
     // The other things the pages are made of can be added too. Tables are not offered.
     await rows.nth(1).locator('.puck-item').click({ force: true })
     await bar('Add').click({ force: true })
-    await expect(tile('Table')).toHaveCount(0)
+    for (const gone of ['Table', 'Cards', 'Carousel', 'Customer comments']) {
+      await expect(tile(gone)).toHaveCount(0)
+    }
     await tile('Button').click()
     await expect(canvas.getByRole('link', { name: 'Contact me' })).toBeVisible()
-    await add('Cards')
-    await expect(canvas.locator('.block-features.boxes li')).toHaveCount(3)
     await add('Questions and answers')
     await expect(canvas.getByText('Your question')).toBeVisible()
-    await add('Customer comments')
     await page.getByText('Publish', { exact: true }).click()
     await expect(page.locator('span[role=status]')).toHaveText('Published')
     const after = await (await request.get(`${url}/api/pages/${id}?depth=0`)).json()
     expect(after.rows[1].columns[0].blocks.map((b: { blockType: string }) => b.blockType)).toEqual(
-      expect.arrayContaining(['button', 'features', 'faq', 'testimonials']),
+      expect.arrayContaining(['button', 'faq']),
     )
 
     // Changing the title under Page settings leaves the layout alone.

@@ -791,6 +791,7 @@
       "background": "grey",
       "width": "wide",
       "edge": "clouds",
+      "spacing": "largeAbove",
       "columns": [
         {
           "width": "full",
@@ -849,37 +850,511 @@
                 "alt": "THE SIGNATURE BAKING PARTYPizza & Cupcake Party"
               },
               "width": "tiny"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Make Their Own Pizza",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
             {
-              "blockType": "features",
-              "style": "boxes",
-              "items": [
-                {
-                  "title": "Make Their Own Pizza",
-                  "text": "Each child creates their own individual pizza with toppings of their choice, freshly baked and enjoyed together during the party.."
-                },
-                {
-                  "title": "Cupcake Decorating Experience",
-                  "text": "Children decorate four cupcakes each using buttercream, piping techniques and their own handmade fondant toppers."
-                },
-                {
-                  "title": "Recipes to Keep",
-                  "text": "Each child receives a branded laminated recipe card so they can recreate their bakes again at home."
-                },
-                {
-                  "title": "Take Home\nTreat Box",
-                  "text": "Every child brings home a beautifully boxed set of their decorated cupcakes to enjoy after the party."
-                },
-                {
-                  "title": "Everything Included",
-                  "text": "All ingredients, equipment, aprons and full guidance are provided, plus sweet treats and drinks during the party."
-                },
-                {
-                  "title": "Up to 10 Children Included",
-                  "text": "Designed for small groups to ensure a calm, high quality experience where every child is fully supported and involved."
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Each child creates their own individual pizza with toppings of their choice, freshly baked and enjoyed together during the party..",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ]
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Cupcake Decorating Experience",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Children decorate four cupcakes each using buttercream, piping techniques and their own handmade fondant toppers.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Recipes to Keep",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Each child receives a branded laminated recipe card so they can recreate their bakes again at home.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Take Home",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Treat Box",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Every child brings home a beautifully boxed set of their decorated cupcakes to enjoy after the party.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Everything Included",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "All ingredients, equipment, aprons and full guidance are provided, plus sweet treats and drinks during the party.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Up to 10 Children Included",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Designed for small groups to ensure a calm, high quality experience where every child is fully supported and involved.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "edge": "none",
+      "spacing": "normal",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
             {
               "blockType": "richText",
               "content": {
@@ -952,12 +1427,13 @@
             }
           ]
         }
-      ],
-      "spacing": "largeAbove"
+      ]
     },
     {
       "background": "grey",
       "width": "wide",
+      "spacing": "largeAbove",
+      "edge": "none",
       "columns": [
         {
           "width": "full",
@@ -1056,43 +1532,524 @@
                 "alt": "THE CUPCAKE DECORATING PARTY"
               },
               "width": "tiny"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Decorate",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "5 Cupcakes Each",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
             {
-              "blockType": "features",
-              "style": "boxes",
-              "items": [
-                {
-                  "title": "Decorate\n5 Cupcakes Each",
-                  "text": "Children decorate their own cupcakes using buttercream and fun piping techniques."
-                },
-                {
-                  "title": "Fondant Topper Making",
-                  "text": "Each child creates their own fondant decorations to personalise their cupcakes, these can be themed, let me know what your child loves."
-                },
-                {
-                  "title": "Take Home\nCupcake Box",
-                  "text": "Each child takes home gift bag of their cookies. (no need to provide party bags for guests)"
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Children decorate their own cupcakes using buttercream and fun piping techniques.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ]
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Fondant Topper Making",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
             {
-              "blockType": "features",
-              "style": "boxes",
-              "items": [
-                {
-                  "title": "Sweet Treats & Drinks",
-                  "text": "A selection of treats and drinks are provided during the party."
-                },
-                {
-                  "title": "All provided",
-                  "text": "All ingredients, decorations, icings, drinks, gift boxes, aprons are provided by venue."
-                },
-                {
-                  "title": "Fully Hosted Experience",
-                  "text": "Guided step-by-step in a relaxed, structured environment."
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Each child creates their own fondant decorations to personalise their cupcakes, these can be themed, let me know what your child loves.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ]
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Take Home",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Cupcake Box",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Each child takes home gift bag of their cookies. (no need to provide party bags for guests)",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Sweet Treats & Drinks",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A selection of treats and drinks are provided during the party.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "All provided",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "All ingredients, decorations, icings, drinks, gift boxes, aprons are provided by venue.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Fully Hosted Experience",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Guided step-by-step in a relaxed, structured environment.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
             {
               "blockType": "richText",
               "content": {
@@ -1165,12 +2122,13 @@
             }
           ]
         }
-      ],
-      "spacing": "largeAbove"
+      ]
     },
     {
       "background": "grey",
       "width": "wide",
+      "spacing": "largeAbove",
+      "edge": "none",
       "columns": [
         {
           "width": "full",
@@ -1249,43 +2207,511 @@
               "font": "body",
               "colour": "default",
               "align": "center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Decorate",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Your Own Cake",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
             {
-              "blockType": "features",
-              "style": "boxes",
-              "items": [
-                {
-                  "title": "Decorate\nYour Own Cake",
-                  "text": "Each child works on their own mini cake, learning how to fill, ice and decorate."
-                },
-                {
-                  "title": "Learn Real Techniques",
-                  "text": "Simple decorating skills taught in a fun, relaxed way."
-                },
-                {
-                  "title": "Take Home Celebration Cake",
-                  "text": "Each child leaves with their own finished cake, boxed and ready to enjoy."
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Each child works on their own mini cake, learning how to fill, ice and decorate.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ]
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Learn Real Techniques",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
             {
-              "blockType": "features",
-              "style": "boxes",
-              "items": [
-                {
-                  "title": "Creative, Calm Atmosphere",
-                  "text": "Perfect for older children who prefer a more focused, creative experience."
-                },
-                {
-                  "title": "All Materials Included",
-                  "text": "Everything needed is provided, including tools, ingredients and decorations."
-                },
-                {
-                  "title": "Small Group Experience",
-                  "text": "Smaller group sizes ensure plenty of guidance and a more personalised experience."
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Simple decorating skills taught in a fun, relaxed way.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ]
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Take Home Celebration Cake",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Each child leaves with their own finished cake, boxed and ready to enjoy.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Creative, Calm Atmosphere",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Perfect for older children who prefer a more focused, creative experience.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "All Materials Included",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Everything needed is provided, including tools, ingredients and decorations.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Small Group Experience",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Smaller group sizes ensure plenty of guidance and a more personalised experience.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
             {
               "blockType": "richText",
               "content": {
@@ -1358,12 +2784,13 @@
             }
           ]
         }
-      ],
-      "spacing": "largeAbove"
+      ]
     },
     {
       "background": "grey",
       "width": "wide",
+      "spacing": "largeAbove",
+      "edge": "none",
       "columns": [
         {
           "width": "full",
@@ -1458,33 +2885,517 @@
               "font": "body",
               "colour": "default",
               "align": "left"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Birthday Cake Experience",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
             {
-              "blockType": "features",
-              "style": "boxes",
-              "items": [
-                {
-                  "title": "Birthday Cake Experience",
-                  "text": "The birthday child decorates their own cake during the party, creating something truly personal to take home or enjoy on the day.\n€45"
-                },
-                {
-                  "title": "Chocolate Fountain",
-                  "text": "A fun and indulgent treat that always feels special and adds a little extra excitement to the party\n€55"
-                },
-                {
-                  "title": "Personalised Invitations",
-                  "text": "Custom designed invitations with your child’s name, age and party details. Supplied as both printable and digital versions.\n€15"
-                },
-                {
-                  "title": "Styled Party Upgrade",
-                  "text": "Adds those extra special finishing touches to your party.\n\nIncludes: Personalised welcome sign Themed or colour-coordinated table styling Display setup for treats and cupcakes Personalised colouring pages for each child\n\n€50"
-                },
-                {
-                  "title": "The Extra Special Package",
-                  "text": "The perfect way to elevate your party with a few thoughtful extras included. Includes: Styled Party Upgrade Personalised Invitations Birthday Cake Experience\n\n€75"
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "The birthday child decorates their own cake during the party, creating something truly personal to take home or enjoy on the day.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "€45",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ]
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Chocolate Fountain",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
             },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A fun and indulgent treat that always feels special and adds a little extra excitement to the party",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "€55",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "third",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Personalised Invitations",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Custom designed invitations with your child’s name, age and party details. Supplied as both printable and digital versions.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "€15",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "half",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Styled Party Upgrade",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Adds those extra special finishing touches to your party.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Includes: Personalised welcome sign Themed or colour-coordinated table styling Display setup for treats and cupcakes Personalised colouring pages for each child",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "€50",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "box": "pink",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "The Extra Special Package",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "The perfect way to elevate your party with a few thoughtful extras included. Includes: Styled Party Upgrade Personalised Invitations Birthday Cake Experience",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "€75",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "background": "grey",
+      "width": "wide",
+      "spacing": "normal",
+      "edge": "none",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
             {
               "blockType": "button",
               "label": "Pay Deposit",
@@ -1492,8 +3403,7 @@
             }
           ]
         }
-      ],
-      "spacing": "largeAbove"
+      ]
     },
     {
       "background": "grey",
@@ -1504,13 +3414,331 @@
           "box": "pink",
           "blocks": [
             {
-              "blockType": "features",
-              "items": [
-                {
-                  "title": "Important Information",
-                  "text": "To ensure your party runs smoothly and everything is prepared to the highest standard, please read the following:\n\nFood and Drink Policy\nAll food and refreshments are prepared in house to maintain quality, consistency and hygiene. standards No outside food or drink,including birthday cakes, may be brought onto premises. All food and refreshments supplied by Sugarcoated by Lisa.\n\nAllergy Information\nI am currently unable to cater for allergy free baking during children’s parties. A variety of allergens are used in the kitchen. It is the responsibility of the person booking the party to inform all attendees of this.\n\nFinal Numbers\nFinal numbers must be confirmed 7 days before your party. This is the number that will be prepared for and charged.\n\nChanges and Attendance\nAs all ingredients and materials are prepared in advance, children who are unable to attend on the day are still included in the final number and are chargeable.\n\nAdditional Children\nIf you wish to increase numbers, please let me know in advance. Due to preparation and space limitations, additional children may not be accommodated on the day.\n\nAdd Ons\nAll optional extras such as chocolate fountain, birthday cake or platters must be confirmed at least 10 days before your party.\n\nAdult Attendance\nTo ensure a calm and enjoyable experience for all children, a maximum of three adults may attend the party.\n\nGeneral Experience\nParties are fully hosted and structured to create a relaxed, creative and enjoyable experience for everyone."
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Important Information",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ]
+              },
+              "font": "heading",
+              "size": "normal",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "To ensure your party runs smoothly and everything is prepared to the highest standard, please read the following:",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Food and Drink Policy",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "All food and refreshments are prepared in house to maintain quality, consistency and hygiene. standards No outside food or drink,including birthday cakes, may be brought onto premises. All food and refreshments supplied by Sugarcoated by Lisa.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Allergy Information",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "I am currently unable to cater for allergy free baking during children’s parties. A variety of allergens are used in the kitchen. It is the responsibility of the person booking the party to inform all attendees of this.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Final Numbers",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Final numbers must be confirmed 7 days before your party. This is the number that will be prepared for and charged.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Changes and Attendance",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "As all ingredients and materials are prepared in advance, children who are unable to attend on the day are still included in the final number and are chargeable.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Additional Children",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "If you wish to increase numbers, please let me know in advance. Due to preparation and space limitations, additional children may not be accommodated on the day.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Add Ons",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "All optional extras such as chocolate fountain, birthday cake or platters must be confirmed at least 10 days before your party.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Adult Attendance",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "To ensure a calm and enjoyable experience for all children, a maximum of three adults may attend the party.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    },
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "General Experience",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "Parties are fully hosted and structured to create a relaxed, creative and enjoyable experience for everyone.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "align": "center",
+              "size": "small"
             }
           ]
         }
