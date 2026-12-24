@@ -22,6 +22,7 @@ import { Checkouts } from './collections/Checkouts'
 import { PrivateFiles } from './collections/PrivateFiles'
 import { SentEmails } from './collections/SentEmails'
 import { Payments } from './collections/Payments'
+import { storagePlugins } from './lib/storage'
 import { collectionInMenu, globalInMenu } from './components/admin/menu/screens'
 import { globals } from './globals'
 
@@ -75,6 +76,7 @@ export default buildConfig({
     pool: { connectionString: process.env.DATABASE_URL || process.env.DATABASE_URI },
   }),
   sharp,
+  plugins: storagePlugins,
   // Without an email account set in .env, nothing is sent and entries are only kept.
   ...(process.env.SMTP_HOST && {
     email: nodemailerAdapter({

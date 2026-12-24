@@ -6,7 +6,6 @@ import sharp from 'sharp'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { GET as download } from '@/app/api/download/[token]/[file]/route'
-import { privateFolder } from '@/collections/PrivateFiles'
 import {
   checkoutByToken,
   cancelCheckout,
@@ -20,6 +19,7 @@ import { addDays, sums, todayInIreland } from '@/lib/orders'
 import { payByGift, paymentsOf } from '@/lib/payments'
 import { classDays } from '@/lib/places'
 import { basket, inShop, missing, openDays, shopSections } from '@/lib/shop'
+import { folders } from '@/lib/storage'
 import { connect } from '@/lib/stripe'
 import config from '@/payload.config'
 import type { Order, Product } from '@/payload-types'
@@ -569,7 +569,7 @@ describe('Buying', () => {
     await expect(
       payload.find({ collection: 'private-files', overrideAccess: false }),
     ).rejects.toThrow()
-    expect(fs.existsSync(path.join(privateFolder, bought.filename!))).toBe(true)
+    expect(fs.existsSync(path.join(folders['private-files'], bought.filename!))).toBe(true)
   })
 })
 

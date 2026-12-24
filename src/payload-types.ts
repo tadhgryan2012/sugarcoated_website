@@ -293,6 +293,7 @@ export interface FormEntry {
  */
 export interface PrivateFile {
   id: number;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -510,6 +511,7 @@ export interface Media {
    * Read out to people who cannot see it, and used by search engines
    */
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1343,6 +1345,7 @@ export interface ShopSectionsSelect<T extends boolean = true> {
  * via the `definition` "private-files_select".
  */
 export interface PrivateFilesSelect<T extends boolean = true> {
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1712,6 +1715,7 @@ export interface FormsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   seedKey?: T;
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
