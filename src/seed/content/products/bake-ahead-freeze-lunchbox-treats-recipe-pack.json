@@ -2,36 +2,20 @@
   "slug": "bake-ahead-freeze-lunchbox-treats-recipe-pack",
   "name": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack",
   "position": 10,
-  "categories": [
-    "downloads"
-  ],
   "image": {
     "file": "edd-2025-07-backtoschool-1-800.jpg",
     "alt": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack"
   },
+  "sells": "download",
+  "sections": [
+    {
+      "sectionKey": "downloads"
+    }
+  ],
+  "price": 10,
   "details": {
     "root": {
       "children": [
-        {
-          "children": [
-            {
-              "detail": 0,
-              "format": 0,
-              "mode": "normal",
-              "style": "",
-              "text": "€10.00",
-              "type": "text",
-              "version": 1
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "paragraph",
-          "version": 1,
-          "textFormat": 0,
-          "textStyle": ""
-        },
         {
           "children": [
             {

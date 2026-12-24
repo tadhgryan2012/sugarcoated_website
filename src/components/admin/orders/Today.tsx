@@ -2,14 +2,16 @@ import Link from 'next/link'
 import type { Payload } from 'payload'
 import React from 'react'
 
-import { euro, groups, showDay, todayInIreland } from '@/lib/orders'
+import { addDays, euro, groups, showDay, todayInIreland } from '@/lib/orders'
+import { classDays } from '@/lib/places'
 
+import { ClassLines } from './classes'
 import { linesFor, OrderButtons, OrderLines } from './lines'
 
 /** The first thing in the admin: what needs doing, and what is owed. */
 export async function Today({ payload }: { payload: Payload }) {
   const today = todayInIreland()
-  const [lines, enquiries] = await Promise.all([
+  const [lines, enquiries, classes] = await Promise.all([
     linesFor(payload, { progress: { not_equals: 'cancelled' } }),
     payload.find({
       collection: 'form-entries',
@@ -18,10 +20,13 @@ export async function Today({ payload }: { payload: Payload }) {
       limit: 6,
       depth: 0,
     }),
+    classDays(payload, today),
   ])
+  const month = classes.filter(({ date }) => date <= addDays(today, 30))
   const found = groups(lines, today)
   const owed = lines.reduce((total, line) => total + Math.round(line.sums.owed * 100), 0) / 100
-  const nothing = !enquiries.totalDocs && Object.values(found).every((group) => !group.length)
+  const nothing =
+    !month.length && !enquiries.totalDocs && Object.values(found).every((group) => !group.length)
 
   return (
     <div className="orders-today">
@@ -67,6 +72,7 @@ export async function Today({ payload }: { payload: Payload }) {
       <OrderLines title="Late" lines={found.late} today={today} />
       <OrderLines title="Today" lines={found.today} today={today} />
       <OrderLines title="Next 7 days" lines={found.week} today={today} />
+      <ClassLines classes={month} />
       <OrderLines title="Waiting for a deposit" lines={found.waiting} today={today} />
       <OrderLines title="Finished, but money is owed" lines={found.owing} today={today} />
       <OrderLines title="No date yet" lines={found.undated} today={today} />

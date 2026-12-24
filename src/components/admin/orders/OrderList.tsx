@@ -2,12 +2,20 @@ import Link from 'next/link'
 import type { Payload } from 'payload'
 import React from 'react'
 
-import { day, type Line, todayInIreland } from '@/lib/orders'
+import { addDays, day, type Line, todayInIreland } from '@/lib/orders'
+import { classDays } from '@/lib/places'
 
 import { Calendar } from './Calendar'
 import { customerOf, linesFor, OrderButtons, OrderLine } from './lines'
 
-const open = ({ order }: Line) => order.progress !== 'finished' && order.progress !== 'cancelled'
+// A place at a class that is paid for and has been needs nothing more.
+const been = ({ order, sums }: Line) =>
+  Boolean(order.session) &&
+  !sums.owed &&
+  !sums.depositLeft &&
+  (day(order.dueDate) ?? '') < todayInIreland()
+const open = (line: Line) =>
+  line.order.progress !== 'finished' && line.order.progress !== 'cancelled' && !been(line)
 const filters: Record<string, { label: string; keep: (line: Line) => boolean }> = {
   open: { label: 'To do', keep: open },
   owed: { label: 'Money owed', keep: ({ sums }) => sums.owed > 0 || sums.depositLeft > 0 },
@@ -27,14 +35,22 @@ export async function OrderList({ payload, searchParams = {} }: Props) {
 
   if (one('show') === 'calendar') {
     const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(one('month')) ? one('month') : today.slice(0, 7)
-    return <Calendar lines={lines} month={month} today={today} />
+    const classes = await classDays(payload, addDays(`${month}-01`, -7))
+    return <Calendar lines={lines} classes={classes} month={month} today={today} />
   }
 
   const chosen = Object.hasOwn(filters, one('only')) ? one('only') : 'open'
   const search = one('find').trim().toLowerCase()
   const text = ({ order }: Line) => {
     const customer = customerOf(order)
-    return [order.title, customer?.name, customer?.email, customer?.phone, order.details]
+    return [
+      order.title,
+      customer?.name,
+      customer?.email,
+      customer?.phone,
+      order.details,
+      order.chosen,
+    ]
       .join(' ')
       .toLowerCase()
   }

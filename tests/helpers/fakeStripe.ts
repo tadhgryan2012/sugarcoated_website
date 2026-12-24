@@ -50,7 +50,7 @@ export async function fakeStripe(port = 0) {
         res.writeHead(303, { location: session.success_url }).end()
         return
       }
-      res.writeHead(200, { 'content-type': 'text/html' })
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
       res.end(
         session.status === 'open'
           ? `<h1>€${session.amount_total / 100}</h1><form method="post"><label>Email <input name="email"></label><button>Pay</button></form>`
@@ -90,6 +90,9 @@ export async function fakeStripe(port = 0) {
     const session = sessions.get(id)
     if (!session) {
       return send(404, { error: { type: 'invalid_request_error', code: 'resource_missing' } })
+    }
+    if (action === 'expire' && session.status !== 'open') {
+      return send(400, { error: { type: 'invalid_request_error', message: 'Not open' } })
     }
     if (action === 'expire') Object.assign(session, { status: 'expired', url: null })
     return send(200, session)

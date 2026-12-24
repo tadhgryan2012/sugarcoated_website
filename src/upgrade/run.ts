@@ -16,6 +16,7 @@ import { upload } from '../seed/upload'
 import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
 import { homeRows } from './home'
 import { completeOldOrders, publicDeposits, withoutDeposits } from './orders'
+import { completeOldProducts } from './shop'
 import { oldHomePage, oldRowFields, oldTextFields, retired } from './retired'
 
 // Before the config is read, so that the old content can be.
@@ -161,6 +162,13 @@ await payload.delete({
   collection: 'products',
   where: { slug: { in: Object.keys(publicDeposits) } },
 })
+
+// Those that do not say what they are yet are from before the new shop.
+const unsorted = await drizzle.execute(sql`select id from products where sells is null order by id`)
+await completeOldProducts(
+  payload,
+  unsorted.rows.map(({ id }: { id: number }) => id),
+)
 
 if (unmatched.length) {
   console.log(`Choose the form on these pages, in the editor: ${unmatched.join(', ')}`)

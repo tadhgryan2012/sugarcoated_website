@@ -14,6 +14,10 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
 import { Orders } from './collections/Orders'
+import { ShopSections } from './collections/ShopSections'
+import { Checkouts } from './collections/Checkouts'
+import { PrivateFiles } from './collections/PrivateFiles'
+import { SentEmails } from './collections/SentEmails'
 import { Payments } from './collections/Payments'
 import { globals } from './globals'
 
@@ -42,10 +46,14 @@ export default buildConfig({
     Orders,
     FormEntries,
     Customers,
+    Products,
+    ShopSections,
+    PrivateFiles,
+    SentEmails,
     Payments,
+    Checkouts,
     Pages,
     Posts,
-    Products,
     Forms,
     Media,
     Users,

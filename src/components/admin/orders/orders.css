@@ -303,3 +303,33 @@
     gap: 2px;
   }
 }
+
+.order-money--blue {
+  background: var(--theme-elevation-150);
+  color: var(--theme-elevation-800);
+}
+.product-state {
+  display: inline-block;
+  margin: 0 0 20px;
+}
+.booking-date {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--theme-elevation-100);
+}
+.booking-date h4 {
+  margin: 0 0 8px;
+}
+.booking-date h4 span {
+  color: var(--theme-elevation-600);
+  font-weight: 400;
+}
+.booking-chosen {
+  white-space: pre-line;
+}
+.booking-date .order-record {
+  margin-top: 12px;
+}
+.booking-date > .btn {
+  margin: 10px 0 0;
+}

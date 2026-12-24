@@ -87,8 +87,8 @@ const documents = {
   products: { slug: 'seeded-product', name: 'Seeded product', image: picture },
 }
 
-const nothing = { forms: 0, pages: 0, posts: 0, products: 0 }
-const everything = { forms: 1, pages: 1, posts: 1, products: 1 }
+const nothing = { forms: 0, sections: 0, pages: 0, posts: 0, products: 0 }
+const everything = { forms: 1, sections: 0, pages: 1, posts: 1, products: 1 }
 
 async function clear() {
   for (const collection of ['pages', 'posts', 'products', 'forms', 'media'] as const) {

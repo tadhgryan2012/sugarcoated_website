@@ -70,10 +70,14 @@ export interface Config {
     orders: Order;
     'form-entries': FormEntry;
     customers: Customer;
+    products: Product;
+    'shop-sections': ShopSection;
+    'private-files': PrivateFile;
+    'sent-emails': SentEmail;
     payments: Payment;
+    checkouts: Checkout;
     pages: Page;
     posts: Post;
-    products: Product;
     forms: Form;
     media: Media;
     users: User;
@@ -92,10 +96,14 @@ export interface Config {
     orders: OrdersSelect<false> | OrdersSelect<true>;
     'form-entries': FormEntriesSelect<false> | FormEntriesSelect<true>;
     customers: CustomersSelect<false> | CustomersSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    'shop-sections': ShopSectionsSelect<false> | ShopSectionsSelect<true>;
+    'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
+    'sent-emails': SentEmailsSelect<false> | SentEmailsSelect<true>;
     payments: PaymentsSelect<false> | PaymentsSelect<true>;
+    checkouts: CheckoutsSelect<false> | CheckoutsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
-    products: ProductsSelect<false> | ProductsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -111,14 +119,18 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
-    'form-settings': FormSetting;
+    'shop-settings': ShopSetting;
     'card-payments': CardPayment;
+    'form-settings': FormSetting;
+    'customer-emails': CustomerEmail;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
-    'form-settings': FormSettingsSelect<false> | FormSettingsSelect<true>;
+    'shop-settings': ShopSettingsSelect<false> | ShopSettingsSelect<true>;
     'card-payments': CardPaymentsSelect<false> | CardPaymentsSelect<true>;
+    'form-settings': FormSettingsSelect<false> | FormSettingsSelect<true>;
+    'customer-emails': CustomerEmailsSelect<false> | CustomerEmailsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -165,7 +177,10 @@ export interface Order {
   handover?: ('collect' | 'deliver' | 'attend') | null;
   wanted?: string | null;
   address?: string | null;
+  chosen?: string | null;
+  quantity?: number | null;
   details?: string | null;
+  pictures?: (number | PrivateFile)[] | null;
   /**
    * Leave empty until it is agreed
    */
@@ -190,9 +205,14 @@ export interface Order {
    * Counts the order as fully paid, whatever has been recorded
    */
   settled?: boolean | null;
+  /**
+   * Leaves this order out of the reminders under Customer emails
+   */
+  noReminders?: boolean | null;
   token?: string | null;
   openSession?: string | null;
   product?: (number | null) | Product;
+  session?: string | null;
   email?: string | null;
   total?: number | null;
   stripeSessionId?: string | null;
@@ -256,6 +276,26 @@ export interface FormEntry {
   createdAt: string;
 }
 /**
+ * Recipes and other files you sell, and pictures from customers. Only you can open these. Someone who buys a download gets its files.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files".
+ */
+export interface PrivateFile {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products".
  */
@@ -267,24 +307,86 @@ export interface Product {
    */
   hideFromSearch?: boolean | null;
   name: string;
+  sells?: ('item' | 'class' | 'download' | 'ask') | null;
+  sections?: (number | ShopSection)[] | null;
   /**
-   * What comes after /product/, e.g. gift-card
-   */
-  slug?: string | null;
-  description?: string | null;
-  /**
-   * In euro, e.g. 8.50. Leave empty to show no Buy button.
+   * In euro, e.g. 8.50. For one, or for one person at a class.
    */
   price?: number | null;
+  /**
+   * Left empty, the full price is paid when ordering
+   */
+  deposit?: number | null;
+  priceWords?: string | null;
+  /**
+   * One of your pages, usually with a form on it
+   */
+  askLink?: string | null;
+  askLabel?: string | null;
+  /**
+   * Use the + to upload one. Only people who paid can open them, on the page they get after paying.
+   */
+  files?: (number | PrivateFile)[] | null;
+  sessions?:
+    | {
+        date: string;
+        time?: string | null;
+        /**
+         * How many people can come, with those already booked
+         */
+        places: number;
+        id?: string | null;
+      }[]
+    | null;
+  when?: ('notice' | 'days' | 'none') | null;
+  notice?: number | null;
+  /**
+   * Left empty, any day. Days off are under Shop settings.
+   */
+  weekdays?: ('0' | '1' | '2' | '3' | '4' | '5' | '6')[] | null;
+  days?:
+    | {
+        date: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * In euro. Left empty, people can only collect it. Type 0 for free delivery.
+   */
+  delivery?: number | null;
+  /**
+   * Such as a flavour, the words on a topper, or an extra that costs more. Asked when they order.
+   */
+  choices?:
+    | {
+        label: string;
+        type: 'pick' | 'tick' | 'words' | 'text' | 'picture';
+        options?:
+          | {
+              label: string;
+              /**
+               * In euro. Leave empty for nothing.
+               */
+              price?: number | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * In euro. Leave empty for nothing.
+         */
+        price?: number | null;
+        required?: boolean | null;
+        /**
+         * Optional
+         */
+        help?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Leave empty for unlimited
    */
   stock?: number | null;
-  categories?: ('booking-links' | 'workshops' | 'products' | 'downloads' | 'gift-card')[] | null;
-  /**
-   * 1 comes first. Products without a number come last, newest first.
-   */
-  position?: number | null;
   image?: (number | null) | Media;
   gallery?:
     | {
@@ -293,7 +395,11 @@ export interface Product {
       }[]
     | null;
   /**
-   * Shown beside the pictures. To show a price without a Buy button, leave Price empty and start with a line that has only the price, e.g. €25.00
+   * Shown in the shop
+   */
+  description?: string | null;
+  /**
+   * Shown on its own page, beside the pictures
    */
   details?: {
     root: {
@@ -328,6 +434,52 @@ export interface Product {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Nobody can see or order it until you untick this
+   */
+  hidden?: boolean | null;
+  /**
+   * For something seasonal
+   */
+  showFrom?: string | null;
+  /**
+   * The last day it shows
+   */
+  showUntil?: string | null;
+  /**
+   * 1 comes first. Products without a number come last, newest first.
+   */
+  position?: number | null;
+  /**
+   * What comes after /product/, e.g. gift-card
+   */
+  slug?: string | null;
+  categories?: ('booking-links' | 'workshops' | 'products' | 'downloads' | 'gift-card')[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * The parts of the shop, such as "Cakes" or "Christmas". One with nothing in it is not shown. Put products in a section on the product.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-sections".
+ */
+export interface ShopSection {
+  id: number;
+  seedKey?: string | null;
+  title: string;
+  /**
+   * Optional
+   */
+  text?: string | null;
+  /**
+   * 1 comes first
+   */
+  position?: number | null;
+  /**
+   * Left empty, it is made from the name
+   */
+  slug?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -352,6 +504,23 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * What the site has emailed to customers. Change the wording under Customer emails.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sent-emails".
+ */
+export interface SentEmail {
+  id: number;
+  to?: string | null;
+  subject?: string | null;
+  text?: string | null;
+  state?: ('sending' | 'sent' | 'none') | null;
+  order?: (number | null) | Order;
+  key?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payments".
  */
@@ -363,6 +532,40 @@ export interface Payment {
   date: string;
   note?: string | null;
   stripeSession?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "checkouts".
+ */
+export interface Checkout {
+  id: number;
+  token: string;
+  product?: (number | null) | Product;
+  session?: string | null;
+  quantity: number;
+  order:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  person:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  pictures?: (number | PrivateFile)[] | null;
+  stripeSession?: string | null;
+  made?: (number | null) | Order;
   updatedAt: string;
   createdAt: string;
 }
@@ -763,8 +966,28 @@ export interface PayloadLockedDocument {
         value: number | Customer;
       } | null)
     | ({
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'shop-sections';
+        value: number | ShopSection;
+      } | null)
+    | ({
+        relationTo: 'private-files';
+        value: number | PrivateFile;
+      } | null)
+    | ({
+        relationTo: 'sent-emails';
+        value: number | SentEmail;
+      } | null)
+    | ({
         relationTo: 'payments';
         value: number | Payment;
+      } | null)
+    | ({
+        relationTo: 'checkouts';
+        value: number | Checkout;
       } | null)
     | ({
         relationTo: 'pages';
@@ -773,10 +996,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: number | Post;
-      } | null)
-    | ({
-        relationTo: 'products';
-        value: number | Product;
       } | null)
     | ({
         relationTo: 'forms';
@@ -845,7 +1064,10 @@ export interface OrdersSelect<T extends boolean = true> {
   handover?: T;
   wanted?: T;
   address?: T;
+  chosen?: T;
+  quantity?: T;
   details?: T;
+  pictures?: T;
   price?: T;
   deposit?: T;
   balanceDate?: T;
@@ -858,9 +1080,11 @@ export interface OrdersSelect<T extends boolean = true> {
       };
   progress?: T;
   settled?: T;
+  noReminders?: T;
   token?: T;
   openSession?: T;
   product?: T;
+  session?: T;
   email?: T;
   total?: T;
   stripeSessionId?: T;
@@ -905,6 +1129,121 @@ export interface CustomersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  seedKey?: T;
+  hideFromSearch?: T;
+  name?: T;
+  sells?: T;
+  sections?: T;
+  price?: T;
+  deposit?: T;
+  priceWords?: T;
+  askLink?: T;
+  askLabel?: T;
+  files?: T;
+  sessions?:
+    | T
+    | {
+        date?: T;
+        time?: T;
+        places?: T;
+        id?: T;
+      };
+  when?: T;
+  notice?: T;
+  weekdays?: T;
+  days?:
+    | T
+    | {
+        date?: T;
+        id?: T;
+      };
+  delivery?: T;
+  choices?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              price?: T;
+              id?: T;
+            };
+        price?: T;
+        required?: T;
+        help?: T;
+        id?: T;
+      };
+  stock?: T;
+  image?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  description?: T;
+  details?: T;
+  moreDetails?: T;
+  hidden?: T;
+  showFrom?: T;
+  showUntil?: T;
+  position?: T;
+  slug?: T;
+  categories?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shop-sections_select".
+ */
+export interface ShopSectionsSelect<T extends boolean = true> {
+  seedKey?: T;
+  title?: T;
+  text?: T;
+  position?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "private-files_select".
+ */
+export interface PrivateFilesSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sent-emails_select".
+ */
+export interface SentEmailsSelect<T extends boolean = true> {
+  to?: T;
+  subject?: T;
+  text?: T;
+  state?: T;
+  order?: T;
+  key?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payments_select".
  */
 export interface PaymentsSelect<T extends boolean = true> {
@@ -914,6 +1253,23 @@ export interface PaymentsSelect<T extends boolean = true> {
   date?: T;
   note?: T;
   stripeSession?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "checkouts_select".
+ */
+export interface CheckoutsSelect<T extends boolean = true> {
+  token?: T;
+  product?: T;
+  session?: T;
+  quantity?: T;
+  order?: T;
+  person?: T;
+  pictures?: T;
+  stripeSession?: T;
+  made?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1148,32 +1504,6 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products_select".
- */
-export interface ProductsSelect<T extends boolean = true> {
-  seedKey?: T;
-  hideFromSearch?: T;
-  name?: T;
-  slug?: T;
-  description?: T;
-  price?: T;
-  stock?: T;
-  categories?: T;
-  position?: T;
-  image?: T;
-  gallery?:
-    | T
-    | {
-        image?: T;
-        id?: T;
-      };
-  details?: T;
-  moreDetails?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forms_select".
  */
 export interface FormsSelect<T extends boolean = true> {
@@ -1337,14 +1667,29 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "form-settings".
+ * via the `definition` "shop-settings".
  */
-export interface FormSetting {
+export interface ShopSetting {
   id: number;
+  title?: string | null;
+  text?: string | null;
   /**
-   * Enquiries and notices of payments go here. Enquiries are also kept under Enquiries. Emails only leave once the site has been given an email account to send from.
+   * Shown when someone orders, and on their order
    */
-  sendTo?: string | null;
+  collection?: string | null;
+  /**
+   * Nobody can choose these days for collection or delivery
+   */
+  closed?:
+    | {
+        from: string;
+        /**
+         * Leave empty for one day
+         */
+        until?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1359,6 +1704,63 @@ export interface CardPayment {
   webhookId?: string | null;
   ending?: string | null;
   real?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-settings".
+ */
+export interface FormSetting {
+  id: number;
+  /**
+   * Enquiries and notices of payments go here. Enquiries are also kept under Enquiries. Emails only leave once the site has been given an email account to send from.
+   */
+  sendTo?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The site fills these in: {name} their first name, {order} what it is, {date} the day and time, {paid} what they have paid, {owed} what is still to pay, {payby} when the rest has to be paid, {link} their private page, to see and pay the order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customer-emails".
+ */
+export interface CustomerEmail {
+  id: number;
+  /**
+   * Sent when you press "Email the link" on an order.
+   */
+  link?: {
+    subject?: string | null;
+    message?: string | null;
+  };
+  /**
+   * Sent when someone pays by card on the website.
+   */
+  receipt?: {
+    on?: boolean | null;
+    subject?: string | null;
+    message?: string | null;
+  };
+  /**
+   * Sent before the day the rest has to be paid, only if money is still owed.
+   */
+  balance?: {
+    on?: boolean | null;
+    days?: number | null;
+    subject?: string | null;
+    message?: string | null;
+  };
+  /**
+   * Sent before the day of collection, delivery or the class.
+   */
+  soon?: {
+    on?: boolean | null;
+    days?: number | null;
+    subject?: string | null;
+    message?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1422,10 +1824,19 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "form-settings_select".
+ * via the `definition` "shop-settings_select".
  */
-export interface FormSettingsSelect<T extends boolean = true> {
-  sendTo?: T;
+export interface ShopSettingsSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  collection?: T;
+  closed?:
+    | T
+    | {
+        from?: T;
+        until?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1440,6 +1851,54 @@ export interface CardPaymentsSelect<T extends boolean = true> {
   webhookId?: T;
   ending?: T;
   real?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-settings_select".
+ */
+export interface FormSettingsSelect<T extends boolean = true> {
+  sendTo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customer-emails_select".
+ */
+export interface CustomerEmailsSelect<T extends boolean = true> {
+  link?:
+    | T
+    | {
+        subject?: T;
+        message?: T;
+      };
+  receipt?:
+    | T
+    | {
+        on?: T;
+        subject?: T;
+        message?: T;
+      };
+  balance?:
+    | T
+    | {
+        on?: T;
+        days?: T;
+        subject?: T;
+        message?: T;
+      };
+  soon?:
+    | T
+    | {
+        on?: T;
+        days?: T;
+        subject?: T;
+        message?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -116,6 +116,8 @@ export function groups(lines: Line[], today: string) {
     const { progress, dueDate } = line.order
     const due = day(dueDate)
     if (progress === 'cancelled') continue
+    // A place at a class that is paid for needs nothing: the class itself is shown.
+    if (line.order.session && !line.sums.owed && !line.sums.depositLeft) continue
     if (progress === 'finished') {
       if (line.sums.owed || line.sums.depositLeft) found.owing.push(line)
     } else if (due && due < today) found.late.push(line)

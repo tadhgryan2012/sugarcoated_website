@@ -2,33 +2,18 @@
   "slug": "digital-gift-card",
   "name": "Digital Gift Card",
   "position": 6,
-  "categories": [
-    "gift-card",
-    "products"
+  "sells": "ask",
+  "sections": [
+    {
+      "sectionKey": "gift-card"
+    }
   ],
+  "priceWords": "€20.00 – €200.00",
+  "askLink": "/contact",
+  "askLabel": "Ask for a gift card",
   "details": {
     "root": {
       "children": [
-        {
-          "children": [
-            {
-              "detail": 0,
-              "format": 0,
-              "mode": "normal",
-              "style": "",
-              "text": "€20.00 – €200.00",
-              "type": "text",
-              "version": 1
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "paragraph",
-          "version": 1,
-          "textFormat": 0,
-          "textStyle": ""
-        },
         {
           "children": [
             {
@@ -164,135 +149,6 @@
           "version": 1,
           "textFormat": 0,
           "textStyle": ""
-        },
-        {
-          "children": [
-            {
-              "detail": 0,
-              "format": 0,
-              "mode": "normal",
-              "style": "",
-              "text": "Details needed with your order",
-              "type": "text",
-              "version": 1
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "heading",
-          "version": 1,
-          "tag": "h3"
-        },
-        {
-          "children": [
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Gift Card Amount:",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": " €20, €25, €30, €35, €40, €45, €50, €55, €60, €65, €70, €75, €80, €85, €90, €95, €100, €125, €150, €175, €200",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 1
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "To",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "type": "linebreak",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Separate multiple email addresses with a comma.",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 2
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "From",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 3
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Message (optional)",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 4
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "list",
-          "version": 1,
-          "listType": "bullet",
-          "start": 1,
-          "tag": "ul"
         }
       ],
       "direction": null,

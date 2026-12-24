@@ -114,7 +114,15 @@ const deposits = ask(
   "select 1 from products where slug in ('celebration-cake-deposit-link', 'party-deposit-link', " +
     "'wedding-cake-deposit-link', '1-1-private-class-2') limit 1",
 )
-const old = [answer, deposits].some(({ status, stdout }) => status === 0 && stdout.trim() === '1')
+// Or products from before the shop had sections and kinds of its own.
+const plain = ask(
+  'select 1 from products where not exists (select 1 from information_schema.columns ' +
+    "where table_name = 'products' and column_name = 'sells') limit 1",
+)
+const unsorted = ask('select 1 from products where sells is null limit 1')
+const old = [answer, deposits, plain, unsorted].some(
+  ({ status, stdout }) => status === 0 && stdout.trim() === '1',
+)
 if (old) {
   fs.mkdirSync('backups', { recursive: true })
   const copy = path.join('backups', `before-upgrade-${Date.now()}.sql`)

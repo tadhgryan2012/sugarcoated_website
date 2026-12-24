@@ -28,6 +28,18 @@ export const Customers: CollectionConfig = {
           req,
         })
         for (const order of docs) {
+          await req.payload.delete({
+            collection: 'sent-emails',
+            where: { order: { equals: order.id } },
+            req,
+          })
+          if (order.pictures?.length) {
+            await req.payload.delete({
+              collection: 'private-files',
+              where: { id: { in: order.pictures as number[] } },
+              req,
+            })
+          }
           await req.payload.update({
             collection: 'orders',
             id: order.id,
@@ -36,6 +48,8 @@ export const Customers: CollectionConfig = {
               // The title may have a name in it.
               title: orderKinds[order.kind ?? 'other'].label,
               details: null,
+              chosen: null,
+              pictures: [],
               address: null,
               wanted: null,
               email: null,

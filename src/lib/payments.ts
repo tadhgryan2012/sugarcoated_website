@@ -3,6 +3,8 @@ import type Stripe from 'stripe'
 
 import type { Order } from '@/payload-types'
 
+import type { OrderToMake, Person } from './checkout'
+import { emailReceipt } from './customerEmails'
 import { customerFor } from './customers'
 import { notify } from './notifyPayment'
 import { sums } from './orders'
@@ -90,27 +92,46 @@ async function addEmail(
   }
 }
 
-/** Something bought in the shop: an order for it, and one less in stock. */
-async function shopOrder(payload: Payload, session: Stripe.Checkout.Session, req: Req) {
-  const id = Number(session.metadata!.productId)
-  const product = await payload
-    .findByID({ collection: 'products', id, depth: 0, req })
-    .catch(() => null)
-  if (product && typeof product.stock === 'number') {
-    const data = { stock: Math.max(0, product.stock - 1) }
-    await payload.update({ collection: 'products', id, data, req })
+/** Something bought in the shop: an order for it, and less in stock. */
+async function shopOrder(payload: Payload, id: number, amount: number, req: Req) {
+  const where = { id: { equals: id } }
+  const [checkout] = (
+    await payload.find({ collection: 'checkouts', where, limit: 1, depth: 0, req })
+  ).docs
+  if (!checkout) {
+    return payload.create({
+      collection: 'orders',
+      data: { title: 'Something from the shop', kind: 'product', price: amount },
+      depth: 0,
+      req,
+    })
   }
-  return payload.create({
+  const person = checkout.person as Person
+  const known = {
+    collection: 'products',
+    where: { id: { equals: (checkout.product as number) ?? 0 } },
+    limit: 1,
+    depth: 0,
+    req,
+  } as const
+  const [product] = (await payload.find(known)).docs
+  if (product?.sells !== 'class' && typeof product?.stock === 'number') {
+    const data = { stock: Math.max(0, product.stock - checkout.quantity) }
+    await payload.update({ collection: 'products', id: product.id, data, req })
+  }
+  const order = await payload.create({
     collection: 'orders',
     data: {
-      title: product?.name ?? 'Something from the shop',
-      kind: 'product',
+      ...(checkout.order as OrderToMake),
+      customer: await customerFor(payload, person, req),
       product: product?.id,
-      price: (session.amount_total ?? 0) / 100,
+      pictures: checkout.pictures,
     },
     depth: 0,
     req,
   })
+  await payload.update({ collection: 'checkouts', id, data: { made: order.id }, req })
+  return order
 }
 
 /**
@@ -122,8 +143,8 @@ export async function recordSession(
   session: Stripe.Checkout.Session,
   outer?: Req,
 ): Promise<void> {
-  const { order: orderId, productId } = session.metadata ?? {}
-  if (session.payment_status !== 'paid' || !(orderId || productId)) return
+  const { order: orderId, checkout } = session.metadata ?? {}
+  if (session.payment_status !== 'paid' || !(orderId || checkout)) return
   if (await known(payload, session.id, outer)) return
 
   let paidFor: Order
@@ -141,7 +162,8 @@ export async function recordSession(
           depth: 0,
           req,
         })
-      } else order = await shopOrder(payload, session, req)
+      } else
+        order = await shopOrder(payload, Number(checkout), (session.amount_total ?? 0) / 100, req)
 
       await payload.create({
         collection: 'payments',
@@ -166,6 +188,7 @@ export async function recordSession(
     throw error
   }
   await notify(payload, paidFor.id, (session.amount_total ?? 0) / 100, outer)
+  if (!outer?.transactionID) await emailReceipt(payload, paidFor.id, session.id)
 }
 
 const gone = (error: unknown) => (error as Stripe.errors.StripeError)?.code === 'resource_missing'

@@ -120,10 +120,30 @@ export const Orders: CollectionConfig = {
       admin: { condition: (data) => data?.handover === 'deliver' },
     },
     {
+      name: 'chosen',
+      type: 'textarea',
+      label: 'What they chose. Customers see this on their payment page.',
+      admin: { rows: 5, condition: (data) => Boolean(data?.product || data?.chosen) },
+    },
+    {
+      name: 'quantity',
+      type: 'number',
+      min: 1,
+      label: 'How many places',
+      admin: { condition: (data) => Boolean(data?.session) },
+    },
+    {
       name: 'details',
       type: 'textarea',
       label: 'Details. Customers never see these.',
       admin: { rows: 6 },
+    },
+    {
+      name: 'pictures',
+      type: 'relationship',
+      relationTo: 'private-files',
+      hasMany: true,
+      label: 'Pictures. Only you see these.',
     },
     {
       type: 'row',
@@ -194,9 +214,20 @@ export const Orders: CollectionConfig = {
         description: 'Counts the order as fully paid, whatever has been recorded',
       },
     },
+    {
+      name: 'noReminders',
+      type: 'checkbox',
+      label: 'Send no reminders',
+      admin: {
+        position: 'sidebar',
+        description: 'Leaves this order out of the reminders under Customer emails',
+      },
+    },
     { name: 'token', type: 'text', unique: true, ...bySite },
     { name: 'openSession', type: 'text', ...bySite },
-    { name: 'product', type: 'relationship', relationTo: 'products', ...bySite },
+    { name: 'product', type: 'relationship', relationTo: 'products', index: true, ...bySite },
+    // The date of a class that it is a booking for.
+    { name: 'session', type: 'text', index: true, ...bySite },
     // From orders made before this one place for all of them.
     { name: 'email', type: 'email', ...bySite },
     { name: 'total', type: 'number', ...bySite },

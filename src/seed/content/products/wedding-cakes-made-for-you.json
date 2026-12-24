@@ -1,0 +1,19 @@
+{
+  "slug": "wedding-cakes-made-for-you",
+  "name": "Wedding cakes",
+  "position": 2,
+  "sells": "ask",
+  "sections": [
+    {
+      "sectionKey": "custom-cakes"
+    }
+  ],
+  "priceWords": "From €350",
+  "askLink": "/weddings",
+  "askLabel": "Find out more",
+  "description": "Designed with you for your day, with sweet tables too.",
+  "image": {
+    "file": "2026-12-img_9850.jpg",
+    "alt": "Wedding cakes"
+  }
+}

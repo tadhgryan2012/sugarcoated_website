@@ -3,6 +3,9 @@ import React from 'react'
 
 import { addDays, byKey, day, type Line, showDay } from '@/lib/orders'
 
+import type { ClassDay } from '@/lib/places'
+
+import { placesWords } from './classes'
 import { customerOf, moneyWords, OrderButtons } from './lines'
 
 const move = (month: string, by: number) => {
@@ -19,8 +22,16 @@ function weeks(month: string) {
   return days.slice(0, days[35].startsWith(month) ? 42 : days[28].startsWith(month) ? 35 : 28)
 }
 
-export function Calendar({ lines, month, today }: { lines: Line[]; month: string; today: string }) {
-  const kept = lines.filter(({ order }) => order.dueDate && order.progress !== 'cancelled')
+type Props = { lines: Line[]; classes: ClassDay[]; month: string; today: string }
+
+export function Calendar({ lines, classes, month, today }: Props) {
+  // Everyone at a class is shown as the one class.
+  const dates = new Set(classes.map(({ session }) => session))
+  const kept = lines.filter(
+    ({ order }) =>
+      order.dueDate && order.progress !== 'cancelled' && !dates.has(order.session ?? ''),
+  )
+  const classesOn = byKey(classes, ({ date }) => date)
   const byDay = byKey(kept, ({ order }) => day(order.dueDate)!)
   const address = (to: string) => `/admin/collections/orders?show=calendar&month=${to}`
 
@@ -45,11 +56,16 @@ export function Calendar({ lines, month, today }: { lines: Line[]; month: string
       <ol className="order-calendar">
         {weeks(month).map((date) => {
           const due = byDay.get(date) ?? []
+          const held = classesOn.get(date) ?? []
           const outside = !date.startsWith(month)
           return (
             <li
               key={date}
-              className={[outside && 'outside', date === today && 'today', !due.length && 'empty']
+              className={[
+                outside && 'outside',
+                date === today && 'today',
+                !due.length && !held.length && 'empty',
+              ]
                 .filter(Boolean)
                 .join(' ')}
             >
@@ -59,6 +75,20 @@ export function Calendar({ lines, month, today }: { lines: Line[]; month: string
                 </span>
                 {Number(date.slice(8))}
               </time>
+              {held.map((item) => (
+                <Link
+                  key={item.session}
+                  className="order-money order-money--blue"
+                  href={`/admin/collections/products/${item.product.id}`}
+                  prefetch={false}
+                >
+                  <strong>{item.product.name}</strong>
+                  <small>
+                    {item.time && `${item.time}, `}
+                    {placesWords(item)}
+                  </small>
+                </Link>
+              ))}
               {due.map((line) => {
                 const { words, tone } = moneyWords(line, today)
                 return (
@@ -82,9 +112,8 @@ export function Calendar({ lines, month, today }: { lines: Line[]; month: string
           )
         })}
       </ol>
-      {!kept.some(({ order }) => day(order.dueDate)!.startsWith(month)) && (
-        <p>Nothing is due this month.</p>
-      )}
+      {!kept.some(({ order }) => day(order.dueDate)!.startsWith(month)) &&
+        !classes.some(({ date }) => date.startsWith(month)) && <p>Nothing is due this month.</p>}
     </div>
   )
 }

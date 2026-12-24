@@ -1,9 +1,111 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Condition, Field } from 'payload'
 
-import { copySlug, validateProductSlug } from '../lib/content'
 import { hideFromSearch } from '../fields/hideFromSearch'
+import { copySlug, validateProductSlug } from '../lib/content'
 import { seedKey } from '../lib/seedKey'
-import { shopSections } from '../lib/shop'
+import { type Sells, sells, weekdays } from '../lib/shop'
+import { productEndpoints } from './productEndpoints'
+
+const only =
+  (...kinds: Sells[]): Condition =>
+  (data) =>
+    kinds.includes(data?.sells ?? 'item')
+
+const dayOnly = { date: { pickerAppearance: 'dayOnly', displayFormat: 'EEE d MMM yyyy' } } as const
+
+const choices: Field = {
+  name: 'choices',
+  type: 'array',
+  label: 'What people choose or tell you',
+  labels: { singular: 'Question', plural: 'Questions' },
+  admin: {
+    condition: only('item', 'class', 'download'),
+    description:
+      'Such as a flavour, the words on a topper, or an extra that costs more. Asked when they order.',
+    components: { RowLabel: '/components/admin/orders/RowLabel#RowLabel' },
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'label',
+          type: 'text',
+          required: true,
+          label: 'Question',
+          admin: { placeholder: 'Flavour' },
+        },
+        {
+          name: 'type',
+          type: 'select',
+          required: true,
+          defaultValue: 'pick',
+          label: 'How they answer',
+          options: [
+            { label: 'Pick one from a list', value: 'pick' },
+            { label: 'Tick it to add it', value: 'tick' },
+            { label: 'Type a few words', value: 'words' },
+            { label: 'Type a longer answer', value: 'text' },
+            { label: 'Add a picture', value: 'picture' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'options',
+      type: 'array',
+      label: 'The list',
+      labels: { singular: 'Option', plural: 'Options' },
+      admin: {
+        condition: (_, row) => row?.type === 'pick',
+        components: { RowLabel: '/components/admin/orders/RowLabel#RowLabel' },
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'label',
+              type: 'text',
+              required: true,
+              label: 'Option',
+              admin: { placeholder: 'Chocolate biscuit' },
+            },
+            {
+              name: 'price',
+              type: 'number',
+              min: 0,
+              label: 'Costs this much more',
+              admin: { description: 'In euro. Leave empty for nothing.' },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'price',
+      type: 'number',
+      min: 0,
+      label: 'Costs this much more',
+      admin: {
+        description: 'In euro. Leave empty for nothing.',
+        condition: (_, row) => row?.type === 'tick',
+      },
+    },
+    {
+      name: 'required',
+      type: 'checkbox',
+      label: 'They have to answer',
+      admin: { condition: (_, row) => row?.type !== 'tick' },
+    },
+    {
+      name: 'help',
+      type: 'text',
+      label: 'Small print under it',
+      admin: { description: 'Optional' },
+    },
+  ],
+}
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -13,53 +115,204 @@ export const Products: CollectionConfig = {
       edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
     },
     useAsTitle: 'name',
-    defaultColumns: ['name', 'price', 'stock'],
+    defaultColumns: ['name', 'sells', 'sections', 'price', 'hidden'],
   },
-  access: { read: () => true },
+  access: { read: ({ req }) => (req.user ? true : { hidden: { not_equals: true } }) },
+  endpoints: productEndpoints,
   fields: [
+    {
+      name: 'state',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/orders/ProductState#ProductState' } },
+    },
     seedKey,
     hideFromSearch,
     { name: 'name', type: 'text', required: true, label: 'Product name' },
     {
-      name: 'slug',
-      type: 'text',
-      unique: true,
-      label: 'Web address',
-      admin: { description: 'What comes after /product/, e.g. gift-card' },
-      // Stored as nothing when left empty, so two empty addresses do not count as the same one.
-      hooks: {
-        beforeValidate: [({ value }) => (value === '' ? null : value)],
-        beforeDuplicate: [copySlug],
-      },
-      validate: validateProductSlug,
+      name: 'sells',
+      type: 'select',
+      label: 'What is it?',
+      // Worked out here, not in the database, so that older products can be told apart.
+      defaultValue: () => 'item',
+      options: Object.entries(sells).map(([value, label]) => ({ label, value })),
     },
-    { name: 'description', type: 'textarea', label: 'Short description' },
     {
-      name: 'price',
-      type: 'number',
-      min: 0.5,
-      label: 'Price',
-      admin: { description: 'In euro, e.g. 8.50. Leave empty to show no Buy button.' },
+      name: 'bookings',
+      type: 'ui',
+      admin: {
+        condition: only('class'),
+        components: { Field: '/components/admin/orders/Bookings#Bookings' },
+      },
     },
+    {
+      name: 'sections',
+      type: 'relationship',
+      relationTo: 'shop-sections',
+      hasMany: true,
+      label: 'Shop sections',
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'price',
+          type: 'number',
+          min: 0.5,
+          label: 'Price',
+          admin: {
+            condition: only('item', 'class', 'download'),
+            description: 'In euro, e.g. 8.50. For one, or for one person at a class.',
+          },
+        },
+        {
+          name: 'deposit',
+          type: 'number',
+          min: 0,
+          label: 'Deposit',
+          admin: {
+            condition: only('item', 'class'),
+            description: 'Left empty, the full price is paid when ordering',
+          },
+          validate: (value: unknown, { data }: { data: unknown }) => {
+            const price = (data as { price?: number })?.price
+            if (typeof value !== 'number' || !value) return true
+            if (value < 0.5) return 'A card payment is at least €0.50'
+            return !price || value <= price || 'The deposit is more than the price'
+          },
+        },
+      ],
+    },
+    {
+      name: 'priceWords',
+      type: 'text',
+      label: 'Price in words',
+      admin: { condition: only('ask'), placeholder: 'From €125' },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'askLink',
+          type: 'text',
+          label: 'Page its button opens',
+          admin: {
+            condition: only('ask'),
+            placeholder: '/celebration-cakes',
+            description: 'One of your pages, usually with a form on it',
+          },
+        },
+        {
+          name: 'askLabel',
+          type: 'text',
+          label: 'Words on the button',
+          admin: { condition: only('ask'), placeholder: 'Ask about this' },
+        },
+      ],
+    },
+    {
+      name: 'files',
+      type: 'relationship',
+      relationTo: 'private-files',
+      hasMany: true,
+      label: 'Files people get',
+      admin: {
+        condition: only('download'),
+        description:
+          'Use the + to upload one. Only people who paid can open them, on the page they get after paying.',
+      },
+    },
+    {
+      name: 'sessions',
+      type: 'array',
+      label: 'Dates',
+      labels: { singular: 'Date', plural: 'Dates' },
+      admin: {
+        condition: only('class'),
+        components: { RowLabel: '/components/admin/orders/RowLabel#RowLabel' },
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'date', type: 'date', required: true, label: 'Day', admin: dayOnly },
+            { name: 'time', type: 'text', label: 'Time', admin: { placeholder: '10am to 1pm' } },
+            {
+              name: 'places',
+              type: 'number',
+              min: 0,
+              required: true,
+              label: 'Places',
+              admin: { description: 'How many people can come, with those already booked' },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'when',
+      type: 'select',
+      label: 'When can it be ready?',
+      defaultValue: 'notice',
+      options: [
+        { label: 'After some days’ notice', value: 'notice' },
+        { label: 'Only on days I list', value: 'days' },
+        { label: 'Do not ask for a day', value: 'none' },
+      ],
+      admin: { condition: only('item') },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'notice',
+          type: 'number',
+          min: 0,
+          label: 'Days’ notice you need',
+          admin: {
+            condition: (data) => only('item')(data, {}, {} as never) && data.when !== 'none',
+          },
+        },
+        {
+          name: 'weekdays',
+          type: 'select',
+          hasMany: true,
+          label: 'Collection days',
+          options: weekdays.map((label, i) => ({ label, value: String(i) })),
+          admin: {
+            condition: (data) => only('item')(data, {}, {} as never) && data.when === 'notice',
+            description: 'Left empty, any day. Days off are under Shop settings.',
+          },
+        },
+      ],
+    },
+    {
+      name: 'days',
+      type: 'array',
+      label: 'The days',
+      labels: { singular: 'Day', plural: 'Days' },
+      admin: {
+        condition: (data) => only('item')(data, {}, {} as never) && data.when === 'days',
+        components: { RowLabel: '/components/admin/orders/RowLabel#RowLabel' },
+      },
+      fields: [{ name: 'date', type: 'date', required: true, label: 'Day', admin: dayOnly }],
+    },
+    {
+      name: 'delivery',
+      type: 'number',
+      min: 0,
+      label: 'Delivery costs',
+      admin: {
+        condition: only('item'),
+        description: 'In euro. Left empty, people can only collect it. Type 0 for free delivery.',
+      },
+    },
+    choices,
     {
       name: 'stock',
       type: 'number',
       min: 0,
       label: 'Number in stock',
-      admin: { description: 'Leave empty for unlimited' },
-    },
-    {
-      name: 'categories',
-      type: 'select',
-      hasMany: true,
-      label: 'Shop sections',
-      options: Object.entries(shopSections).map(([value, label]) => ({ label, value })),
-    },
-    {
-      name: 'position',
-      type: 'number',
-      label: 'Place in the shop',
-      admin: { description: '1 comes first. Products without a number come last, newest first.' },
+      admin: { condition: only('item'), description: 'Leave empty for unlimited' },
     },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'Main picture' },
     {
@@ -70,19 +323,73 @@ export const Products: CollectionConfig = {
       fields: [{ name: 'image', type: 'upload', relationTo: 'media', label: 'Picture' }],
     },
     {
+      name: 'description',
+      type: 'textarea',
+      label: 'Short description',
+      admin: { description: 'Shown in the shop' },
+    },
+    {
       name: 'details',
       type: 'richText',
       label: 'Full description',
-      admin: {
-        description:
-          'Shown beside the pictures. To show a price without a Buy button, leave Price empty and start with a line that has only the price, e.g. €25.00',
-      },
+      admin: { description: 'Shown on its own page, beside the pictures' },
     },
     {
       name: 'moreDetails',
       type: 'richText',
       label: 'More text',
       admin: { description: 'Shown under the pictures' },
+    },
+    {
+      name: 'hidden',
+      type: 'checkbox',
+      label: 'Hide from the shop',
+      admin: {
+        position: 'sidebar',
+        description: 'Nobody can see or order it until you untick this',
+      },
+    },
+    {
+      name: 'showFrom',
+      type: 'date',
+      label: 'In the shop from',
+      admin: { position: 'sidebar', ...dayOnly, description: 'For something seasonal' },
+    },
+    {
+      name: 'showUntil',
+      type: 'date',
+      label: 'In the shop until',
+      admin: { position: 'sidebar', ...dayOnly, description: 'The last day it shows' },
+    },
+    {
+      name: 'position',
+      type: 'number',
+      label: 'Place in its section',
+      admin: {
+        position: 'sidebar',
+        description: '1 comes first. Products without a number come last, newest first.',
+      },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      unique: true,
+      label: 'Web address',
+      admin: { position: 'sidebar', description: 'What comes after /product/, e.g. gift-card' },
+      // Stored as nothing when left empty, so two empty addresses do not count as the same one.
+      hooks: {
+        beforeValidate: [({ value }) => (value === '' ? null : value)],
+        beforeDuplicate: [copySlug],
+      },
+      validate: validateProductSlug,
+    },
+    // The fixed sections there were before. Kept so that the upgrade can read them.
+    {
+      name: 'categories',
+      type: 'select',
+      hasMany: true,
+      options: ['booking-links', 'workshops', 'products', 'downloads', 'gift-card'],
+      admin: { hidden: true },
     },
   ],
 }

@@ -251,23 +251,5 @@ describe('Taking payments', () => {
       await message(bought({ metadata }), 'checkout.session.async_payment_succeeded')
       expect(await amounts(id)).toEqual([8.5])
     })
-
-    it('something bought in the shop becomes an order, once', async () => {
-      const product = await payload.create({
-        collection: 'products',
-        data: { name: 'Topper', price: 8.5, stock: 3 },
-      })
-      const session = bought({ metadata: { productId: String(product.id) } })
-      await Promise.all([message(session), message(session)])
-      const where = { product: { equals: product.id } }
-      const { docs } = await payload.find({ collection: 'orders', where })
-      expect(docs).toMatchObject([
-        { title: 'Topper', kind: 'product', price: 8.5, customer: { email: 'buyer@example.ie' } },
-      ])
-      expect(await amounts(docs[0].id)).toEqual([8.5])
-      const after = await payload.findByID({ collection: 'products', id: product.id })
-      expect(after.stock).toBe(2)
-      await payload.delete({ collection: 'products', id: product.id })
-    })
   })
 })

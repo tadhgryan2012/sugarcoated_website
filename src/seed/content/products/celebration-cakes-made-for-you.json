@@ -1,0 +1,19 @@
+{
+  "slug": "celebration-cakes-made-for-you",
+  "name": "Celebration cakes",
+  "position": 1,
+  "sells": "ask",
+  "sections": [
+    {
+      "sectionKey": "custom-cakes"
+    }
+  ],
+  "priceWords": "From €125",
+  "askLink": "/celebration-cakes",
+  "askLabel": "Find out more",
+  "description": "For birthdays, christenings and every other occasion.",
+  "image": {
+    "file": "2020-08-image0.jpg",
+    "alt": "Celebration cakes"
+  }
+}

@@ -2,9 +2,6 @@
   "slug": "custom-cake-toppers",
   "name": "Custom Cake Toppers",
   "position": 7,
-  "categories": [
-    "products"
-  ],
   "image": {
     "file": "2025-03-whatsapp-image-2025-02-04-at-13-48-23.jpg",
     "alt": "Custom Cake Toppers"
@@ -107,29 +104,90 @@
       }
     }
   ],
+  "sells": "item",
+  "sections": [
+    {
+      "sectionKey": "toppers-and-prints"
+    }
+  ],
+  "price": 8.5,
+  "when": "notice",
+  "notice": 10,
+  "weekdays": [
+    "6"
+  ],
+  "delivery": 4,
+  "choices": [
+    {
+      "label": "Topper colour",
+      "type": "pick",
+      "required": true,
+      "options": [
+        {
+          "label": "Gold"
+        },
+        {
+          "label": "Black"
+        },
+        {
+          "label": "Silver"
+        }
+      ]
+    },
+    {
+      "label": "Theme topper",
+      "type": "pick",
+      "required": true,
+      "options": [
+        {
+          "label": "Fishing"
+        },
+        {
+          "label": "Football"
+        },
+        {
+          "label": "Ballerina"
+        },
+        {
+          "label": "Bike"
+        },
+        {
+          "label": "Other"
+        },
+        {
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "label": "Other theme",
+      "type": "words",
+      "required": false
+    },
+    {
+      "label": "Details required",
+      "type": "text",
+      "required": true,
+      "help": "Name and age cut separately can count as 1 topper. 3/4 words as standard."
+    },
+    {
+      "label": "Are these required for the front of the cake?",
+      "type": "pick",
+      "required": true,
+      "options": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "help": "As no cake stick will be attached for front of cake applications."
+    }
+  ],
   "details": {
     "root": {
       "children": [
-        {
-          "children": [
-            {
-              "detail": 0,
-              "format": 0,
-              "mode": "normal",
-              "style": "",
-              "text": "€8.50",
-              "type": "text",
-              "version": 1
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "paragraph",
-          "version": 1,
-          "textFormat": 0,
-          "textStyle": ""
-        },
         {
           "children": [
             {
@@ -371,245 +429,6 @@
           "version": 1,
           "textFormat": 0,
           "textStyle": ""
-        },
-        {
-          "children": [
-            {
-              "detail": 0,
-              "format": 0,
-              "mode": "normal",
-              "style": "",
-              "text": "Details needed with your order",
-              "type": "text",
-              "version": 1
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "heading",
-          "version": 1,
-          "tag": "h3"
-        },
-        {
-          "children": [
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Topper Colour:",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": " Gold, Black, Silver",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 1
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Theme Topper:",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": " Fishing, Football, Ballerina, Bike, Other, None",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 2
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Other Theme",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 3
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Details Required",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "type": "linebreak",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Name and age cut separately can count as 1 topper. 3/4 words as standard",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 4
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Are these required for front of cake:",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": " Yes, No",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "type": "linebreak",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "As no cake stick will be attached for front of cake applications",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 5
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Date Required By",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "type": "linebreak",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Give 10 days notice (for urgent jobs please message to check availability)",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 6
-            },
-            {
-              "children": [
-                {
-                  "detail": 0,
-                  "format": 1,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Delivery:",
-                  "type": "text",
-                  "version": 1
-                },
-                {
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": " Delivery Options (+€4.00), Pick Up in Ardfinnan",
-                  "type": "text",
-                  "version": 1
-                }
-              ],
-              "direction": null,
-              "format": "",
-              "indent": 0,
-              "type": "listitem",
-              "version": 1,
-              "value": 7
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "list",
-          "version": 1,
-          "listType": "bullet",
-          "start": 1,
-          "tag": "ul"
         }
       ],
       "direction": null,

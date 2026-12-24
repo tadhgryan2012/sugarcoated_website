@@ -1,0 +1,19 @@
+{
+  "slug": "birthday-parties",
+  "name": "Birthday parties",
+  "position": 1,
+  "sells": "ask",
+  "sections": [
+    {
+      "sectionKey": "workshops"
+    }
+  ],
+  "priceWords": "From €275",
+  "askLink": "/birthday-parties-camps-classes",
+  "askLabel": "Find out more",
+  "description": "Baking and decorating parties for children.",
+  "image": {
+    "file": "2020-08-bp1-1.jpg",
+    "alt": "Birthday parties"
+  }
+}

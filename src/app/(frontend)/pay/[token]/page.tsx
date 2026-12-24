@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import React from 'react'
 
 import { balanceDay, day, euro, showDay, sums } from '@/lib/orders'
+import { downloadsOf } from '@/lib/downloads'
 import { checkOpen, orderByToken, paymentsOf } from '@/lib/payments'
 import { stripeFor } from '@/lib/stripe'
 import config from '@/payload.config'
@@ -52,6 +53,10 @@ export default async function PayPage({ params, searchParams }: Props) {
   const payments = await paymentsOf(payload, order.id)
   const { total, paid, owed, depositLeft, state } = sums(order, payments)
   const cards = Boolean(await stripeFor(payload))
+  const [files, shop] = await Promise.all([
+    downloadsOf(payload, order),
+    payload.findGlobal({ slug: 'shop-settings' }),
+  ])
 
   // Only what the customer needs: this page is open to whoever has its address.
   const customer = typeof order.customer === 'object' ? order.customer?.name : undefined
@@ -89,6 +94,22 @@ export default async function PayPage({ params, searchParams }: Props) {
         </p>
       )}
 
+      {files.length > 0 && (
+        <section className="pay-files">
+          <h2>Your files</h2>
+          <ul>
+            {files.map((file) => (
+              <li key={file.id}>
+                <a href={`/api/download/${token}/${file.id}`} download>
+                  Download {file.filename}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>Keep the address of this page, to download them again.</p>
+        </section>
+      )}
+
       <dl>
         <div>
           <dt>Your order</dt>
@@ -101,6 +122,18 @@ export default async function PayPage({ params, searchParams }: Props) {
               {long(due)}
               {order.dueTime && `, ${order.dueTime}`}
             </dd>
+          </div>
+        )}
+        {order.session && (
+          <div>
+            <dt>People</dt>
+            <dd>{order.quantity ?? 1}</dd>
+          </div>
+        )}
+        {order.chosen && (
+          <div>
+            <dt>You chose</dt>
+            <dd className="pay-chosen">{order.chosen}</dd>
           </div>
         )}
         {extras.length > 0 && typeof order.price === 'number' && (
@@ -134,6 +167,10 @@ export default async function PayPage({ params, searchParams }: Props) {
           </div>
         )}
       </dl>
+
+      {order.kind === 'product' && order.handover === 'collect' && due && shop.collection && (
+        <p className="pay-collection">{shop.collection}</p>
+      )}
 
       {choices.length > 0 && cards && (
         <form action="/api/pay" method="post">

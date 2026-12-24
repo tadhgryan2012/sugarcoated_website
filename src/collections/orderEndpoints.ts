@@ -1,6 +1,7 @@
 import { randomBytes } from 'crypto'
 import type { Endpoint, PayloadRequest } from 'payload'
 
+import { emailCustomer } from '../lib/customerEmails'
 import { sums } from '../lib/orders'
 import { checkOpen, closeOpen, paymentsOf } from '../lib/payments'
 import { siteAddress, stripeFor } from '../lib/stripe'
@@ -28,12 +29,42 @@ export const orderEndpoints: Endpoint[] = [
         req.payload.logger.error({ err: error }, 'Stripe could not be asked about a payment'),
       )
       const payments = await paymentsOf(req.payload, id)
+      const emails = await req.payload.find({
+        collection: 'sent-emails',
+        where: { order: { equals: id } },
+        sort: '-createdAt',
+        limit: 10,
+        depth: 0,
+      })
       return Response.json({
+        emails: emails.docs.map(({ id, subject, createdAt, state }) => ({
+          id,
+          subject,
+          createdAt,
+          state,
+        })),
         sums: sums(order, payments),
         payments,
         link: `${siteAddress()}/pay/${order.token}`,
         cards: Boolean(await stripeFor(req.payload)),
       })
+    }),
+  },
+  {
+    path: '/:id/email-link',
+    method: 'post',
+    handler: staff(async (req, id) => {
+      const outcome = await emailCustomer(req.payload, id, 'link', `link-${id}-${Date.now()}`)
+      const said = {
+        sent: 'Sent.',
+        none: 'The site has no email account to send from yet, so nothing was sent.',
+        'no address': 'Add the customer’s email address first, and save.',
+        already: 'It was just sent.',
+        failed: 'The email could not be sent. Please check the email account.',
+      }[outcome]
+      return outcome === 'sent'
+        ? Response.json({ message: said })
+        : Response.json({ error: said }, { status: 400 })
     }),
   },
   {

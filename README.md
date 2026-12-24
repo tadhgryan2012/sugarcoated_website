@@ -113,7 +113,7 @@ When it has finished it prints how many pages, posts and products it added. Then
 
 ## What is on the site
 
-The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and the cake school welcome post, 7 products, the blog list and the shop. It is kept in `src/seed` (words as JSON, pictures and PDFs beside them), so loading it needs no internet.
+The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and the cake school welcome post, 11 products, the blog list and the shop. It is kept in `src/seed` (words as JSON, pictures and PDFs beside them), so loading it needs no internet.
 
 Not built yet:
 
@@ -144,6 +144,25 @@ The admin opens on what needs doing: new enquiries, what is late, due today and 
 - **Customers** holds their details, orders and your notes. Deleting one removes their details and enquiries for good, and keeps only the amounts and dates of their orders.
 
 An order with payments can be cancelled but not deleted. The first `make` after updating removes the deposits that anyone could open in the shop, and their buttons on the pages. Their old addresses lead to the matching page.
+
+## Shop
+
+Each product says what it is, and its form asks only for what that needs. A line at the top says whether it can be ordered, and what is missing if not.
+
+- **Something you make**: with days' notice and collection days, or a list of days. It can be delivered at a price, cost a deposit now and the rest later, and have a number in stock.
+- **A class**: with dates and places. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
+- **Files to download**: people get them on their order's page once it is paid. Upload them under **Private files** or on the product, never under Media, which is public.
+- **Something people ask about**: a card with a button to one of your pages, for custom cakes.
+
+**What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Shop sections** can be added and named, and one with nothing to show is hidden. Days off are under **Shop settings**.
+
+Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`.
+
+## Emails to customers
+
+**Customer emails** holds the wording and turns each on or off: a receipt (on), a reminder before the rest has to be paid and one before the day (both off). **Email the link**, on an order, sends its payment link. **Sent emails** keeps what was said. Without an email account nothing leaves; on your own computer it is still kept there to read.
+
+The site looks once an hour while it is running, and sends reminders between 9:00 and 20:00.
 
 ## Forms and email
 
@@ -180,7 +199,7 @@ It is a page like any other, at the top of **Pages**. It cannot be deleted or gi
 
 In the admin, open **Card payments** and paste the secret key of the Stripe account. It is checked with Stripe, stored encrypted with `PAYLOAD_SECRET` and never shown again, so if that secret changes the key has to be pasted again. Use a test key (`sk_test_...`) first: card 4242 4242 4242 4242 then works, and no money moves.
 
-On a live site, set `NEXT_PUBLIC_URL` to its `https://` address **before** connecting the key, because Stripe is told then where to report payments. On your own computer Stripe cannot reach the site, so the site asks Stripe instead, when the customer returns to their payment page or the order is opened. Shop purchases are the exception: to see those locally, run `stripe listen --forward-to localhost:3000/api/stripe-webhook` and put its `whsec_` value in `.env` as `STRIPE_WEBHOOK_SECRET`.
+On a live site, set `NEXT_PUBLIC_URL` to its `https://` address **before** connecting the key, because Stripe is told then where to report payments. On your own computer Stripe cannot reach the site, so the site asks Stripe instead, when the customer returns to their payment page or the order is opened.
 
 ## Tests
 

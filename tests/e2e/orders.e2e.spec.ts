@@ -10,6 +10,7 @@ const shot = (page: Page, name: string) =>
   process.env.SHOTS && page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: true })
 
 test.describe('Orders', () => {
+  test.use({ actionTimeout: 20_000 })
   let stripe: Awaited<ReturnType<typeof fakeStripe>>
   test.beforeAll(async () => {
     stripe = await fakeStripe(4242)
@@ -159,12 +160,186 @@ test.describe('Orders', () => {
     }
   })
 
+  test('things made in the admin are bought in the shop', async ({ page, browser }) => {
+    test.setTimeout(240_000)
+    await login({ page, user: owner })
+    await page.request.post(`${url}/api/globals/card-payments/connect`, {
+      data: { key: 'sk_test_good1234567890' },
+    })
+    const on = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
+    const field = (name: string) => page.locator(`#field-${name}`)
+    const pick = async (name: string, option: string) => {
+      await field(name).locator('.rs__control').click()
+      await page.getByRole('option', { name: option }).click()
+    }
+    const save = async () => {
+      await page.locator('#action-save').click()
+      await page.waitForURL(/products\/\d+/)
+    }
+
+    // Lisa makes a seasonal section, and cupcakes in it with a choice that costs more.
+    await page.goto(`${url}/admin/collections/shop-sections/create`)
+    await field('title').fill('Easter treats')
+    await page.locator('#action-save').click()
+    await page.waitForURL(/shop-sections\/\d+/)
+    await page.goto(`${url}/admin/collections/products/create`)
+    const state = page.locator('.product-state')
+    await expect(state).toContainText('Add a price')
+    await field('name').fill('Dozen cupcakes')
+    await pick('sections', 'Easter treats')
+    await field('price').fill('45')
+    await field('notice').fill('3')
+    await expect(state).toContainText('can be ordered')
+    await field('choices').getByRole('button', { name: 'Add Question' }).click()
+    await field('choices__0__label').fill('Flavour')
+    await field('choices__0__options').getByRole('button', { name: 'Add Option' }).click()
+    await field('choices__0__options__0__label').fill('Red velvet')
+    await field('choices__0__options__0__price').fill('5')
+    await save()
+    await shot(page, 'product')
+
+    // Someone orders them.
+    const outside = await browser.newContext()
+    const visitor = await outside.newPage()
+    await visitor.goto(`${url}/shop`)
+    await shot(visitor, 'shop')
+    await visitor.getByRole('link', { name: 'Order: Dozen cupcakes' }).click()
+    const details = async () => {
+      await visitor.getByLabel('Name', { exact: true }).fill('Niamh Byrne')
+      await visitor.getByLabel('Email').fill('niamh@example.com')
+      await visitor.getByLabel(/^Phone/).fill('087 1234567')
+      await visitor.getByLabel(/I accept/).check()
+    }
+    const form = visitor.locator('.order-form')
+    await form.getByLabel(/^Flavour/).selectOption({ label: 'Red velvet (+€5)' })
+    await form.getByLabel('How many').fill('2')
+    await details()
+    await form.getByRole('button', { name: 'Pay €100' }).click()
+    await expect(form.getByText('Please choose a day.')).toBeVisible()
+    await form.getByRole('button', { name: 'Later month' }).click()
+    await form.locator('.day-picker-days button:enabled').first().click()
+    await shot(visitor, 'order-form')
+    await form.getByRole('button', { name: 'Pay €100' }).click()
+    await expect(visitor.getByRole('heading', { name: '€100' })).toBeVisible()
+    await visitor.getByLabel('Email').fill('niamh@example.com')
+    await visitor.getByRole('button', { name: 'Pay' }).click()
+    await expect(visitor.getByText('your payment has been received')).toBeVisible()
+    await expect(visitor).toHaveURL(/\/pay\/[\w-]{32}/)
+    await expect(visitor.getByText('Flavour: Red velvet').first()).toBeVisible()
+    await expect(visitor.getByText('Everything is paid')).toBeVisible()
+    await shot(visitor, 'bought')
+
+    // A class with an extra, booked online and by hand.
+    const post = async (path: string, data: object) =>
+      (await (await page.request.post(`${url}/api/${path}`, { data })).json()).doc.id as number
+    const lesson = await post('products', {
+      name: 'Cupcake class',
+      slug: 'cupcake-class',
+      sells: 'class',
+      price: 45,
+      sessions: [{ date: `${on(4)}T12:00:00.000Z`, time: '10am to 1pm', places: 4 }],
+      choices: [{ label: 'Goody bag', type: 'tick', price: 10 }],
+    })
+    await visitor.goto(`${url}/product/cupcake-class`)
+    await form.getByRole('radio').check()
+    await form.getByLabel(/^Goody bag/).check()
+    await form.getByLabel('How many people').fill('2')
+    await details()
+    await shot(visitor, 'class-form')
+    await form.getByRole('button', { name: 'Pay €110' }).click()
+    await visitor.getByLabel('Email').fill('niamh@example.com')
+    await visitor.getByRole('button', { name: 'Pay' }).click()
+    await expect(visitor.getByText('your payment has been received')).toBeVisible()
+    await visitor.goto(`${url}/product/cupcake-class`)
+    await expect(form.getByText('2 places left')).toBeVisible()
+
+    await page.goto(`${url}/admin/collections/products/${lesson}`)
+    const coming = page.getByRole('region', { name: 'Who is coming' })
+    await expect(coming).toContainText('2 of 4 places taken')
+    await expect(coming).toContainText('Niamh Byrne')
+    await expect(coming).toContainText('Goody bag')
+    await shot(page, 'class')
+    await coming.getByRole('button', { name: 'Add someone by hand' }).click()
+    await coming.getByLabel('Name').fill('Walk In')
+    await coming.getByRole('button', { name: 'Add the booking' }).click()
+    await page.waitForURL(/orders\/\d+/)
+    await expect(page.locator('.order-sums')).toContainText('€45')
+
+    // Both show on the first screen, and the class once in the calendar.
+    await page.goto(`${url}/admin`)
+    const classes = page.locator('.order-group', {
+      has: page.getByRole('heading', { name: 'Classes coming up' }),
+    })
+    await expect(classes).toContainText('3 of 4 places taken')
+    await shot(page, 'today-classes')
+    await page.goto(`${url}/admin/collections/orders?show=calendar&month=${on(4).slice(0, 7)}`)
+    await expect(page.locator('.order-calendar')).toContainText('3 of 4 places taken')
+    await expect(page.locator('.order-calendar').getByText('Walk In')).toHaveCount(0)
+
+    // A recipe: nothing to buy until it has its file.
+    const pack = (await (
+      await page.request.get(
+        `${url}/api/products?where[slug][equals]=sugarcoated-summer-bakes-pack`,
+      )
+    ).json()) as { docs: { id: number }[] }
+    await visitor.goto(`${url}/product/sugarcoated-summer-bakes-pack`)
+    await expect(form).toHaveCount(0)
+    const uploaded = await page.request.post(`${url}/api/private-files`, {
+      multipart: {
+        file: {
+          name: 'summer.pdf',
+          mimeType: 'application/pdf',
+          buffer: Buffer.from('%PDF-1.4 bakes'),
+        },
+      },
+    })
+    const file = (await uploaded.json()).doc as { id: number; url: string }
+    expect((await visitor.request.get(`${url}${file.url}`)).status()).toBe(403)
+    await page.request.patch(`${url}/api/products/${pack.docs[0].id}`, {
+      data: { files: [file.id] },
+    })
+    await visitor.reload()
+    await details()
+    await form.getByRole('button', { name: 'Pay €10' }).click()
+    await visitor.getByLabel('Email').fill('niamh@example.com')
+    await visitor.getByRole('button', { name: 'Pay' }).click()
+    const got = visitor.waitForEvent('download')
+    await visitor.getByRole('link', { name: 'Download summer.pdf' }).click()
+    expect((await got).suggestedFilename()).toBe('summer.pdf')
+    await shot(visitor, 'download')
+
+    // What the site would have emailed can be read, though it has no account to send from.
+    await page.goto(`${url}/admin/collections/sent-emails`)
+    await expect(page.getByText('your payment was received').first()).toBeVisible()
+    await page.goto(`${url}/admin/globals/customer-emails`)
+    await page.getByRole('button', { name: 'Send me an example' }).first().click()
+    await expect(page.getByText('has no email account').first()).toBeVisible()
+    await shot(page, 'emails')
+
+    // It all fits a phone.
+    await visitor.setViewportSize({ width: 390, height: 844 })
+    for (const path of ['shop', 'product/cupcake-class', 'product/custom-cake-toppers']) {
+      await visitor.goto(`${url}/${path}`)
+      const width = await visitor.evaluate(() => document.documentElement.scrollWidth)
+      expect(width, path).toBeLessThanOrEqual(390)
+      await shot(visitor, `phone-${path.replace(/\W/g, '-')}`)
+    }
+    await outside.close()
+    await page.request.delete(`${url}/api/products/${lesson}`)
+    await page.request.delete(`${url}/api/products?where[name][equals]=Dozen cupcakes`)
+    await page.request.delete(`${url}/api/shop-sections?where[title][equals]=Easter treats`)
+    await page.request.patch(`${url}/api/products/${pack.docs[0].id}`, { data: { files: [] } })
+  })
+
   test('strangers see no orders, and the old deposits are gone', async ({ request, page }) => {
     for (const path of [
       'orders',
       'customers',
       'payments',
       'form-entries',
+      'private-files',
+      'sent-emails',
+      'checkouts',
       'globals/card-payments',
     ]) {
       expect((await request.get(`${url}/api/${path}`)).status(), path).toBe(403)

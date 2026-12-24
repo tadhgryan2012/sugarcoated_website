@@ -1,0 +1,15 @@
+{
+  "slug": "private-workshops",
+  "name": "Private workshops",
+  "position": 2,
+  "sells": "ask",
+  "sections": [
+    {
+      "sectionKey": "workshops"
+    }
+  ],
+  "priceWords": "From €150",
+  "askLink": "/adults-classes",
+  "askLabel": "Find out more",
+  "description": "A class for you, or for you and your friends, on a day that suits you."
+}

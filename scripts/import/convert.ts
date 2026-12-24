@@ -1,6 +1,5 @@
 import { JSDOM } from 'jsdom'
 
-import { isShopSection } from '../../src/lib/shop'
 import type { SeedImage } from '../../src/seed/upload'
 import { colouredStart, downloads, signUpForm, splitTables } from './parts'
 import { nothingLeft, orderDetails, productTabs } from './products'
@@ -8,6 +7,9 @@ import { isRestricted, isThirdParty } from './restricted'
 import { site } from './fetch'
 import { localHref, toRichText } from './richText'
 import { pixels, sides, type Part, type Styles } from './styles'
+
+/** The sections the live shop has. */
+const liveSections = ['booking-links', 'workshops', 'products', 'downloads', 'gift-card']
 
 /** A picture to fetch: where it can be found, smallest first, and how wide it will be shown. */
 export type ImageRequest = {
@@ -1274,7 +1276,7 @@ export async function convertDocument(input: Input) {
     const categories = [...root.classList]
       .filter((c) => c.startsWith('product_cat-'))
       .map((c) => c.replace('product_cat-', ''))
-    const unknown = categories.find((c) => !isShopSection(c))
+    const unknown = categories.find((c) => !liveSections.includes(c))
     if (unknown) throw new Error(`No shop section "${unknown}" (${path})`)
 
     // The price is shown as words: the price field would add a Buy button.

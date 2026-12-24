@@ -16,7 +16,14 @@ const ways = {
   other: 'Another way',
   website: 'Card, on the website',
 }
-type Money = { sums: Sums; payments: Payment[]; link: string; cards: boolean }
+type Email = { id: number; subject: string; createdAt: string; state: string }
+type Money = {
+  sums: Sums
+  payments: Payment[]
+  link: string
+  cards: boolean
+  emails: Email[]
+}
 
 const ask = async (url: string, method = 'GET', body?: object) => {
   const response = await fetch(url, {
@@ -70,7 +77,7 @@ export function OrderMoney() {
   }
   if (!money) return <p className="order-box">{message || 'Loading the payments…'}</p>
 
-  const { sums, payments, link, cards } = money
+  const { sums, payments, link, cards, emails } = money
   const record = () => {
     const typed = Number(amount.replace(',', '.').replace('€', '').trim())
     if (!(typed > 0)) return setMessage('Type how much, for example 25')
@@ -132,6 +139,14 @@ export function OrderMoney() {
           />
           <button type="button" className={`${small}primary`} onClick={copy} disabled={busy}>
             Copy payment link
+          </button>
+          <button
+            type="button"
+            className={`${small}secondary`}
+            onClick={() => run(() => ask(`${url}/email-link`, 'POST'), 'The link was emailed.')}
+            disabled={busy}
+          >
+            Email the link
           </button>
           <button type="button" className={`${small}secondary`} onClick={replace} disabled={busy}>
             Make a new link
@@ -202,6 +217,22 @@ export function OrderMoney() {
         )}
       </fieldset>
       <p role="status">{message}</p>
+      {emails.length > 0 && (
+        <details>
+          <summary>Emails to this customer ({emails.length})</summary>
+          <ul className="order-payments">
+            {emails.map((email) => (
+              <li key={email.id}>
+                <Link href={`/admin/collections/sent-emails/${email.id}`} prefetch={false}>
+                  {email.subject}
+                </Link>
+                <span>{new Date(email.createdAt).toLocaleDateString('en-IE')}</span>
+                {email.state === 'none' && <span>Not sent, no email account yet</span>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   )
 }

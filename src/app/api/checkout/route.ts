@@ -1,33 +1,19 @@
 import { getPayload } from 'payload'
+
+import { ShopError, startCheckout } from '@/lib/checkout'
 import config from '@/payload.config'
-import { siteAddress, stripeFor } from '@/lib/stripe'
 
+/** Takes what was filled in on a product, and gives the address of the page to pay on. */
 export async function POST(req: Request) {
-  const id = String((await req.formData()).get('id'))
   const payload = await getPayload({ config })
-  const product = await payload.findByID({ collection: 'products', id })
-  if (typeof product.price !== 'number') return new Response('Not for sale', { status: 409 })
-  if (product.stock === 0) return new Response('Sold out', { status: 409 })
-
-  const stripe = await stripeFor(payload)
-  if (!stripe) return new Response('Card payments are not set up yet', { status: 503 })
-
-  const url = siteAddress()
-  const session = await stripe.checkout.sessions.create({
-    mode: 'payment',
-    line_items: [
-      {
-        quantity: 1,
-        price_data: {
-          currency: 'eur',
-          unit_amount: Math.round(product.price * 100),
-          product_data: { name: product.name },
-        },
-      },
-    ],
-    metadata: { productId: String(product.id) },
-    success_url: `${url}/shop?paid=1`,
-    cancel_url: `${url}/shop`,
-  })
-  return Response.redirect(session.url!, 303)
+  try {
+    return Response.json({ url: await startCheckout(payload, await req.formData()) })
+  } catch (error) {
+    if (error instanceof ShopError) {
+      return Response.json({ error: error.message }, { status: 400 })
+    }
+    payload.logger.error({ err: error }, 'Something in the shop could not be ordered')
+    const message = 'The payment page could not be opened. Please try again, or contact Lisa.'
+    return Response.json({ error: message }, { status: 500 })
+  }
 }
