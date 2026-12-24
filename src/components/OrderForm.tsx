@@ -10,7 +10,7 @@ import { DayPicker } from './DayPicker'
 
 type Shown = Pick<
   Product,
-  'id' | 'sells' | 'when' | 'price' | 'deposit' | 'delivery' | 'choices' | 'weekdays'
+  'id' | 'sells' | 'when' | 'price' | 'deposit' | 'delivery' | 'choices' | 'weekdays' | 'amounts'
 >
 export type Date = { id: string; date: string; time?: string | null; left: number }
 
@@ -84,7 +84,7 @@ function Question({ choice, onPick }: { choice: Choice; onPick: (answer: string)
   )
 }
 
-/** Everything that is asked before paying for something in the shop. */
+/** Everything that is asked before something goes in the basket. */
 export function OrderForm({ product, days, dates, left, collection }: Props) {
   const kind = product.sells ?? 'item'
   const [chosen, setChosen] = useState<Chosen>({})
@@ -94,11 +94,14 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
   const [date, setDate] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const amounts = kind === 'gift' ? [...(product.amounts ?? [])].sort((a, b) => a - b) : []
+  const [amount, setAmount] = useState(amounts[0] ?? 0)
 
   const asksDay = kind === 'item' && product.when !== 'none'
   const delivers = kind === 'item' && typeof product.delivery === 'number'
   const count = Math.max(1, Math.floor(Number(quantity)) || 1)
-  const sum = basket(product, chosen, count, delivered)
+  const priced = kind === 'gift' ? { ...product, price: amount, deposit: null } : product
+  const sum = basket(priced, chosen, count, delivered)
   const most = kind === 'class' ? dates.find(({ id }) => id === date)?.left : left
 
   const pickDay = (picked: string) => {
@@ -113,9 +116,9 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
     setBusy(true)
     setMessage('')
     try {
-      const response = await fetch('/api/checkout', { method: 'POST', body: form })
+      const response = await fetch('/api/basket', { method: 'POST', body: form })
       const answer = await response.json()
-      if (response.ok) return void window.location.assign(answer.url)
+      if (response.ok) return void window.location.assign('/basket')
       setMessage(answer.error)
     } catch {
       setMessage('That did not work. Please check your internet connection and try again.')
@@ -156,6 +159,46 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
         </fieldset>
       )}
 
+      {kind === 'gift' && (
+        <>
+          <div className="order-question">
+            <label>
+              <span>Amount</span>
+              <select
+                name="amount"
+                value={amount}
+                onChange={(e) => setAmount(Number(e.target.value))}
+              >
+                {amounts.map((value) => (
+                  <option key={value} value={value}>
+                    {euro(value)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {(
+            [
+              ['to', 'Who is it for? (optional)'],
+              ['from', 'Who is it from? (optional)'],
+            ] as const
+          ).map(([name, label]) => (
+            <div key={name} className="order-question">
+              <label>
+                <span>{label}</span>
+                <input name={name} type="text" maxLength={100} />
+              </label>
+            </div>
+          ))}
+          <div className="order-question">
+            <label>
+              <span>Message on it (optional)</span>
+              <textarea name="message" rows={3} maxLength={500} />
+            </label>
+          </div>
+        </>
+      )}
+
       {product.choices?.map((choice) => (
         <Question
           key={choice.id}
@@ -172,7 +215,7 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
               type="number"
               name="quantity"
               min={1}
-              max={Math.min(50, most ?? 50) || 1}
+              max={Math.min(kind === 'gift' ? 10 : 50, most ?? 50) || 1}
               required
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
@@ -201,21 +244,6 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
           ))}
         </fieldset>
       )}
-      {delivered && (
-        <div className="order-question">
-          <label>
-            <span>Delivery address</span>
-            <textarea
-              name="address"
-              rows={3}
-              required
-              maxLength={500}
-              autoComplete="street-address"
-            />
-          </label>
-        </div>
-      )}
-
       {asksDay && (
         <fieldset>
           <legend>
@@ -226,45 +254,6 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
         </fieldset>
       )}
       {kind === 'item' && !delivered && collection && <p className="order-note">{collection}</p>}
-
-      <fieldset>
-        <legend>Your details</legend>
-        <div className="order-question">
-          <label>
-            <span>Name</span>
-            <input name="name" type="text" required maxLength={200} autoComplete="name" />
-          </label>
-        </div>
-        <div className="order-question">
-          <label>
-            <span>Email</span>
-            <input name="email" type="email" required maxLength={200} autoComplete="email" />
-          </label>
-        </div>
-        <div className="order-question">
-          <label>
-            <span>Phone{kind === 'download' && ' (optional)'}</span>
-            <input
-              name="phone"
-              type="tel"
-              required={kind !== 'download'}
-              maxLength={40}
-              autoComplete="tel"
-            />
-          </label>
-        </div>
-      </fieldset>
-
-      <label className="choice">
-        <input type="checkbox" name="terms" required />
-        <span>
-          I accept the{' '}
-          <a href="/terms-and-conditions" target="_blank">
-            terms and conditions
-          </a>
-          {sum.deposit > 0 && '. Deposits are not refundable'}
-        </span>
-      </label>
 
       <dl className="order-total">
         {sum.extras.length > 0 && (
@@ -287,17 +276,22 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
         </div>
         {sum.deposit > 0 && sum.deposit < sum.total && (
           <div>
-            <dt>To pay later</dt>
-            <dd>{euro((Math.round(sum.total * 100) - Math.round(sum.deposit * 100)) / 100)}</dd>
+            <dt>Deposit, to pay now</dt>
+            <dd>{euro(sum.deposit)}</dd>
           </div>
         )}
       </dl>
 
       <button className="shop-button order-pay" disabled={busy}>
-        {busy ? 'One moment…' : `Pay ${sum.deposit ? 'the deposit, ' : ''}${euro(sum.now)}`}
+        {busy ? 'One moment…' : 'Add to basket'}
       </button>
       <p role="alert">{message}</p>
-      <p className="order-note">You pay by card on a secure page run by Stripe.</p>
+      {kind === 'gift' && (
+        <p className="order-note">
+          You get it as soon as you have paid, to print or send on. It can be spent in parts, on
+          anything I make, for five years.
+        </p>
+      )}
     </form>
   )
 }

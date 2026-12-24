@@ -204,7 +204,11 @@ test.describe('Orders', () => {
     await visitor.goto(`${url}/shop`)
     await shot(visitor, 'shop')
     await visitor.getByRole('link', { name: 'Order: Dozen cupcakes' }).click()
+    const intoBasket = async () => {
+      await form.getByRole('button', { name: 'Add to basket' }).click()
+    }
     const details = async () => {
+      await expect(visitor.getByRole('heading', { name: 'Your basket' })).toBeVisible()
       await visitor.getByLabel('Name', { exact: true }).fill('Niamh Byrne')
       await visitor.getByLabel('Email').fill('niamh@example.com')
       await visitor.getByLabel(/^Phone/).fill('087 1234567')
@@ -213,12 +217,15 @@ test.describe('Orders', () => {
     const form = visitor.locator('.order-form')
     await form.getByLabel(/^Flavour/).selectOption({ label: 'Red velvet (+€5)' })
     await form.getByLabel('How many').fill('2')
-    await details()
-    await form.getByRole('button', { name: 'Pay €100' }).click()
+    await intoBasket()
     await expect(form.getByText('Please choose a day.')).toBeVisible()
     await form.getByRole('button', { name: 'Later month' }).click()
     await form.locator('.day-picker-days button:enabled').first().click()
     await shot(visitor, 'order-form')
+    await intoBasket()
+    await details()
+    await expect(visitor.getByRole('link', { name: 'Basket, 1 thing' })).toBeVisible()
+    await shot(visitor, 'basket')
     await form.getByRole('button', { name: 'Pay €100' }).click()
     await expect(visitor.getByRole('heading', { name: '€100' })).toBeVisible()
     await visitor.getByLabel('Email').fill('niamh@example.com')
@@ -244,9 +251,11 @@ test.describe('Orders', () => {
     await form.getByRole('radio').check()
     await form.getByLabel(/^Goody bag/).check()
     await form.getByLabel('How many people').fill('2')
-    await details()
     await shot(visitor, 'class-form')
+    await intoBasket()
+    await details()
     await form.getByRole('button', { name: 'Pay €110' }).click()
+    await expect(visitor.getByRole('heading', { name: '€110', exact: true })).toBeVisible()
     await visitor.getByLabel('Email').fill('niamh@example.com')
     await visitor.getByRole('button', { name: 'Pay' }).click()
     await expect(visitor.getByText('your payment has been received')).toBeVisible()
@@ -299,8 +308,10 @@ test.describe('Orders', () => {
       data: { files: [file.id] },
     })
     await visitor.reload()
+    await intoBasket()
     await details()
     await form.getByRole('button', { name: 'Pay €10' }).click()
+    await expect(visitor.getByRole('heading', { name: '€10', exact: true })).toBeVisible()
     await visitor.getByLabel('Email').fill('niamh@example.com')
     await visitor.getByRole('button', { name: 'Pay' }).click()
     const got = visitor.waitForEvent('download')
@@ -331,6 +342,95 @@ test.describe('Orders', () => {
     await page.request.patch(`${url}/api/products/${pack.docs[0].id}`, { data: { files: [] } })
   })
 
+  test('a gift card is bought, and pays for a basket', async ({ page, browser }) => {
+    test.setTimeout(180_000)
+    await login({ page, user: owner })
+    await page.request.post(`${url}/api/globals/card-payments/connect`, {
+      data: { key: 'sk_test_good1234567890' },
+    })
+    const outside = await browser.newContext()
+    const visitor = await outside.newPage()
+    const form = visitor.locator('.order-form')
+    const main = visitor.getByRole('main')
+    const details = async () => {
+      await visitor.getByLabel('Name', { exact: true }).fill('Orla Quinn')
+      await visitor.getByLabel('Email').fill('orla@example.com')
+      await visitor.getByLabel(/I accept/).check()
+    }
+    await visitor.goto(`${url}/product/digital-gift-card`)
+    await form.getByLabel('Amount').selectOption('30')
+    await form.getByLabel(/^Who is it for/).fill('Mam')
+    await form.getByLabel(/^Message/).fill('Happy birthday!')
+    await shot(visitor, 'gift-form')
+    await form.getByRole('button', { name: 'Add to basket' }).click()
+    await details()
+    await form.getByRole('button', { name: 'Pay €30' }).click()
+    await expect(visitor.getByRole('heading', { name: '€30', exact: true })).toBeVisible()
+    await visitor.getByLabel('Email').fill('orla@example.com')
+    await visitor.getByRole('button', { name: 'Pay' }).click()
+    await expect(visitor.getByText('Happy birthday!').first()).toBeVisible()
+    const code = await visitor.locator('.pay-gift strong').innerText()
+    expect(code).toMatch(/^(\w{4}-){2}\w{4}$/)
+    await shot(visitor, 'gift-bought')
+
+    // Lisa sees it, and makes a discount.
+    await page.goto(`${url}/admin/collections/gift-cards`)
+    await expect(page.getByRole('row', { name: new RegExp(code) })).toContainText('€30')
+    await shot(page, 'gift-cards')
+    await page.goto(`${url}/admin/collections/discounts/create`)
+    await page.locator('#field-code').fill('Easter10')
+    await page.locator('#field-off').fill('10')
+    await page.locator('#action-save').click()
+    await page.waitForURL(/discounts\/\d+/)
+
+    const made = await page.request.post(`${url}/api/products`, {
+      data: {
+        name: 'Gift test cake',
+        slug: 'gift-test-cake',
+        sells: 'item',
+        when: 'none',
+        price: 40,
+      },
+    })
+    const { id } = (await made.json()).doc
+    const useIt = async (typed: string) => {
+      await visitor.getByLabel(/^Gift card or discount/).fill(typed)
+      await visitor.getByRole('button', { name: 'Use it' }).click()
+    }
+    for (let i = 0; i < 2; i++) {
+      await visitor.goto(`${url}/product/gift-test-cake`)
+      await form.getByRole('button', { name: 'Add to basket' }).click()
+      await expect(visitor.locator('.basket-lines li')).toHaveCount(i + 1)
+    }
+    await visitor.getByRole('button', { name: 'Remove Gift test cake' }).first().click()
+    await expect(visitor.locator('.basket-lines li')).toHaveCount(1)
+    await expect(visitor.getByRole('link', { name: 'Basket, 1 thing' })).toBeVisible()
+    await useIt('nonsense')
+    await expect(visitor.getByText('is not a code we know')).toBeVisible()
+    await useIt('easter 10')
+    await expect(main).toContainText('Discount Easter10')
+    await useIt(code.toLowerCase())
+    await expect(main).toContainText(`Gift card ${code}`)
+    await details()
+    await visitor.getByLabel(/^Phone/).fill('087 1234567')
+    await shot(visitor, 'basket-codes')
+    await visitor.setViewportSize({ width: 390, height: 844 })
+    const width = await visitor.evaluate(() => document.documentElement.scrollWidth)
+    expect(width).toBeLessThanOrEqual(390)
+    await shot(visitor, 'phone-basket')
+    await visitor.setViewportSize({ width: 1280, height: 800 })
+    await form.getByRole('button', { name: 'Pay €6' }).click()
+    await expect(visitor.getByRole('heading', { name: '€6', exact: true })).toBeVisible()
+    await visitor.getByLabel('Email').fill('orla@example.com')
+    await visitor.getByRole('button', { name: 'Pay' }).click()
+    await expect(visitor.getByText('Everything is paid')).toBeVisible()
+    await visitor.goto(`${url}/basket`)
+    await expect(visitor.getByText('nothing in it yet')).toBeVisible()
+    await outside.close()
+    await page.request.delete(`${url}/api/products/${id}`)
+    await page.request.delete(`${url}/api/discounts?where[code][equals]=Easter10`)
+  })
+
   test('strangers see no orders, and the old deposits are gone', async ({ request, page }) => {
     for (const path of [
       'orders',
@@ -340,6 +440,9 @@ test.describe('Orders', () => {
       'private-files',
       'sent-emails',
       'checkouts',
+      'basket-items',
+      'gift-cards',
+      'discounts',
       'globals/card-payments',
     ]) {
       expect((await request.get(`${url}/api/${path}`)).status(), path).toBe(403)

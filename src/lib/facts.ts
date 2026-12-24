@@ -37,7 +37,19 @@ export function productFacts(
     description: product.description || undefined,
     image: image?.url ? full(image.url) : undefined,
   }
-  const offer = { '@type': 'Offer', url, price: product.price!.toFixed(2), priceCurrency: 'EUR' }
+  const amounts = product.amounts ?? []
+  const offer = {
+    url,
+    priceCurrency: 'EUR',
+    ...(product.sells === 'gift'
+      ? {
+          '@type': 'AggregateOffer',
+          lowPrice: Math.min(...amounts).toFixed(2),
+          highPrice: Math.max(...amounts).toFixed(2),
+          offerCount: amounts.length,
+        }
+      : { '@type': 'Offer', price: product.price!.toFixed(2) }),
+  }
   if (product.sells === 'class') {
     return comingSessions(product, today).map(({ date }) => ({
       '@type': 'Event',

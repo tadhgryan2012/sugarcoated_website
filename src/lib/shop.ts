@@ -4,11 +4,12 @@ import type { Product, ShopSection, ShopSetting } from '@/payload-types'
 
 import { addDays, day, todayInIreland } from './orders'
 
-/** The four kinds of thing in the shop. Only the last is never paid for there. */
+/** The kinds of thing in the shop. Only the last is never paid for there. */
 export const sells = {
   item: 'Something you make, to collect or deliver',
   class: 'A class or workshop, with dates and places',
   download: 'Files to download, such as recipes',
+  gift: 'A gift card',
   ask: 'Something people ask you about first, such as a custom cake',
 }
 export type Sells = keyof typeof sells
@@ -42,13 +43,17 @@ export function priceAndDetails({
   price,
   priceWords,
   details,
-}: Pick<Product, 'price' | 'priceWords' | 'details'>) {
+  sells,
+  amounts,
+}: Pick<Product, 'price' | 'priceWords' | 'details' | 'sells' | 'amounts'>) {
+  const gift = sells === 'gift' && amounts?.length ? [...amounts].sort((a, b) => a - b) : null
   const [first, ...rest] = (details?.root.children ?? []) as Node[]
   const line = first ? textOf(first).trim() : ''
   const written = priceLine.test(line)
   return {
-    price:
-      typeof price === 'number'
+    price: gift
+      ? [...new Set([gift[0], gift.at(-1)])].map((amount) => `€${amount}`).join(' – ')
+      : typeof price === 'number'
         ? `€${price.toFixed(2)}`
         : priceWords || (written ? line : undefined),
     details:
@@ -80,6 +85,7 @@ export const comingSessions = (product: Pick<Product, 'sessions'>, today = today
 export function missing(product: Partial<Product>, today = todayInIreland()): string | null {
   const kind = product.sells ?? 'item'
   if (kind === 'ask') return product.askLink ? null : 'Add the page its button opens.'
+  if (kind === 'gift') return product.amounts?.length ? null : 'Add the amounts people can choose.'
   if (typeof product.price !== 'number') return 'Add a price.'
   if (kind === 'download' && !product.files?.length) return 'Add the files people get.'
   if (kind === 'class' && !comingSessions(product as Product, today).length) {

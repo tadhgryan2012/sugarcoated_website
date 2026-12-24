@@ -30,6 +30,19 @@ async function replyTo(payload: Payload) {
   return (await payload.findGlobal({ slug: 'form-settings' })).sendTo ?? undefined
 }
 
+/** The day of an order, or of each of some. */
+function datesOf(orders: Order[]) {
+  const dated = orders.flatMap(({ title, dueDate, dueTime }) => {
+    const due = day(dueDate)
+    return due ? [{ title, words: long(due) + (dueTime ? `, ${dueTime}` : '') }] : []
+  })
+  if (!dated.length) {
+    return orders.every(({ progress }) => progress === 'finished') ? 'ready now' : 'to be agreed'
+  }
+  const same = new Set(dated.map(({ words }) => words)).size === 1
+  return same ? dated[0].words : dated.map(({ title, words }) => `${title}: ${words}`).join('; ')
+}
+
 export type Outcome = 'sent' | 'none' | 'already' | 'no address' | 'failed'
 
 /**
@@ -49,15 +62,34 @@ export async function emailCustomer(
   const order = await payload.findByID({ collection: 'orders', id, depth: 1 })
   const customer = typeof order.customer === 'object' ? order.customer : null
   if (!customer?.email) return 'no address'
-  const where = { order: { equals: id } }
-  const { docs } = await payload.find({ collection: 'payments', where, pagination: false })
-  const { paid, owed, total } = sums(order, docs)
-  const due = day(order.dueDate)
+  // A receipt is for everything that was paid for together.
+  const orders =
+    kind === 'receipt' && order.basket
+      ? (
+          await payload.find({
+            collection: 'orders',
+            where: { basket: { equals: order.basket } },
+            sort: 'id',
+            depth: 0,
+            pagination: false,
+          })
+        ).docs
+      : [order]
+  let [paid, owed] = [0, 0]
+  let total: number | null = 0
+  for (const one of orders) {
+    const where = { order: { equals: one.id } }
+    const { docs } = await payload.find({ collection: 'payments', where, pagination: false })
+    const money = sums(one, docs)
+    paid += money.paid
+    owed += money.owed
+    total = money.total === null ? null : total
+  }
   const by = balanceDay(order)
   const values = {
     name: firstOf(customer.name),
-    order: order.title ?? 'your order',
-    date: due ? long(due) + (order.dueTime ? `, ${order.dueTime}` : '') : 'to be agreed',
+    order: orders.map(({ title }) => title ?? 'your order').join(', '),
+    date: datesOf(orders),
     paid: euro(paid),
     owed: total === null ? 'to be agreed' : owed ? euro(owed) : 'nothing',
     payby: by ? long(by) : 'the day it is due',

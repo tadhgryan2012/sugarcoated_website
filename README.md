@@ -118,13 +118,13 @@ The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and
 Not built yet:
 
 - The newsletter box in the footer does not sign anyone up yet.
-- Signing in, membership, member-only pages, basket, account and events management. Links to `/login` and `/membership-options` lead to "page not found".
+- Signing in, membership, member-only pages and customer accounts. Links to `/login` and `/membership-options` lead to "page not found".
 - Forms are edited under **Forms** in the admin. A page shows one with a Form item that links to it, so a change shows everywhere the form is used.
-- Product choices such as flavour or delivery date are listed, but cannot be chosen when ordering.
-- The copied products have no Buy button, because their price is part of the text. Fill in Price in the admin to sell one.
 - No analytics or marketing scripts.
 
-Every file you upload in the admin is public: anyone can open it, and anyone can get a list of all of them. Do not add files you sell or members-only files.
+What comes next, in order, is in [docs/TODO.md](docs/TODO.md).
+
+Every file you upload in the admin is public: anyone can open it, and anyone can get a list of all of them. Do not add files you sell or members-only files there; those you sell go under **Products**, **Private files**.
 
 Left out on purpose, so the owner should check them:
 
@@ -152,11 +152,26 @@ Each product says what it is, and its form asks only for what that needs. A line
 - **Something you make**: with days' notice and collection days, or a list of days. It can be delivered at a price, cost a deposit now and the rest later, and have a number in stock.
 - **A class**: with dates and places. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
 - **Files to download**: people get them on their order's page once it is paid. Upload them under **Products**, **Private files**, or on the product, never under **Pictures and files**, which is public.
+- **A gift card**: with the amounts people can choose from.
 - **Something people ask about**: a card with a button to one of your pages, for custom cakes.
 
 **What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Sections of the shop**, a tab of **Products**, can be added and named, and one with nothing to show is hidden. Your days off are the tab **Days off and wording**.
 
+Customers put things in a **basket** and pay for all of it at once. It becomes one order for each thing, each with its own day and its part of the payment, and the customer gets one receipt. What is delivered on the same day is charged for once, at the dearest price. A basket is kept for 14 days, but holds nothing back for them until they pay.
+
 Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`.
+
+### Gift cards and discount codes
+
+Both are under **Gift cards and discounts**, and both are typed in the same box in the basket.
+
+- A **gift card** that is bought shows on the customer's order page, to print or send on. It can be spent in parts, in the basket or on a payment link, and lasts at least five years, as the law asks. **Left on it** is what remains. Add one yourself if you sold it another way or before this website, and tick **Stop this card** for one that was lost. Cancelling the order it was bought with stops it too.
+- To give money back to a gift card, open the order it paid for and press **Remove** beside that payment.
+- A **discount code** takes a percentage or an amount off, between two days if you like. It is not taken off delivery or gift cards.
+
+## Search engines
+
+`/sitemap.xml` lists every page, and keeps itself up to date. Pages set to hide from search engines are left out. Prices, class dates and the bakery's details are given in the form Google reads. Addresses of the old site that changed lead to the new ones. Set `NEXT_PUBLIC_URL` to the site's real address, or they are told the wrong one.
 
 ## Emails to customers
 

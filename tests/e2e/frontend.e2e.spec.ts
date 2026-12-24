@@ -710,7 +710,7 @@ test.describe('Shop', () => {
       'href',
       '/weddings',
     )
-    await expect(cards(page).filter({ hasText: 'Gift Card' })).toContainText('€20.00 – €200.00')
+    await expect(cards(page).filter({ hasText: 'Gift Card' })).toContainText('€20 – €200')
   })
 
   test('each product page returns 200 with its name and price, and fits a phone', async ({
@@ -869,7 +869,6 @@ test.describe('Search engines', () => {
 
   test('addresses of the old site lead to where things are now', async ({ request }) => {
     for (const [old, now] of Object.entries(oldAddresses)) {
-      if (now === '/basket') continue
       const response = await request.get(url + old)
       expect(response.status(), old).toBe(200)
       expect(new URL(response.url()).pathname, old).toBe(now)
@@ -919,6 +918,8 @@ test.describe('Links', () => {
       const response = await request.get(url + link)
       if (response.status() === 200) continue
       expect(response.status(), `${link} on ${from}`).toBe(404)
+      // Posts of the preview tests, which run at the same time and take them away again.
+      if (/^\/preview-(test|long)/.test(link)) continue
       broken.set(link.split('?')[0].replace(/\/$/, ''), from)
     }
     expect([...broken.keys()].sort(), JSON.stringify([...broken])).toEqual(notBuilt)

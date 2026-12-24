@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from 'react'
 
 import type { Header as HeaderData } from '@/payload-types'
 
+import { BasketLink } from './BasketLink'
 import {
   CakeIcon,
   CaretIcon,
@@ -132,6 +133,7 @@ export function Header({ data }: { data: HeaderData }) {
                 </a>
               </li>
             ))}
+            <BasketLink />
           </ul>
         </div>
       )}

@@ -120,7 +120,16 @@ const plain = ask(
     "where table_name = 'products' and column_name = 'sells') limit 1",
 )
 const unsorted = ask('select 1 from products where sells is null limit 1')
-const old = [answer, deposits, plain, unsorted].some(
+// Or a gift card from before it could be bought.
+const gift = ask(
+  "select 1 from products p where seed_key = 'digital-gift-card' and sells = 'ask' and not exists " +
+    "(select 1 from products_numbers where parent_id = p.id and path = 'amounts') limit 1",
+)
+const giftBefore = ask(
+  "select 1 from products where seed_key = 'digital-gift-card' and sells = 'ask' and " +
+    "to_regclass('products_numbers') is null limit 1",
+)
+const old = [answer, deposits, plain, unsorted, gift, giftBefore].some(
   ({ status, stdout }) => status === 0 && stdout.trim() === '1',
 )
 if (old) {

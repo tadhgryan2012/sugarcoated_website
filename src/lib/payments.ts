@@ -1,22 +1,23 @@
-import type { Payload, PayloadRequest } from 'payload'
+import type { Payload } from 'payload'
 import type Stripe from 'stripe'
 
-import type { Order } from '@/payload-types'
+import type { Order, Payment } from '@/payload-types'
 
-import type { OrderToMake, Person } from './checkout'
+import type { Gift, OrderToMake } from './basket'
+import type { Person } from './checkout'
+import { type GiftPart, readCode } from './codes'
 import { emailReceipt } from './customerEmails'
 import { customerFor } from './customers'
 import { notify } from './notifyPayment'
 import { sums } from './orders'
 import { siteAddress, stripeFor } from './stripe'
-
-type Req = Partial<PayloadRequest>
+import { hold, type Req, together } from './transaction'
 
 /** A reason a customer cannot pay, in words they can be shown. */
 export class PayError extends Error {
   constructor(
     message: string,
-    public problem: 'card' | 'waiting' = 'card',
+    public problem: 'card' | 'waiting' | 'gift' = 'card',
   ) {
     super(message)
   }
@@ -39,20 +40,6 @@ export async function orderByToken(payload: Payload, token: string) {
   const where = { token: { equals: token } }
   const [order] = (await payload.find({ collection: 'orders', where, limit: 1, depth: 1 })).docs
   return order?.progress === 'cancelled' ? undefined : order
-}
-
-/** All of it is kept, or none of it. */
-async function together<T>(payload: Payload, req: Req | undefined, work: (req: Req) => Promise<T>) {
-  if (req?.transactionID) return work(req)
-  const transactionID = (await payload.db.beginTransaction()) ?? undefined
-  try {
-    const result = await work({ transactionID })
-    if (transactionID) await payload.db.commitTransaction(transactionID)
-    return result
-  } catch (error) {
-    if (transactionID) await payload.db.rollbackTransaction(transactionID)
-    throw error
-  }
 }
 
 const known = async (payload: Payload, session: string, req?: Req) =>
@@ -92,46 +79,100 @@ async function addEmail(
   }
 }
 
-/** Something bought in the shop: an order for it, and less in stock. */
-async function shopOrder(payload: Payload, id: number, amount: number, req: Req) {
-  const where = { id: { equals: id } }
-  const [checkout] = (
-    await payload.find({ collection: 'checkouts', where, limit: 1, depth: 0, req })
-  ).docs
-  if (!checkout) {
-    return payload.create({
+/** What was bought in the shop: an order for each thing, what was paid for it, and less in stock. */
+export async function completeCheckout(
+  payload: Payload,
+  token: string,
+  paid: { session: string; amount: number; date: string; note: string } | null,
+  req: Req,
+): Promise<Order[]> {
+  const { docs: parts } = await payload.find({
+    collection: 'checkouts',
+    where: { token: { equals: token }, made: { exists: false } },
+    sort: 'id',
+    depth: 0,
+    pagination: false,
+    req,
+  })
+  const orders: Order[] = []
+  const pay = async (order: Order, amount: number, more: Pick<Payment, 'how'> & Partial<Payment>) =>
+    amount > 0 &&
+    (await payload.create({
+      collection: 'payments',
+      data: { order: order.id, amount: amount / 100, date: new Date().toISOString(), ...more },
+      req,
+    }))
+  let cards = 0
+  let left = Math.round((paid?.amount ?? 0) * 100)
+  const byCard = async (order: Order, amount: number) => {
+    if (!paid || amount <= 0) return
+    // Each has its own name, so that none is ever counted twice. The first is looked for.
+    const stripeSession = cards++ ? `${paid.session}#${cards}` : paid.session
+    await pay(order, amount, { how: 'website', date: paid.date, note: paid.note, stripeSession })
+    left -= amount
+  }
+
+  for (const part of parts) {
+    const where = { id: { equals: (part.product as number) ?? 0 } }
+    const [product] = (
+      await payload.find({ collection: 'products', where, limit: 1, depth: 0, req })
+    ).docs
+    if (product?.sells !== 'class' && typeof product?.stock === 'number') {
+      const data = { stock: Math.max(0, product.stock - part.quantity) }
+      await payload.update({ collection: 'products', id: product.id, data, req })
+    }
+    const order = await payload.create({
       collection: 'orders',
-      data: { title: 'Something from the shop', kind: 'product', price: amount },
+      data: {
+        ...(part.order as OrderToMake),
+        customer: await customerFor(payload, part.person as Person, req),
+        product: product?.id,
+        pictures: part.pictures,
+        basket: token,
+      },
       depth: 0,
       req,
     })
+    orders.push(order)
+    await byCard(order, Math.min(left, part.card ?? 0))
+    for (const { card, amount } of (part.gifts as GiftPart[] | null) ?? []) {
+      await pay(order, amount, { how: 'giftcard', giftCard: card })
+    }
+    if (part.gift) {
+      for (let n = 0; n < part.quantity; n++) {
+        const data = { ...(part.gift as Gift), order: order.id }
+        await payload.create({ collection: 'gift-cards', data, req })
+      }
+    }
+    await payload.update({ collection: 'checkouts', id: part.id, data: { made: order.id }, req })
+    if (part.item) {
+      const where = { id: { equals: part.item } }
+      await payload.delete({ collection: 'basket-items', where, req })
+    }
   }
-  const person = checkout.person as Person
-  const known = {
-    collection: 'products',
-    where: { id: { equals: (checkout.product as number) ?? 0 } },
-    limit: 1,
-    depth: 0,
-    req,
-  } as const
-  const [product] = (await payload.find(known)).docs
-  if (product?.sells !== 'class' && typeof product?.stock === 'number') {
-    const data = { stock: Math.max(0, product.stock - checkout.quantity) }
-    await payload.update({ collection: 'products', id: product.id, data, req })
+  // Paid for something that is no longer known: the money still has to show somewhere.
+  if (left > 0) {
+    const order = await payload.create({
+      collection: 'orders',
+      data: { title: 'Something from the shop', kind: 'product', price: left / 100 },
+      depth: 0,
+      req,
+    })
+    orders.push(order)
+    await byCard(order, left)
   }
-  const order = await payload.create({
-    collection: 'orders',
-    data: {
-      ...(checkout.order as OrderToMake),
-      customer: await customerFor(payload, person, req),
-      product: product?.id,
-      pictures: checkout.pictures,
-    },
-    depth: 0,
-    req,
-  })
-  await payload.update({ collection: 'checkouts', id, data: { made: order.id }, req })
-  return order
+  return orders
+}
+
+/** Tells the admin, and the customer, about one payment for some orders. */
+export async function tellAbout(payload: Payload, orders: Order[], amount: number, key: string) {
+  if (!orders.length) return
+  await notify(
+    payload,
+    orders.map(({ id }) => id),
+    amount,
+  )
+  await emailReceipt(payload, orders[0].id, key)
 }
 
 /**
@@ -147,48 +188,52 @@ export async function recordSession(
   if (session.payment_status !== 'paid' || !(orderId || checkout)) return
   if (await known(payload, session.id, outer)) return
 
-  let paidFor: Order
+  const amount = (session.amount_total ?? 0) / 100
+  const paid = {
+    session: session.id,
+    amount,
+    date: new Date(session.created * 1000).toISOString(),
+    note: [session.customer_details?.name, session.customer_details?.email]
+      .filter(Boolean)
+      .join(', '),
+  }
+  let paidFor: Order[]
   try {
     paidFor = await together(payload, outer, async (req) => {
-      let order: Order | null = null
-      if (orderId) {
-        const where = { id: { equals: Number(orderId) } }
-        const found = await payload.find({ collection: 'orders', where, limit: 1, depth: 0, req })
-        order = found.docs[0] ?? null
-        // Deleted while they were paying: the money still has to show somewhere.
-        order ??= await payload.create({
+      if (checkout) return completeCheckout(payload, checkout, paid, req)
+      const where = { id: { equals: Number(orderId) } }
+      const found = await payload.find({ collection: 'orders', where, limit: 1, depth: 0, req })
+      // Deleted while they were paying: the money still has to show somewhere.
+      const order =
+        found.docs[0] ??
+        (await payload.create({
           collection: 'orders',
           data: { title: 'Paid for an order that was deleted', kind: 'other' },
           depth: 0,
           req,
-        })
-      } else
-        order = await shopOrder(payload, Number(checkout), (session.amount_total ?? 0) / 100, req)
-
+        }))
+      const { date, note } = paid
       await payload.create({
         collection: 'payments',
-        data: {
-          order: order.id,
-          amount: (session.amount_total ?? 0) / 100,
-          how: 'website',
-          date: new Date(session.created * 1000).toISOString(),
-          stripeSession: session.id,
-          note: [session.customer_details?.name, session.customer_details?.email]
-            .filter(Boolean)
-            .join(', '),
-        },
+        data: { order: order.id, amount, how: 'website', date, note, stripeSession: session.id },
         req,
       })
       await addEmail(payload, order, session, req)
-      return order
+      return [order]
     })
   } catch (error) {
     // Recorded by someone else in the meantime.
     if (!outer?.transactionID && (await known(payload, session.id))) return
     throw error
   }
-  await notify(payload, paidFor.id, (session.amount_total ?? 0) / 100, outer)
-  if (!outer?.transactionID) await emailReceipt(payload, paidFor.id, session.id)
+  if (outer?.transactionID) {
+    await notify(
+      payload,
+      paidFor.map(({ id }) => id),
+      amount,
+      outer,
+    )
+  } else await tellAbout(payload, paidFor, amount, session.id)
 }
 
 const gone = (error: unknown) => (error as Stripe.errors.StripeError)?.code === 'resource_missing'
@@ -273,4 +318,34 @@ export async function startPayment(payload: Payload, token: string, what: 'depos
   const data = { openSession: session.id }
   await payload.update({ collection: 'orders', id: order.id, data })
   return session.url!
+}
+
+/** Pays what it can of an order with a gift card, at once. */
+export async function payByGift(payload: Payload, token: string, code: string) {
+  const order = await orderByToken(payload, token)
+  if (!order) throw new PayError('This link is no longer in use.')
+  const open = await checkOpen(payload, order)
+  if (!open && (await orderByToken(payload, token))?.openSession) {
+    throw new PayError('Your payment is still being confirmed by your bank.', 'waiting')
+  }
+  // Closed first, so that the same money cannot also be paid by card.
+  if (open) await closeOpen(payload, order)
+  const payment = await together(payload, undefined, async (req) => {
+    await hold(payload, req, 'gift-cards')
+    const found = await readCode(payload, code, undefined, req)
+    if (typeof found === 'string' || found.kind !== 'gift') throw new PayError('', 'gift')
+    const { owed } = sums(order, await paymentsOf(payload, order.id, req))
+    const amount = Math.min(found.left, Math.round(owed * 100)) / 100
+    if (!amount) throw new PayError('There is nothing to pay at the moment.')
+    const date = new Date().toISOString()
+    const data = {
+      order: order.id,
+      amount,
+      how: 'giftcard',
+      giftCard: found.card.id,
+      date,
+    } as const
+    return payload.create({ collection: 'payments', data, req })
+  })
+  await tellAbout(payload, [order], payment.amount, `gift-${payment.id}`)
 }

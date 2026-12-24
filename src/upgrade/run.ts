@@ -16,7 +16,7 @@ import { upload } from '../seed/upload'
 import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
 import { homeRows } from './home'
 import { completeOldOrders, publicDeposits, withoutDeposits } from './orders'
-import { completeOldProducts } from './shop'
+import { completeGiftCard, completeOldProducts } from './shop'
 import { oldHomePage, oldRowFields, oldTextFields, retired } from './retired'
 
 // Before the config is read, so that the old content can be.
@@ -169,6 +169,7 @@ await completeOldProducts(
   payload,
   unsorted.rows.map(({ id }: { id: number }) => id),
 )
+await completeGiftCard(payload)
 
 if (unmatched.length) {
   console.log(`Choose the form on these pages, in the editor: ${unmatched.join(', ')}`)

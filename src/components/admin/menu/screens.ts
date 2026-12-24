@@ -25,6 +25,15 @@ export const menu: { group: string; screens: Screen[] }[] = [
           { slug: 'shop-settings', label: 'Days off and wording' },
         ],
       },
+      {
+        slug: 'gift-cards',
+        name: 'Gift cards and discounts',
+        about: 'What is left on each card, and codes for money off',
+        tabs: [
+          { slug: 'gift-cards', label: 'Gift cards' },
+          { slug: 'discounts', label: 'Discount codes' },
+        ],
+      },
     ],
   },
   {

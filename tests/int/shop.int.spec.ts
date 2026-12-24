@@ -14,9 +14,10 @@ import {
   startCheckout,
   sweepCheckouts,
 } from '@/lib/checkout'
+import { addToBasket, newBasket, quote, removeItem, showBasket, sweepBaskets } from '@/lib/basket'
 import { emailCustomer, remindersFor, sendReminders } from '@/lib/customerEmails'
 import { addDays, sums, todayInIreland } from '@/lib/orders'
-import { paymentsOf } from '@/lib/payments'
+import { payByGift, paymentsOf } from '@/lib/payments'
 import { classDays } from '@/lib/places'
 import { basket, inShop, missing, openDays, shopSections } from '@/lib/shop'
 import { connect } from '@/lib/stripe'
@@ -33,7 +34,16 @@ const everything = { id: { exists: true } }
 
 const clear = async () => {
   for (const collection of [
-    ...(['sent-emails', 'checkouts', 'payments', 'orders', 'customers'] as const),
+    ...([
+      'basket-items',
+      'discounts',
+      'sent-emails',
+      'checkouts',
+      'payments',
+      'gift-cards',
+      'orders',
+      'customers',
+    ] as const),
     ...(['products', 'shop-sections', 'private-files'] as const),
   ]) {
     await payload.delete({ collection, where: everything })
@@ -51,8 +61,20 @@ const form = (values: Record<string, string | Blob>) => {
   for (const [name, value] of Object.entries({ ...person, ...values })) data.set(name, value)
   return data
 }
-const start = ({ id }: { id: number }, more: Record<string, string | Blob> = {}) =>
-  startCheckout(payload, form({ product: String(id), ...more }))
+type Values = Record<string, string | Blob>
+const add = (basket: string, { id }: { id: number }, more: Values = {}) =>
+  addToBasket(payload, basket, form({ product: String(id), ...more }))
+const pay = (basket: string, more: Values = {}, codes: string[] = []) => {
+  const data = form(more)
+  for (const code of codes) data.append('code', code)
+  return startCheckout(payload, basket, data)
+}
+/** Someone who buys one thing. */
+const start = async (thing: { id: number }, more: Values = {}) => {
+  const basket = newBasket()
+  await add(basket, thing, more)
+  return pay(basket, more)
+}
 const last = () => [...stripe.sessions.values()].at(-1)!
 const tokenOf = (session = last()) => session.success_url.split('/').at(-1)!
 const finish = async () => {
@@ -81,6 +103,203 @@ afterAll(async () => {
   await payload.updateGlobal({ slug: 'shop-settings', data: { closed: [] } })
   stripe.close()
   vi.unstubAllEnvs()
+})
+
+describe('A basket', () => {
+  const orders = async () =>
+    (await payload.find({ collection: 'orders', sort: 'id', depth: 0, pagination: false })).docs
+  const card = (value: number, more: object = {}) =>
+    payload.create({ collection: 'gift-cards', data: { value, ...more } as never, depth: 0 })
+  const left = async (id: number) => (await payload.findByID({ collection: 'gift-cards', id })).left
+
+  it('makes an order of each thing, each with its part of the payment', async () => {
+    const basket = newBasket()
+    const topper = await product({ stock: 5 })
+    const cake = await product({ name: 'Cake', price: 100, deposit: 25 })
+    await add(basket, topper, { quantity: '2' })
+    await add(basket, cake)
+    await pay(basket)
+    expect(last().amount_total).toBe(17_00 + 25_00)
+    const first = await finish()
+    const [a, b] = await orders()
+    expect([a.title, b.title, first.id]).toEqual(['2 × Topper', 'Cake', a.id])
+    expect(a.basket).toBe(b.basket)
+    const paid = async (id: number) => (await paymentsOf(payload, id)).map((p) => p.amount)
+    expect([await paid(a.id), await paid(b.id)]).toEqual([[17], [25]])
+    expect((await showBasket(payload, basket)).lines).toEqual([])
+    expect((await payload.findByID({ collection: 'products', id: topper.id })).stock).toBe(3)
+    // Being told again changes nothing.
+    await settle(payload, (await checkoutByToken(payload, tokenOf()))!)
+    expect(await orders()).toHaveLength(2)
+    const { docs } = await payload.find({ collection: 'sent-emails' })
+    expect(docs).toHaveLength(1)
+    expect(JSON.stringify(docs[0])).toContain('2 × Topper, Cake')
+  })
+
+  it('delivers what goes out on one day once', async () => {
+    const basket = newBasket()
+    const to = { handover: 'deliver', address: '1 Main St' }
+    await add(basket, await product({ delivery: 10 }), to)
+    await add(basket, await product({ delivery: 15 }), to)
+    await add(basket, await product({ delivery: 12 }))
+    const found = await quote(payload, basket)
+    expect([found.delivery, found.total]).toEqual([15_00, 3 * 8_50 + 15_00])
+    await expect(pay(basket)).rejects.toThrow('address')
+  })
+
+  it('is only opened by its own visitor, and says what can no longer be had', async () => {
+    const [mine, other] = [newBasket(), newBasket()]
+    const thing = await product({ stock: 1 })
+    await add(mine, thing)
+    const [{ item }] = (await showBasket(payload, mine)).lines
+    await removeItem(payload, other, item)
+    expect((await showBasket(payload, mine)).lines).toHaveLength(1)
+    expect((await showBasket(payload, '')).lines).toEqual([])
+    await payload.update({ collection: 'products', id: thing.id, data: { stock: 0 } })
+    const after = await showBasket(payload, mine)
+    expect([after.lines.length, after.problems[0].words]).toEqual([
+      0,
+      expect.stringContaining('sold out'),
+    ])
+    await expect(pay(mine)).rejects.toThrow('sold out')
+  })
+
+  it('starting again lets go of the first try', async () => {
+    const basket = newBasket()
+    await add(basket, await product({ stock: 1 }))
+    await pay(basket)
+    const before = last()
+    await pay(basket)
+    expect(before.status).toBe('expired')
+    expect(await waiting()).toBe(1)
+  })
+
+  it('paid twice at once is one order', async () => {
+    const basket = newBasket()
+    await add(basket, await product({ price: 10 }))
+    const { code } = await card(100)
+    const all = await Promise.allSettled([pay(basket, {}, [code!]), pay(basket, {}, [code!])])
+    expect(all.filter(({ status }) => status === 'fulfilled').length).toBeGreaterThan(0)
+    expect(await orders()).toHaveLength(1)
+  })
+
+  it('sells gift cards, which then pay for things', async () => {
+    const gift = await product({ name: 'Gift card', sells: 'gift', price: null, amounts: [20, 50] })
+    await expect(start(gift, { amount: '1' })).rejects.toThrow('amount')
+    await start(gift, { amount: '50', quantity: '2', to: 'Mam' })
+    expect(last().amount_total).toBe(100_00)
+    await finish()
+    const { docs } = await payload.find({ collection: 'gift-cards', sort: 'id', depth: 0 })
+    expect(docs.map(({ value, to, left }) => [value, to, left])).toEqual([
+      [50, 'Mam', 50],
+      [50, 'Mam', 50],
+    ])
+    expect(docs[0].expires! > addDays(today, 5 * 365)).toBe(true)
+
+    // It covers all of one thing: no card payment, and the order is made at once.
+    const basket = newBasket()
+    await add(basket, await product({ price: 30 }))
+    const address = await pay(basket, {}, [docs[0].code!.toLowerCase().replaceAll('-', ' ')])
+    expect(address).toMatch(/^\/shop\/thanks\//)
+    expect(await left(docs[0].id)).toBe(20)
+    const made = (await orders()).at(-1)!
+    expect(sums(made, await paymentsOf(payload, made.id)).owed).toBe(0)
+
+    // Nearly all of another: enough is left over for Stripe to take.
+    await add(basket, await product({ price: 70.2 }))
+    await pay(basket, {}, [docs[0].code!, docs[1].code!])
+    expect(last().amount_total).toBe(50)
+  })
+
+  it('holds what is on a card while someone pays, and gives it back', async () => {
+    const { id, code } = await card(20)
+    const [one, two] = [newBasket(), newBasket()]
+    const cake = await product({ price: 60 })
+    await add(one, cake)
+    await add(two, cake)
+    await pay(one, {}, [code!])
+    expect(last().amount_total).toBe(40_00)
+    await expect(pay(two, {}, [code!])).rejects.toThrow('nothing left')
+    await cancelCheckout(payload, tokenOf())
+    expect(await left(id)).toBe(20)
+    await pay(two, {}, [code!])
+    const order = await finish()
+    expect((await paymentsOf(payload, order.id)).map((p) => p.how).sort()).toEqual([
+      'giftcard',
+      'website',
+    ])
+    expect(await left(id)).toBe(0)
+  })
+
+  it('refuses cards that are stopped, out of date or made up, and never buys a gift card', async () => {
+    const basket = newBasket()
+    await add(basket, await product({ name: 'G', sells: 'gift', price: null, amounts: [20] }), {
+      amount: '20',
+    })
+    const bad = [
+      (await card(10, { stopped: true })).code!,
+      (await card(10, { expires: noon('2020-01-01') })).code!,
+      'NOPE-NOPE',
+    ]
+    expect((await quote(payload, basket, bad)).codeProblems).toHaveLength(3)
+    const good = await quote(payload, basket, [(await card(50)).code!])
+    expect([good.gifts, good.card]).toEqual([[], 20_00])
+  })
+
+  it('takes a discount off, but not off delivery or gift cards', async () => {
+    const discount = (data: object) =>
+      payload.create({ collection: 'discounts', data: data as never })
+    await discount({ code: 'Easter 10', kind: 'percent', off: 10 })
+    await discount({ code: 'FIVE', kind: 'euro', off: 5 })
+    await discount({ code: 'LATE', kind: 'euro', off: 5, from: noon(addDays(today, 3)) })
+    const basket = newBasket()
+    await add(basket, await product({ price: 20, delivery: 10 }), { handover: 'deliver' })
+    await add(basket, await product({ name: 'G', sells: 'gift', price: null, amounts: [20] }), {
+      amount: '20',
+    })
+    expect((await quote(payload, basket, ['easter10'])).total).toBe(18_00 + 10_00 + 20_00)
+    expect((await quote(payload, basket, ['five'])).total).toBe(15_00 + 10_00 + 20_00)
+    expect((await quote(payload, basket, ['five', 'easter10', 'late'])).codeProblems).toHaveLength(
+      2,
+    )
+    await pay(basket, { address: '1 Main St' }, ['easter10'])
+    const order = await finish()
+    expect(sums(order, []).total).toBe(28)
+  })
+
+  it('a gift card pays for a cake from its own link', async () => {
+    const order = await payload.create({
+      collection: 'orders',
+      data: { title: 'Custom cake', price: 100, deposit: 25 } as never,
+      depth: 0,
+    })
+    const { id, code } = await card(60)
+    await expect(payByGift(payload, order.token!, 'WRONG-CODE')).rejects.toThrow()
+    await Promise.allSettled([1, 2].map(() => payByGift(payload, order.token!, code!)))
+    expect(await left(id)).toBe(0)
+    expect(sums(order, await paymentsOf(payload, order.id)).owed).toBe(40)
+    await expect(payload.delete({ collection: 'gift-cards', id })).rejects.toThrow('has been used')
+    // Taking the payment away gives it back to the card.
+    const [paid] = await paymentsOf(payload, order.id)
+    await payload.delete({ collection: 'payments', id: paid.id })
+    expect(await left(id)).toBe(60)
+  })
+
+  it('is thrown away after two weeks, with its pictures', async () => {
+    const image = await sharp({ create: { width: 9, height: 9, channels: 3, background: 'red' } })
+      .png()
+      .toBuffer()
+    const cake = await product({ choices: [{ label: 'Photo', type: 'picture' }] as never })
+    const basket = newBasket()
+    const file = new File([new Uint8Array(image)], 'a.png', { type: 'image/png' })
+    await add(basket, cake, { [`choice-${cake.choices![0].id}`]: file })
+    const kept = async () => (await payload.count({ collection: 'private-files' })).totalDocs
+    await sweepBaskets(payload)
+    expect(await kept()).toBe(1)
+    await payload.db.pool.query("update basket_items set created_at = now() - interval '15 days'")
+    await sweepBaskets(payload)
+    expect([await kept(), (await showBasket(payload, basket)).lines.length]).toEqual([0, 0])
+  })
 })
 
 describe('What is in the shop', () => {
@@ -283,14 +502,14 @@ describe('Buying', () => {
     const item = await product({ stock: 1, slug: 'one-left' })
     await start(item)
     await expect(start(item)).rejects.toThrow('sold out')
-    expect(await cancelCheckout(payload, tokenOf())).toBe('/product/one-left')
+    expect(await cancelCheckout(payload, tokenOf())).toBe('/basket')
     expect(last().status).toBe('expired')
     await start(item)
     stripe.pay(last().id)
     const token = tokenOf()
     expect(await cancelCheckout(payload, token)).toBe(`/shop/thanks/${token}`)
     expect((await payload.count({ collection: 'orders' })).totalDocs).toBe(1)
-    expect(await cancelCheckout(payload, 'x'.repeat(32))).toBe('/shop')
+    expect(await cancelCheckout(payload, 'x'.repeat(32))).toBe('/basket')
   })
 
   it('later records what was paid unseen, and removes the rest', async () => {

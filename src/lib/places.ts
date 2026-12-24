@@ -1,13 +1,12 @@
-import type { Payload, PayloadRequest } from 'payload'
+import type { Payload } from 'payload'
 
 import type { Order, Product } from '@/payload-types'
 
 import { comingSessions } from './shop'
+import type { Req } from './transaction'
 
 /** How long someone has to pay, during which nobody else can take their place. */
 export const holdMinutes = 31
-
-type Req = Partial<PayloadRequest>
 
 /** How many people have a place, for each date of these classes, by the id of the date. */
 export async function placesTaken(payload: Payload, products: number[], req?: Req) {
@@ -31,8 +30,20 @@ export async function placesTaken(payload: Payload, products: number[], req?: Re
   return taken
 }
 
+type Asking = {
+  /** The checkout asking, which counts itself and those before it. */
+  upTo?: number
+  /** The basket asking, which does not stand in its own way. */
+  mine?: string
+}
+
 /** How many are being paid for right now, for a product or one date of a class. */
-async function held(payload: Payload, product: number, session?: string, upTo?: number) {
+async function held(
+  payload: Payload,
+  product: number,
+  session: string | undefined,
+  { upTo, mine }: Asking,
+) {
   const { docs } = await payload.find({
     collection: 'checkouts',
     where: {
@@ -40,6 +51,7 @@ async function held(payload: Payload, product: number, session?: string, upTo?: 
       made: { exists: false },
       createdAt: { greater_than: new Date(Date.now() - holdMinutes * 60_000).toISOString() },
       ...(session && { session: { equals: session } }),
+      ...(mine && { basket: { not_equals: mine } }),
       ...(upTo && { id: { less_than_equal: upTo } }),
     },
     depth: 0,
@@ -53,16 +65,15 @@ export async function left(
   payload: Payload,
   product: Product,
   session?: string,
-  /** The checkout asking, which counts itself and those before it. */
-  upTo?: number,
+  asking: Asking = {},
 ): Promise<number | null> {
   if (product.sells === 'class') {
     const places = product.sessions?.find(({ id }) => id === session)?.places ?? 0
     const taken = (await placesTaken(payload, [product.id])).get(session ?? '') ?? 0
-    return places - taken - (await held(payload, product.id, session, upTo))
+    return places - taken - (await held(payload, product.id, session, asking))
   }
   if (product.sells === 'download' || typeof product.stock !== 'number') return null
-  return product.stock - (await held(payload, product.id, undefined, upTo))
+  return product.stock - (await held(payload, product.id, undefined, asking))
 }
 
 export type ClassDay = {

@@ -183,6 +183,17 @@ export const Products: CollectionConfig = {
       ],
     },
     {
+      name: 'amounts',
+      type: 'number',
+      hasMany: true,
+      min: 1,
+      label: 'Amounts to choose from',
+      admin: {
+        condition: only('gift'),
+        description: 'In euro. Type one and press Enter, then the next.',
+      },
+    },
+    {
       name: 'priceWords',
       type: 'text',
       label: 'Price in words',

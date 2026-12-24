@@ -93,10 +93,10 @@ async function Buying({ product }: { product: Product }) {
     return <p className="order-note order-sold-out">{dates.length ? 'Fully booked' : 'Sold out'}</p>
   }
   // Only what the page needs goes to the browser.
-  const { id, sells, when, price, deposit, delivery, choices, weekdays } = product
+  const { id, sells, when, price, deposit, delivery, choices, weekdays, amounts } = product
   return (
     <OrderForm
-      product={{ id, sells, when, price, deposit, delivery, choices, weekdays }}
+      product={{ id, sells, when, price, deposit, delivery, choices, weekdays, amounts }}
       days={{
         collect: openDays(product, closed ?? [], today, 'collect'),
         deliver: openDays(product, closed ?? [], today, 'deliver'),

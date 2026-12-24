@@ -22,8 +22,27 @@ export function withoutAsked<T>(details: T): T {
 /** What a product needs to be ordered, from the site's own copy. Its words stay as they are. */
 const newFields = [
   ...['sells', 'sections', 'price', 'deposit', 'priceWords', 'askLink', 'askLabel'],
-  ...['when', 'notice', 'weekdays', 'days', 'delivery', 'choices'],
+  ...['when', 'notice', 'weekdays', 'days', 'delivery', 'choices', 'amounts'],
 ]
+
+/** The gift card was something to ask about, until it could be bought. */
+export async function completeGiftCard(payload: Payload) {
+  const file = path.join(contentDir, 'products', 'digital-gift-card.json')
+  const { sells, amounts, details } = JSON.parse(fs.readFileSync(file, 'utf8'))
+  const { docs } = await payload.find({
+    collection: 'products',
+    where: { seedKey: { equals: 'digital-gift-card' }, sells: { equals: 'ask' } },
+    depth: 0,
+  })
+  for (const { id, amounts: chosen, details: own } of docs) {
+    if (chosen?.length) continue
+    // Only the words that were never changed.
+    const old = JSON.stringify(own ?? '').includes('Delivered straight to their inbox')
+    const data = { sells, amounts, ...(old && { details }) }
+    await payload.update({ collection: 'products', id, data })
+    console.log('The gift card can be bought in the shop now')
+  }
+}
 
 /** Products from before the shop had kinds, sections of its own and questions. */
 export async function completeOldProducts(payload: Payload, old: number[]) {

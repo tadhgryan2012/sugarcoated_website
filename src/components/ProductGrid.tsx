@@ -11,7 +11,9 @@ function next(product: Product) {
   if (product.sells === 'ask') return product.askLabel || 'Ask about this'
   if (product.sells !== 'class' && product.stock === 0) return 'Sold out'
   if (missing(product)) return 'View details'
-  return { item: 'Order', class: 'See dates and book', download: 'Buy' }[product.sells ?? 'item']
+  return { item: 'Order', class: 'See dates and book', download: 'Buy', gift: 'Choose an amount' }[
+    product.sells ?? 'item'
+  ]
 }
 
 /** A card for each product, in the order given. */

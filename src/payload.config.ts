@@ -15,6 +15,9 @@ import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
 import { Orders } from './collections/Orders'
 import { ShopSections } from './collections/ShopSections'
+import { BasketItems } from './collections/BasketItems'
+import { Discounts } from './collections/Discounts'
+import { GiftCards } from './collections/GiftCards'
 import { Checkouts } from './collections/Checkouts'
 import { PrivateFiles } from './collections/PrivateFiles'
 import { SentEmails } from './collections/SentEmails'
@@ -55,6 +58,9 @@ export default buildConfig({
     SentEmails,
     Payments,
     Checkouts,
+    BasketItems,
+    GiftCards,
+    Discounts,
     Pages,
     Posts,
     Forms,

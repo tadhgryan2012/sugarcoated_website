@@ -15,6 +15,7 @@ const ways = {
   card: 'Card machine',
   other: 'Another way',
   website: 'Card, on the website',
+  giftcard: 'Gift card',
 }
 type Email = { id: number; subject: string; createdAt: string; state: string }
 type Money = {
@@ -191,7 +192,7 @@ export function OrderMoney() {
           How
           <select value={how} onChange={(e) => setHow(e.target.value)}>
             {Object.entries(ways)
-              .filter(([value]) => value !== 'website')
+              .filter(([value]) => value !== 'website' && value !== 'giftcard')
               .map(([value, label]) => (
                 <option key={value} value={value}>
                   {label}

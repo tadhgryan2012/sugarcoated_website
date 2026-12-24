@@ -2,15 +2,15 @@
   "slug": "digital-gift-card",
   "name": "Digital Gift Card",
   "position": 6,
-  "sells": "ask",
+  "sells": "gift",
   "sections": [
     {
       "sectionKey": "gift-card"
     }
   ],
-  "priceWords": "€20.00 – €200.00",
-  "askLink": "/contact",
-  "askLabel": "Ask for a gift card",
+  "amounts": [
+    20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 125, 150, 175, 200
+  ],
   "details": {
     "root": {
       "children": [
@@ -78,7 +78,7 @@
               "format": 0,
               "mode": "normal",
               "style": "",
-              "text": "– Delivered straight to their inbox",
+              "text": "– Yours to print or send on as soon as you have paid",
               "type": "text",
               "version": 1
             },
@@ -104,7 +104,7 @@
               "format": 0,
               "mode": "normal",
               "style": "",
-              "text": "– Available in from €20 – €200",
+              "text": "– Available from €20 – €200",
               "type": "text",
               "version": 1
             },
@@ -117,7 +117,7 @@
               "format": 0,
               "mode": "normal",
               "style": "",
-              "text": "– Option to add a personal message at checkout",
+              "text": "– Option to add a personal message",
               "type": "text",
               "version": 1
             }

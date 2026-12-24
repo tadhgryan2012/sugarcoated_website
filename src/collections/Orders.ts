@@ -178,14 +178,19 @@ export const Orders: CollectionConfig = {
     {
       name: 'extras',
       type: 'array',
-      label: 'Extras that cost more',
+      label: 'Extras, and money off',
       labels: { singular: 'Extra', plural: 'Extras' },
       fields: [
         {
           type: 'row',
           fields: [
             { name: 'label', type: 'text', label: 'Extra', admin: { placeholder: 'Cake topper' } },
-            { name: 'price', type: 'number', min: 0, label: 'Price in euro' },
+            {
+              name: 'price',
+              type: 'number',
+              label: 'Price in euro',
+              admin: { description: 'With a minus in front, it is money off' },
+            },
           ],
         },
       ],
@@ -227,6 +232,8 @@ export const Orders: CollectionConfig = {
     { name: 'product', type: 'relationship', relationTo: 'products', index: true, ...bySite },
     // The date of a class that it is a booking for.
     { name: 'session', type: 'text', index: true, ...bySite },
+    // The same for everything that was paid for together.
+    { name: 'basket', type: 'text', index: true, ...bySite },
     // From orders made before this one place for all of them.
     { name: 'email', type: 'email', ...bySite },
     { name: 'total', type: 'number', ...bySite },

@@ -76,6 +76,9 @@ export interface Config {
     'sent-emails': SentEmail;
     payments: Payment;
     checkouts: Checkout;
+    'basket-items': BasketItem;
+    'gift-cards': GiftCard;
+    discounts: Discount;
     pages: Page;
     posts: Post;
     forms: Form;
@@ -102,6 +105,9 @@ export interface Config {
     'sent-emails': SentEmailsSelect<false> | SentEmailsSelect<true>;
     payments: PaymentsSelect<false> | PaymentsSelect<true>;
     checkouts: CheckoutsSelect<false> | CheckoutsSelect<true>;
+    'basket-items': BasketItemsSelect<false> | BasketItemsSelect<true>;
+    'gift-cards': GiftCardsSelect<false> | GiftCardsSelect<true>;
+    discounts: DiscountsSelect<false> | DiscountsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
@@ -196,6 +202,9 @@ export interface Order {
   extras?:
     | {
         label?: string | null;
+        /**
+         * With a minus in front, it is money off
+         */
         price?: number | null;
         id?: string | null;
       }[]
@@ -213,6 +222,7 @@ export interface Order {
   openSession?: string | null;
   product?: (number | null) | Product;
   session?: string | null;
+  basket?: string | null;
   email?: string | null;
   total?: number | null;
   stripeSessionId?: string | null;
@@ -307,7 +317,7 @@ export interface Product {
    */
   hideFromSearch?: boolean | null;
   name: string;
-  sells?: ('item' | 'class' | 'download' | 'ask') | null;
+  sells?: ('item' | 'class' | 'download' | 'gift' | 'ask') | null;
   sections?: (number | ShopSection)[] | null;
   /**
    * In euro, e.g. 8.50. For one, or for one person at a class.
@@ -317,6 +327,10 @@ export interface Product {
    * Left empty, the full price is paid when ordering
    */
   deposit?: number | null;
+  /**
+   * In euro. Type one and press Enter, then the next.
+   */
+  amounts?: number[] | null;
   priceWords?: string | null;
   /**
    * One of your pages, usually with a form on it
@@ -533,10 +547,42 @@ export interface Payment {
   id: number;
   order: number | Order;
   amount: number;
-  how: 'cash' | 'bank' | 'card' | 'other' | 'website';
+  how: 'cash' | 'bank' | 'card' | 'other' | 'website' | 'giftcard';
   date: string;
   note?: string | null;
+  giftCard?: (number | null) | GiftCard;
   stripeSession?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Those bought in the shop add themselves. Add one yourself if you sold it another way, or before this website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gift-cards".
+ */
+export interface GiftCard {
+  id: number;
+  value: number;
+  left?: number | null;
+  /**
+   * Left empty, one is made that nobody can guess
+   */
+  code?: string | null;
+  /**
+   * Left empty, five years from now, which the law asks for
+   */
+  expires?: string | null;
+  to?: string | null;
+  from?: string | null;
+  message?: string | null;
+  note?: string | null;
+  /**
+   * Nobody can pay with it any more
+   */
+  stopped?: boolean | null;
+  order?: (number | null) | Order;
+  key?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -547,6 +593,8 @@ export interface Payment {
 export interface Checkout {
   id: number;
   token: string;
+  basket?: string | null;
+  item?: number | null;
   product?: (number | null) | Product;
   session?: string | null;
   quantity: number;
@@ -569,8 +617,68 @@ export interface Checkout {
     | boolean
     | null;
   pictures?: (number | PrivateFile)[] | null;
+  card?: number | null;
+  gifts?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  gift?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   stripeSession?: string | null;
   made?: (number | null) | Order;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "basket-items".
+ */
+export interface BasketItem {
+  id: number;
+  basket: string;
+  product?: (number | null) | Product;
+  answers:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  pictures?: (number | PrivateFile)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Codes people type in their basket for money off. Not off delivery or gift cards. To end one, delete it or set its last day.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "discounts".
+ */
+export interface Discount {
+  id: number;
+  code: string;
+  off: number;
+  kind: 'percent' | 'euro';
+  from?: string | null;
+  /**
+   * Left empty, until you delete it
+   */
+  until?: string | null;
+  key?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -995,6 +1103,18 @@ export interface PayloadLockedDocument {
         value: number | Checkout;
       } | null)
     | ({
+        relationTo: 'basket-items';
+        value: number | BasketItem;
+      } | null)
+    | ({
+        relationTo: 'gift-cards';
+        value: number | GiftCard;
+      } | null)
+    | ({
+        relationTo: 'discounts';
+        value: number | Discount;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -1090,6 +1210,7 @@ export interface OrdersSelect<T extends boolean = true> {
   openSession?: T;
   product?: T;
   session?: T;
+  basket?: T;
   email?: T;
   total?: T;
   stripeSessionId?: T;
@@ -1144,6 +1265,7 @@ export interface ProductsSelect<T extends boolean = true> {
   sections?: T;
   price?: T;
   deposit?: T;
+  amounts?: T;
   priceWords?: T;
   askLink?: T;
   askLabel?: T;
@@ -1257,6 +1379,7 @@ export interface PaymentsSelect<T extends boolean = true> {
   how?: T;
   date?: T;
   note?: T;
+  giftCard?: T;
   stripeSession?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1267,14 +1390,64 @@ export interface PaymentsSelect<T extends boolean = true> {
  */
 export interface CheckoutsSelect<T extends boolean = true> {
   token?: T;
+  basket?: T;
+  item?: T;
   product?: T;
   session?: T;
   quantity?: T;
   order?: T;
   person?: T;
   pictures?: T;
+  card?: T;
+  gifts?: T;
+  gift?: T;
   stripeSession?: T;
   made?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "basket-items_select".
+ */
+export interface BasketItemsSelect<T extends boolean = true> {
+  basket?: T;
+  product?: T;
+  answers?: T;
+  pictures?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gift-cards_select".
+ */
+export interface GiftCardsSelect<T extends boolean = true> {
+  value?: T;
+  left?: T;
+  code?: T;
+  expires?: T;
+  to?: T;
+  from?: T;
+  message?: T;
+  note?: T;
+  stopped?: T;
+  order?: T;
+  key?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "discounts_select".
+ */
+export interface DiscountsSelect<T extends boolean = true> {
+  code?: T;
+  off?: T;
+  kind?: T;
+  from?: T;
+  until?: T;
+  key?: T;
   updatedAt?: T;
   createdAt?: T;
 }

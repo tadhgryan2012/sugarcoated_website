@@ -1,6 +1,12 @@
 import React from 'react'
 
-const Icon = ({ children, viewBox = '0 0 24 24' }: { children: React.ReactNode; viewBox?: string }) => (
+const Icon = ({
+  children,
+  viewBox = '0 0 24 24',
+}: {
+  children: React.ReactNode
+  viewBox?: string
+}) => (
   <svg viewBox={viewBox} width="1em" height="1em" fill="currentColor" aria-hidden="true">
     {children}
   </svg>
@@ -19,6 +25,18 @@ export const InstagramIcon = () => (
       <circle cx="12" cy="12" r="4.5" />
     </g>
     <circle cx="17.5" cy="6.5" r="1.4" />
+  </Icon>
+)
+
+export const BasketIcon = () => (
+  <Icon>
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      d="M3 9h18l-2 11H5L3 9Zm5 0 3-6m5 6-3-6"
+    />
   </Icon>
 )
 

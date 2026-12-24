@@ -9,6 +9,7 @@ export const paidHow = {
   card: 'Card machine',
   other: 'Another way',
   website: 'Card, on the website',
+  giftcard: 'Gift card',
 }
 
 /**
@@ -23,7 +24,7 @@ export const Payments: CollectionConfig = {
     afterChange: [
       async ({ doc, req }) => {
         // Cash was taken: a payment page left open would still ask for it.
-        if (doc.how === 'website') return
+        if (doc.how === 'website' || doc.how === 'giftcard') return
         const id = typeof doc.order === 'object' ? doc.order.id : doc.order
         const order = await req.payload.findByID({ collection: 'orders', id, depth: 0, req })
         await closeOpen(req.payload, order, req)
@@ -31,7 +32,7 @@ export const Payments: CollectionConfig = {
     ],
     beforeChange: [
       ({ data, operation, req }) => {
-        if (operation === 'create' && req.user && (data.how === 'website' || data.stripeSession)) {
+        if (operation === 'create' && req.user && ['website', 'giftcard'].includes(data.how)) {
           throw new APIError('Payments on the website add themselves.', 400, null, true)
         }
         return data
@@ -76,6 +77,7 @@ export const Payments: CollectionConfig = {
     },
     { name: 'date', type: 'date', required: true, defaultValue: () => new Date().toISOString() },
     { name: 'note', type: 'text' },
+    { name: 'giftCard', type: 'relationship', relationTo: 'gift-cards', index: true },
     // Makes sure that one payment is never counted twice.
     { name: 'stripeSession', type: 'text', unique: true },
   ],

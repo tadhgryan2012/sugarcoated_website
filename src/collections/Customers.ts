@@ -27,6 +27,12 @@ export const Customers: CollectionConfig = {
           req,
         })
         for (const order of docs) {
+          await req.payload.update({
+            collection: 'gift-cards',
+            where: { order: { equals: order.id } },
+            data: { to: null, from: null, message: null },
+            req,
+          })
           await req.payload.delete({
             collection: 'sent-emails',
             where: { order: { equals: order.id } },
