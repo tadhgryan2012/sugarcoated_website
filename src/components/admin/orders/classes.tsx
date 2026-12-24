@@ -3,8 +3,14 @@ import React from 'react'
 
 import { showDay } from '@/lib/orders'
 import type { ClassDay } from '@/lib/places'
+import { booking } from '@/lib/shop'
 
-export const placesWords = ({ taken, places }: ClassDay) => `${taken} of ${places} places taken`
+export const placesWords = ({ taken, places, product }: Omit<ClassDay, 'session' | 'date'>) =>
+  typeof places === 'number'
+    ? `${taken} of ${places} places taken`
+    : taken || booking(product) !== 'none'
+      ? `${taken} coming`
+      : 'No booking'
 
 /** The classes coming up, with how full they are. */
 export function ClassLines({ classes }: { classes: ClassDay[] }) {
@@ -12,7 +18,7 @@ export function ClassLines({ classes }: { classes: ClassDay[] }) {
   return (
     <section className="order-group">
       <h3>
-        Classes coming up <span>{classes.length}</span>
+        Classes and events coming up <span>{classes.length}</span>
       </h3>
       <ul>
         {classes.map((item) => (

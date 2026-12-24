@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { euro, showDay } from '@/lib/orders'
 import type { Product } from '@/payload-types'
 
+import { placesWords } from './classes'
 import './orders.css'
 
 type Booking = {
@@ -121,7 +122,11 @@ export function Bookings() {
               {showDay(session.date.slice(0, 10), { year: 'numeric' })}
               {session.time && `, ${session.time}`}{' '}
               <span>
-                {taken} of {session.places} places taken
+                {placesWords({
+                  taken,
+                  places: session.places,
+                  product: savedDocumentData as Product,
+                })}
               </span>
             </h4>
             {list(found)}

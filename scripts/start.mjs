@@ -210,7 +210,12 @@ const giftBefore = ask(
   "select 1 from products where seed_key = 'digital-gift-card' and sells = 'ask' and " +
     "to_regclass('products_numbers') is null limit 1",
 )
-const old = [answer, deposits, plain, unsorted, gift, giftBefore].some(
+// Or a page of events from before there was a list that fills itself.
+const events = ask(
+  "select 1 from pages where slug = 'all-events' and to_regclass('pages_blocks_events') is null",
+)
+if (events.stdout?.trim() === '1') process.env.ADD_EVENTS = '1'
+const old = [answer, deposits, plain, unsorted, gift, giftBefore, events].some(
   ({ status, stdout }) => status === 0 && stdout.trim() === '1',
 )
 if (old) {

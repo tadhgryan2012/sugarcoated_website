@@ -52,6 +52,17 @@ async function formsMeant(collection: string, slug: string) {
   return ids
 }
 
+/** The page of events lists them by itself now, instead of leaving that to be typed. */
+const listsEvents = process.env.ADD_EVENTS === '1'
+const withEvents = (slug: string, rows: any[]) => {
+  const [first, ...rest] = rows
+  if (!listsEvents || slug !== 'all-events' || !first?.columns?.length) return rows
+  if (JSON.stringify(rows).includes('"blockType":"events"')) return rows
+  const [column, ...others] = first.columns
+  const blocks = [...(column.blocks ?? []), { blockType: 'events', most: 'all' }]
+  return [{ ...first, columns: [{ ...column, blocks }, ...others] }, ...rest]
+}
+
 const unmatched: string[] = []
 
 for (const collection of ['pages', 'posts'] as const) {
@@ -62,13 +73,19 @@ for (const collection of ['pages', 'posts'] as const) {
     const live: any = await payload.findByID({ collection, id, depth: 0, draft: false })
     const lacking = missingForm(newest.rows) || missingForm(live.rows)
     const meant = lacking ? await formsMeant(collection, newest.slug) : []
-    const rebuilt = (rows: any[]) => withoutDeposits(linkForms(withoutRetired(rows ?? []), meant))
+    const rebuilt = (rows: any[]) =>
+      withEvents(newest.slug, withoutDeposits(linkForms(withoutRetired(rows ?? []), meant)))
     if (missingForm(rebuilt(newest.rows))) unmatched.push(newest.title)
     const deposit = [newest.rows, live.rows].some(
       (rows) => JSON.stringify(withoutDeposits(rows ?? [])) !== JSON.stringify(rows ?? []),
     )
+    const lists = withEvents(newest.slug, live.rows ?? []) !== live.rows && listsEvents
     const stale =
-      needsUpgrade(newest.rows) || needsUpgrade(live.rows) || meant.length > 0 || deposit
+      (lists && newest.slug === 'all-events') ||
+      needsUpgrade(newest.rows) ||
+      needsUpgrade(live.rows) ||
+      meant.length > 0 ||
+      deposit
     if (!stale) continue
 
     const save = (rows: any[], draft: boolean, more: object = {}) =>

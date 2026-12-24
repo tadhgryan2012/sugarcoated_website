@@ -20,6 +20,7 @@ import { payByGift, paymentsOf } from '@/lib/payments'
 import { classDays } from '@/lib/places'
 import { basket, inShop, missing, openDays, shopSections } from '@/lib/shop'
 import { folders } from '@/lib/storage'
+import { comingEvents } from '@/lib/events'
 import { connect } from '@/lib/stripe'
 import config from '@/payload.config'
 import type { Order, Product } from '@/payload-types'
@@ -299,6 +300,82 @@ describe('A basket', () => {
     await payload.db.pool.query("update basket_items set created_at = now() - interval '15 days'")
     await sweepBaskets(payload)
     expect([await kept(), (await showBasket(payload, basket)).lines.length]).toEqual([0, 0])
+  })
+})
+
+describe('Events', () => {
+  const soon = noon(addDays(today, 5))
+  const event = (data: Partial<Product>) =>
+    product({ name: 'Evening', sells: 'class', sessions: [{ date: soon, places: 3 }], ...data })
+  const book = (thing: Product, more: Values = {}) =>
+    start(thing, { session: thing.sessions![0].id!, ...more })
+  const orders = async () =>
+    (await payload.find({ collection: 'orders', sort: 'id', depth: 0, pagination: false })).docs
+
+  it('a free one is booked without paying, until it is full', async () => {
+    const free = await event({ price: 0 })
+    const before = stripe.sessions.size
+    expect(await book(free, { quantity: '2' })).toMatch(/^\/shop\/thanks\//)
+    expect(stripe.sessions.size).toBe(before)
+    const [order] = await orders()
+    expect(sums(order, [])).toMatchObject({ total: 0, owed: 0, state: 'paid' })
+    await expect(book(free, { quantity: '2' })).rejects.toThrow('Only 1 place')
+    await expect(book(free, { quantity: '11' })).rejects.toThrow('how many')
+
+    // Not even by asking twice in one basket, or two people at once.
+    const basket = newBasket()
+    const session = free.sessions![0].id!
+    await add(basket, free, { session })
+    await add(basket, free, { session })
+    await expect(pay(basket)).rejects.toThrow('Only 1 place')
+    const both = await Promise.allSettled([book(free), book(free)])
+    expect(both.filter(({ status }) => status === 'fulfilled')).toHaveLength(1)
+  })
+
+  it('one paid on the day is booked now, and owed then', async () => {
+    const hall = await event({
+      price: 12,
+      booking: 'place',
+      deposit: 5,
+      sessions: [{ date: soon }],
+    })
+    // No limit to who can come.
+    await book(hall, { quantity: '9' })
+    await book(hall, { quantity: '9' })
+    const [order] = await orders()
+    expect(sums(order, [])).toMatchObject({ total: 108, owed: 108, depositLeft: 0 })
+    const { docs } = await payload.find({ collection: 'sent-emails' })
+    expect(docs).toHaveLength(2)
+  })
+
+  it('one that nobody books is listed, but cannot be ordered', async () => {
+    const market = await event({
+      name: 'Market',
+      price: null,
+      booking: 'none',
+      place: 'Cahir',
+      sessions: [{ date: soon, time: '9am' }, { date: noon(addDays(today, -1)) }],
+    })
+    await expect(book(market)).rejects.toThrow('do not need to book')
+    await event({ name: 'Hidden', price: 5, hidden: true })
+    await event({
+      name: 'Class',
+      price: 45,
+      sessions: [{ date: noon(addDays(today, 2)), places: 1 }],
+    })
+    const found = await comingEvents(payload)
+    expect(found.map((e) => [e.name, e.price, e.room, e.button, e.place])).toEqual([
+      ['Class', '€45 each', '1 place left', 'Book', null],
+      ['Market', undefined, undefined, 'Details', 'Cahir'],
+    ])
+    expect((await shopSections(payload)).flatMap((s) => s.products.map((p) => p.name))).toEqual([
+      'Class',
+    ])
+  })
+
+  it('can be free, which nothing else can', async () => {
+    await expect(product({ price: 0 })).rejects.toThrow()
+    expect(missing({ sells: 'class', sessions: [{ date: soon }] })).toContain('0 if it is free')
   })
 })
 

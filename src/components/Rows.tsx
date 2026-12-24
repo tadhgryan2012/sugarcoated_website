@@ -1,9 +1,11 @@
 import React from 'react'
 
+import type { ComingEvent } from '@/lib/events'
 import type { Page } from '@/payload-types'
 
 import { Button } from './blocks/Button'
 import { Carousel } from './blocks/Carousel'
+import { Events } from './blocks/Events'
 import { Faq } from './blocks/Faq'
 import { Form } from './blocks/Form'
 import { Gallery } from './blocks/Gallery'
@@ -14,7 +16,7 @@ import { Text } from './blocks/Text'
 type Row = NonNullable<Page['rows']>[number]
 type BlockData = NonNullable<Row['columns'][number]['blocks']>[number]
 
-export function Block({ block }: { block: BlockData }) {
+export function Block({ block, events }: { block: BlockData; events?: ComingEvent[] }) {
   switch (block.blockType) {
     case 'richText':
       return <Text {...block} />
@@ -28,6 +30,8 @@ export function Block({ block }: { block: BlockData }) {
       return <Faq {...block} />
     case 'form':
       return <Form {...block} />
+    case 'events':
+      return <Events {...block} events={events} />
     case 'slider': {
       // A slide with nothing in it yet is not shown.
       const slides = (block.slides ?? []).filter((slide) => slide.blocks?.length)
@@ -96,7 +100,15 @@ export function columnClasses(column: Column) {
 }
 
 /** `editable` marks each block, so that the admin's preview can tell which was clicked. */
-export function Rows({ rows, editable }: { rows: Page['rows']; editable?: boolean }) {
+export function Rows({
+  rows,
+  editable,
+  events,
+}: {
+  rows: Page['rows']
+  editable?: boolean
+  events?: ComingEvent[]
+}) {
   if (!rows?.length) return null
 
   return (
@@ -113,10 +125,10 @@ export function Rows({ rows, editable }: { rows: Page['rows']; editable?: boolea
                       {editable && <template data-edit={`rows.${r}.columns.${c}.blocks.${b}`} />}
                       {block.hideOnPhone ? (
                         <div className="hide-on-phone">
-                          <Block block={block} />
+                          <Block block={block} events={events} />
                         </div>
                       ) : (
-                        <Block block={block} />
+                        <Block block={block} events={events} />
                       )}
                     </React.Fragment>
                   ))}

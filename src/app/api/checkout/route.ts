@@ -15,6 +15,10 @@ export async function POST(req: Request) {
     if (form.has('code') && tooMany(req, 'code', 40)) {
       throw new ShopError('Too many tries. Please wait ten minutes.')
     }
+    // Not everything is paid for, so nothing else would stop someone from booking it all.
+    if (tooMany(req, 'checkout', 30)) {
+      throw new ShopError('That is a lot at once. Please try again in a few minutes.')
+    }
     return { url: await startCheckout(payload, await basketOf(), form) }
   })
 }

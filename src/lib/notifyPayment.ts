@@ -33,7 +33,7 @@ export async function notify(
   }
   const customer = found.docs[0]?.customer
   const person = typeof customer === 'object' ? customer : null
-  const paid = amount ? `${euro(amount)} paid` : 'A new order, paid with a code'
+  const paid = amount ? `${euro(amount)} paid` : 'A new order'
   await tell(payload, {
     subject: `${paid}: ${found.docs.map(({ title }) => title).join(', ')}`,
     replyTo: person?.email ?? undefined,

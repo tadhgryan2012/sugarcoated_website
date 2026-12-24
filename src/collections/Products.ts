@@ -3,7 +3,7 @@ import type { CollectionConfig, Condition, Field } from 'payload'
 import { hideFromSearch } from '../fields/hideFromSearch'
 import { copySlug, validateProductSlug } from '../lib/content'
 import { seedKey } from '../lib/seedKey'
-import { type Sells, sells, weekdays } from '../lib/shop'
+import { bookings, type Sells, sells, weekdays } from '../lib/shop'
 import { productEndpoints } from './productEndpoints'
 
 const only =
@@ -136,6 +136,24 @@ export const Products: CollectionConfig = {
       options: Object.entries(sells).map(([value, label]) => ({ label, value })),
     },
     {
+      name: 'booking',
+      type: 'select',
+      label: 'How do people come?',
+      defaultValue: () => 'website',
+      options: Object.entries(bookings).map(([value, label]) => ({ label, value })),
+      admin: { condition: only('class') },
+    },
+    {
+      name: 'place',
+      type: 'text',
+      label: 'Where is it?',
+      admin: {
+        condition: only('class'),
+        placeholder: 'The Main Guard, Clonmel',
+        description: 'Left empty, at your studio',
+      },
+    },
+    {
       name: 'bookings',
       type: 'ui',
       admin: {
@@ -156,12 +174,20 @@ export const Products: CollectionConfig = {
         {
           name: 'price',
           type: 'number',
-          min: 0.5,
+          min: 0,
           label: 'Price',
+          validate: (value: unknown, { data }: { data: unknown }) => {
+            if (value === null || value === undefined) return true
+            if (typeof value !== 'number' || value < 0) return 'Type a price, for example 8.50'
+            // Only coming to something can be free.
+            const free = (data as { sells?: string })?.sells === 'class' && value === 0
+            return free || value >= 0.5 || 'A card payment is at least €0.50'
+          },
           admin: {
             condition: only('item', 'class', 'download'),
             components: { Cell: '/components/admin/menu/Cells#PriceCell' },
-            description: 'In euro, e.g. 8.50. For one, or for one person at a class.',
+            description:
+              'In euro, e.g. 8.50. For one, or for one person at a class or event. Type 0 for a free event.',
           },
         },
         {
@@ -170,7 +196,9 @@ export const Products: CollectionConfig = {
           min: 0,
           label: 'Deposit',
           admin: {
-            condition: only('item', 'class'),
+            condition: (data) =>
+              only('item', 'class')(data, {}, {} as never) &&
+              (data.sells !== 'class' || (data.booking ?? 'website') === 'website'),
             description: 'Left empty, the full price is paid when ordering',
           },
           validate: (value: unknown, { data }: { data: unknown }) => {
@@ -251,9 +279,11 @@ export const Products: CollectionConfig = {
               name: 'places',
               type: 'number',
               min: 0,
-              required: true,
               label: 'Places',
-              admin: { description: 'How many people can come, with those already booked' },
+              admin: {
+                description:
+                  'How many people can come, with those already booked. Left empty, there is no limit.',
+              },
             },
           ],
         },

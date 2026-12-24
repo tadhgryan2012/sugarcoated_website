@@ -10,11 +10,13 @@ import { left } from './places'
 import {
   addressOf,
   basket as priceOf,
+  booking,
   type Chosen,
   comingSessions,
   type Extra,
   inShop,
   missing,
+  mostOf,
   openDays,
 } from './shop'
 import type { Req } from './transaction'
@@ -65,10 +67,12 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     throw new ShopError('This cannot be ordered at the moment.')
   }
   const kind = product.sells ?? 'item'
+  const way = booking(product)
+  if (way === 'none') throw new ShopError('You do not need to book this. Just come along.')
   const today = todayInIreland()
 
   const quantity = kind === 'download' ? 1 : Number(text('quantity') || 1)
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > (kind === 'gift' ? 10 : 50)) {
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > mostOf(product)) {
     throw new ShopError('Please check how many you want.')
   }
 
@@ -114,6 +118,7 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     handover = 'deliver'
   }
   if (kind === 'class') {
+    if (product.place) lines.push(`Where: ${product.place}`)
     const session = comingSessions(product, today).find((item) => item.id === text('session'))
     if (!session) throw new ShopError('Please choose a date.')
     due = { dueDate: session.date, dueTime: session.time, session: session.id! }
@@ -133,6 +138,8 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     product,
     quantity,
     gift,
+    // Nothing is asked for this until they are there.
+    onTheDay: way === 'place',
     // Worked out for everything together.
     delivery: handover === 'deliver' ? product.delivery! : null,
     order: {
@@ -144,7 +151,7 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
       chosen: lines.join('\n') || undefined,
       price: sum.price,
       extras: sum.extras,
-      deposit: sum.deposit,
+      deposit: way === 'place' ? 0 : sum.deposit,
       // There is nothing left to do for these.
       progress:
         kind === 'download' || kind === 'gift' ? ('finished' as const) : ('agreed' as const),
@@ -166,12 +173,12 @@ const soldOut = (product: Product, still: number) =>
 export async function shortage(
   payload: Payload,
   line: Read,
-  { upTo, mine }: { upTo?: number; mine?: string } = {},
+  { upTo, mine, wanted }: { upTo?: number; mine?: string; wanted?: number } = {},
 ) {
   const still = await left(payload, line.product, line.order.session, { upTo, mine })
   // Counting itself, or not yet.
   const free = still === null ? null : upTo ? still + line.quantity : still
-  return free !== null && free < line.quantity ? soldOut(line.product, free) : undefined
+  return free !== null && free < (wanted ?? line.quantity) ? soldOut(line.product, free) : undefined
 }
 
 const itemsOf = async (payload: Payload, basket: string, req?: Req) =>
@@ -357,7 +364,7 @@ export async function quote(payload: Payload, basket: string, codes: string[] = 
 
   for (const priced of lines) {
     const deposit = Math.min(cents(priced.line.order.deposit), priced.total)
-    priced.card = deposit || priced.total
+    priced.card = priced.line.onTheDay ? 0 : deposit || priced.total
   }
   const now = lines.reduce((sum, { card }) => sum + card, 0)
 
@@ -421,6 +428,7 @@ export async function showBasket(payload: Payload, basket: string, codes: string
         cents(line.order.price) +
         line.order.extras.reduce((sum, { price }) => sum + cents(price), 0),
       deposit: cents(line.order.deposit),
+      onTheDay: line.onTheDay && cents(line.order.price) > 0,
     })),
     delivers: lines.some(({ line }) => line.order.handover === 'deliver'),
     // For a download or a gift card there is nothing to phone about.

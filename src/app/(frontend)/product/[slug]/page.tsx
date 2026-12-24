@@ -11,16 +11,18 @@ import { OrderForm } from '@/components/OrderForm'
 import { ProductGrid } from '@/components/ProductGrid'
 import { ProductPictures } from '@/components/ProductPictures'
 import { productFacts } from '@/lib/facts'
-import { day, todayInIreland } from '@/lib/orders'
+import { day, showDay, todayInIreland } from '@/lib/orders'
 import { left } from '@/lib/places'
 import {
   addressOf,
+  booking,
   comingSessions,
   inShop,
   missing,
   openDays,
   priceAndDetails,
   shopSections,
+  takesCard,
 } from '@/lib/shop'
 import { stripeFor } from '@/lib/stripe'
 import config from '@/payload.config'
@@ -67,8 +69,26 @@ async function Buying({ product }: { product: Product }) {
   }
   if (missing(product)) return null
 
+  if (booking(product) === 'none') {
+    return (
+      <div className="order-note">
+        <h2>When</h2>
+        <ul>
+          {comingSessions(product).map(({ id, date, time }) => (
+            <li key={id}>
+              {[showDay(day(date)!, { weekday: 'long', month: 'long' }), time]
+                .filter(Boolean)
+                .join(', ')}
+            </li>
+          ))}
+        </ul>
+        <p>No need to book, just come along.</p>
+      </div>
+    )
+  }
+
   const payload = await getPayload({ config })
-  if (!(await stripeFor(payload))) {
+  if (takesCard(product) && !(await stripeFor(payload))) {
     return (
       <p className="order-note">
         This cannot be ordered online at the moment. Please{' '}
@@ -84,19 +104,44 @@ async function Buying({ product }: { product: Product }) {
           id: id!,
           date: day(date)!,
           time,
-          left: Math.max(0, (await left(payload, product, id!)) ?? 0),
+          left: await left(payload, product, id!),
         }))
       : [],
   )
   const still = product.sells === 'class' ? null : await left(payload, product)
-  if ((still !== null && still < 1) || (dates.length && dates.every((date) => !date.left))) {
+  if (
+    (still !== null && still < 1) ||
+    (dates.length && dates.every((date) => date.left !== null && date.left < 1))
+  ) {
     return <p className="order-note order-sold-out">{dates.length ? 'Fully booked' : 'Sold out'}</p>
   }
   // Only what the page needs goes to the browser.
-  const { id, sells, when, price, deposit, delivery, choices, weekdays, amounts } = product
+  const {
+    id,
+    sells,
+    when,
+    price,
+    deposit,
+    delivery,
+    choices,
+    weekdays,
+    amounts,
+    booking: way,
+  } = product
   return (
     <OrderForm
-      product={{ id, sells, when, price, deposit, delivery, choices, weekdays, amounts }}
+      product={{
+        id,
+        sells,
+        when,
+        price,
+        deposit,
+        delivery,
+        choices,
+        weekdays,
+        amounts,
+        booking: way,
+      }}
       days={{
         collect: openDays(product, closed ?? [], today, 'collect'),
         deliver: openDays(product, closed ?? [], today, 'deliver'),
@@ -155,12 +200,8 @@ export default async function ProductPage({ params, preview }: Props) {
         {pictures.length > 0 && <ProductPictures pictures={pictures} />}
         <div className="product-summary">
           <h1>{name}</h1>
-          {price && (
-            <p className="price">
-              {price}
-              {product.sells === 'class' && ' each'}
-            </p>
-          )}
+          {price && <p className="price">{price}</p>}
+          {product.sells === 'class' && product.place && <p>At {product.place}</p>}
           {description && <p className="product-text">{description}</p>}
           <Prose data={details} />
           <Buying product={product} />

@@ -7,7 +7,7 @@ import { addDays, day, todayInIreland } from './orders'
 /** The kinds of thing in the shop. Only the last is never paid for there. */
 export const sells = {
   item: 'Something you make, to collect or deliver',
-  class: 'A class or workshop, with dates and places',
+  class: 'A class or event, with dates',
   download: 'Files to download, such as recipes',
   gift: 'A gift card',
   ask: 'Something people ask you about first, such as a custom cake',
@@ -45,7 +45,8 @@ export function priceAndDetails({
   details,
   sells,
   amounts,
-}: Pick<Product, 'price' | 'priceWords' | 'details' | 'sells' | 'amounts'>) {
+  booking,
+}: Pick<Product, 'price' | 'priceWords' | 'details' | 'sells' | 'amounts' | 'booking'>) {
   const gift = sells === 'gift' && amounts?.length ? [...amounts].sort((a, b) => a - b) : null
   const [first, ...rest] = (details?.root.children ?? []) as Node[]
   const line = first ? textOf(first).trim() : ''
@@ -53,9 +54,11 @@ export function priceAndDetails({
   return {
     price: gift
       ? [...new Set([gift[0], gift.at(-1)])].map((amount) => `€${amount}`).join(' – ')
-      : typeof price === 'number'
-        ? `€${price.toFixed(2)}`
-        : priceWords || (written ? line : undefined),
+      : sells === 'class' && typeof price === 'number'
+        ? eventPrice({ sells, price, booking })
+        : typeof price === 'number'
+          ? `€${price.toFixed(2)}`
+          : priceWords || (written ? line : undefined),
     details:
       written && details
         ? ({ ...details, root: { ...details.root, children: rest } } as Product['details'])
@@ -73,6 +76,39 @@ export function inShop(
 
 export const addressOf = ({ id, slug }: Pick<Product, 'id' | 'slug'>) => `/product/${slug || id}`
 
+/** How people come to an event. Those from before there was a choice are booked on the website. */
+export const bookings = {
+  website: 'They book and pay on the website',
+  place: 'They book on the website, and pay on the day',
+  none: 'No booking: they just come',
+}
+export type Booking = keyof typeof bookings
+
+export const booking = ({ sells, booking }: Pick<Product, 'sells' | 'booking'>): Booking =>
+  (sells === 'class' && booking) || 'website'
+
+/** Whether anything can be asked for by card. If not, it can be booked without Stripe. */
+export const takesCard = (product: Pick<Product, 'sells' | 'booking' | 'price' | 'choices'>) =>
+  booking(product) === 'website' &&
+  Boolean(
+    product.price ||
+    product.sells === 'gift' ||
+    product.choices?.some(({ price, options }) => price || options?.some((o) => o.price)),
+  )
+
+/** How many can be had at once. Fewer where nothing is paid, so that nobody takes every place. */
+export const mostOf = (product: Pick<Product, 'sells' | 'booking' | 'price' | 'choices'>) =>
+  product.sells === 'gift' || (product.sells === 'class' && !takesCard(product)) ? 10 : 50
+
+/** What it costs to come, in words. */
+export function eventPrice(product: Pick<Product, 'sells' | 'booking' | 'price'>) {
+  const { price } = product
+  if (typeof price !== 'number') return undefined
+  if (!price) return 'Free'
+  const euros = `€${price.toFixed(2).replace(/\.00$/, '')}`
+  return booking(product) === 'website' ? `${euros} each` : `${euros} each, paid on the day`
+}
+
 export type Session = NonNullable<Product['sessions']>[number]
 
 /** The dates of a class that have not passed, soonest first. */
@@ -86,11 +122,14 @@ export function missing(product: Partial<Product>, today = todayInIreland()): st
   const kind = product.sells ?? 'item'
   if (kind === 'ask') return product.askLink ? null : 'Add the page its button opens.'
   if (kind === 'gift') return product.amounts?.length ? null : 'Add the amounts people can choose.'
-  if (typeof product.price !== 'number') return 'Add a price.'
-  if (kind === 'download' && !product.files?.length) return 'Add the files people get.'
-  if (kind === 'class' && !comingSessions(product as Product, today).length) {
-    return 'Add a date that has not passed.'
+  if (kind === 'class') {
+    if (!comingSessions(product as Product, today).length) return 'Add a date that has not passed.'
+    if (product.booking === 'none') return null
   }
+  if (typeof product.price !== 'number') {
+    return kind === 'class' ? 'Add a price, or 0 if it is free.' : 'Add a price.'
+  }
+  if (kind === 'download' && !product.files?.length) return 'Add the files people get.'
   if (kind === 'item' && product.when === 'days' && !openDays(product, [], today).length) {
     return 'Add a day that has not passed.'
   }
@@ -172,7 +211,8 @@ export async function shopSections(payload: Payload, only?: Where): Promise<Fill
     }),
     payload.find({ collection: 'products', sort: shopOrder, pagination: false, depth: 1 }),
   ])
-  const shown = products.docs.filter((product) => inShop(product))
+  // What nobody books is on the page of events, not in the shop.
+  const shown = products.docs.filter((product) => inShop(product) && booking(product) !== 'none')
   const idOf = (section: number | ShopSection) =>
     typeof section === 'object' ? section.id : section
   const holds = (product: Product, id: number) => product.sections?.some((s) => idOf(s) === id)

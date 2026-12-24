@@ -3,6 +3,7 @@ import type { Endpoint, PayloadRequest } from 'payload'
 import { customerFor } from '../lib/customers'
 import { day, sums } from '../lib/orders'
 import { paymentsOf } from '../lib/payments'
+import { booking } from '../lib/shop'
 
 const staff =
   (work: (req: PayloadRequest, id: number) => Promise<Response>) => (req: PayloadRequest) =>
@@ -70,7 +71,7 @@ export const productEndpoints: Endpoint[] = [
           dueTime: session.time,
           handover: 'attend',
           price: typeof product.price === 'number' ? product.price * quantity : undefined,
-          deposit: (product.deposit ?? 0) * quantity,
+          deposit: booking(product) === 'website' ? (product.deposit ?? 0) * quantity : 0,
         },
       })
       return Response.json({ id: order.id })

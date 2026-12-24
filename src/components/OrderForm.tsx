@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 
 import { euro, showDay } from '@/lib/orders'
-import { basket, type Chosen, type Choice } from '@/lib/shop'
+import { basket, booking, mostOf, type Chosen, type Choice } from '@/lib/shop'
 import type { Product } from '@/payload-types'
 
 import { DayPicker } from './DayPicker'
@@ -11,9 +11,18 @@ import { useReady } from './useReady'
 
 type Shown = Pick<
   Product,
-  'id' | 'sells' | 'when' | 'price' | 'deposit' | 'delivery' | 'choices' | 'weekdays' | 'amounts'
+  | 'id'
+  | 'sells'
+  | 'when'
+  | 'price'
+  | 'deposit'
+  | 'delivery'
+  | 'choices'
+  | 'weekdays'
+  | 'amounts'
+  | 'booking'
 >
-export type Date = { id: string; date: string; time?: string | null; left: number }
+export type Date = { id: string; date: string; time?: string | null; left: number | null }
 
 type Props = {
   product: Shown
@@ -144,7 +153,7 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
                   name="session"
                   value={item.id}
                   required
-                  disabled={item.left < 1}
+                  disabled={item.left !== null && item.left < 1}
                   onChange={() => setDate(item.id)}
                 />
                 <span>
@@ -152,11 +161,13 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
                   {item.time && `, ${item.time}`}
                 </span>
                 <small>
-                  {item.left < 1
-                    ? 'Full'
-                    : item.left === 1
-                      ? '1 place left'
-                      : `${item.left} places left`}
+                  {item.left === null
+                    ? ''
+                    : item.left < 1
+                      ? 'Full'
+                      : item.left === 1
+                        ? '1 place left'
+                        : `${item.left} places left`}
                 </small>
               </label>
             ))}
@@ -219,7 +230,7 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
                 type="number"
                 name="quantity"
                 min={1}
-                max={Math.min(kind === 'gift' ? 10 : 50, most ?? 50) || 1}
+                max={Math.min(mostOf(product), most ?? 50) || 1}
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
@@ -290,6 +301,9 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
           )}
         </dl>
 
+        {booking(product) === 'place' && sum.total > 0 && (
+          <p className="order-note">You book now and pay on the day.</p>
+        )}
         <button className="shop-button order-pay" disabled={busy}>
           {sending ? 'One moment…' : 'Add to basket'}
         </button>

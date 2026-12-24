@@ -67,9 +67,6 @@ export async function startCheckout(
     return words
   }
   const codes = form.getAll('code').map((code) => String(code).slice(0, 100))
-  const stripe = await stripeFor(payload)
-  if (!stripe) throw new ShopError('Card payments are not set up yet. Please contact Lisa.')
-
   // They came back from the payment page and are trying again.
   const [before] = (
     await payload.find({
@@ -87,6 +84,10 @@ export async function startCheckout(
   const [problem] = found.problems
   if (problem) throw new ShopError(`${problem.name}: ${problem.words}`)
   if (found.codeProblems.length) throw new ShopError(found.codeProblems[0])
+  const stripe = await stripeFor(payload)
+  if (found.card && !stripe) {
+    throw new ShopError('Card payments are not set up yet. Please contact Lisa.')
+  }
   // What was agreed to on the page is what is charged.
   if (text('card') && Number(text('card')) !== found.card) {
     throw new ShopError('The price has changed. Please reload the page and look again.')
@@ -136,6 +137,14 @@ export async function startCheckout(
         throw new ShopError('A gift card is being used somewhere else at this moment.')
       }
     }
+    // Again, now that nobody else can book at the same moment, and for all of it together.
+    const wanted = new Map<string, number>()
+    for (const { line } of found.lines) {
+      const key = `${line.product.id} ${line.order.session ?? ''}`
+      wanted.set(key, (wanted.get(key) ?? 0) + line.quantity)
+      const short = await shortage(payload, line, { mine: basket, wanted: wanted.get(key) })
+      if (short) throw new ShopError(`${line.order.title}: ${short}`)
+    }
     const made: number[] = []
     for (const { item, line, pictures, extras, card, gifts } of found.lines) {
       const order: OrderToMake = {
@@ -161,8 +170,8 @@ export async function startCheckout(
     return made
   }
 
-  if (!found.card) {
-    // Nothing for Stripe to take: gift cards or a discount cover it.
+  if (!found.card || !stripe) {
+    // Nothing for Stripe to take: it is free, paid on the day, or covered by a gift card.
     const orders = await together(payload, undefined, async (req) => {
       await make(req)
       return completeCheckout(payload, token, null, req)
@@ -180,7 +189,7 @@ export async function startCheckout(
         throw new ShopError(found.lines.length > 1 ? `${line.order.title}: ${short}` : short)
     }
     const site = siteAddress()
-    const deposit = found.later > 0 ? 'Deposit: ' : ''
+    const deposit = found.lines.some(({ line }) => line.order.deposit) ? 'Deposit: ' : ''
     const titles = found.lines.map(({ line }) => line.order.title).join(', ')
     const page = await stripe.checkout.sessions.create({
       mode: 'payment',

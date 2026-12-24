@@ -6,7 +6,7 @@ In the order it is meant to be done. Nothing further down is started before what
 
 - [ ] A real Stripe test key: one order from start to finish
 - [ ] A real email account to send from
-- [ ] Events: a list of coming classes that keeps itself up to date
+- [x] Events: a list of coming classes that keeps itself up to date
 - [ ] The newsletter box in the footer signs people up
 - [ ] Terms and privacy pages match the new shop. Lisa approves the wording
 

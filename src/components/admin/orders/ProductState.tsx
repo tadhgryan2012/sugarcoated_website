@@ -5,7 +5,7 @@ import { reduceFieldsToValues } from 'payload/shared'
 import React from 'react'
 
 import { day, showDay, todayInIreland } from '@/lib/orders'
-import { inShop, missing } from '@/lib/shop'
+import { booking, inShop, missing } from '@/lib/shop'
 import type { Product } from '@/payload-types'
 
 import './orders.css'
@@ -29,6 +29,9 @@ export function ProductState() {
   } else if (needs) words = `It is in the shop, but cannot be ordered yet. ${needs}`
   else if (product.sells === 'ask') {
     words = 'It is in the shop, with a button to ask about it.'
+    tone = 'green'
+  } else if (booking(product) === 'none') {
+    words = 'It shows between your events. Nobody has to book it, so it is not in the shop.'
     tone = 'green'
   } else if (product.sells !== 'class' && product.sells !== 'download' && product.stock === 0) {
     words = 'It is in the shop as sold out.'

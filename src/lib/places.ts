@@ -68,7 +68,9 @@ export async function left(
   asking: Asking = {},
 ): Promise<number | null> {
   if (product.sells === 'class') {
-    const places = product.sessions?.find(({ id }) => id === session)?.places ?? 0
+    const date = product.sessions?.find(({ id }) => id === session)
+    if (date && typeof date.places !== 'number') return null
+    const places = date?.places ?? 0
     const taken = (await placesTaken(payload, [product.id])).get(session ?? '') ?? 0
     return places - taken - (await held(payload, product.id, session, asking))
   }
@@ -81,7 +83,8 @@ export type ClassDay = {
   session: string
   date: string
   time?: string | null
-  places: number
+  /** Nothing when there is no limit. */
+  places?: number | null
   taken: number
 }
 

@@ -32,6 +32,11 @@ const choices: { name: string; type: string; about: string; props?: Record<strin
   { name: 'Carousel', type: 'slider', about: 'Slides that move along' },
   { name: 'Questions and answers', type: 'faq', about: 'Answers open when clicked' },
   { name: 'Form', type: 'form', about: 'One of your forms' },
+  {
+    name: 'Coming events',
+    type: 'events',
+    about: 'Dates of classes and events, always up to date',
+  },
 ]
 
 /** What fits in a slide. */

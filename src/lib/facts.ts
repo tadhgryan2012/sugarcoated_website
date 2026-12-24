@@ -48,7 +48,7 @@ export function productFacts(
           highPrice: Math.max(...amounts).toFixed(2),
           offerCount: amounts.length,
         }
-      : { '@type': 'Offer', price: product.price!.toFixed(2) }),
+      : { '@type': 'Offer', price: (product.price ?? 0).toFixed(2) }),
   }
   if (product.sells === 'class') {
     return comingSessions(product, today).map(({ date }) => ({
@@ -57,9 +57,11 @@ export function productFacts(
       startDate: day(date),
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       eventStatus: 'https://schema.org/EventScheduled',
-      location: { '@type': 'Place', name, address: place || 'Ardfinnan, Co. Tipperary' },
+      location: product.place
+        ? { '@type': 'Place', name: product.place, address: product.place }
+        : { '@type': 'Place', name, address: place || 'Ardfinnan, Co. Tipperary' },
       organizer: { '@type': 'Organization', name, url: full('/') },
-      offers: offer,
+      offers: typeof product.price === 'number' ? offer : undefined,
     }))
   }
   const availability = `https://schema.org/${product.stock === 0 ? 'SoldOut' : 'InStock'}`

@@ -116,6 +116,31 @@ export async function addSample(payload: Payload) {
     choices: [{ label: 'Goody bag', type: 'tick', price: 10 }],
   })
 
+  await product('Free sugar flower evening', {
+    sells: 'class',
+    price: 0,
+    description: 'Free, but the places are counted.',
+    sessions: [{ date: noon(10), time: '7pm to 8pm', places: 12 }],
+  })
+  await product('Bake along in the hall', {
+    sells: 'class',
+    booking: 'place',
+    price: 12,
+    place: 'The parish hall, Ardfinnan',
+    description: 'Booked here, paid at the door, for as many as come.',
+    sessions: [{ date: noon(16), time: '2pm to 4pm' }],
+  })
+  await product('Farmers’ market', {
+    sells: 'class',
+    booking: 'none',
+    place: 'Cahir Castle car park',
+    description: 'Come and say hello. Nobody has to book.',
+    sessions: [
+      { date: noon(4), time: '9am to 1pm' },
+      { date: noon(11), time: '9am to 1pm' },
+    ],
+  })
+
   const people = [
     ['Aoife Murphy', 'instagram', '085 000 0001'],
     ['Brian Kelly', 'whatsapp', '085 000 0002'],

@@ -15,7 +15,7 @@ That one command does everything, the first time and every time after: it create
 - Windows does not come with `make`. Install it once with `winget install ezwinports.make` and open a new window, or type `node scripts/start.mjs` instead of `make` (`node scripts/start.mjs stop` to stop).
 - `git pull` first if you want the newest version of the site.
 
-To see the shop and orders in use, run `make sample` while the site is running (in a second window). It adds made-up customers, enquiries, orders, a class with bookings, gift cards and a discount code. `make sample-off` takes them away again, and nothing else. Both refuse to touch a database that is not on your own computer.
+To see the shop and orders in use, run `make sample` while the site is running (in a second window). It adds made-up customers, enquiries, orders, a class with bookings, events of each kind, gift cards and a discount code. `make sample-off` takes them away again, and nothing else. Both refuse to touch a database that is not on your own computer.
 
 To take payments, see [Card payments](#card-payments).
 
@@ -152,7 +152,7 @@ An order with payments can be cancelled but not deleted. The first `make` after 
 Each product says what it is, and its form asks only for what that needs. A line at the top says whether it can be ordered, and what is missing if not.
 
 - **Something you make**: with days' notice and collection days, or a list of days. It can be delivered at a price, cost a deposit now and the rest later, and have a number in stock.
-- **A class**: with dates and places. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
+- **A class or event**: with dates, and places if you want them counted. A price of 0 makes it free. People can book and pay on the website, book there and pay on the day, or just come, such as to a market. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
 - **Files to download**: people get them on their order's page once it is paid. Upload them under **Products**, **Private files**, or on the product, never under **Pictures and files**, which is public.
 - **A gift card**: with the amounts people can choose from.
 - **Something people ask about**: a card with a button to one of your pages, for custom cakes.
@@ -162,6 +162,10 @@ Each product says what it is, and its form asks only for what that needs. A line
 Customers put things in a **basket** and pay for all of it at once. It becomes one order for each thing, each with its own day and its part of the payment, and the customer gets one receipt. What is delivered on the same day is charged for once, at the dearest price. A basket is kept for 14 days, but holds nothing back for them until they pay.
 
 Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`, or the storage server if you use one.
+
+### Events
+
+**Coming events**, under **+ Add** in the page editor, lists every date still to come, with what it costs, how much room is left when it is nearly full, and a button to book. It fills itself from the classes and events under **Products**, and a date that has passed leaves by itself. It is on the page `/all-events`. What nobody has to book is in this list, but not in the shop.
 
 ### Gift cards and discount codes
 

@@ -320,9 +320,14 @@ export interface Product {
   hideFromSearch?: boolean | null;
   name: string;
   sells?: ('item' | 'class' | 'download' | 'gift' | 'ask') | null;
+  booking?: ('website' | 'place' | 'none') | null;
+  /**
+   * Left empty, at your studio
+   */
+  place?: string | null;
   sections?: (number | ShopSection)[] | null;
   /**
-   * In euro, e.g. 8.50. For one, or for one person at a class.
+   * In euro, e.g. 8.50. For one, or for one person at a class or event. Type 0 for a free event.
    */
   price?: number | null;
   /**
@@ -348,9 +353,9 @@ export interface Product {
         date: string;
         time?: string | null;
         /**
-         * How many people can come, with those already booked
+         * How many people can come, with those already booked. Left empty, there is no limit.
          */
-        places: number;
+        places?: number | null;
         id?: string | null;
       }[]
     | null;
@@ -729,7 +734,17 @@ export interface Page {
           box?: ('none' | 'pink' | 'white' | 'card') | null;
           hideOnPhone?: boolean | null;
           blocks?:
-            (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock | SliderBlock)[] | null;
+            | (
+                | RichTextBlock
+                | ImageBlock
+                | GalleryBlock
+                | ButtonBlock
+                | FaqBlock
+                | FormBlock
+                | EventsBlock
+                | SliderBlock
+              )[]
+            | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -923,6 +938,17 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsBlock".
+ */
+export interface EventsBlock {
+  most?: ('all' | '3' | '6') | null;
+  hideOnPhone?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'events';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "SliderBlock".
  */
 export interface SliderBlock {
@@ -1006,7 +1032,17 @@ export interface Post {
           box?: ('none' | 'pink' | 'white' | 'card') | null;
           hideOnPhone?: boolean | null;
           blocks?:
-            (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock | SliderBlock)[] | null;
+            | (
+                | RichTextBlock
+                | ImageBlock
+                | GalleryBlock
+                | ButtonBlock
+                | FaqBlock
+                | FormBlock
+                | EventsBlock
+                | SliderBlock
+              )[]
+            | null;
           id?: string | null;
         }[];
         id?: string | null;
@@ -1266,6 +1302,8 @@ export interface ProductsSelect<T extends boolean = true> {
   hideFromSearch?: T;
   name?: T;
   sells?: T;
+  booking?: T;
+  place?: T;
   sections?: T;
   price?: T;
   deposit?: T;
@@ -1492,6 +1530,7 @@ export interface PagesSelect<T extends boolean = true> {
                     button?: T | ButtonBlockSelect<T>;
                     faq?: T | FaqBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
+                    events?: T | EventsBlockSelect<T>;
                     slider?: T | SliderBlockSelect<T>;
                   };
               id?: T;
@@ -1609,6 +1648,16 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsBlock_select".
+ */
+export interface EventsBlockSelect<T extends boolean = true> {
+  most?: T;
+  hideOnPhone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "SliderBlock_select".
  */
 export interface SliderBlockSelect<T extends boolean = true> {
@@ -1675,6 +1724,7 @@ export interface PostsSelect<T extends boolean = true> {
                     button?: T | ButtonBlockSelect<T>;
                     faq?: T | FaqBlockSelect<T>;
                     form?: T | FormBlockSelect<T>;
+                    events?: T | EventsBlockSelect<T>;
                     slider?: T | SliderBlockSelect<T>;
                   };
               id?: T;

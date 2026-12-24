@@ -143,6 +143,10 @@
               "font": "body",
               "colour": "default",
               "align": "left"
+            },
+            {
+              "blockType": "events",
+              "most": "all"
             }
           ]
         }

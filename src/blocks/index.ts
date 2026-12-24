@@ -319,13 +319,31 @@ const form: Block = {
   ],
 }
 
+const events: Block = {
+  slug: 'events',
+  interfaceName: 'EventsBlock',
+  labels: { singular: 'Coming events', plural: 'Coming events' },
+  fields: [
+    select(
+      'most',
+      'How many to show',
+      [
+        { label: 'All of them', value: 'all' },
+        { label: 'The next 3', value: '3' },
+        { label: 'The next 6', value: '6' },
+      ],
+      'all',
+    ),
+  ],
+}
+
 export const hideOnPhone: Field = {
   name: 'hideOnPhone',
   type: 'checkbox',
   label: 'Hide on phones',
 }
 
-const single: Block[] = [richText, picture, gallery, button, faq, form].map((block) => ({
+const single: Block[] = [richText, picture, gallery, button, faq, form, events].map((block) => ({
   ...block,
   fields: [...block.fields, hideOnPhone],
 }))

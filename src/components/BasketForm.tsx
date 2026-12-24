@@ -121,6 +121,7 @@ export function BasketForm({ first, collection }: { first: Shown; collection?: s
             </div>
             <span className="basket-price">
               {money(line.price)}
+              {line.onTheDay && <small>Paid on the day</small>}
               {line.deposit > 0 && <small>Deposit {money(line.deposit)}</small>}
             </span>
             {remove(line.item, line.title)}
@@ -261,7 +262,7 @@ export function BasketForm({ first, collection }: { first: Shown; collection?: s
                 <a href="/terms-and-conditions" target="_blank">
                   terms and conditions
                 </a>
-                {later > 0 && '. Deposits are not refundable'}
+                {lines.some((line) => line.deposit > 0) && '. Deposits are not refundable'}
               </span>
             </label>
             <button className="shop-button order-pay" disabled={busy}>

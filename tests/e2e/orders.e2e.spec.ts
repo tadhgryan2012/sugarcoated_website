@@ -277,7 +277,7 @@ test.describe('Orders', () => {
     // Both show on the first screen, and the class once in the calendar.
     await page.goto(`${url}/admin`)
     const classes = page.locator('.order-group', {
-      has: page.getByRole('heading', { name: 'Classes coming up' }),
+      has: page.getByRole('heading', { name: 'Classes and events coming up' }),
     })
     await expect(classes).toContainText('3 of 4 places taken')
     await shot(page, 'today-classes')
@@ -432,6 +432,81 @@ test.describe('Orders', () => {
     await outside.close()
     await page.request.delete(`${url}/api/products/${id}`)
     await page.request.delete(`${url}/api/discounts?where[code][equals]=Easter10`)
+  })
+
+  test('events list themselves, and a free one is booked', async ({ page, browser }) => {
+    test.setTimeout(150_000)
+    await login({ page, user: owner })
+    const names = ['E2E free evening', 'E2E market']
+    for (const name of names) {
+      await page.request.delete(`${url}/api/products?where[name][equals]=${name}`)
+    }
+    // Lisa makes one, with a price of nothing.
+    await page.goto(`${url}/admin/collections/products/create`)
+    await page.locator('#field-name').fill(names[0])
+    await page.locator('#field-sells .rs__control').click()
+    await page.getByRole('option', { name: 'A class or event, with dates' }).click()
+    await expect(page.locator('#field-booking')).toContainText('book and pay on the website')
+    await page.locator('#field-price').fill('0')
+    await page.locator('#action-save').click()
+    await page.waitForURL(/products\/\d+/)
+    const id = page.url().match(/\d+$/)![0]
+    const on = (days: number) =>
+      new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10) + 'T12:00:00.000Z'
+    await page.request.patch(`${url}/api/products/${id}`, {
+      data: { slug: 'e2e-free', sessions: [{ date: on(3), time: '7pm', places: 4 }] },
+    })
+    await page.request.post(`${url}/api/products`, {
+      data: {
+        ...{ name: names[1], slug: 'e2e-market', sells: 'class', booking: 'none' },
+        ...{ place: 'Cahir', sessions: [{ date: on(2) }] },
+      },
+    })
+
+    const outside = await browser.newContext()
+    const visitor = await outside.newPage()
+    await visitor.goto(`${url}/all-events`)
+    const line = (name: string) => visitor.locator('.block-events li').filter({ hasText: name })
+    await expect(line(names[0])).toContainText('Free')
+    await expect(line(names[0])).toContainText('4 places left')
+    await expect(line(names[1])).toContainText('Cahir')
+    await shot(visitor, 'events')
+    await line(names[1])
+      .getByRole('link', { name: /^Details/ })
+      .click()
+    await expect(visitor.getByText('No need to book')).toBeVisible()
+    await visitor.goto(`${url}/all-events`)
+    await line(names[0]).getByRole('link', { name: /^Book/ }).click()
+    const form = visitor.locator('.order-form')
+    await form.getByRole('radio').check()
+    await form.getByRole('button', { name: 'Add to basket' }).click()
+    await visitor.getByLabel('Name', { exact: true }).fill('Una Free')
+    await visitor.getByLabel('Email').fill('una@example.com')
+    await visitor.getByLabel(/^Phone/).fill('087 1234567')
+    await visitor.getByLabel(/I accept/).check()
+    await form.getByRole('button', { name: 'Place the order' }).click()
+    await expect(visitor.getByRole('heading', { name: 'Hello Una' })).toBeVisible()
+    await shot(visitor, 'event-booked')
+    await visitor.setViewportSize({ width: 390, height: 844 })
+    await visitor.goto(`${url}/all-events`)
+    await expect(line(names[0])).toContainText('3 places left')
+    expect(await visitor.evaluate(() => document.documentElement.scrollWidth)).toBeLessThan(391)
+    await shot(visitor, 'phone-events')
+
+    // The list shows in the page editor too.
+    const { docs } = await (
+      await page.request.get(`${url}/api/pages?where[slug][equals]=all-events&depth=0`)
+    ).json()
+    await page.setViewportSize({ width: 1500, height: 1000 })
+    await page.goto(`${url}/visual-editor/${docs[0].id}`)
+    await expect(
+      page.frameLocator('iframe').first().locator('.block-events li').first(),
+    ).toBeVisible()
+    await shot(page, 'editor-events')
+    await outside.close()
+    for (const name of names) {
+      await page.request.delete(`${url}/api/products?where[name][equals]=${name}`)
+    }
   })
 
   test('strangers see no orders, and the old deposits are gone', async ({ request, page }) => {
