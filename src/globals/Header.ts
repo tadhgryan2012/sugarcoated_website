@@ -6,6 +6,11 @@ const linkFields: Field[] = [
 ]
 
 export const Header: GlobalConfig = {
+  admin: {
+    components: {
+      elements: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
+    },
+  },
   slug: 'header',
   access: { read: () => true },
   fields: [

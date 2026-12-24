@@ -27,6 +27,35 @@ Forms moved to their own place, which an older database cannot be changed into c
 
 The second command may say there is no such volume, which is fine.
 
+## Edit with a live preview
+
+Open a post or product in the admin and press the eye button at the top right. The page appears beside the form. For posts it updates as you type, and visitors see nothing until you press **Publish changes**. On posts, clicking something in the preview opens it in the form, and clicking in the form shows it in the preview. Products, header and footer have no drafts: their preview updates when you press **Save**, which also makes the change live.
+
+## Visual editor (being tried out)
+
+On this branch, **Pages** in the admin is a tree that follows the site menu, with a box to find one. Clicking a page opens the page itself, header and footer and all.
+
+- Click words to type on them. **Text style** (title, heading, ordinary text and so on) and colour are chosen at the side, from the site's own. The title and heading styles are real headings, which search engines look for.
+- Click a box and a black bar appears above it. **+ Left** and **+ Right** add a column beside it, **+ Above** and **+ Below** add a row. It can also copy or delete the box, or remove a column (the others widen to fill the row). Undo brings it back.
+- Click an empty box, or **+ Add**, to choose what goes in it: text, pictures, a button, questions and answers or a form. A button can open a file instead of a page. A picture can be round or link somewhere, and one on its own can be given a size. For a card or a customer's comment, give a column a box and put text in it.
+- **Pictures** takes any number: upload several at once, or choose ones already on the site. They fill full rows without being cut off, and one on its own is centred. With more than one you can choose the space between them. **Arrangement** chooses fitted rows or large pictures in columns, as on the wedding page. **Picture shape** can make them round. **Crop** lets you drag the sides in; the picture itself stays whole.
+
+A **Carousel** is added like anything else. Click an empty slide, or **+ Add** under one, to put text, pictures or buttons in it; **+ Slide** and **✕ Slide** on the black bar add and remove them. At the side you choose how many show at once, where the arrows go, whether it moves by itself and its size. A slide can have a pink or white box around it, to look like a card.
+
+To make words clickable, select them and press **Link**.
+- **Save draft** keeps changes private. **Publish** makes them live.
+- **Page settings** holds the title, web address and search engine choices.
+
+Posts and products are still edited in forms. The editor is [Puck](https://puckeditor.com); its own lettering is loaded from puck.run, which visitors never load.
+
+- A coloured row can have a zigzag or cloud **Border style**, and a background picture can be shown whole. Any row, column or item can be set to **Hide on phones**. Words are a size down on phones all over the site.
+
+## Feature cards, customer comments, tables and carousels are gone
+
+Headings are now Text in a heading style, and some settings were dropped (row width, lining columns up, last column first, arrow lists and text margins). `make` upgrades your database for this in the same way.
+
+Start the site with `make` after updating. If your database still holds any of these, it saves a copy of the database in `backups/`, then rebuilds them out of columns and text. Older versions of a page in its history lose them. Do not use `npm run dev` for the first start: it would ask to delete the old content.
+
 ## Update a copy you already have
 
 Do this if you ran an earlier version of the site and want the new pages. It changes the layout of your database, and asks you some questions while doing it.
@@ -37,7 +66,7 @@ Do this if you ran an earlier version of the site and want the new pages. It cha
 - Pictures you placed in page sections are no longer shown. The picture files stay under Media.
 - The pages themselves stay, but show only their title.
 
-Your products, orders, logins, Media, header, footer and home page are kept. If you typed anything into a page that you want to keep, open the page in the admin and copy it somewhere **before** you start.
+Your products, orders, logins, Media, header and footer are kept. If you typed anything into a page that you want to keep, open the page in the admin and copy it somewhere **before** you start.
 
 **Steps**, in PowerShell, in the project folder:
 
@@ -88,7 +117,7 @@ The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and
 
 Not built yet:
 
-- Forms (contact, enquiries, waiting list, newsletter) show their fields but send and store nothing.
+- The newsletter box in the footer does not sign anyone up yet.
 - Signing in, membership, member-only pages, basket, account and events management. Links to `/login` and `/membership-options` lead to "page not found".
 - Forms are edited under **Forms** in the admin. A page shows one with a Form item that links to it, so a change shows everywhere the form is used.
 - Product choices such as flavour or delivery date are listed, but cannot be chosen when ordering.
@@ -103,6 +132,27 @@ Left out on purpose, so the owner should check them:
 - Kid's Corner, Business Resources and Cake Decoration Guides are for members, so they only show a "Membership Required" notice, like Recipes. If your database already has an old copy of one, delete that page in the admin and run `npm run seed`. Deleting a page does not delete its files: remove the PDFs under Media too.
 - Some pictures that appear to be other people's work were not copied.
 - One blog post links to a wedding cake tasting box product that is missing on the live site too.
+
+## Forms and email
+
+What people send through a form is kept under **Form entries** in the admin. To have it emailed too:
+
+1. In the admin, open **Form emails** and put in the address it should go to.
+2. Give the site an email account to send from, in `.env`, then restart it:
+
+       SMTP_HOST=smtp.example.com
+       SMTP_PORT=587
+       SMTP_USER=website@example.com
+       SMTP_PASS=the-password
+       EMAIL_FROM=website@example.com
+
+   With Gmail the host is `smtp.gmail.com` and the password is an "app password" from the account's security settings.
+
+Entries hold people's names and contact details, so delete those no longer needed.
+
+## The home page
+
+It is a page like any other, at the top of **Pages**. It cannot be deleted or given another address. The first `make` after updating builds it from what the old Home Page form held.
 
 ## Copy pages from the live site again
 

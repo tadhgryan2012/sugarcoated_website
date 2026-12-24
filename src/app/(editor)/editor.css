@@ -1,0 +1,374 @@
+/* Each column's list of items lays them out as the column itself does on the site. */
+.puck-items > * {
+  margin-block: 0 20px;
+}
+
+.puck-items > :last-child {
+  margin-bottom: 0;
+}
+
+/* As on the site, an item's own top and bottom margins give way to the column's spacing. */
+.puck-items .puck-item > *,
+.puck-item .prose > div,
+.puck-item .prose > div > div {
+  margin-block: 0;
+}
+
+.puck-item:empty::before {
+  content: attr(data-name) ' (empty, click to fill in)';
+  display: block;
+  padding: 12px;
+  border: 1px dashed #999;
+  color: #777;
+  font: 14px sans-serif;
+}
+
+/* A new piece of text has no height until something is typed. */
+.puck-item .ProseMirror {
+  min-height: 1.6em;
+  outline: none;
+}
+
+.puck-item .ProseMirror > * {
+  margin: 0 0 0.9em;
+}
+
+.puck-item .ProseMirror > :last-child {
+  margin-bottom: 0;
+}
+
+.puck-item .ProseMirror:has(> p:only-child > br.ProseMirror-trailingBreak:only-child)::before {
+  content: 'Type here';
+  position: absolute;
+  opacity: 0.45;
+}
+
+.not-here {
+  pointer-events: none;
+}
+
+/* The black bar above the box that is clicked */
+.box-action {
+  font: 13px/1 sans-serif;
+  white-space: nowrap;
+}
+
+/* The button in a slide, and in an empty box */
+.add-here {
+  display: block;
+  margin: 0 auto;
+  padding: 4px 14px;
+  border: 1px solid #0158ad;
+  border-radius: 20px;
+  background: #fff;
+  color: #0158ad;
+  font: 14px/1.4 sans-serif;
+  cursor: pointer;
+}
+
+/* Where there is nothing yet, the whole of the box or slide is the button. */
+:is(.column, .carousel-slide):not(:has(.puck-item)) {
+  position: relative;
+  min-height: 80px;
+}
+
+.add-here.empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed #777;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 70%);
+}
+
+/* The button on a page with nothing on it */
+.add {
+  display: flex;
+  justify-content: center;
+}
+
+.add button {
+  padding: 8px 16px;
+  border: 1px solid #0158ad;
+  border-radius: 20px;
+  background: #fff;
+  color: #0158ad;
+  font: 14px/1 sans-serif;
+  cursor: pointer;
+}
+
+/* Once there are rows, things are added from the bar. */
+main:has(section.row) .add-first {
+  display: none;
+}
+
+.add-first {
+  padding: 40px 0;
+}
+
+/* The picture chooser, in the settings at the side */
+.picture-field {
+  display: grid;
+  gap: 8px;
+}
+
+.picture-now {
+  max-width: 100%;
+  height: auto;
+}
+
+.picture-button {
+  display: block;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font: 14px sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+
+.picture-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.picture-choices button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.picture-choices img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Puck's own side panels of items and outline: things are added on the page instead. */
+[class*='_PuckLayout-nav'],
+[class*='PuckHeader-toggle'] {
+  display: none !important;
+}
+
+/* The chooser opened by "+ Add" */
+.chooser {
+  width: min(720px, 92vw);
+  max-height: 85vh;
+  padding: 24px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #222;
+  font: 15px/1.4 sans-serif;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 35%);
+}
+
+.chooser::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.chooser header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.chooser h2 {
+  margin: 0;
+  font-family: sans-serif;
+  font-size: 20px;
+  color: #222;
+  text-transform: none;
+}
+
+.chooser button {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chooser header button {
+  padding: 8px 14px;
+}
+
+.tiles {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.tiles button {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  text-align: left;
+}
+
+.tiles button:hover,
+.tiles button:focus-visible {
+  border-color: #0158ad;
+  background: #eef5fc;
+}
+
+.tiles span {
+  font-size: 13px;
+  color: #666;
+}
+
+/* The pictures of a set, in the settings at the side */
+.picture-entry {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 4px 8px;
+  align-items: center;
+  font: 13px sans-serif;
+}
+
+.picture-entry img {
+  grid-row: span 2;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.picture-entry > button {
+  justify-self: start;
+}
+
+.picture-entry details {
+  grid-column: 1 / -1;
+}
+
+.picture-entry label {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+/* Cropping */
+.crop-area {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.crop-area img {
+  display: block;
+  height: auto;
+}
+
+.crop footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.crop footer button {
+  padding: 8px 14px;
+}
+
+.picture-entry .picture-button {
+  justify-self: start;
+  padding: 4px 10px;
+}
+
+.picture-more {
+  grid-column: 1 / -1;
+  padding: 8px;
+}
+
+/* A carousel while it is edited looks as it does on the site. Only an empty slide, which the
+   site leaves out, is marked. */
+.carousel-slide > .puck-items > * {
+  margin-block: 0 16px;
+}
+
+.carousel-slide > .puck-items > :last-child {
+  margin-bottom: 0;
+}
+
+.block-carousel.sized .carousel-slide > .puck-items,
+.block-carousel.sized .carousel-slide > .puck-items > div,
+.block-carousel.sized .carousel-slide > .puck-items .puck-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* The button sits in the room under what is in the slide. */
+.block-carousel .carousel-slide {
+  position: relative;
+}
+
+.block-carousel .carousel-slide:has(.puck-item) {
+  padding-bottom: 36px;
+}
+
+.carousel-slide > .add-here:not(.empty) {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.carousel-slide:not(:has(.puck-item)) {
+  align-self: stretch;
+  min-height: 140px;
+}
+
+.carousel-slide:not(:has(.puck-item)) > .puck-items {
+  display: none;
+}
+
+.carousel-controls.editor-only {
+  opacity: 0.45;
+}
+
+.link-dialog form {
+  display: grid;
+  gap: 16px;
+  padding: 16px 0 0;
+  font: 14px sans-serif;
+}
+
+.link-dialog label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.link-dialog label.tick {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+}
+
+.link-dialog :is(input[type='text'], select) {
+  padding: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.link-dialog .buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.link-dialog .buttons button {
+  padding: 8px 14px;
+}

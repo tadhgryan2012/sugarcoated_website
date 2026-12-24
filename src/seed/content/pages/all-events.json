@@ -4,17 +4,45 @@
   "description": "Come and bake, create and learn with me!",
   "rows": [
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Upcoming Workshops & Events",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Upcoming Workshops & Events",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },

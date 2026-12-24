@@ -1,10 +1,11 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createElement } from 'react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Rows } from '@/components/Rows'
 import { safeHref } from '@/lib/links'
 import type { Media, Page } from '@/payload-types'
+import { heading } from '../helpers/heading'
 
 type Block = NonNullable<NonNullable<Page['rows']>[number]['columns'][number]['blocks']>[number]
 
@@ -94,27 +95,15 @@ describe('Rows', () => {
   })
 
   it('copes with empty rows, columns, blocks and blank items', () => {
-    const blank = [
-      'heading',
-      'richText',
-      'image',
-      'gallery',
-      'button',
-      'features',
-      'faq',
-      'testimonials',
-      'form',
-      'table',
-    ].map((blockType) => ({ blockType }) as Block)
+    const blank = ['richText', 'image', 'gallery', 'button', 'faq', 'form'].map(
+      (blockType) => ({ blockType }) as Block,
+    )
     const blankItems = [
       { blockType: 'gallery', images: [{}, { image: null }] },
-      { blockType: 'features', items: [{}, { image: null, href: '/a/' }] },
       { blockType: 'faq', items: [{}, { answer: 'no question' }] },
-      { blockType: 'testimonials', items: [{}, { name: 'no quote' }] },
       { blockType: 'form', form: { fields: [{}] } },
       { blockType: 'form', form: null },
       { blockType: 'form', form: 3 },
-      { blockType: 'table', rows: [{}, { cells: ' ' }] },
       { blockType: 'image', image: null, href: '/a/' },
     ] as Block[]
 
@@ -139,7 +128,6 @@ describe('Rows', () => {
     const { container } = show(
       { blockType: 'image', image: 7 },
       { blockType: 'gallery', images: [{ image: 7 }, { image: media }] },
-      { blockType: 'features', items: [{ image: 7, title: 'Vanilla' }] },
       {
         blockType: 'richText',
         content: {
@@ -160,7 +148,6 @@ describe('Rows', () => {
 
     expect(container.querySelectorAll('img')).toHaveLength(1)
     expect(screen.getByRole('img', { name: 'A cake' })).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Vanilla' })).toBeTruthy()
   })
 
   it('a javascript: address is never a link', () => {
@@ -168,7 +155,6 @@ describe('Rows', () => {
     const { container } = show(
       { blockType: 'image', image: media, href },
       { blockType: 'button', label: 'Press', href },
-      { blockType: 'features', items: [{ title: 'Box', href }] },
       {
         blockType: 'richText',
         content: richText(
@@ -212,18 +198,21 @@ describe('Rows', () => {
 
   it('empty style values fall back to the usual ones', () => {
     const none = { level: null, size: null, font: null, colour: null, align: null }
-    const { container } = show({ blockType: 'heading', text: 'Hello', ...none })
+    const { container } = show({ ...heading('Hello'), ...none, level: '2' })
 
     expect(screen.getByRole('heading', { level: 2, name: 'Hello' }).className).toContain(
-      'font-heading',
+      'font-body',
     )
     expect(container.innerHTML).not.toContain('null')
   })
 
-  it('a form sends nothing and says it is not available', () => {
+  it('a form sends the answers by their place on the form, and says so', async () => {
+    const sent = vi.fn(async () => Response.json({ ok: true }))
+    vi.stubGlobal('fetch', sent)
     const { container } = show({
       blockType: 'form',
       form: {
+        id: 7,
         submitLabel: null,
         fields: [
           { label: 'Your name', type: null, required: true },
@@ -235,12 +224,19 @@ describe('Rows', () => {
 
     expect(screen.getByRole('textbox', { name: /Your name/ }).hasAttribute('required')).toBe(true)
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Vanilla', 'Lemon'])
-    // Nothing has a name, so nothing could be sent even without JavaScript.
-    expect(container.querySelector('[name], [action]')).toBeNull()
-
-    expect(screen.getByRole('status').textContent).toBe('')
-    fireEvent.submit(screen.getByRole('button', { name: 'Submit' }).closest('form')!)
-    expect(screen.getByRole('status').textContent).toContain('not available yet')
+    fireEvent.change(screen.getByRole('textbox', { name: /Your name/ }), {
+      target: { value: 'Ann' },
+    })
+    fireEvent.submit(container.querySelector('form')!)
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Thank you'))
+    const [address, options] = sent.mock.calls[0] as unknown as [string, RequestInit]
+    expect(address).toBe('/api/form-entry')
+    expect(JSON.parse(options.body as string)).toMatchObject({
+      form: 7,
+      answers: { 0: 'Ann', 1: 'Vanilla', 2: '' },
+      website: '',
+    })
+    vi.unstubAllGlobals()
   })
 
   it('a gallery with tabs shows one tab at a time', () => {
@@ -287,7 +283,7 @@ describe('Rows', () => {
           { background: 'pink', edge: 'zigzag', columns: [] },
           { background: 'none', edge: 'zigzag', columns: [] },
           { background: 'image', backgroundImage: null, edge: 'zigzag', columns: [] },
-          { background: 'pink', edge: null, width: null, columns: [{ box: null, blocks: [] }] },
+          { background: 'pink', edge: null, columns: [{ box: null, blocks: [] }] },
         ],
       }),
     )
@@ -340,7 +336,9 @@ describe('Rows', () => {
     expect(box('I understand').checked).toBe(true)
     expect(screen.getAllByRole('option').map((o) => o.getAttribute('value'))).toEqual(['', null])
     expect(container.textContent).not.toContain('No choices')
-    expect(container.querySelector('[name]')).toBeNull()
+    // Every box is named by its question's place, apart from the one that traps programs.
+    const names = [...container.querySelectorAll('[name]')].map((e) => e.getAttribute('name'))
+    expect(names.filter((name) => !/^q\d+$/.test(name!))).toEqual(['website'])
   })
 
   it('answers can hold pictures', () => {
@@ -362,20 +360,65 @@ describe('Rows', () => {
     expect(screen.getAllByRole('img', { name: 'Gold dust' })).toHaveLength(1)
   })
 
-  it('shows a table, one cell for each line of words', () => {
-    show({ blockType: 'table', rows: [{ cells: 'Stage 1\nStage 2' }, { cells: 'Start\nGrow' }] })
-    expect(screen.getAllByRole('row')).toHaveLength(2)
-    expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual([
-      'Stage 1',
-      'Stage 2',
-      'Start',
-      'Grow',
-    ])
+  it('shows one picture of Pictures at its size, round, on the left and linking', () => {
+    const { container } = show({
+      blockType: 'gallery',
+      images: [{ image: media, href: '/a/' }],
+      width: 'small',
+      align: 'left',
+      shape: 'round',
+    })
+    expect(container.querySelector('.block-image.width-small.shape-round.place-left')).toBeTruthy()
+    expect(container.querySelector('a')!.getAttribute('href')).toBe('/a/')
   })
 
-  it('comments on a page have no heading of their own', () => {
-    show({ blockType: 'testimonials', items: [{ quote: 'Lovely', name: 'Ann' }] })
-    expect(screen.getByText('Lovely')).toBeTruthy()
-    expect(screen.queryByRole('heading')).toBeNull()
+  it('links a picture among several, but never to a javascript: address', () => {
+    const { container } = show({
+      blockType: 'gallery',
+      images: [
+        { image: media, href: '/a/' },
+        { image: media, href: 'javascript:alert(1)' },
+      ],
+    })
+    expect([...container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/a/'])
+    expect(container.querySelectorAll('img')).toHaveLength(2)
+  })
+
+  it('gives words in a heading style real heading tags, for search engines', () => {
+    const words = (more: object) => ({ ...heading('One\nTwo'), level: null, ...more })
+    const { container } = show(
+      heading('Title\nof the page', '1'),
+      words({ font: 'card' }),
+      words({ font: 'body' }),
+    )
+    const title = container.querySelector('h1.block-heading.level-1')!
+    expect(title.querySelectorAll('br')).toHaveLength(1)
+    expect(container.querySelectorAll('h3.as-heading')).toHaveLength(1)
+    expect(container.querySelectorAll('.prose p')).toHaveLength(1)
+  })
+
+  it('hides on phones whatever is asked to be, row, column or item', () => {
+    const { container } = render(
+      createElement(Rows, {
+        rows: [
+          {
+            hideOnPhone: true,
+            columns: [
+              { hideOnPhone: true, blocks: [{ ...heading('A'), hideOnPhone: true }] },
+              { blocks: [heading('B')] },
+            ],
+          },
+        ],
+      }),
+    )
+    expect(container.querySelectorAll('.hide-on-phone')).toHaveLength(3)
+  })
+
+  it('stacks a gallery set to large columns into three, keeping every picture', () => {
+    const images = Array.from({ length: 7 }, () => ({ image: media }))
+    const { container } = show({ blockType: 'gallery', images, layout: 'columns' })
+    const columns = container.querySelectorAll('.gallery-columns ul')
+    expect(columns).toHaveLength(3)
+    expect([...columns].map((column) => column.children.length)).toEqual([3, 2, 2])
   })
 })

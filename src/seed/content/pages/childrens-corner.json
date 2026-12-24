@@ -4,26 +4,85 @@
   "description": "You must be a member to access this content.",
   "rows": [
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Kid’s Corner",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Kid’s Corner",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
             {
-              "blockType": "heading",
-              "text": "Membership Required",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Membership Required",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
+              "font": "heading",
               "size": "small",
-              "font": "heading"
+              "colour": "default",
+              "align": "left"
             },
             {
               "blockType": "richText",
@@ -72,7 +131,6 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "background": "grey",
       "columns": [
         {

@@ -102,6 +102,28 @@ npm('install')
 
 const ask = (sql) =>
   docker('exec', container, 'psql', '-h', '127.0.0.1', '-U', user, '-d', name, '-tAc', sql)
+// A database made before some kinds of content were removed is brought up to date, after a
+// copy of it is saved.
+// An older one still has a setting that was dropped, or the home page as a form of its own.
+const answer = ask(
+  "select 1 from information_schema.columns where (table_name = 'pages_rows' " +
+    "and column_name = 'reverse_on_phone') or table_name = 'home_page' limit 1",
+)
+const old = answer.status === 0 && answer.stdout.trim() === '1'
+if (old) {
+  fs.mkdirSync('backups', { recursive: true })
+  const copy = path.join('backups', `before-upgrade-${Date.now()}.sql`)
+  say(`Saving a copy of your database to ${copy}`)
+  const file = fs.openSync(copy, 'w')
+  const dumped = spawnSync('docker', ['exec', container, 'pg_dump', '-U', user, name], {
+    stdio: ['ignore', file, 'inherit'],
+  })
+  fs.closeSync(file)
+  if (dumped.status !== 0) fail('The copy could not be saved, so nothing was changed.')
+  say('Bringing your content up to date')
+  npm('run upgrade-content')
+}
+
 /**
  * Content is loaded only into a database that has none, so that pages you delete stay deleted.
  */

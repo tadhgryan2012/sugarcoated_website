@@ -15,21 +15,21 @@ export const select = (
   defaultValue,
 })
 
-const linkField = (label = 'Link'): Field => ({
+export const linkField = (label = 'Link'): Field => ({
   name: 'href',
   type: 'text',
   label,
   admin: { description: 'A page on this site, e.g. /contact/, or a full web address' },
 })
 
-const image = (label = 'Picture'): Field => ({
+export const image = (label = 'Picture'): Field => ({
   name: 'image',
   type: 'upload',
   relationTo: 'media',
   label,
 })
 
-const textStyle = (font: 'body' | 'heading'): Field[] => [
+export const textStyle = (font: 'body' | 'heading'): Field[] => [
   select(
     'size',
     'Text size',
@@ -77,6 +77,9 @@ const textStyle = (font: 'body' | 'heading'): Field[] => [
   ),
 ]
 
+// How much is trimmed off each side, set with the Crop button in the page editor.
+const crop: Field = { name: 'crop', type: 'text', admin: { hidden: true } }
+
 const placeAlign = select(
   'align',
   'Place',
@@ -87,27 +90,6 @@ const placeAlign = select(
   'center',
 )
 
-const heading: Block = {
-  slug: 'heading',
-  interfaceName: 'HeadingBlock',
-  labels: { singular: 'Heading', plural: 'Headings' },
-  fields: [
-    { name: 'text', type: 'textarea', label: 'Heading words' },
-    select(
-      'level',
-      'Importance',
-      [
-        { label: 'Main page heading', value: '1' },
-        { label: 'Section heading', value: '2' },
-        { label: 'Smaller heading', value: '3' },
-      ],
-      '2',
-    ),
-    ...textStyle('heading'),
-    { name: 'smallOnPhone', type: 'checkbox', label: 'Smaller on phones' },
-  ],
-}
-
 const richText: Block = {
   slug: 'richText',
   interfaceName: 'RichTextBlock',
@@ -115,19 +97,17 @@ const richText: Block = {
   fields: [
     { name: 'content', type: 'richText', label: 'Text' },
     ...textStyle('body'),
+    // Set for words that are a heading of the page, which search engines look for.
     select(
-      'bullets',
-      'Lists',
+      'level',
+      'Heading',
       [
-        { label: 'Dots', value: 'dots' },
-        { label: 'Arrows', value: 'arrows' },
-        { label: 'Arrows, side by side', value: 'arrowsInline' },
+        { label: 'Page title', value: '1' },
+        { label: 'Heading', value: '2' },
+        { label: 'Smaller heading', value: '3' },
       ],
-      'dots',
+      undefined as never,
     ),
-    { name: 'spacedList', type: 'checkbox', label: 'Space between the lines of a list' },
-    { name: 'indent', type: 'checkbox', label: 'Wide margins on computers' },
-    { name: 'smallOnPhone', type: 'checkbox', label: 'Smaller on phones' },
   ],
 }
 
@@ -137,6 +117,7 @@ const picture: Block = {
   labels: { singular: 'Picture', plural: 'Pictures' },
   fields: [
     image(),
+    crop,
     select(
       'width',
       'Picture size',
@@ -176,6 +157,8 @@ const gallery: Block = {
       labels: { singular: 'Picture', plural: 'Pictures' },
       fields: [
         image(),
+        crop,
+        linkField('Link when the picture is clicked'),
         {
           name: 'caption',
           type: 'text',
@@ -193,11 +176,27 @@ const gallery: Block = {
         },
       ],
     },
+    // Pictures are arranged by themselves. The old choice of how many across is no longer
+    // used; it is kept so that nothing saved is lost.
+    {
+      ...select(
+        'columns',
+        'Arrangement',
+        ['auto', '2', '3', '4', '5'].map((value) => ({ label: value, value })),
+        'auto',
+      ),
+      admin: { hidden: true },
+    } as Field,
     select(
-      'columns',
-      'Pictures side by side',
-      ['2', '3', '4', '5'].map((value) => ({ label: value, value })),
-      '4',
+      'gap',
+      'Space between pictures',
+      [
+        { label: 'None', value: 'none' },
+        { label: 'Small', value: 'small' },
+        { label: 'Medium', value: 'medium' },
+        { label: 'Large', value: 'large' },
+      ],
+      'small',
     ),
     select(
       'shape',
@@ -207,9 +206,35 @@ const gallery: Block = {
         { label: 'All square', value: 'square' },
         { label: 'All tall', value: 'tall' },
         { label: 'All wide', value: 'wide' },
+        { label: 'Round', value: 'round' },
       ],
       'natural',
     ),
+    select(
+      'layout',
+      'Arrangement',
+      [
+        { label: 'Fitted rows', value: 'rows' },
+        { label: 'Large, in columns', value: 'columns' },
+      ],
+      'rows',
+    ),
+    // The size and place of a picture on its own.
+    select(
+      'width',
+      'Picture size',
+      [
+        { label: 'As it fits', value: 'auto' },
+        { label: 'Full width', value: 'full' },
+        { label: 'Medium', value: 'medium' },
+        { label: 'At most 300 pixels wide or high', value: 'thumb' },
+        { label: 'Small', value: 'small' },
+        { label: 'Very small', value: 'tiny' },
+        { label: 'Icon', value: 'icon' },
+      ],
+      'auto',
+    ),
+    placeAlign,
   ],
 }
 
@@ -245,34 +270,6 @@ const button: Block = {
   ],
 }
 
-const features: Block = {
-  slug: 'features',
-  interfaceName: 'FeaturesBlock',
-  labels: { singular: 'Feature boxes', plural: 'Feature boxes' },
-  fields: [
-    select(
-      'style',
-      'Look',
-      [
-        { label: 'Plain', value: 'plain' },
-        { label: 'Pink boxes with a white border', value: 'boxes' },
-      ],
-      'plain',
-    ),
-    {
-      name: 'items',
-      type: 'array',
-      labels: { singular: 'Box', plural: 'Boxes' },
-      fields: [
-        image(),
-        { name: 'title', type: 'textarea', label: 'Title' },
-        { name: 'text', type: 'textarea', label: 'Text' },
-        linkField(),
-      ],
-    },
-  ],
-}
-
 const faq: Block = {
   slug: 'faq',
   interfaceName: 'FaqBlock',
@@ -292,23 +289,6 @@ const faq: Block = {
           labels: { singular: 'Picture', plural: 'Pictures' },
           fields: [image()],
         },
-      ],
-    },
-  ],
-}
-
-const testimonials: Block = {
-  slug: 'testimonials',
-  interfaceName: 'TestimonialsBlock',
-  labels: { singular: 'Customer comments', plural: 'Customer comments' },
-  fields: [
-    {
-      name: 'items',
-      type: 'array',
-      labels: { singular: 'Comment', plural: 'Comments' },
-      fields: [
-        { name: 'quote', type: 'textarea', label: 'What they said' },
-        { name: 'name', type: 'text', label: 'Their name' },
       ],
     },
   ],
@@ -339,36 +319,81 @@ const form: Block = {
   ],
 }
 
-const table: Block = {
-  slug: 'table',
-  interfaceName: 'TableBlock',
-  labels: { singular: 'Table', plural: 'Tables' },
+export const hideOnPhone: Field = {
+  name: 'hideOnPhone',
+  type: 'checkbox',
+  label: 'Hide on phones',
+}
+
+const single: Block[] = [richText, picture, gallery, button, faq, form].map((block) => ({
+  ...block,
+  fields: [...block.fields, hideOnPhone],
+}))
+
+/** What a slide of a carousel can hold. */
+const inSlide = single.filter((block) => ['richText', 'gallery', 'button'].includes(block.slug))
+
+const slider: Block = {
+  slug: 'slider',
+  interfaceName: 'SliderBlock',
+  labels: { singular: 'Carousel', plural: 'Carousels' },
   fields: [
+    select(
+      'perView',
+      'How many on the screen',
+      ['1', '2', '3', '4', '5'].map((value) => ({ label: value, value })),
+      '1',
+    ),
+    select(
+      'arrows',
+      'Buttons',
+      [
+        { label: 'Below the slides', value: 'below' },
+        { label: 'On the slides', value: 'inside' },
+        { label: 'No buttons', value: 'none' },
+      ],
+      'below',
+    ),
+    select(
+      'auto',
+      'Move by itself',
+      [
+        { label: 'No', value: 'off' },
+        { label: 'Slowly', value: 'slow' },
+        { label: 'Normally', value: 'normal' },
+        { label: 'Quickly', value: 'fast' },
+      ],
+      'normal',
+    ),
+    // Left empty, a slide is as high as what is in it.
+    { name: 'height', type: 'number', label: 'Slide height' },
+    { name: 'width', type: 'number', label: 'Carousel width', defaultValue: 100 },
+    { name: 'fill', type: 'checkbox', label: 'Pictures fill the slide (trims their edges)' },
     {
-      name: 'rows',
+      name: 'slides',
       type: 'array',
-      labels: { singular: 'Line', plural: 'Lines' },
+      labels: { singular: 'Slide', plural: 'Slides' },
       fields: [
+        select(
+          'box',
+          'Box around this slide',
+          [
+            { label: 'None', value: 'none' },
+            { label: 'Pink with a white border', value: 'pink' },
+            { label: 'White with a shadow', value: 'white' },
+          ],
+          'none',
+        ),
         {
-          name: 'cells',
-          type: 'textarea',
-          label: 'Words in this line of the table',
-          admin: { description: 'Put the words for each column on their own line' },
+          name: 'blocks',
+          type: 'blocks',
+          label: 'In this slide',
+          blocks: inSlide,
         },
       ],
     },
+    hideOnPhone,
   ],
 }
 
-export const blocks: Block[] = [
-  heading,
-  richText,
-  picture,
-  gallery,
-  button,
-  features,
-  faq,
-  testimonials,
-  form,
-  table,
-]
+export const blocks: Block[] = [...single, slider]

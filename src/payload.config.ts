@@ -1,26 +1,42 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
+import { FormEntries } from './collections/FormEntries'
 import { Forms } from './collections/Forms'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
 import { Orders } from './collections/Orders'
-import { Header } from './globals/Header'
-import { Footer } from './globals/Footer'
-import { HomePage } from './globals/HomePage'
+import { globals } from './globals'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default buildConfig({
-  admin: { user: Users.slug, importMap: { baseDir: dirname } },
-  collections: [Pages, Posts, Products, Forms, Orders, Media, Users],
-  globals: [Header, Footer, HomePage],
+  admin: {
+    user: Users.slug,
+    importMap: { baseDir: dirname },
+    // The page itself, shown beside the form that edits it.
+    livePreview: {
+      collections: ['posts', 'products'],
+      globals: ['header', 'footer'],
+      url: ({ data, collectionConfig, globalConfig }) => {
+        if (globalConfig) return '/preview/home'
+        return data?.id ? `/preview/${collectionConfig!.slug}/${data.id}` : null
+      },
+      breakpoints: [
+        { label: 'Phone', name: 'phone', width: 390, height: 844 },
+        { label: 'Computer', name: 'computer', width: 1280, height: 800 },
+      ],
+    },
+  },
+  collections: [Pages, Posts, Products, Forms, FormEntries, Orders, Media, Users],
+  globals,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -28,4 +44,19 @@ export default buildConfig({
     pool: { connectionString: process.env.DATABASE_URL || process.env.DATABASE_URI },
   }),
   sharp,
+  // Without an email account set in .env, nothing is sent and entries are only kept.
+  ...(process.env.SMTP_HOST && {
+    email: nodemailerAdapter({
+      defaultFromAddress: process.env.EMAIL_FROM || process.env.SMTP_USER || '',
+      defaultFromName: 'Sugarcoated by Lisa website',
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT) || 587,
+        secure: Number(process.env.SMTP_PORT) === 465,
+        auth: process.env.SMTP_USER
+          ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+          : undefined,
+      },
+    }),
+  }),
 })

@@ -12,9 +12,11 @@ const choices = (question: Question) =>
     .map((option) => option.trim())
     .filter(Boolean)
 
-function Answer({ question, id, hint }: { question: Question; id: string; hint?: string }) {
+type Asked = { question: Question; id: string; name: string; hint?: string }
+
+function Answer({ question, id, name, hint }: Asked) {
   const type = question.type || 'text'
-  const common = { id, required: Boolean(question.required), 'aria-describedby': hint }
+  const common = { id, name, required: Boolean(question.required), 'aria-describedby': hint }
   const placeholder = question.placeholder || undefined
 
   if (type === 'textarea') return <textarea rows={5} placeholder={placeholder} {...common} />
@@ -38,7 +40,7 @@ function Answer({ question, id, hint }: { question: Question; id: string; hint?:
 }
 
 /** Several boxes that answer one question. */
-function Answers({ question, id }: { question: Question; id: string }) {
+function Answers({ question, id, name }: Asked) {
   const [ticked, setTicked] = useState(0)
   const required = Boolean(question.required)
 
@@ -47,7 +49,7 @@ function Answers({ question, id }: { question: Question; id: string }) {
       <div className="name">
         {['First Name', 'Last Name'].map((part) => (
           <div key={part}>
-            <input id={`${id}-${part}`} type="text" required={required} />
+            <input id={`${id}-${part}`} name={name} type="text" required={required} />
             <label className="hint" htmlFor={`${id}-${part}`}>
               {part}
             </label>
@@ -61,6 +63,8 @@ function Answers({ question, id }: { question: Question; id: string }) {
     <label className="choice" key={i}>
       <input
         type="checkbox"
+        name={name}
+        value={option}
         // One tick is enough.
         required={required && !ticked}
         onChange={(e) => setTicked(ticked + (e.target.checked ? 1 : -1))}
@@ -70,12 +74,13 @@ function Answers({ question, id }: { question: Question; id: string }) {
   ))
 }
 
-/** Shows the questions only: the inputs have no names and nothing is stored or sent. */
+type Sent = { state: 'no' | 'sending' | 'sent' | 'failed'; why?: string }
+
 export function Form({ form, width }: FormBlock) {
-  const [submitted, setSubmitted] = useState(false)
+  const [sent, setSent] = useState<Sent>({ state: 'no' })
   const prefix = useId()
   // Only an id if the form was not loaded, and nothing if it has been deleted.
-  const { note, fields, submitLabel }: Partial<FormData> =
+  const { id, note, fields, submitLabel }: Partial<FormData> =
     typeof form === 'object' ? (form ?? {}) : {}
   const questions = (fields ?? []).filter(
     (question) => question.label && (question.type !== 'checkboxes' || choices(question).length),
@@ -85,14 +90,37 @@ export function Form({ form, width }: FormBlock) {
   return (
     <form
       className={`block-form${width === 'narrow' ? ' form-narrow' : ''}`}
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault()
-        setSubmitted(true)
+        const target = e.currentTarget
+        const given = new FormData(target)
+        const answers = Object.fromEntries(
+          (fields ?? []).map((question, i) => {
+            const all = given.getAll(`q${i}`)
+            return [i, ['name', 'checkboxes'].includes(question.type ?? '') ? all : all[0]]
+          }),
+        )
+        setSent({ state: 'sending' })
+        try {
+          const response = await fetch('/api/form-entry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ form: id, answers, website: given.get('website') }),
+          })
+          const body = await response.json()
+          if (!response.ok) return setSent({ state: 'failed', why: body.error })
+          target.reset()
+          setSent({ state: 'sent' })
+        } catch {
+          setSent({ state: 'failed' })
+        }
       }}
     >
       {note && <p className="hint">{note}</p>}
       {questions.map((question, i) => {
         const id = `${prefix}-${i}`
+        // Answers are sent by the question's place on the whole form.
+        const name = `q${fields!.indexOf(question)}`
         const group = question.type === 'name' || question.type === 'checkboxes'
         const Field = group ? 'fieldset' : 'div'
         const Label = group ? 'legend' : 'label'
@@ -108,9 +136,9 @@ export function Form({ form, width }: FormBlock) {
               {question.required && <span aria-hidden="true"> *</span>}
             </Label>
             {group ? (
-              <Answers question={question} id={id} />
+              <Answers question={question} id={id} name={name} />
             ) : (
-              <Answer question={question} id={id} hint={hint} />
+              <Answer question={question} id={id} name={name} hint={hint} />
             )}
             {question.help && (
               <p className="hint" id={hint}>
@@ -120,8 +148,16 @@ export function Form({ form, width }: FormBlock) {
           </Field>
         )
       })}
-      <button type="submit">{submitLabel || 'Submit'}</button>
-      <p role="status">{submitted && 'Sorry, this form is not available yet.'}</p>
+      {/* For programs that fill in every box. People never see it. */}
+      <input className="not-for-people" name="website" tabIndex={-1} autoComplete="off" />
+      <button type="submit" disabled={sent.state === 'sending'}>
+        {sent.state === 'sending' ? 'Sending…' : submitLabel || 'Submit'}
+      </button>
+      <p role="status">
+        {sent.state === 'sent' && 'Thank you, your message has been sent.'}
+        {sent.state === 'failed' &&
+          (sent.why || 'That could not be sent. Please check your connection and try again.')}
+      </p>
     </form>
   )
 }

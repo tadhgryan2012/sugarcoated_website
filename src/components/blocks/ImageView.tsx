@@ -5,12 +5,19 @@ import type { ImageBlock } from '@/payload-types'
 
 import { loaded, Picture } from './Picture'
 
-export function ImageView({ image, width, shape, behind, href, align }: ImageBlock) {
+export function ImageView({ image, width, shape, behind, href, align, crop }: ImageBlock) {
   const media = loaded(image)
   if (!media) return null
   const link = safeHref(href)
   const back = loaded(behind)
-  const picture = <Picture media={media} sizes="(max-width: 767px) 100vw, 570px" />
+  const picture = (
+    <Picture
+      media={media}
+      crop={crop}
+      frame={shape === 'round' ? 1 : undefined}
+      sizes="(max-width: 767px) 100vw, 570px"
+    />
+  )
 
   const front = (
     <div

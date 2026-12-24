@@ -1,0 +1,53 @@
+/* With the preview open on a wide screen, the form scrolls by itself beside it. */
+@media (min-width: 1025px) {
+  .collection-edit__main-wrapper:has(.live-preview-window--is-live-previewing)
+    > .collection-edit__main,
+  .global-edit__main-wrapper:has(.live-preview-window--is-live-previewing) > .global-edit__main {
+    position: sticky;
+    top: var(--doc-controls-height);
+    height: var(--pane-height, calc(100vh - var(--doc-controls-height)));
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .live-preview-window.live-preview-window--is-live-previewing {
+    height: var(--pane-height, calc(100vh - var(--doc-controls-height)));
+  }
+}
+
+/* A preview shrunk until the whole width of the screen it stands for is in view. */
+.live-preview-window__main.fitted {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+
+  div {
+    position: static !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  iframe {
+    position: absolute;
+    top: 16px;
+    left: calc(50% - var(--fit-width) / 2);
+    width: var(--fit-width) !important;
+    height: var(--fit-height) !important;
+    transform: scale(var(--fit-scale)) !important;
+    transform-origin: top center;
+    box-shadow: 0 0 0 1px var(--theme-elevation-250);
+  }
+}
+
+/* Zooming has no effect on a fitted preview. */
+.live-preview-window:has(.fitted) .live-preview-toolbar-controls__zoom {
+  display: none;
+}
+
+.editing-now {
+  outline: 3px solid var(--theme-success-500);
+  outline-offset: 2px;
+}

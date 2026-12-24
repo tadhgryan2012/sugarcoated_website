@@ -7,6 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { isPaidPage, isRemovedPage, isRestricted } from '../../scripts/import/restricted'
 import config from '@/payload.config'
 import { contentDir, imageDir, seedDocuments } from '@/seed/documents'
+import { heading } from '../helpers/heading'
 
 let payload: Payload
 let dir: string
@@ -59,7 +60,7 @@ const documents = {
         columns: [
           {
             blocks: [
-              { blockType: 'heading', text: 'Hello' },
+              heading('Hello'),
               formBlock,
               { blockType: 'image', image: picture },
               {
@@ -91,7 +92,11 @@ const everything = { forms: 1, pages: 1, posts: 1, products: 1 }
 
 async function clear() {
   for (const collection of ['pages', 'posts', 'products', 'forms', 'media'] as const) {
-    await payload.delete({ collection, where: { id: { exists: true } } })
+    await payload.delete({
+      collection,
+      where: { id: { exists: true } },
+      context: { removingEverything: true },
+    })
   }
 }
 

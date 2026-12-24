@@ -39,7 +39,7 @@ async function withUploads(payload: Payload, value: unknown): Promise<unknown> {
 }
 
 /** Adds the forms that are not there yet. Pages link to them, so they come first. */
-async function seedForms(payload: Payload, folder: string) {
+export async function seedForms(payload: Payload, folder: string) {
   let created = 0
   if (!fs.existsSync(folder)) return created
   for (const name of fs.readdirSync(folder).sort()) {

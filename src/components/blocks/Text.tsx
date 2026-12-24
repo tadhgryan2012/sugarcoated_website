@@ -2,18 +2,19 @@ import React from 'react'
 
 import type { RichTextBlock } from '@/payload-types'
 
-import { Prose } from './Prose'
+import { Heading, Prose } from './Prose'
 import { textClass } from './textClass'
 
 export function Text(block: RichTextBlock) {
-  const { bullets, spacedList, indent, smallOnPhone } = block
-  const classes = [
-    textClass(block, 'body'),
-    bullets?.startsWith('arrows') && 'arrows',
-    bullets === 'arrowsInline' && 'arrows-inline',
-    spacedList && 'spaced-list',
-    indent && 'indent',
-    smallOnPhone && 'small-on-phone',
-  ]
-  return <Prose data={block.content} className={classes.filter(Boolean).join(' ')} />
+  const { content, level, font } = block
+  const heading = font === 'heading' || font === 'card'
+  const classes = textClass(block, 'body')
+  const list = content?.root?.children?.some((node) => node.type === 'list')
+
+  // A heading of the page, at the size of its place in it.
+  if (level && !list) {
+    return <Heading data={content} level={level} className={classes} />
+  }
+  // Words in heading lettering are headings too.
+  return <Prose data={content} className={classes} headings={heading} />
 }

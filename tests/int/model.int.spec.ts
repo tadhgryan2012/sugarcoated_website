@@ -6,6 +6,7 @@ import Shop from '@/app/(frontend)/shop/page'
 import { ShopList } from '@/components/ShopList'
 import { POST as checkout } from '@/app/api/checkout/route'
 import config from '@/payload.config'
+import { heading } from '../helpers/heading'
 
 const createSession = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/stripe', () => ({
@@ -34,7 +35,11 @@ const richText = (text: string) => ({
 
 async function clear() {
   for (const collection of ['pages', 'posts', 'products'] as const) {
-    await payload.delete({ collection, where: { id: { exists: true } } })
+    await payload.delete({
+      collection,
+      where: { id: { exists: true } },
+      context: { removingEverything: true },
+    })
   }
   await payload.delete({ collection: 'media', where: { alt: { equals: 'model test' } } })
 }
@@ -80,17 +85,14 @@ describe('Content model', () => {
       },
     })
     const blocks = [
-      { blockType: 'heading' as const, text: 'Hello', level: '1' as const, ...style },
+      heading('Hello', '1', style),
       { blockType: 'richText' as const, content: richText('Words'), ...style },
       {
         blockType: 'richText' as const,
         content: richText('Words'),
-        bullets: 'arrows' as const,
-        spacedList: true,
-        indent: true,
-        smallOnPhone: true,
+        level: '3' as const,
+        hideOnPhone: true,
       },
-      { blockType: 'table' as const, rows: [{ cells: 'One\nTwo' }] },
       { blockType: 'image' as const, image: mediaId, width: 'medium' as const, href: '/a/' },
       {
         blockType: 'image' as const,
@@ -112,15 +114,9 @@ describe('Content model', () => {
         align: 'left' as const,
       },
       {
-        blockType: 'features' as const,
-        items: [{ image: mediaId, title: 'T', text: 'Body', href: '/b/' }],
-      },
-      { blockType: 'features' as const, style: 'boxes' as const, items: [{ title: 'One\nTwo' }] },
-      {
         blockType: 'faq' as const,
         items: [{ question: 'Q?', answer: 'A.', images: [{ image: mediaId }] }],
       },
-      { blockType: 'testimonials' as const, items: [{ quote: 'Lovely', name: 'Ann' }] },
       { blockType: 'form' as const, form: formId, width: 'narrow' as const },
     ]
 
@@ -138,9 +134,7 @@ describe('Content model', () => {
             backgroundImage: mediaId,
             backgroundFit: 'whole',
             edge: 'clouds',
-            width: 'narrow',
-            align: 'top',
-            reverseOnPhone: true,
+            hideOnPhone: true,
             spacing: 'large',
             columns: [
               { width: 'twoThirds', blocks },
@@ -164,9 +158,7 @@ describe('Content model', () => {
       backgroundImage: mediaId,
       backgroundFit: 'whole',
       edge: 'clouds',
-      width: 'narrow',
-      align: 'top',
-      reverseOnPhone: true,
+      hideOnPhone: true,
       spacing: 'large',
     })
     expect(page.rows![0].columns[1].box).toBe('white')
@@ -286,9 +278,7 @@ describe('Content model', () => {
           _status: 'published',
           rows: [
             {
-              columns: [
-                { blocks: [{ blockType: 'heading', text: 'x', colour: '#ff0000' as 'pink' }] },
-              ],
+              columns: [{ blocks: [heading('x', '2', { colour: '#ff0000' })] }],
             },
           ],
         },

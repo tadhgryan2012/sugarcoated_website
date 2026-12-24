@@ -9,11 +9,40 @@
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Bespoke Wedding Cakes",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Bespoke Wedding Cakes",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             }
@@ -156,12 +185,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-36045d45-734c-492b-bea2-0e48acb3d114.jpg",
-                "alt": "Personalised white iced heart-shaped wedding favour biscuits individually packaged with a white ribbon."
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-36045d45-734c-492b-bea2-0e48acb3d114.jpg",
+                    "alt": "Personalised white iced heart-shaped wedding favour biscuits individually packaged with a white ribbon."
+                  }
+                }
+              ],
+              "width": "medium",
+              "shape": "natural",
+              "align": "center"
             }
           ],
           "hideOnPhone": true
@@ -170,11 +205,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Favours",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Favours",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -287,11 +351,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Cake Flavours & Tastings",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Cake Flavours & Tastings",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -653,8 +746,7 @@
               "size": "normal",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "spacedList": true
+              "align": "left"
             }
           ]
         },
@@ -662,12 +754,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-03-20230630_135124168_ios.jpg",
-                "alt": "Wedding cake tasting box containing a selection of individually packaged cake flavours by Sugarcoated by Lisa."
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-03-20230630_135124168_ios.jpg",
+                    "alt": "Wedding cake tasting box containing a selection of individually packaged cake flavours by Sugarcoated by Lisa."
+                  }
+                }
+              ],
+              "width": "medium",
+              "shape": "natural",
+              "align": "center"
             }
           ],
           "hideOnPhone": true
@@ -681,12 +779,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-e102a5d5-8bd0-4b02-b0db-3ab45be76f47.jpg",
-                "alt": "Bride and Groom cutting thheir 3 tier white wedding cake decorated with soft pink sugar flowers and pearls"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-e102a5d5-8bd0-4b02-b0db-3ab45be76f47.jpg",
+                    "alt": "Bride and Groom cutting thheir 3 tier white wedding cake decorated with soft pink sugar flowers and pearls"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -694,11 +798,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Cake Pricing",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Cake Pricing",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -891,11 +1024,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Dessert Tables",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Dessert Tables",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1342,8 +1504,7 @@
               "size": "normal",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "spacedList": true
+              "align": "left"
             }
           ]
         },
@@ -1351,12 +1512,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-wedding-dessert-table-collage.jpg",
-                "alt": "Wedding Dessert Tables"
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-wedding-dessert-table-collage.jpg",
+                    "alt": "Wedding Dessert Tables"
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -1369,11 +1536,40 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "How to Book Your Wedding Cake",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "How to Book Your Wedding Cake",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1646,12 +1842,18 @@
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2026-12-img_9850.jpg",
-                "alt": "Cake designer arranging delicate pink and ivory wafer paper flowers on a three-tier burgundy wedding cake featuring sculptural bows, textured lace detailing and trailing foliage."
-              },
-              "width": "full"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2026-12-img_9850.jpg",
+                    "alt": "Cake designer arranging delicate pink and ivory wafer paper flowers on a three-tier burgundy wedding cake featuring sculptural bows, textured lace detailing and trailing foliage."
+                  }
+                }
+              ],
+              "width": "full",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -1659,17 +1861,45 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Wedding Cake Gallery",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Wedding Cake Gallery",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },
@@ -1839,7 +2069,8 @@
                   },
                   "caption": "Birch Bark Effect Wedding cake"
                 }
-              ]
+              ],
+              "layout": "columns"
             }
           ]
         }
@@ -1852,11 +2083,40 @@
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Contact Questionnaire",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Contact Questionnaire",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "center"
             },

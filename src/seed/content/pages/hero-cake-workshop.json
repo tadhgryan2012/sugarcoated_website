@@ -6,18 +6,23 @@
   "rows": [
     {
       "background": "pink",
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-07-2sugarcoated-by-lisa-logos_the-membership-logo-pink-bg.jpg",
-                "alt": "Hero Cake Workshop"
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-07-2sugarcoated-by-lisa-logos_the-membership-logo-pink-bg.jpg",
+                    "alt": "Hero Cake Workshop"
+                  }
+                }
+              ],
+              "width": "thumb",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         }
@@ -25,28 +30,83 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Create Any Celebration Cake With Ease",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Create Any Celebration Cake With Ease",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "large",
               "font": "heading",
+              "size": "large",
               "colour": "default",
               "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "A Simple System That Works Every Single Time",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A Simple System That Works Every Single Time",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "small",
               "font": "heading",
+              "size": "small",
               "colour": "default",
               "align": "center"
             },
@@ -86,8 +146,7 @@
               "size": "xlarge",
               "font": "body",
               "colour": "dark",
-              "align": "center",
-              "smallOnPhone": true
+              "align": "center"
             }
           ]
         }
@@ -95,19 +154,23 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
-      "align": "top",
       "columns": [
         {
           "width": "half",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-12-inac-sugar-4.jpg",
-                "alt": "Hero Cake Workshop"
-              },
-              "width": "medium"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-12-inac-sugar-4.jpg",
+                    "alt": "Hero Cake Workshop"
+                  }
+                }
+              ],
+              "width": "medium",
+              "shape": "natural",
+              "align": "center"
             }
           ],
           "hideOnPhone": true
@@ -151,8 +214,7 @@
               "size": "xlarge",
               "font": "body",
               "colour": "dark",
-              "align": "left",
-              "smallOnPhone": true
+              "align": "left"
             },
             {
               "blockType": "form",
@@ -166,7 +228,6 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
@@ -216,7 +277,6 @@
     },
     {
       "background": "pink",
-      "width": "wide",
       "columns": [
         {
           "width": "full",
@@ -257,8 +317,7 @@
               "size": "xlarge",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "indent": true
+              "align": "left"
             },
             {
               "blockType": "richText",
@@ -345,9 +404,7 @@
               "size": "large",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "bullets": "arrowsInline",
-              "indent": true
+              "align": "left"
             },
             {
               "blockType": "richText",
@@ -445,8 +502,7 @@
               "size": "large",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "indent": true
+              "align": "left"
             },
             {
               "blockType": "richText",
@@ -552,9 +608,7 @@
               "size": "large",
               "font": "body",
               "colour": "default",
-              "align": "left",
-              "bullets": "arrowsInline",
-              "indent": true
+              "align": "left"
             },
             {
               "blockType": "richText",
@@ -592,16 +646,21 @@
               "size": "xlarge",
               "font": "body",
               "colour": "default",
-              "align": "center",
-              "smallOnPhone": true
+              "align": "center"
             },
             {
-              "blockType": "image",
-              "image": {
-                "file": "icon-arrow-alt-circle-down-ffffff.png",
-                "alt": "arrow alt circle down"
-              },
-              "width": "icon"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "icon-arrow-alt-circle-down-ffffff.png",
+                    "alt": "arrow alt circle down"
+                  }
+                }
+              ],
+              "width": "icon",
+              "shape": "natural",
+              "align": "center"
             },
             {
               "blockType": "richText",
@@ -639,8 +698,7 @@
               "size": "xlarge",
               "font": "body",
               "colour": "default",
-              "align": "center",
-              "smallOnPhone": true
+              "align": "center"
             },
             {
               "blockType": "form",
@@ -655,18 +713,45 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "WHAT YOU'LL LEARN",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "WHAT YOU'LL LEARN",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -884,17 +969,43 @@
               "size": "large",
               "font": "body",
               "colour": "dark",
-              "align": "left",
-              "smallOnPhone": true,
-              "indent": true
+              "align": "left"
             },
             {
-              "blockType": "heading",
-              "text": "WHO THIS WORKSHOP IS FOR?",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "WHO THIS WORKSHOP IS FOR?",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1149,17 +1260,43 @@
               "size": "large",
               "font": "body",
               "colour": "dark",
-              "align": "left",
-              "smallOnPhone": true,
-              "indent": true
+              "align": "left"
             },
             {
-              "blockType": "heading",
-              "text": "WHAT PAST STUDENTS SAY",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "WHAT PAST STUDENTS SAY",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1228,17 +1365,43 @@
               "size": "large",
               "font": "body",
               "colour": "dark",
-              "align": "center",
-              "smallOnPhone": true,
-              "indent": true
+              "align": "center"
             },
             {
-              "blockType": "heading",
-              "text": "A MESSAGE FROM LISA",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "A MESSAGE FROM LISA",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             }
@@ -1248,19 +1411,23 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
-      "align": "top",
       "columns": [
         {
           "width": "quarter",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2020-08-lisa.jpg",
-                "alt": "Hero Cake Workshop"
-              },
-              "width": "small"
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2020-08-lisa.jpg",
+                    "alt": "Hero Cake Workshop"
+                  }
+                }
+              ],
+              "width": "small",
+              "shape": "natural",
+              "align": "center"
             }
           ]
         },
@@ -1371,18 +1538,45 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "FREQUENTLY ASKED QUESTIONS",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "FREQUENTLY ASKED QUESTIONS",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1562,9 +1756,7 @@
               "size": "large",
               "font": "body",
               "colour": "dark",
-              "align": "left",
-              "smallOnPhone": true,
-              "indent": true
+              "align": "left"
             },
             {
               "blockType": "form",
@@ -1574,12 +1766,40 @@
               "width": "narrow"
             },
             {
-              "blockType": "heading",
-              "text": "WORKSHOP DETAILS",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "WORKSHOP DETAILS",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "2",
-              "smallOnPhone": true,
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -1735,9 +1955,7 @@
               "size": "large",
               "font": "body",
               "colour": "dark",
-              "align": "left",
-              "smallOnPhone": true,
-              "indent": true
+              "align": "left"
             }
           ]
         }
@@ -1746,7 +1964,6 @@
     },
     {
       "background": "plum",
-      "width": "wide",
       "columns": [
         {
           "width": "full",

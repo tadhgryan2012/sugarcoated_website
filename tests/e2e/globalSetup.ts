@@ -27,25 +27,13 @@ export default async function globalSetup() {
     slug: 'footer',
     data: { blocks: [], quickLinks: [], email: null, address: null },
   })
-  await payload.updateGlobal({
-    slug: 'home-page',
-    data: {
-      intro: {
-        headingTop: null,
-        headingBottom: null,
-        body: null,
-        buttonLabel: null,
-        buttonHref: null,
-        image: null,
-      },
-      cards: [],
-      testimonials: [],
-    },
-  })
-
   // Left-over documents would take addresses the tests and the seed use.
-  for (const collection of ['pages', 'posts', 'products'] as const) {
-    await payload.delete({ collection, where: { id: { exists: true } } })
+  for (const collection of ['pages', 'posts', 'products', 'form-entries'] as const) {
+    await payload.delete({
+      collection,
+      where: { id: { exists: true } },
+      context: { removingEverything: true },
+    })
   }
 
   execSync('npm run seed', { stdio: 'inherit' })

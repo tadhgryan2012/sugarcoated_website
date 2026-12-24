@@ -4,17 +4,45 @@
   "description": "Looking for easy, family-friendly recipes, baking tips, and kitchen inspiration? You’re in the right place.",
   "rows": [
     {
-      "width": "wide",
       "columns": [
         {
           "width": "full",
           "blocks": [
             {
-              "blockType": "heading",
-              "text": "Let’s Cook, Create, and Stay Organised!",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Let’s Cook, Create, and Stay Organised!",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "1",
-              "size": "normal",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -102,28 +130,60 @@
       "spacing": "normal"
     },
     {
-      "width": "wide",
-      "align": "top",
       "columns": [
         {
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-07-sugarcoated-by-lisa-logos_sm-logo-kids-events.jpg",
-                "alt": "Limited Time Offer! Recipe Bundle"
-              },
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-07-sugarcoated-by-lisa-logos_sm-logo-kids-events.jpg",
+                    "alt": "Limited Time Offer! Recipe Bundle"
+                  },
+                  "href": "/product/limited-time-offer-recipe-bundle/"
+                }
+              ],
               "width": "small",
-              "align": "left",
-              "href": "/product/limited-time-offer-recipe-bundle/"
+              "shape": "natural",
+              "align": "left"
             },
             {
-              "blockType": "heading",
-              "text": "Limited Time Offer! Recipe Bundle",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Limited Time Offer! Recipe Bundle",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "large",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -167,27 +227,62 @@
               "href": "/product/limited-time-offer-recipe-bundle/",
               "align": "left"
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "2025-07-summer-bakes-1.jpg",
-                "alt": "Sugarcoated Summer Bakes Pack"
-              },
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "2025-07-summer-bakes-1.jpg",
+                    "alt": "Sugarcoated Summer Bakes Pack"
+                  },
+                  "href": "/product/sugarcoated-summer-bakes-pack/"
+                }
+              ],
               "width": "small",
-              "align": "left",
-              "href": "/product/sugarcoated-summer-bakes-pack/"
+              "shape": "natural",
+              "align": "left"
             },
             {
-              "blockType": "heading",
-              "text": "Sugarcoated Summer Bakes Pack",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Sugarcoated Summer Bakes Pack",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "large",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -231,27 +326,62 @@
               "href": "/product/sugarcoated-summer-bakes-pack/",
               "align": "left"
             }
-          ]
+          ],
+          "box": "white"
         },
         {
           "width": "third",
           "blocks": [
             {
-              "blockType": "image",
-              "image": {
-                "file": "edd-2025-07-backtoschool-1.jpg",
-                "alt": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack"
-              },
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "edd-2025-07-backtoschool-1.jpg",
+                    "alt": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack"
+                  },
+                  "href": "/product/bake-ahead-freeze-lunchbox-treats-recipe-pack/"
+                }
+              ],
               "width": "small",
-              "align": "left",
-              "href": "/product/bake-ahead-freeze-lunchbox-treats-recipe-pack/"
+              "shape": "natural",
+              "align": "left"
             },
             {
-              "blockType": "heading",
-              "text": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack",
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Bake Ahead & Freeze: Lunchbox Treats Recipe Pack",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
               "level": "3",
-              "size": "large",
               "font": "heading",
+              "size": "normal",
               "colour": "default",
               "align": "left"
             },
@@ -295,7 +425,8 @@
               "href": "/product/bake-ahead-freeze-lunchbox-treats-recipe-pack/",
               "align": "left"
             }
-          ]
+          ],
+          "box": "white"
         }
       ],
       "spacing": "normal"

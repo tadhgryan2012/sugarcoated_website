@@ -1,25 +1,12 @@
 import type { Metadata } from 'next'
-import { Crimson_Pro, Dosis, Poppins, Roboto, Roboto_Slab } from 'next/font/google'
 import { getPayload } from 'payload'
 import React from 'react'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { fonts } from '@/lib/fonts'
 import config from '@/payload.config'
 import './styles.css'
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-body',
-})
-const crimson = Crimson_Pro({ subsets: ['latin'], variable: '--font-heading' })
-const dosis = Dosis({ subsets: ['latin'], variable: '--font-title' })
-const robotoSlab = Roboto_Slab({ subsets: ['latin'], variable: '--font-phone' })
-const roboto = Roboto({ subsets: ['latin'], variable: '--font-name' })
-
-const fonts = [poppins, crimson, dosis, robotoSlab, roboto].map((f) => f.variable).join(' ')
 
 export const metadata: Metadata = {
   icons: {

@@ -14,6 +14,7 @@ import { isPaidPage, isRemovedPage } from './import/restricted'
 
 import { contentDir } from '../src/seed/documents'
 import { imageDir } from '../src/seed/upload'
+import { withoutRetired } from '../src/upgrade/convert'
 import { convertDocument, type ImageRequest } from './import/convert'
 import { shareForms } from './import/forms'
 import { fetchLive, fetchOnce, site } from './import/fetch'
@@ -133,7 +134,10 @@ for (const address of paths) {
     const sorted = Object.fromEntries(Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1)))
     fs.writeFileSync(namesFile, `${JSON.stringify(sorted, null, 2)}\n`)
     for (const [file, content] of pictures) fs.writeFileSync(path.join(imageDir, file), content)
-    fs.writeFileSync(target, `${JSON.stringify(shared.data, null, 2)}\n`)
+    // The live site's cards, comments and tables are saved as columns and text.
+    const saved: any = shared.data
+    if (saved.rows) saved.rows = withoutRetired(saved.rows)
+    fs.writeFileSync(target, `${JSON.stringify(saved, null, 2)}\n`)
     const size = [...pictures.values()].reduce((sum, { length }) => sum + length, 0)
     console.log(
       `  saved to ${collection}, ${pictures.size} new files, ${Math.round(size / 1024)} KB`,
