@@ -45,6 +45,9 @@ next-env.d.ts
 
 /media
 
+# Files that are sold, and pictures from customers
+/private-files
+
 # Playwright
 node_modules/
 /test-results/

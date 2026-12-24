@@ -14,7 +14,7 @@ export const contentDir = path.resolve(path.dirname(fileURLToPath(import.meta.ur
  * A copy of the value with every `{ file, alt }` replaced by the id of the uploaded picture, and
  * every `{ formKey }` by the id of that form.
  */
-async function withUploads(payload: Payload, value: unknown): Promise<unknown> {
+export async function withUploads(payload: Payload, value: unknown): Promise<unknown> {
   // One at a time: parallel uploads can collide on file names.
   if (Array.isArray(value)) {
     const items = []
@@ -31,6 +31,12 @@ async function withUploads(payload: Payload, value: unknown): Promise<unknown> {
     if (!form) throw new Error(`There is no form "${String(value.formKey)}"`)
     return form.id
   }
+  if ('sectionKey' in value) {
+    const where = { seedKey: { equals: value.sectionKey } }
+    const { docs } = await payload.find({ collection: 'shop-sections', where, limit: 1, depth: 0 })
+    if (!docs[0]) throw new Error(`There is no shop section "${String(value.sectionKey)}"`)
+    return docs[0].id
+  }
   const entries: [string, unknown][] = []
   for (const [key, item] of Object.entries(value)) {
     entries.push([key, await withUploads(payload, item)])
@@ -39,16 +45,22 @@ async function withUploads(payload: Payload, value: unknown): Promise<unknown> {
 }
 
 /** Adds the forms that are not there yet. Pages link to them, so they come first. */
-export async function seedForms(payload: Payload, folder: string) {
+export const seedForms = (payload: Payload, folder: string) => seedPlain(payload, 'forms', folder)
+
+/** The sections of the shop, which products are put in. */
+export const seedSections = (payload: Payload, folder: string) =>
+  seedPlain(payload, 'shop-sections', folder)
+
+async function seedPlain(payload: Payload, collection: 'forms' | 'shop-sections', folder: string) {
   let created = 0
   if (!fs.existsSync(folder)) return created
   for (const name of fs.readdirSync(folder).sort()) {
     if (!name.endsWith('.json')) continue
     const key = path.parse(name).name
     const where = { seedKey: { equals: key } }
-    if ((await payload.count({ collection: 'forms', where })).totalDocs) continue
+    if ((await payload.count({ collection, where })).totalDocs) continue
     const data = JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8'))
-    await payload.create({ collection: 'forms', data: { ...data, seedKey: key } })
+    await payload.create({ collection, data: { ...data, seedKey: key } })
     created++
   }
   return created
@@ -77,11 +89,16 @@ async function exists(payload: Payload, collection: CollectionSlug, slug: string
 }
 
 /** Adds the forms, pages, posts and products that are not there yet. Returns how many were added. */
-export async function seedDocuments(payload: Payload, dir = contentDir) {
-  const created = { forms: 0, pages: 0, posts: 0, products: 0 }
+export async function seedDocuments(
+  payload: Payload,
+  dir = contentDir,
+  kinds: readonly ('pages' | 'posts' | 'products')[] = ['pages', 'posts', 'products'],
+) {
+  const created = { forms: 0, sections: 0, pages: 0, posts: 0, products: 0 }
   created.forms = await seedForms(payload, path.join(dir, 'forms'))
+  created.sections = await seedSections(payload, path.join(dir, 'sections'))
 
-  for (const collection of ['pages', 'posts', 'products'] as const) {
+  for (const collection of kinds) {
     const folder = path.join(dir, collection)
     if (!fs.existsSync(folder)) continue
 

@@ -6,6 +6,7 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
+import { Customers } from './collections/Customers'
 import { FormEntries } from './collections/FormEntries'
 import { Forms } from './collections/Forms'
 import { Media } from './collections/Media'
@@ -13,6 +14,17 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
 import { Orders } from './collections/Orders'
+import { ShopSections } from './collections/ShopSections'
+import { BasketItems } from './collections/BasketItems'
+import { Discounts } from './collections/Discounts'
+import { GiftCards } from './collections/GiftCards'
+import { Checkouts } from './collections/Checkouts'
+import { PrivateFiles } from './collections/PrivateFiles'
+import { Newsletters, NewsletterSends } from './collections/Newsletters'
+import { SentEmails } from './collections/SentEmails'
+import { Payments } from './collections/Payments'
+import { storagePlugins } from './lib/storage'
+import { collectionInMenu, globalInMenu } from './components/admin/menu/screens'
 import { globals } from './globals'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -21,6 +33,9 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: dirname },
+    components: {
+      views: { dashboard: { Component: '/components/admin/menu/Home#Home' } },
+    },
     // The page itself, shown beside the form that edits it.
     livePreview: {
       collections: ['posts', 'products'],
@@ -35,8 +50,28 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Pages, Posts, Products, Forms, FormEntries, Orders, Media, Users],
-  globals,
+  collections: [
+    Orders,
+    FormEntries,
+    Customers,
+    Products,
+    ShopSections,
+    PrivateFiles,
+    SentEmails,
+    Payments,
+    Checkouts,
+    BasketItems,
+    GiftCards,
+    Discounts,
+    Pages,
+    Posts,
+    Newsletters,
+    NewsletterSends,
+    Forms,
+    Media,
+    Users,
+  ].map(collectionInMenu),
+  globals: globals.map(globalInMenu),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -44,6 +79,7 @@ export default buildConfig({
     pool: { connectionString: process.env.DATABASE_URL || process.env.DATABASE_URI },
   }),
   sharp,
+  plugins: storagePlugins,
   // Without an email account set in .env, nothing is sent and entries are only kept.
   ...(process.env.SMTP_HOST && {
     email: nodemailerAdapter({

@@ -2,7 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 export const FormSettings: GlobalConfig = {
   slug: 'form-settings',
-  label: 'Form emails',
+  label: 'Your email address',
   access: {
     read: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
@@ -11,10 +11,10 @@ export const FormSettings: GlobalConfig = {
     {
       name: 'sendTo',
       type: 'email',
-      label: 'Send form entries to this email address',
+      label: 'Your email address',
       admin: {
         description:
-          'Every entry is also kept under Form entries. Emails only leave once the site has been given an email account to send from.',
+          'Enquiries and notices of payments go here. Enquiries are also kept under Enquiries. Emails only leave once the site has been given an email account to send from.',
       },
     },
   ],

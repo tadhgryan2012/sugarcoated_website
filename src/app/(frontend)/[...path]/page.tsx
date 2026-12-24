@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shared = loaded(found.post?.image)?.url
   return {
     title,
+    alternates: { canonical: `/${found.page?.slug ?? found.post!.slug}` },
     ...(hideFromSearch && { robots: { index: false } }),
     // Without a summary the site's own description stays.
     ...(summary && { description: summary }),

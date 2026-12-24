@@ -29,14 +29,8 @@ export default async function Preview({ params }: Props) {
     shown = post && <PostContent post={post} editable />
   } else {
     const product = await payload.findByID({ collection, ...found })
-    shown = product?.slug ? (
-      <ProductPage params={Promise.resolve({ slug: product.slug })} />
-    ) : (
-      product && (
-        <main className="shop">
-          <p>Give the product a web address to see its page here.</p>
-        </main>
-      )
+    shown = product && (
+      <ProductPage preview params={Promise.resolve({ slug: product.slug || String(product.id) })} />
     )
   }
   if (!shown) notFound()

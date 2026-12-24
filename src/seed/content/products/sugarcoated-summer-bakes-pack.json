@@ -2,36 +2,20 @@
   "slug": "sugarcoated-summer-bakes-pack",
   "name": "Sugarcoated Summer Bakes Pack",
   "position": 11,
-  "categories": [
-    "downloads"
-  ],
   "image": {
     "file": "2025-07-summer-bakes-1-800.jpg",
     "alt": "Sugarcoated Summer Bakes Pack"
   },
+  "sells": "download",
+  "sections": [
+    {
+      "sectionKey": "downloads"
+    }
+  ],
+  "price": 10,
   "details": {
     "root": {
       "children": [
-        {
-          "children": [
-            {
-              "detail": 0,
-              "format": 0,
-              "mode": "normal",
-              "style": "",
-              "text": "€10.00",
-              "type": "text",
-              "version": 1
-            }
-          ],
-          "direction": null,
-          "format": "",
-          "indent": 0,
-          "type": "paragraph",
-          "version": 1,
-          "textFormat": 0,
-          "textStyle": ""
-        },
         {
           "children": [
             {

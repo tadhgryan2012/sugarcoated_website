@@ -1,17 +1,8 @@
 import { getPayload, Payload } from 'payload'
-import { render, screen, cleanup } from '@testing-library/react'
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import Shop from '@/app/(frontend)/shop/page'
-import { ShopList } from '@/components/ShopList'
-import { POST as checkout } from '@/app/api/checkout/route'
 import config from '@/payload.config'
 import { heading } from '../helpers/heading'
-
-const createSession = vi.hoisted(() => vi.fn())
-vi.mock('@/lib/stripe', () => ({
-  stripe: () => ({ checkout: { sessions: { create: createSession } } }),
-}))
 
 let payload: Payload
 let mediaId: number
@@ -56,7 +47,6 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-  cleanup()
   await clear()
 })
 
@@ -228,46 +218,6 @@ describe('Content model', () => {
     expect(product.gallery).toHaveLength(1)
   })
 
-  it('a product without a price has no Buy button and cannot be checked out', async () => {
-    const { docs } = await payload.find({
-      collection: 'products',
-      where: { slug: { equals: 'gift-card' } },
-    })
-
-    render(await ShopList(Shop().props))
-    expect(screen.getByRole('heading', { name: 'Gift card' })).toBeTruthy()
-    expect(screen.queryByRole('button')).toBeNull()
-
-    const body = new FormData()
-    body.set('id', String(docs[0].id))
-    const res = await checkout(
-      new Request('http://localhost/api/checkout', { method: 'POST', body }),
-    )
-    expect(res.status).toBe(409)
-  })
-
-  it('a product given a price can be checked out', async () => {
-    createSession.mockResolvedValue({ url: 'https://checkout.example/1' })
-    const { id } = await payload.create({
-      collection: 'products',
-      data: { name: 'By hand', price: 8.5 },
-    })
-    const body = new FormData()
-    body.set('id', String(id))
-    const res = await checkout(
-      new Request('http://localhost/api/checkout', { method: 'POST', body }),
-    )
-    expect(res.status).toBe(303)
-    expect(res.headers.get('location')).toBe('https://checkout.example/1')
-    const [{ line_items, metadata }] = createSession.mock.calls[0]
-    expect(line_items[0].price_data).toMatchObject({
-      unit_amount: 850,
-      product_data: { name: 'By hand' },
-    })
-    expect(metadata).toEqual({ productId: String(id) })
-    await payload.delete({ collection: 'products', id })
-  })
-
   it('colour outside the presets is rejected', async () => {
     await expect(
       payload.create({
@@ -330,7 +280,7 @@ describe('Content model', () => {
   })
 
   it('addresses the site already uses are refused', async () => {
-    const reserved = ['admin', 'api/x', 'shop', 'product/x', 'product-category', 'blog', 'my-route']
+    const reserved = ['admin', 'api/x', 'shop', 'product/x', 'product-category', 'blog', 'basket']
     for (const slug of reserved) {
       await expect(page(slug), slug).rejects.toThrow(/web address|slug/i)
       await expect(post(slug), slug).rejects.toThrow(/web address|slug/i)

@@ -7,7 +7,7 @@ import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = { title: 'Blog' }
+export const metadata: Metadata = { title: 'Blog', alternates: { canonical: '/blog' } }
 
 export default async function Blog() {
   const payload = await getPayload({ config })

@@ -6,6 +6,7 @@ import ReactCrop, { type Crop } from 'react-image-crop'
 import 'react-image-crop/dist/ReactCrop.css'
 
 import { parseCrop } from '@/lib/crop'
+import { useKind } from './kind'
 
 import type { Media } from '@/payload-types'
 
@@ -208,8 +209,8 @@ export function CropButton({
                 <img
                   src={media.url!}
                   alt={media.alt}
-                  // As large as fits, however small the picture is.
-                  style={{ width: `min(640px, 80vw, ${58 * ratio}vh)` }}
+                  // As large as fits, however small the picture is, and before it has loaded too.
+                  style={{ width: `min(640px, 80vw, ${58 * ratio}vh)`, aspectRatio: ratio }}
                 />
               </ReactCrop>
             </div>
@@ -251,6 +252,7 @@ export function PicturesField({
   onChange: (value: Entry[]) => void
 }) {
   const entries = value ?? []
+  const letter = useKind() === 'newsletter'
   const change = (at: number, to: Partial<Entry>) =>
     onChange(entries.map((entry, i) => (i === at ? { ...entry, ...to } : entry)))
 
@@ -271,7 +273,7 @@ export function PicturesField({
             Remove
           </button>
           <details>
-            <summary>Link, title and tab</summary>
+            <summary>{letter ? 'Link and title' : 'Link, title and tab'}</summary>
             <label>
               Where a click goes, e.g. /contact/
               <input
@@ -280,19 +282,21 @@ export function PicturesField({
               />
             </label>
             <label>
-              Title, shown when pointed at
+              {letter ? 'Title, shown under it' : 'Title, shown when pointed at'}
               <input
                 value={entry.caption ?? ''}
                 onChange={(e) => change(i, { caption: e.target.value })}
               />
             </label>
-            <label>
-              Tab
-              <input
-                value={entry.group ?? ''}
-                onChange={(e) => change(i, { group: e.target.value })}
-              />
-            </label>
+            {!letter && (
+              <label>
+                Tab
+                <input
+                  value={entry.group ?? ''}
+                  onChange={(e) => change(i, { group: e.target.value })}
+                />
+              </label>
+            )}
           </details>
         </div>
       ))}

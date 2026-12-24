@@ -34,7 +34,6 @@ export const header = {
       children: [
         { label: 'Wedding Cakes', href: '/weddings/' },
         { label: 'Celebration Cakes', href: '/celebration-cakes/' },
-        { label: 'Bookings', href: '/product-category/booking-links/' },
       ],
     },
     {

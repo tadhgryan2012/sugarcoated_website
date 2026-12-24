@@ -1679,6 +1679,212 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   font-size: 20px;
 }
 
+/* What is asked before paying */
+
+.shop-text {
+  max-width: 720px;
+  margin: 0 0 24px;
+  white-space: pre-line;
+}
+
+.shop-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.shop-sections a {
+  padding: 10px 18px;
+  border-radius: 24px;
+  background: var(--blush);
+  color: var(--heading-colour);
+}
+
+.shop-sections a:is(:hover, :focus-visible) {
+  background: #e9e6ed;
+}
+
+.shop section[id] {
+  scroll-margin-top: 20px;
+}
+
+.order-form {
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: 6px;
+  background: #fdf6f7;
+}
+
+.order-form fieldset {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+/* Holds everything in the form until the page is ready to answer. */
+.order-form .order-ready {
+  display: contents;
+}
+
+.order-form legend,
+.order-question label > span {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--heading-colour);
+  font-weight: 700;
+}
+
+.order-question {
+  margin-bottom: 18px;
+}
+
+.order-question small,
+.order-date small {
+  color: #6b5557;
+  font-size: 14px;
+}
+
+.order-form :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #a98d90;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+}
+
+.order-form input[type='number'] {
+  max-width: 110px;
+}
+
+.order-form .choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.order-form .choice > input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.order-form .choice > span {
+  flex: 1;
+}
+
+.order-form a {
+  text-decoration: underline;
+}
+
+.order-form .order-date {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--blush);
+}
+
+.order-note {
+  margin: 8px 0 16px;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.order-sold-out {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.order-total {
+  margin: 20px 0 0;
+}
+
+.order-total > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 0;
+  border-top: 1px solid var(--blush);
+}
+
+.order-total dd {
+  margin: 0;
+}
+
+.order-form .order-pay {
+  width: 100%;
+  padding: 16px;
+  background: var(--plum);
+  color: #fff;
+  font-size: 18px;
+}
+
+.order-form p[role='alert'] {
+  margin: 12px 0 0;
+  color: #a01c2c;
+  font-weight: 700;
+}
+
+.day-list {
+  display: grid;
+  gap: 8px;
+}
+
+.day-list button,
+.day-picker button {
+  min-height: 42px;
+  border: 1px solid #a98d90;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  cursor: pointer;
+}
+
+.day-picker {
+  max-width: 380px;
+}
+
+.day-picker-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.day-picker-top button {
+  width: 42px;
+}
+
+.day-picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.day-picker-days span {
+  font-size: 13px;
+}
+
+.day-picker button:disabled {
+  border-color: transparent;
+  background: none;
+  color: #8d7779;
+  cursor: default;
+}
+
+.day-list button[aria-pressed='true'],
+.day-picker button[aria-pressed='true'] {
+  border-color: var(--plum);
+  background: var(--plum);
+  color: #fff;
+}
+
 .product-text {
   margin: 0 0 14px;
   white-space: pre-line;
@@ -1993,4 +2199,289 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+/* A customer's own page for paying their order */
+.pay {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 60px 20px 90px;
+}
+
+.pay h1 {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.pay dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--blush);
+}
+
+.pay dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.pay-owed {
+  font-weight: 700;
+}
+
+.pay form {
+  margin-top: 28px;
+}
+
+.pay-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0 12px;
+}
+
+.pay .button {
+  border: 0;
+  cursor: pointer;
+}
+
+.pay p a,
+.pay label a {
+  text-decoration: underline;
+}
+
+.pay-note {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: var(--blush);
+}
+
+.pay-chosen {
+  white-space: pre-line;
+}
+
+.pay-files {
+  margin-bottom: 28px;
+}
+
+.pay-files h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.pay-files a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.pay-collection {
+  margin-top: 16px;
+  white-space: pre-line;
+}
+
+/* The basket */
+.basket-link a {
+  position: relative;
+}
+.basket-link span {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #7b4052;
+  color: #fff;
+  font-size: 11px;
+  line-height: 17px;
+  text-align: center;
+}
+.basket {
+  max-width: 760px;
+}
+.basket-lines {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.basket-lines li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 4px 20px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0dfe0;
+}
+.basket-lines p {
+  margin: 4px 0 0;
+}
+.basket-chosen {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.basket-price {
+  font-weight: 600;
+  text-align: right;
+}
+.basket-price small {
+  display: block;
+  font-weight: 400;
+}
+.basket-problem {
+  color: #9b1c1c;
+}
+.basket-problem .basket-remove {
+  grid-column: 3;
+}
+.basket-remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.basket-code {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.basket-code .shop-button {
+  margin: 0;
+}
+.basket fieldset {
+  margin-top: 28px;
+}
+.basket-code label {
+  flex: 1;
+}
+.basket-message {
+  color: #9b1c1c;
+  font-weight: 600;
+}
+.pay-gift {
+  margin: 0 0 24px;
+  padding: 28px 24px;
+  border: 2px solid #d7abae;
+  border-radius: 8px;
+  background: #fdf7f7;
+  text-align: center;
+}
+.pay-gift p {
+  margin: 8px 0 0;
+}
+.pay-gift-value {
+  font-size: 40px;
+  line-height: 1.2;
+}
+.pay-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.pay-code input[type='text'] {
+  max-width: 100%;
+  padding: 8px 10px;
+}
+@media (max-width: 767px) {
+  .basket-lines li {
+    grid-template-columns: 1fr auto;
+  }
+  .basket-lines li .basket-remove {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .pay form,
+  .pay details {
+    display: none;
+  }
+}
+
+/* Coming events */
+.block-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.block-events li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #f0dfe0;
+}
+.block-events time {
+  display: grid;
+  flex: none;
+  width: 72px;
+  padding: 10px 0;
+  border-radius: 6px;
+  background: var(--blush);
+  color: var(--heading-colour);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+}
+.block-events time strong {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.block-events img {
+  flex: none;
+  width: 96px;
+  height: 92px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.block-events-what {
+  flex: 1;
+  min-width: 0;
+}
+.block-events h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.block-events p {
+  margin: 4px 0 0;
+}
+.block-events-book {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  gap: 4px;
+  max-width: 180px;
+  text-align: right;
+}
+.block-events-book .shop-button {
+  margin: 6px 0 0;
+}
+@media (max-width: 767px) {
+  .block-events li {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 16px;
+  }
+  .block-events img {
+    display: none;
+  }
+  .block-events-book {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    max-width: none;
+  }
+  .block-events-book .shop-button {
+    margin: 0;
+  }
 }

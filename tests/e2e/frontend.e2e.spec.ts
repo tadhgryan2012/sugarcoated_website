@@ -1,6 +1,7 @@
 import fs from 'fs'
 import { test, expect, type Page } from '@playwright/test'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
+import { oldAddresses } from '../../src/lib/oldAddresses'
 import { heading } from '../helpers/heading'
 
 const url = 'http://localhost:3000'
@@ -95,12 +96,18 @@ test.describe('Header and footer', () => {
   })
 
   test('other routes still resolve', async ({ request }) => {
-    for (const path of ['/admin', '/api/users/me', '/api/globals/header', '/my-route', '/shop']) {
+    for (const path of [
+      '/admin',
+      '/api/users/me',
+      '/api/globals/header',
+      '/sitemap.xml',
+      '/shop',
+    ]) {
       expect((await request.get(url + path)).status(), path).toBe(200)
     }
   })
 
-  test('newsletter says not available', async ({ page }) => {
+  test('the newsletter box signs people up', async ({ page }) => {
     await page.goto(url, { waitUntil: 'networkidle' })
     const footer = page.getByRole('contentinfo')
 
@@ -108,7 +115,7 @@ test.describe('Header and footer', () => {
       .getByRole('textbox', { name: 'Subscribe to my newsletter' })
       .fill('someone@example.com')
     await footer.getByRole('button', { name: 'Subscribe' }).click()
-    await expect(footer.getByText('signup is not available yet')).toBeVisible()
+    await expect(footer.getByText('you are signed up')).toBeVisible()
     await expect(footer.getByText(`Copyright © ${new Date().getFullYear()}`)).toBeVisible()
   })
 })
@@ -661,6 +668,7 @@ test.describe('Shop', () => {
       // As made before products had addresses.
       { name: 'E2E old', description: 'Typed by hand', price: 12.5 },
       { name: 'E2E sold out', slug: 'e2e-sold-out', price: 3, stock: 0 },
+      { name: 'E2E hidden', slug: 'e2e-hidden', price: 3, hidden: true },
       { name: 'E2E priced', slug: 'e2e-priced', price: 4, details: words('€9.99', 'Fresh') },
       { name: 'E2E bare '.repeat(3) + 'Wide'.repeat(40), slug: 'e2e-bare' },
     ]) {
@@ -676,29 +684,33 @@ test.describe('Shop', () => {
   })
 
   const cards = (page: Page) => page.getByRole('main').getByRole('article')
-  const seeded = (page: Page) => cards(page).filter({ hasNotText: 'E2E' })
 
-  test('shop lists 11 products with their prices, in the order of the live site', async ({
-    page,
-  }) => {
+  test('the shop shows its sections, each with its products', async ({ page }) => {
     await page.goto(`${url}/shop`)
     await expect(page).toHaveTitle('Shop')
     expect(products).toHaveLength(11)
-    await expect(seeded(page).getByRole('heading')).toHaveText(products.map((p) => p.name))
-    await expect(seeded(page).filter({ hasText: 'Gift Card' })).toContainText('€20.00 – €200.00')
-    await seeded(page).first().getByRole('link', { name: products[0].name }).first().click()
-    await expect(page).toHaveURL(`${url}/product/${products[0].slug}`)
-  })
-
-  test('no Buy button on seeded products', async ({ page }) => {
-    test.setTimeout(120_000)
-    await page.goto(`${url}/shop`)
-    await expect(seeded(page)).toHaveCount(11)
-    await expect(seeded(page).getByRole('button')).toHaveCount(0)
-    for (const { slug } of products) {
-      await page.goto(`${url}/product/${slug}`)
-      await expect(page.getByRole('main').getByRole('button', { name: /buy|cart/i })).toHaveCount(0)
+    const sections = fs
+      .readdirSync('src/seed/content/sections')
+      .map((name) => JSON.parse(fs.readFileSync(`src/seed/content/sections/${name}`, 'utf8')))
+      .sort((a, b) => a.position - b.position)
+    for (const { slug, title } of sections) {
+      const section = page.locator('section', {
+        has: page.getByRole('heading', { level: 2, name: title, exact: true }),
+      })
+      const inside = products.filter((p) => p.sections[0].sectionKey === slug)
+      expect(inside.length, title).toBeGreaterThan(0)
+      await expect(section.getByRole('article').getByRole('heading')).toHaveText(
+        inside.map((p) => p.name),
+      )
     }
+    // Custom cakes are asked about, never paid for here.
+    const cakes = cards(page).filter({ hasText: 'Wedding cakes' })
+    await expect(cakes).toContainText('From €350')
+    await expect(cakes.getByRole('link', { name: 'Find out more: Wedding cakes' })).toHaveAttribute(
+      'href',
+      '/weddings',
+    )
+    await expect(cards(page).filter({ hasText: 'Gift Card' })).toContainText('€20 – €200')
   })
 
   test('each product page returns 200 with its name and price, and fits a phone', async ({
@@ -711,27 +723,27 @@ test.describe('Shop', () => {
       expect(response!.status(), slug).toBe(200)
       const main = page.getByRole('main')
       await expect(main.getByRole('heading', { level: 1 })).toHaveText(name)
-      await expect(main.getByText(/^€\d+\.\d\d/).first()).toBeVisible()
+      await expect(main.locator('.price').first()).toContainText(/€\d+/)
       const width = await page.evaluate(() => document.documentElement.scrollWidth)
       expect(width, slug).toBe(phoneViewport.width)
     }
   })
 
   test('category pages list their products', async ({ page }) => {
-    await page.goto(`${url}/product-category/booking-links`)
+    await page.goto(`${url}/product-category/downloads`)
     const main = page.getByRole('main')
-    await expect(main.getByRole('heading', { level: 1 })).toHaveText('Booking Links')
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText('Recipes')
     await expect(cards(page).getByRole('heading')).toHaveText([
-      'Celebration Cake Deposit Link',
-      'Party Deposit Link',
-      'Wedding Cake Deposit Link',
-      'Private Classes & Workshops – Booking Deposit',
+      'Limited Time Offer! Recipe Bundle',
+      'Bake Ahead & Freeze: Lunchbox Treats Recipe Pack',
+      'Sugarcoated Summer Bakes Pack',
     ])
 
-    // Empty on the live site too.
-    const response = await page.goto(`${url}/product-category/workshops/`)
-    expect(response!.status()).toBe(200)
-    await expect(main.getByText('No products were found')).toBeVisible()
+    // Sections there were before are still linked to.
+    for (const before of ['booking-links', 'products']) {
+      await page.goto(`${url}/product-category/${before}/`)
+      await expect(page).toHaveURL(`${url}/shop`)
+    }
   })
 
   test('unknown products and categories are not found', async ({ page }) => {
@@ -742,22 +754,26 @@ test.describe('Shop', () => {
     }
   })
 
-  test('products made by hand are shown, and those with a price can be bought', async ({
+  test('products made by hand are shown, and strangers cannot see hidden ones', async ({
     page,
+    request,
   }) => {
-    await page.route('**/api/checkout', (route) => route.fulfill({ body: 'checkout' }))
     await page.goto(`${url}/shop`)
     const old = cards(page).filter({ hasText: 'E2E old' })
     await expect(old).toContainText('Typed by hand')
     await expect(old).toContainText('€12.50')
-    await expect(old.getByRole('link')).toHaveCount(0)
-    await expect(
-      cards(page).filter({ hasText: 'E2E sold out' }).getByRole('button', { name: 'Sold out' }),
-    ).toBeDisabled()
-    const sent = page.waitForRequest('**/api/checkout')
-    await old.getByRole('button', { name: 'Buy now' }).click()
-    expect((await sent).method()).toBe('POST')
-    expect((await sent).postData()).toBe(`id=${ids['E2E old']}`)
+    await expect(cards(page).filter({ hasText: 'E2E sold out' })).toContainText('Sold out')
+    // It has no address of its own, and still a page.
+    await old.getByRole('link', { name: 'E2E old', exact: true }).click()
+    await expect(page).toHaveURL(`${url}/product/${ids['E2E old']}`)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('E2E old')
+
+    await expect(cards(page).filter({ hasText: 'E2E hidden' })).toHaveCount(0)
+    expect((await page.goto(`${url}/product/e2e-hidden`))!.status()).toBe(404)
+    const seen = await request.get(`${url}/api/products?where[slug][equals]=e2e-hidden`, {
+      headers: { Cookie: '' },
+    })
+    expect((await seen.json()).totalDocs).toBe(0)
   })
 
   test('the price field wins over a price in the text', async ({ page }) => {
@@ -766,7 +782,6 @@ test.describe('Shop', () => {
     await expect(main.getByText('€4.00')).toBeVisible()
     await expect(main.getByText('€9.99')).toHaveCount(0)
     await expect(main.getByText('Fresh')).toBeVisible()
-    await expect(main.getByRole('button', { name: 'Buy now' })).toBeEnabled()
   })
 
   test('a product with only a very long name fits a phone', async ({ page }) => {
@@ -804,11 +819,8 @@ test.describe('Shop', () => {
     await expect(large).not.toHaveAttribute('src', before!)
   })
 
-  test('deposit and recipe pack buttons reach their products', async ({ page, request }) => {
+  test('recipe pack buttons reach their products', async ({ page, request }) => {
     for (const [path, slug] of [
-      ['weddings', 'wedding-cake-deposit-link'],
-      ['celebration-cakes', 'celebration-cake-deposit-link'],
-      ['birthday-parties-camps-classes', 'party-deposit-link'],
       ['sugarcoated-recipes', 'limited-time-offer-recipe-bundle'],
       ['sugarcoated-recipes', 'sugarcoated-summer-bakes-pack'],
       ['sugarcoated-recipes', 'bake-ahead-freeze-lunchbox-treats-recipe-pack'],
@@ -825,6 +837,42 @@ test.describe('Shop', () => {
     const old = await request.get(`${address}/`)
     expect(old.url()).toBe(`${url}/product/bake-ahead-freeze-lunchbox-treats-recipe-pack`)
     expect(old.status()).toBe(200)
+  })
+})
+
+test.describe('Search engines', () => {
+  test('the sitemap lists what can be found, and only that', async ({ request, page }) => {
+    const map = await (await request.get(url + '/sitemap.xml')).text()
+    const listed = [...map.matchAll(/<loc>([^<]+)/g)].map(([, found]) => new URL(found).pathname)
+    expect(listed).toEqual([...new Set(listed)])
+    for (const path of ['/', '/weddings', '/blog', '/shop', '/product/custom-cake-toppers']) {
+      expect(listed).toContain(path)
+    }
+    // Asked to stay out of search results.
+    const hidden = fs
+      .readdirSync('src/seed/content/pages')
+      .map((name) => JSON.parse(fs.readFileSync(`src/seed/content/pages/${name}`, 'utf8')))
+      .filter(({ hideFromSearch }) => hideFromSearch)
+    for (const { slug } of hidden) expect(listed).not.toContain(`/${slug}`)
+    expect(await (await request.get(url + '/robots.txt')).text()).toContain('/sitemap.xml')
+
+    await page.goto(url + '/product/custom-cake-toppers')
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      /\/product\/custom-cake-toppers$/,
+    )
+    const facts = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent().then(String),
+    )
+    expect(facts).toMatchObject({ '@type': 'Product', offers: { price: '8.50' } })
+  })
+
+  test('addresses of the old site lead to where things are now', async ({ request }) => {
+    for (const [old, now] of Object.entries(oldAddresses)) {
+      const response = await request.get(url + old)
+      expect(response.status(), old).toBe(200)
+      expect(new URL(response.url()).pathname, old).toBe(now)
+    }
   })
 })
 
@@ -870,6 +918,8 @@ test.describe('Links', () => {
       const response = await request.get(url + link)
       if (response.status() === 200) continue
       expect(response.status(), `${link} on ${from}`).toBe(404)
+      // Posts of the preview tests, which run at the same time and take them away again.
+      if (/^\/preview-(test|long)/.test(link)) continue
       broken.set(link.split('?')[0].replace(/\/$/, ''), from)
     }
     expect([...broken.keys()].sort(), JSON.stringify([...broken])).toEqual(notBuilt)

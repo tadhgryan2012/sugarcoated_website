@@ -1,47 +1,169 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { getPayload } from 'payload'
+import { notFound, redirect } from 'next/navigation'
+import { getPayload, type Where } from 'payload'
 import React, { cache } from 'react'
 
 import { loaded } from '@/components/blocks/Picture'
 import { Prose } from '@/components/blocks/Prose'
-import { BuyForm } from '@/components/BuyForm'
+import { JsonLd } from '@/components/JsonLd'
+import { OrderForm } from '@/components/OrderForm'
 import { ProductGrid } from '@/components/ProductGrid'
 import { ProductPictures } from '@/components/ProductPictures'
-import { inSection, priceAndDetails, shopOrder, shopSections } from '@/lib/shop'
+import { productFacts } from '@/lib/facts'
+import { day, showDay, todayInIreland } from '@/lib/orders'
+import { left } from '@/lib/places'
+import {
+  addressOf,
+  booking,
+  comingSessions,
+  inShop,
+  missing,
+  openDays,
+  priceAndDetails,
+  shopSections,
+  takesCard,
+} from '@/lib/shop'
+import { stripeFor } from '@/lib/stripe'
 import config from '@/payload.config'
+import type { Product, ShopSection } from '@/payload-types'
+import { publicDeposits } from '@/upgrade/orders'
 
 export const dynamic = 'force-dynamic'
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ slug: string }>; preview?: boolean }
 
+/** By its address or, for one without, by its number. */
 const find = cache(async (slug: string) => {
   const payload = await getPayload({ config })
-  const where = { slug: { equals: slug } }
-  return (await payload.find({ collection: 'products', where, limit: 1 })).docs[0]
+  const get = async (where: Where) =>
+    (await payload.find({ collection: 'products', where, limit: 1 })).docs[0]
+  return (
+    (await get({ slug: { equals: slug } })) ??
+    (/^\d{1,9}$/.test(slug) ? await get({ id: { equals: Number(slug) } }) : undefined)
+  )
 })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await find((await params).slug)
-  if (!product) return { title: 'Page not found' }
+  if (!product || !inShop(product)) return { title: 'Page not found' }
 
   const shared = loaded(product.image)?.url
   return {
     title: product.name,
+    alternates: { canonical: addressOf(product) },
     ...(product.hideFromSearch && { robots: { index: false } }),
     ...(product.description && { description: product.description }),
     ...(shared && { openGraph: { title: product.name, images: [shared] } }),
   }
 }
 
-export default async function ProductPage({ params }: Props) {
-  const product = await find((await params).slug)
-  if (!product) notFound()
+/** The way to order it, or why it cannot be. */
+async function Buying({ product }: { product: Product }) {
+  if (product.sells === 'ask') {
+    return product.askLink ? (
+      <Link className="shop-button" href={product.askLink}>
+        {product.askLabel || 'Ask about this'}
+      </Link>
+    ) : null
+  }
+  if (missing(product)) return null
+
+  if (booking(product) === 'none') {
+    return (
+      <div className="order-note">
+        <h2>When</h2>
+        <ul>
+          {comingSessions(product).map(({ id, date, time }) => (
+            <li key={id}>
+              {[showDay(day(date)!, { weekday: 'long', month: 'long' }), time]
+                .filter(Boolean)
+                .join(', ')}
+            </li>
+          ))}
+        </ul>
+        <p>No need to book, just come along.</p>
+      </div>
+    )
+  }
+
+  const payload = await getPayload({ config })
+  if (takesCard(product) && !(await stripeFor(payload))) {
+    return (
+      <p className="order-note">
+        This cannot be ordered online at the moment. Please{' '}
+        <Link href="/contact">contact Lisa</Link>.
+      </p>
+    )
+  }
+  const today = todayInIreland()
+  const { closed, collection } = await payload.findGlobal({ slug: 'shop-settings' })
+  const dates = await Promise.all(
+    product.sells === 'class'
+      ? comingSessions(product, today).map(async ({ id, date, time }) => ({
+          id: id!,
+          date: day(date)!,
+          time,
+          left: await left(payload, product, id!),
+        }))
+      : [],
+  )
+  const still = product.sells === 'class' ? null : await left(payload, product)
+  if (
+    (still !== null && still < 1) ||
+    (dates.length && dates.every((date) => date.left !== null && date.left < 1))
+  ) {
+    return <p className="order-note order-sold-out">{dates.length ? 'Fully booked' : 'Sold out'}</p>
+  }
+  // Only what the page needs goes to the browser.
+  const {
+    id,
+    sells,
+    when,
+    price,
+    deposit,
+    delivery,
+    choices,
+    weekdays,
+    amounts,
+    booking: way,
+  } = product
+  return (
+    <OrderForm
+      product={{
+        id,
+        sells,
+        when,
+        price,
+        deposit,
+        delivery,
+        choices,
+        weekdays,
+        amounts,
+        booking: way,
+      }}
+      days={{
+        collect: openDays(product, closed ?? [], today, 'collect'),
+        deliver: openDays(product, closed ?? [], today, 'deliver'),
+      }}
+      dates={dates}
+      left={still}
+      collection={collection}
+    />
+  )
+}
+
+export default async function ProductPage({ params, preview }: Props) {
+  const { slug } = await params
+  const product = await find(slug)
+  if (!product && Object.hasOwn(publicDeposits, slug)) redirect(publicDeposits[slug])
+  if (!product || !(preview || inShop(product))) notFound()
 
   const { name, description, moreDetails } = product
   const { price, details } = priceAndDetails(product)
-  const sections = product.categories ?? []
+  const sections = (product.sections ?? []).filter(
+    (section): section is ShopSection => typeof section === 'object',
+  )
   const chosen = [product.image, ...(product.gallery ?? []).map(({ image }) => image)]
   // The same picture may have been added more than once.
   const pictures = [
@@ -49,26 +171,29 @@ export default async function ProductPage({ params }: Props) {
   ]
 
   const payload = await getPayload({ config })
-  const related = sections.length
-    ? await payload.find({
-        collection: 'products',
-        where: { and: [inSection(...sections), { id: { not_equals: product.id } }] },
-        sort: shopOrder,
-        limit: 4,
-        depth: 1,
-      })
-    : { docs: [] }
+  const { address } = await payload.findGlobal({ slug: 'footer' })
+  const near = sections.length
+    ? await shopSections(payload, { id: { in: sections.map(({ id }) => id) } })
+    : []
+  const related = [
+    ...new Map(near.flatMap((section) => section.products).map((p) => [p.id, p])).values(),
+  ]
+    .filter((other) => other.id !== product.id)
+    .slice(0, 4)
 
   return (
     <main className="shop">
+      {productFacts(product, loaded(product.image), address).map((facts, i) => (
+        <JsonLd key={i} data={facts} />
+      ))}
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link> /{' '}
-        {sections[0] ? (
-          <Link href={`/product-category/${sections[0]}`}>{shopSections[sections[0]]}</Link>
-        ) : (
-          <Link href="/shop">Shop</Link>
-        )}{' '}
-        / {name}
+        <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> /{' '}
+        {sections[0] && (
+          <>
+            <Link href={`/product-category/${sections[0].slug}`}>{sections[0].title}</Link> /{' '}
+          </>
+        )}
+        {name}
       </nav>
 
       <div className="product">
@@ -76,29 +201,19 @@ export default async function ProductPage({ params }: Props) {
         <div className="product-summary">
           <h1>{name}</h1>
           {price && <p className="price">{price}</p>}
+          {product.sells === 'class' && product.place && <p>At {product.place}</p>}
           {description && <p className="product-text">{description}</p>}
           <Prose data={details} />
-          <BuyForm product={product} />
-          {sections.length > 0 && (
-            <p className="product-sections">
-              {sections.length === 1 ? 'Category: ' : 'Categories: '}
-              {sections.map((section, i) => (
-                <React.Fragment key={section}>
-                  {i > 0 && ', '}
-                  <Link href={`/product-category/${section}`}>{shopSections[section]}</Link>
-                </React.Fragment>
-              ))}
-            </p>
-          )}
+          <Buying product={product} />
         </div>
       </div>
 
       <Prose data={moreDetails} className="product-more" />
 
-      {related.docs.length > 0 && (
+      {related.length > 0 && (
         <section>
           <h2>Related products</h2>
-          <ProductGrid products={related.docs} level="h3" />
+          <ProductGrid products={related} level="h3" />
         </section>
       )}
     </main>

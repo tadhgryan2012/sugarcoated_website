@@ -1,5 +1,8 @@
 import type { Payload } from 'payload'
 
+import { contactOf } from './enquiry'
+import { tell } from './notify'
+
 /** What one question was answered with, as it came from the browser. */
 export type Answers = Record<string, unknown>
 
@@ -43,8 +46,6 @@ export async function takeEntry(payload: Payload, formId: number, answers: Answe
     } else {
       answer = text(given)
       if (type === 'select' && answer && !options.includes(answer)) answer = ''
-      // Most forms ask for the name in an ordinary box.
-      if (/^(your )?name$/i.test(question.label)) from ||= answer
     }
     // A form with nothing to pick from cannot insist on an answer.
     const needed = question.required && !(/select|checkboxes/.test(type) && !options.length)
@@ -61,7 +62,11 @@ export async function takeEntry(payload: Payload, formId: number, answers: Answe
   const entry = await payload.create({
     collection: 'form-entries',
     data: {
-      summary: from || replyTo || lines.find((line) => line.answer)!.answer.slice(0, 80),
+      summary:
+        from ||
+        contactOf(lines).name ||
+        replyTo ||
+        lines.find((line) => line.answer)!.answer.slice(0, 80),
       form: form.title,
       answers: lines,
       emailed: false,
@@ -69,19 +74,13 @@ export async function takeEntry(payload: Payload, formId: number, answers: Answe
   })
 
   // The entry is safe by now: an email that fails does not lose it.
-  const { sendTo } = await payload.findGlobal({ slug: 'form-settings' })
-  if (sendTo && process.env.SMTP_HOST) {
-    try {
-      await payload.sendEmail({
-        to: sendTo,
-        replyTo,
-        subject: `${form.title}: ${entry.summary}`.replace(/[\r\n]+/g, ' '),
-        text: lines.map((line) => `${line.question}\n${line.answer || '-'}`).join('\n\n'),
-      })
-      await payload.update({ collection: 'form-entries', id: entry.id, data: { emailed: true } })
-    } catch (error) {
-      payload.logger.error({ err: error }, 'A form entry was kept but could not be emailed')
-    }
+  const emailed = await tell(payload, {
+    replyTo,
+    subject: `${form.title}: ${entry.summary}`,
+    text: lines.map((line) => `${line.question}\n${line.answer || '-'}`).join('\n\n'),
+  })
+  if (emailed) {
+    await payload.update({ collection: 'form-entries', id: entry.id, data: { emailed: true } })
   }
   return entry.id
 }

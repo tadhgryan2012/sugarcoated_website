@@ -19,3 +19,18 @@ export function address(typed: string) {
   if (/^[^\s/]+@[^\s/]+\.[^\s/]+$/.test(value)) return `mailto:${value}`
   return /^[^\s/]+\.[a-z]{2,}(\/|$)/i.test(value) ? `https://${value}` : `/${value}`
 }
+
+export type LinkFields = {
+  linkType?: string
+  url?: string | null
+  newTab?: boolean | null
+  doc?: { relationTo?: string; value?: unknown } | null
+}
+
+/** Where a link inside formatted text goes. */
+export function linkHref({ linkType, url, doc }: LinkFields) {
+  if (linkType !== 'internal') return safeHref(url)
+  const slug = (doc?.value as { slug?: string } | null | undefined)?.slug
+  if (!slug) return undefined
+  return safeHref(doc?.relationTo === 'products' ? `/product/${slug}` : `/${slug}`)
+}

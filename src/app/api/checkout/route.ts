@@ -1,30 +1,24 @@
 import { getPayload } from 'payload'
+
+import { ShopError } from '@/lib/basket'
+import { basketOf } from '@/lib/basketCookie'
+import { startCheckout } from '@/lib/checkout'
+import { shopAnswer } from '@/lib/shopAnswer'
+import { tooMany } from '@/lib/tooMany'
 import config from '@/payload.config'
-import { stripe } from '@/lib/stripe'
 
+/** Takes the details of who is ordering, and gives the address of the page to pay on. */
 export async function POST(req: Request) {
-  const id = String((await req.formData()).get('id'))
   const payload = await getPayload({ config })
-  const product = await payload.findByID({ collection: 'products', id })
-  if (typeof product.price !== 'number') return new Response('Not for sale', { status: 409 })
-  if (product.stock === 0) return new Response('Sold out', { status: 409 })
-
-  const url = process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'
-  const session = await stripe().checkout.sessions.create({
-    mode: 'payment',
-    line_items: [
-      {
-        quantity: 1,
-        price_data: {
-          currency: 'eur',
-          unit_amount: Math.round(product.price * 100),
-          product_data: { name: product.name },
-        },
-      },
-    ],
-    metadata: { productId: String(product.id) },
-    success_url: `${url}/shop?paid=1`,
-    cancel_url: `${url}/shop`,
+  return shopAnswer(payload, async () => {
+    const form = await req.formData()
+    if (form.has('code') && tooMany(req, 'code', 40)) {
+      throw new ShopError('Too many tries. Please wait ten minutes.')
+    }
+    // Not everything is paid for, so nothing else would stop someone from booking it all.
+    if (tooMany(req, 'checkout', 30)) {
+      throw new ShopError('That is a lot at once. Please try again in a few minutes.')
+    }
+    return { url: await startCheckout(payload, await basketOf(), form) }
   })
-  return Response.redirect(session.url!, 303)
 }

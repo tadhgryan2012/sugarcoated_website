@@ -15,7 +15,9 @@ That one command does everything, the first time and every time after: it create
 - Windows does not come with `make`. Install it once with `winget install ezwinports.make` and open a new window, or type `node scripts/start.mjs` instead of `make` (`node scripts/start.mjs stop` to stop).
 - `git pull` first if you want the newest version of the site.
 
-To take payments, put your Stripe keys in `.env` (never commit it).
+To see the shop and orders in use, run `make sample` while the site is running (in a second window). It adds made-up customers, enquiries, orders, a class with bookings, events of each kind, gift cards and a discount code. `make sample-off` takes them away again, and nothing else. Both refuse to touch a database that is not on your own computer.
+
+To take payments, see [Card payments](#card-payments).
 
 ## If you loaded the site before Forms were added
 
@@ -43,6 +45,7 @@ On this branch, **Pages** in the admin is a tree that follows the site menu, wit
 A **Carousel** is added like anything else. Click an empty slide, or **+ Add** under one, to put text, pictures or buttons in it; **+ Slide** and **✕ Slide** on the black bar add and remove them. At the side you choose how many show at once, where the arrows go, whether it moves by itself and its size. A slide can have a pink or white box around it, to look like a card.
 
 To make words clickable, select them and press **Link**.
+
 - **Save draft** keeps changes private. **Publish** makes them live.
 - **Page settings** holds the title, web address and search engine choices.
 
@@ -117,14 +120,13 @@ The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and
 
 Not built yet:
 
-- The newsletter box in the footer does not sign anyone up yet.
-- Signing in, membership, member-only pages, basket, account and events management. Links to `/login` and `/membership-options` lead to "page not found".
+- Signing in, membership, member-only pages and customer accounts. Links to `/login` and `/membership-options` lead to "page not found".
 - Forms are edited under **Forms** in the admin. A page shows one with a Form item that links to it, so a change shows everywhere the form is used.
-- Product choices such as flavour or delivery date are listed, but cannot be chosen when ordering.
-- The copied products have no Buy button, because their price is part of the text. Fill in Price in the admin to sell one.
 - No analytics or marketing scripts.
 
-Every file you upload in the admin is public: anyone can open it, and anyone can get a list of all of them. Do not add files you sell or members-only files.
+What comes next, in order, is in [docs/TODO.md](docs/TODO.md).
+
+Every file you upload in the admin is public: anyone can open it, and anyone can get a list of all of them. Do not add files you sell or members-only files there; those you sell go under **Products**, **Private files**.
 
 Left out on purpose, so the owner should check them:
 
@@ -133,11 +135,72 @@ Left out on purpose, so the owner should check them:
 - Some pictures that appear to be other people's work were not copied.
 - One blog post links to a wedding cake tasting box product that is missing on the live site too.
 
+## Orders and customers
+
+The admin opens on what needs doing: new enquiries, what is late, due today and in the next 7 days, deposits still to come and what is owed.
+
+- **Enquiries** holds what people send through the forms. **Make an order** turns one into an order with their details filled in. Close those that lead nowhere.
+- **Orders** can also be made by hand, for something agreed on WhatsApp or Instagram. They show as a list, with a search, or as a calendar. Leave the price empty until it is agreed.
+- **Copy payment link**, on an order, copies a private address to send to that customer. They can pay the deposit or the whole price, and later the rest. **Make a new link** stops the old one working.
+- **Record a payment made another way** takes any amount in cash, by bank transfer or otherwise, and money given back. **Nothing more to pay** counts an order as paid whatever was recorded.
+- **Customers** holds their details, orders and your notes. Deleting one removes their details and enquiries for good, and keeps only the amounts and dates of their orders.
+
+An order with payments can be cancelled but not deleted. The first `make` after updating removes the deposits that anyone could open in the shop, and their buttons on the pages. Their old addresses lead to the matching page.
+
+## Shop
+
+Each product says what it is, and its form asks only for what that needs. A line at the top says whether it can be ordered, and what is missing if not.
+
+- **Something you make**: with days' notice and collection days, or a list of days. It can be delivered at a price, cost a deposit now and the rest later, and have a number in stock.
+- **A class or event**: with dates, and places if you want them counted. A price of 0 makes it free. People can book and pay on the website, book there and pay on the day, or just come, such as to a market. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
+- **Files to download**: people get them on their order's page once it is paid. Upload them under **Products**, **Private files**, or on the product, never under **Pictures and files**, which is public.
+- **A gift card**: with the amounts people can choose from.
+- **Something people ask about**: a card with a button to one of your pages, for custom cakes.
+
+**What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Sections of the shop**, a tab of **Products**, can be added and named, and one with nothing to show is hidden. Your days off are the tab **Days off and wording**.
+
+Customers put things in a **basket** and pay for all of it at once. It becomes one order for each thing, each with its own day and its part of the payment, and the customer gets one receipt. What is delivered on the same day is charged for once, at the dearest price. A basket is kept for 14 days, but holds nothing back for them until they pay.
+
+Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`, or the storage server if you use one.
+
+### Events
+
+**Coming events**, under **+ Add** in the page editor, lists every date still to come, with what it costs, how much room is left when it is nearly full, and a button to book. It fills itself from the classes and events under **Products**, and a date that has passed leaves by itself. It is on the page `/all-events`. What nobody has to book is in this list, but not in the shop.
+
+### Gift cards and discount codes
+
+Both are under **Gift cards and discounts**, and both are typed in the same box in the basket.
+
+- A **gift card** that is bought shows on the customer's order page, to print or send on. It can be spent in parts, in the basket or on a payment link, and lasts at least five years, as the law asks. **Left on it** is what remains. Add one yourself if you sold it another way or before this website, and tick **Stop this card** for one that was lost. Cancelling the order it was bought with stops it too.
+- To give money back to a gift card, open the order it paid for and press **Remove** beside that payment.
+- A **discount code** takes a percentage or an amount off, between two days if you like. It is not taken off delivery or gift cards.
+
+## Search engines
+
+`/sitemap.xml` lists every page, and keeps itself up to date. Pages set to hide from search engines are left out. Prices, class dates and the bakery's details are given in the form Google reads. Addresses of the old site that changed lead to the new ones. Set `NEXT_PUBLIC_URL` to the site's real address, or they are told the wrong one.
+
+## Emails to customers
+
+**Emails** holds the wording and turns each on or off: a receipt (on), a reminder before the rest has to be paid and one before the day (both off). **Email the link**, on an order, sends its payment link. The tab **Already sent** keeps what was said. Without an email account nothing leaves; on your own computer it is still kept there to read.
+
+The site looks once an hour while it is running, and sends reminders between 9:00 and 20:00.
+
+### Newsletters
+
+The box at the bottom of the site signs people up. It adds them under **Customers**, or ticks **Gets the newsletter** on the customer they already are.
+
+**Newsletters** in the admin is where one is made. Type the subject and save, then **Write it** opens the page editor, with what an email can hold: text, pictures, buttons, files and coming events. A file is a button that opens it, from **Pictures and files**, so anyone with the link can open it. **Check and send** shows the real email, sends you a test, and sends it to everyone.
+
+- It needs an email account (below) and the site to be online, because the pictures and links are on the site.
+- It goes out 100 an hour, as many email accounts stop at more. `NEWSLETTER_PER_HOUR` in `.env` changes that. If the site is restarted it goes on where it was, and nobody gets it twice.
+- Every newsletter has a link to stop, which clears the tick on the customer. These links stop working if `PAYLOAD_SECRET` is changed.
+- One that was sent can no longer be changed. **Duplicate** makes a new one from it.
+
 ## Forms and email
 
-What people send through a form is kept under **Form entries** in the admin. To have it emailed too:
+What people send through a form is kept under **Enquiries** in the admin. To have it, and a notice of each card payment, emailed too:
 
-1. In the admin, open **Form emails** and put in the address it should go to.
+1. In the admin, open **Emails**, **Your email address**, and put in the address it should go to.
 2. Give the site an email account to send from, in `.env`, then restart it:
 
        SMTP_HOST=smtp.example.com
@@ -161,13 +224,30 @@ It is a page like any other, at the top of **Pages**. It cannot be deleted or gi
 ## Going live
 
 - Payload only creates tables automatically outside production, and this repo has no migrations yet. `next start` (`npm start`) against an empty database makes every public page fail with a 500 error. The production database needs its tables first: run `npm run payload migrate:create`, commit the new files in `src/migrations`, then run `npm run payload migrate` against the production database on each deploy.
-- Uploaded images and files are saved in `media/`, which is gitignored. It must be on persistent storage, or uploads are lost on the next deploy.
+- Uploaded files must be on a storage server (see below), or on a disk that survives a deploy. Otherwise they are lost on the next one.
 - The `Dockerfile` left over from the Payload starter template will not work as is (it needs `output: 'standalone'` in `next.config.ts`).
 
-## Shop payments
+## Files on a storage server
 
-1. `stripe listen --forward-to localhost:3000/api/stripe-webhook` (copy the `whsec_` value into `.env`)
-2. Test a purchase at `/shop` with card 4242 4242 4242 4242
+Pictures and files are kept in the folders `media` and `private-files` beside the site, until `.env` names a storage server. Cloudflare R2, Amazon S3 and others speak the same language, so moving between them only changes these settings:
+
+    S3_BUCKET=sugarcoated
+    S3_ENDPOINT=https://<account>.r2.cloudflarestorage.com
+    S3_REGION=auto
+    S3_ACCESS_KEY=...
+    S3_SECRET_KEY=...
+
+- A bucket is like a top folder. There are two: the one named, for pictures, and one with `-private` after its name, for what you sell. The key has to be allowed to read and write both. Leave both closed to the public: visitors ask the site for a file, and it checks whether they may have it.
+- For Amazon, leave `S3_ENDPOINT` empty and set the region, for example `eu-west-1`.
+- `npm run copy-files` copies what is in the folders to the storage server, and `npm run copy-files -- back` the other way. Neither deletes anything.
+
+To try it on your own computer, stop the site and run `make storage`. It starts a storage container (`sugar-files`), copies your files to it and fills in the settings. Then `make` starts the site as usual, with its files coming from there. Look inside at http://localhost:9001. `make storage-off` brings the files back to the folders. The database is the same either way.
+
+## Card payments
+
+In the admin, open **Card payments** and paste the secret key of the Stripe account. It is checked with Stripe, stored encrypted with `PAYLOAD_SECRET` and never shown again, so if that secret changes the key has to be pasted again. Use a test key (`sk_test_...`) first: card 4242 4242 4242 4242 then works, and no money moves.
+
+On a live site, set `NEXT_PUBLIC_URL` to its `https://` address **before** connecting the key, because Stripe is told then where to report payments. On your own computer Stripe cannot reach the site, so the site asks Stripe instead, when the customer returns to their payment page or the order is opened.
 
 ## Tests
 

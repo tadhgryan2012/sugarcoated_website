@@ -10,24 +10,10 @@ import {
 } from '@payloadcms/richtext-lexical/react'
 import React from 'react'
 
-import { safeHref } from '@/lib/links'
+import { type LinkFields, linkHref } from '@/lib/links'
 import type { Media, Post } from '@/payload-types'
 
 import { loaded, Picture } from './Picture'
-
-type LinkFields = {
-  linkType?: string
-  url?: string | null
-  newTab?: boolean | null
-  doc?: { relationTo?: string; value?: unknown } | null
-}
-
-function linkHref({ linkType, url, doc }: LinkFields) {
-  if (linkType !== 'internal') return safeHref(url)
-  const slug = (doc?.value as { slug?: string } | null | undefined)?.slug
-  if (!slug) return undefined
-  return safeHref(doc?.relationTo === 'products' ? `/product/${slug}` : `/${slug}`)
-}
 
 // The usual converters link to whatever is stored and fail on a deleted picture.
 const converters: JSXConvertersFunction = ({ defaultConverters }) => {
