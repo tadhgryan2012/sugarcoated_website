@@ -208,8 +208,8 @@ export function CropButton({
                 <img
                   src={media.url!}
                   alt={media.alt}
-                  // As large as fits, however small the picture is.
-                  style={{ width: `min(640px, 80vw, ${58 * ratio}vh)` }}
+                  // As large as fits, however small the picture is, and before it has loaded too.
+                  style={{ width: `min(640px, 80vw, ${58 * ratio}vh)`, aspectRatio: ratio }}
                 />
               </ReactCrop>
             </div>
