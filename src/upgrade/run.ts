@@ -4,19 +4,49 @@
  * "make" runs it when it is needed, after saving a copy of the database.
  */
 import { sql } from '@payloadcms/db-postgres'
+import fs from 'fs'
+import path from 'path'
 import { getPayload } from 'payload'
 
 import { blocks } from '../blocks'
 import { rows as rowsField } from '../fields/rows'
-import { needsUpgrade, withoutRetired } from './convert'
+import { contentDir, seedForms } from '../seed/documents'
+import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
 import { oldRowFields, oldTextFields, retired } from './retired'
 
 // Before the config is read, so that the old content can be.
 blocks.find((block) => block.slug === 'richText')!.fields.push(...oldTextFields)
 rowsField.fields.push(...oldRowFields)
 blocks.push(...retired)
+// Old content can lack a form, which must not stop the rest of it from being saved.
+const chosen = blocks.find((block) => block.slug === 'form')!.fields
+Object.assign(
+  chosen.find((field) => 'name' in field && field.name === 'form')!,
+  {
+    required: false,
+  },
+)
 const config = (await import('../payload.config')).default
 const payload = await getPayload({ config })
+
+/** The forms the site's own copy of a page has on it, in order, made if they are not there. */
+async function formsMeant(collection: string, slug: string) {
+  const file = path.join(contentDir, collection, `${path.basename(slug)}.json`)
+  if (!fs.existsSync(file)) return []
+  const keys = [...fs.readFileSync(file, 'utf8').matchAll(/"formKey":\s*"([^"]+)"/g)].map(
+    (match) => match[1],
+  )
+  if (keys.length) await seedForms(payload, path.join(contentDir, 'forms'))
+  const ids: number[] = []
+  for (const key of keys) {
+    const where = { seedKey: { equals: key } }
+    const [form] = (await payload.find({ collection: 'forms', where, limit: 1, depth: 0 })).docs
+    if (form) ids.push(form.id)
+  }
+  return ids
+}
+
+const unmatched: string[] = []
 
 for (const collection of ['pages', 'posts'] as const) {
   const where = {}
@@ -24,7 +54,11 @@ for (const collection of ['pages', 'posts'] as const) {
   for (const { id } of docs) {
     const newest: any = await payload.findByID({ collection, id, depth: 0, draft: true })
     const live: any = await payload.findByID({ collection, id, depth: 0, draft: false })
-    const stale = needsUpgrade(newest.rows) || needsUpgrade(live.rows)
+    const lacking = missingForm(newest.rows) || missingForm(live.rows)
+    const meant = lacking ? await formsMeant(collection, newest.slug) : []
+    const rebuilt = (rows: any[]) => linkForms(withoutRetired(rows ?? []), meant)
+    if (missingForm(rebuilt(newest.rows))) unmatched.push(newest.title)
+    const stale = needsUpgrade(newest.rows) || needsUpgrade(live.rows) || meant.length > 0
     if (!stale) continue
 
     const save = (rows: any[], draft: boolean, more: object = {}) =>
@@ -34,13 +68,13 @@ for (const collection of ['pages', 'posts'] as const) {
     const fields = ({ rows: _r, id: _i, createdAt: _c, updatedAt: _u, ...rest }: any) => rest
 
     if (live._status === 'published') {
-      await save(withoutRetired(live.rows ?? []), false, { ...fields(live), _status: 'published' })
+      await save(rebuilt(live.rows), false, { ...fields(live), _status: 'published' })
       // Changes that were saved but not yet published stay unpublished.
       if (newest._status === 'draft') {
-        await save(withoutRetired(newest.rows ?? []), true, fields(newest))
+        await save(rebuilt(newest.rows), true, fields(newest))
       }
     } else {
-      await save(withoutRetired(newest.rows ?? []), true)
+      await save(rebuilt(newest.rows), true)
     }
     console.log(`Rebuilt ${collection.slice(0, -1)}: ${newest.title}`)
   }
@@ -87,5 +121,8 @@ for (const { name } of choices.rows) {
   await drizzle.execute(sql.raw(`drop type if exists "${name}" cascade`))
 }
 
+if (unmatched.length) {
+  console.log(`Choose the form on these pages, in the editor: ${unmatched.join(', ')}`)
+}
 console.log('The database is up to date.')
 process.exit(0)

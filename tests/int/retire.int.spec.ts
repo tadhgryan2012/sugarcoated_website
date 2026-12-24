@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { needsUpgrade, withoutRetired } from '@/upgrade/convert'
+import { linkForms, missingForm, needsUpgrade, withoutRetired } from '@/upgrade/convert'
 
 const card = (title: string) => ({ title, text: `About ${title}` })
 const text = (value: string) => ({ blockType: 'richText', content: value })
@@ -174,5 +174,21 @@ describe('taking out cards, comments, tables and carousels', () => {
     ])
     expect(row.columns[0].blocks.map((b: any) => b.blockType)).toEqual(Array(4).fill('richText'))
     expect(words(row.columns[0].blocks[3])).toBe('Size – Price')
+  })
+})
+
+describe('A form block with no form chosen', () => {
+  const rows = (...forms: (number | null)[]) => [
+    { columns: [{ blocks: forms.map((form) => ({ blockType: 'form', form })) }] },
+  ]
+
+  it('is given the one the site has in its place', () => {
+    expect(missingForm(rows(null))).toBe(true)
+    expect(linkForms(rows(null, 9), [1, 2])).toEqual(rows(1, 9))
+    expect(missingForm(linkForms(rows(null), [1]))).toBe(false)
+  })
+
+  it('is left alone when the page has a different number of forms', () => {
+    expect(linkForms(rows(null, null), [1])).toEqual(rows(null, null))
   })
 })

@@ -233,3 +233,35 @@ function upgradeRow(row: Values): Values[] {
 }
 
 export const withoutRetired = (rows: Values[]): any[] => rows.flatMap(upgradeRow)
+
+/* A database made before forms had their own place has form blocks with no form chosen. */
+
+const formBlocks = (rows: Values[] | null | undefined): Values[] =>
+  (rows ?? []).flatMap((row) =>
+    (row.columns ?? []).flatMap((column: Values) =>
+      (column.blocks ?? []).filter((block: Values) => block.blockType === 'form'),
+    ),
+  )
+
+export const missingForm = (rows: Values[] | null | undefined) =>
+  formBlocks(rows).some((block) => !block.form)
+
+/**
+ * Gives each form block without a form the one that the site's own copy of the page has in the
+ * same place. If the page has a different number of forms, it is left for someone to choose.
+ */
+export function linkForms(rows: Values[], meant: number[]): Values[] {
+  const found = formBlocks(rows)
+  if (found.length !== meant.length) return rows
+  return rows.map((row) => ({
+    ...row,
+    columns: row.columns.map((column: Values) => ({
+      ...column,
+      blocks: (column.blocks ?? []).map((block: Values) =>
+        block.blockType === 'form' && !block.form
+          ? { ...block, form: meant[found.indexOf(block)] }
+          : block,
+      ),
+    })),
+  }))
+}
