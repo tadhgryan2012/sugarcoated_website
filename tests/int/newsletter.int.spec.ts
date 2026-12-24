@@ -5,16 +5,19 @@ import sharp from 'sharp'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { GET as picture } from '@/app/api/newsletter/picture/route'
+import { GET as seen } from '@/app/api/newsletter/seen/route'
 import { POST as signUp } from '@/app/api/newsletter/route'
 import { GET as look, POST as stop } from '@/app/api/newsletter/stop/route'
 import {
   newsletterPage,
+  newsletterReaders,
   newsletterStatus,
   retryNewsletter,
   sendNewsletters,
   startNewsletter,
   testNewsletter,
 } from '@/lib/newsletters'
+import { setTag, startingTags } from '@/lib/tags'
 import { readSigned, signed } from '@/lib/signed'
 import config from '@/payload.config'
 import type { Newsletter } from '@/payload-types'
@@ -48,7 +51,13 @@ let sent: Email[]
 let deliver: (email: Email) => void
 
 const clear = async () => {
-  for (const collection of ['newsletters', 'newsletter-sends', 'customers'] as const) {
+  for (const collection of [
+    'newsletters',
+    'newsletter-sends',
+    'orders',
+    'customers',
+    'tags',
+  ] as const) {
     await payload.delete({ collection, where: all })
   }
 }
@@ -294,5 +303,96 @@ describe('Sending', () => {
     await expect(startNewsletter(payload, id)).rejects.toThrow('no email account')
     await expect(testNewsletter(payload, id)).rejects.toThrow('no email account')
     expect(sent).toHaveLength(0)
+  })
+
+  it('goes to some tags only, once each, and never to who did not sign up', async () => {
+    const tag = async (name: string) =>
+      (await payload.create({ collection: 'tags', data: { name } })).id
+    const [a, b, unused] = [await tag('A'), await tag('B'), await tag('Unused')]
+    const person = (name: string, tags: number[], newsletter = true) =>
+      payload.create({
+        collection: 'customers',
+        data: { name, email: `${name}@example.com`, newsletter, tags },
+      })
+    await person('both', [a, b])
+    await person('onlyb', [b])
+    await person('none', [])
+    await person('unsigned', [a], false)
+    const rows = [row(words(text('Hello')))]
+    // For tags, but with none chosen or none with people, is nobody. Never everyone.
+    for (const tags of [[], [unused]]) {
+      const { id } = await make(rows, { audience: 'tags', tags })
+      await expect(startNewsletter(payload, id)).rejects.toThrow('Nobody with these tags')
+    }
+    const { id } = await make(rows, { audience: 'tags', tags: [a, b] })
+    expect((await newsletterStatus(payload, id)).people).toBe(2)
+    // One whose tags are deleted is for nobody either.
+    const gone = await make(rows, { audience: 'tags', tags: [unused] })
+    await payload.delete({ collection: 'tags', id: unused })
+    expect((await newsletterStatus(payload, gone.id)).people).toBe(0)
+    await send(id)
+    expect(sent.map(({ to }) => to.split('@')[0])).toEqual(['both', 'onlyb'])
+  })
+
+  it('knows who opened it, but only from the email itself', async () => {
+    await people('one', 'two')
+    const { id } = await make([row(words(text('Hello')))])
+    expect(await newsletterPage(payload, id)).not.toMatch(/\/seen|%%/)
+    await send(id)
+    const address = (n: number) =>
+      sent[n].html.match(/src="([^"]+\/seen[^"]+)"/)![1].replace(/&amp;/g, '&')
+    const first = await seen(new Request(address(1)))
+    expect(first.headers.get('content-type')).toBe('image/gif')
+    const [reader] = await newsletterReaders(payload, id)
+    expect(reader).toMatchObject({ name: 'two', openedAt: expect.any(String) })
+    // Opening it again keeps the first time, and an address that was changed does nothing.
+    await seen(new Request(address(1)))
+    await seen(new Request(address(0).replace('key=', 'key=0')))
+    expect((await newsletterReaders(payload, id))[0].openedAt).toBe(reader.openedAt)
+    expect(await newsletterStatus(payload, id)).toMatchObject({ sent: 2, seen: 1 })
+    // Someone who is deleted leaves only a number.
+    await payload.delete({ collection: 'customers', id: reader.id! })
+    expect((await newsletterReaders(payload, id))[0].name).toBe('Someone since deleted')
+  })
+})
+
+describe('Tags', () => {
+  it('are given by themselves to who has such an order, before and after', async () => {
+    const person = async (name: string) =>
+      (await payload.create({ collection: 'customers', data: { name } })).id
+    const [early, late, cancelled, cake] = [
+      await person('Early'),
+      await person('Late'),
+      await person('Cancelled'),
+      await person('Cake'),
+    ]
+    const book = (customer: number, more: object = {}) =>
+      payload.create({
+        collection: 'orders',
+        data: { title: 'Class', kind: 'class', customer, price: 5, ...more },
+      })
+    await book(early)
+    await book(cancelled, { progress: 'cancelled' })
+    await startingTags(payload)
+    expect(await startingTags(payload)).toBe(0)
+    const { docs } = await payload.find({ collection: 'tags', sort: 'name' })
+    expect(docs.map(({ name }) => name)).toEqual(['Members', 'Workshops'])
+    const [members, workshops] = docs
+    await setTag(payload, late, members.id, true)
+    const order = await book(late)
+    await book(cake, { kind: 'cake' })
+
+    const has = async (id: number) =>
+      ((await payload.findByID({ collection: 'customers', id, depth: 1 })).tags ?? []).map((tag) =>
+        typeof tag === 'object' ? tag.name : tag,
+      )
+    expect(await has(early)).toEqual(['Workshops'])
+    expect(await has(late)).toEqual(['Members', 'Workshops'])
+    expect(await has(cancelled)).toEqual([])
+    expect(await has(cake)).toEqual([])
+    // Taken away by hand, it stays away while the same order goes on.
+    await setTag(payload, late, workshops.id, false)
+    await payload.update({ collection: 'orders', id: order.id, data: { progress: 'finished' } })
+    expect(await has(late)).toEqual(['Members'])
   })
 })

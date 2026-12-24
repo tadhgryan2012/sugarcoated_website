@@ -4,7 +4,7 @@ import type { Newsletter } from '@/payload-types'
 
 import { replyTo } from './customerEmails'
 import { comingEvents } from './events'
-import { newsletterEmail, stopHere } from './newsletterHtml'
+import { newsletterEmail, seenHere, stopHere } from './newsletterHtml'
 import { signed } from './signed'
 import { siteAddress } from './stripe'
 
@@ -16,7 +16,15 @@ const perHour = () => Number(process.env.NEWSLETTER_PER_HOUR) || 100
 /** Whether other people can open the addresses that would be in the email. */
 const online = () => !/^https?:\/\/(localhost|127\.|\[)/.test(siteAddress())
 
-const wantsIt: Where = { newsletter: { equals: true }, email: { exists: true } }
+const idsOf = (tags: Newsletter['tags']) =>
+  (tags ?? []).map((tag) => (typeof tag === 'object' ? tag.id : tag))
+
+/** Those it is for. Always only people who signed up. Nobody if it is for tags, and none is chosen. */
+const audience = ({ audience, tags }: Newsletter): Where => ({
+  newsletter: { equals: true },
+  email: { exists: true },
+  ...(audience === 'tags' && { tags: { in: tags?.length ? idsOf(tags) : [0] } }),
+})
 
 async function written(payload: Payload, newsletter: Newsletter) {
   const [events, footer] = await Promise.all([
@@ -32,9 +40,13 @@ async function composer(payload: Payload, newsletter: Newsletter) {
   const to = (person = 0) => {
     const stop = `?${signed({ person })}`
     const page = `${siteAddress()}/newsletter/stop${stop}`
+    // Not in a test or when looking at it in the admin.
+    const seen = person
+      ? `<img src="${siteAddress()}/api/newsletter/seen?${signed({ newsletter: newsletter.id, reader: person }).replace(/&/g, '&amp;')}" width="1" height="1" alt="">`
+      : ''
     return {
       subject: newsletter.title.replace(/[\r\n]+/g, ' '),
-      html: html.replaceAll(stopHere, page.replace(/&/g, '&amp;')),
+      html: html.replaceAll(stopHere, page.replace(/&/g, '&amp;')).replace(seenHere, seen),
       text: text.replaceAll(stopHere, page),
       from: {
         name: 'Sugarcoated by Lisa',
@@ -82,8 +94,12 @@ export async function newsletterStatus(payload: Payload, id: number) {
       collection: 'newsletter-sends',
       where: { newsletter: { equals: id }, state: { equals: state } },
     })
-  const [people, sent, failed] = await Promise.all([
-    payload.count({ collection: 'customers', where: wantsIt }),
+  const [people, seen, sent, failed] = await Promise.all([
+    payload.count({ collection: 'customers', where: audience(newsletter) }),
+    payload.count({
+      collection: 'newsletter-sends',
+      where: { newsletter: { equals: id }, openedAt: { exists: true } },
+    }),
     count('sent'),
     count('failed'),
   ])
@@ -91,7 +107,9 @@ export async function newsletterStatus(payload: Payload, id: number) {
     state: newsletter.state,
     sentAt: newsletter.sentAt,
     problem: newsletter.problem,
+    audience: newsletter.audience,
     people: people.totalDocs,
+    seen: seen.totalDocs,
     sent: sent.totalDocs,
     failed: failed.totalDocs,
     perHour: perHour(),
@@ -104,13 +122,38 @@ export async function newsletterStatus(payload: Payload, id: number) {
   }
 }
 
+/** Everyone it went to, with those who opened it first. */
+export async function newsletterReaders(payload: Payload, id: number) {
+  const { docs } = await payload.find({
+    collection: 'newsletter-sends',
+    where: { newsletter: { equals: id }, state: { equals: 'sent' } },
+    depth: 1,
+    sort: 'id',
+    pagination: false,
+  })
+  return docs
+    .map(({ customer, openedAt }) => ({
+      id: typeof customer === 'object' ? customer?.id : customer,
+      // Their details are gone when the customer was deleted.
+      name: (typeof customer === 'object' && customer?.name) || 'Someone since deleted',
+      openedAt: openedAt ?? null,
+    }))
+    .sort((a, b) => (b.openedAt ?? '').localeCompare(a.openedAt ?? ''))
+}
+
 /** Starts sending it to everyone who signed up. From then on it can no longer be changed. */
 export async function startNewsletter(payload: Payload, id: number) {
   const newsletter = await find(payload, id)
   if (newsletter.state !== 'draft') throw problem('This newsletter was already sent.')
   const { blocked, people } = await newsletterStatus(payload, id)
   if (blocked) throw problem(blocked)
-  if (!people) throw problem('Nobody has signed up for the newsletter yet.')
+  if (!people) {
+    throw problem(
+      newsletter.audience === 'tags'
+        ? 'Nobody with these tags has signed up for the newsletter.'
+        : 'Nobody has signed up for the newsletter yet.',
+    )
+  }
   if ((await composer(payload, newsletter)).empty) {
     throw problem('There is nothing in it yet. Press "Write it" first.')
   }
@@ -184,7 +227,7 @@ async function sendOne(payload: Payload, newsletter: Newsletter) {
   const [people, sends] = await Promise.all([
     payload.find({
       collection: 'customers',
-      where: wantsIt,
+      where: audience(newsletter),
       sort: 'id',
       depth: 0,
       pagination: false,

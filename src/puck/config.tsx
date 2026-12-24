@@ -574,7 +574,10 @@ export const newsletterConfig: Config = {
         </div>
         <div className="newsletter-end">
           <p>{['Sugarcoated by Lisa', puck.metadata.footer?.address].filter(Boolean).join(', ')}</p>
-          <p>You get this because you signed up for news from Sugarcoated by Lisa.</p>
+          <p>
+            You get this because you signed up for news from Sugarcoated by Lisa. We can see whether
+            it was opened.
+          </p>
           <p>Stop these emails</p>
         </div>
       </main>

@@ -1,3 +1,4 @@
+import { tagForOrder } from '../lib/tags'
 import { APIError, type CollectionConfig } from 'payload'
 
 import { staffOnlyAccess } from '../access'
@@ -27,6 +28,8 @@ export const Orders: CollectionConfig = {
       },
     ],
     afterChange: [
+      ({ doc, previousDoc, operation, req }) =>
+        tagForOrder(req, doc, operation === 'create' ? undefined : previousDoc),
       async ({ doc, previousDoc, operation, req }) => {
         if (operation === 'create' || !previousDoc?.openSession) return
         // A payment page that is already open would still ask for the old amount.

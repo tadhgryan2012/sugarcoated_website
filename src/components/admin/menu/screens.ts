@@ -13,7 +13,15 @@ export const menu: { group: string; screens: Screen[] }[] = [
     screens: [
       { slug: 'orders', name: 'Orders', about: 'What to make, when it is due and what is paid' },
       { slug: 'form-entries', name: 'Enquiries', about: 'Messages sent through the website' },
-      { slug: 'customers', name: 'Customers', about: 'Names, emails and phone numbers' },
+      {
+        slug: 'customers',
+        name: 'Customers',
+        about: 'Names, emails and phone numbers, and groups of them',
+        tabs: [
+          { slug: 'customers', label: 'Customers' },
+          { slug: 'tags', label: 'Tags' },
+        ],
+      },
       {
         slug: 'products',
         name: 'Products',

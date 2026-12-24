@@ -8,7 +8,7 @@ export const Customers: CollectionConfig = {
   labels: { singular: 'Customer', plural: 'Customers' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'email', 'phone', 'newsletter', 'updatedAt'],
+    defaultColumns: ['name', 'email', 'phone', 'tags', 'newsletter'],
     listSearchableFields: ['name', 'email', 'phone'],
     description:
       'Deleting a customer removes their details and enquiries for good. Their orders keep only the amounts and dates.',
@@ -102,6 +102,18 @@ export const Customers: CollectionConfig = {
         label,
         value: label.toLowerCase(),
       })),
+    },
+    {
+      name: 'tags',
+      type: 'relationship',
+      relationTo: 'tags',
+      hasMany: true,
+      label: 'Tags',
+      admin: {
+        description: 'Groups they belong to. To tag many people at once, open the tag itself.',
+        // It would replace the tags of all of them, instead of adding one.
+        disableBulkEdit: true,
+      },
     },
     {
       name: 'newsletter',

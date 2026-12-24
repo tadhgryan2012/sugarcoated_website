@@ -9,6 +9,8 @@ const domain = '@sample.example'
 const slug = 'sample-'
 const mark = 'Sample'
 const letter = 'Sample newsletter: what is on this month'
+const oldLetter = 'Sample newsletter: already sent'
+const group = 'Weddings (sample)'
 
 const noon = (days: number) => `${addDays(todayInIreland(), days)}T12:00:00.000Z`
 
@@ -34,7 +36,8 @@ export async function removeSample(payload: Payload) {
   if (customers.length) {
     await payload.delete({ collection: 'customers', where: { id: { in: customers } } })
   }
-  await payload.delete({ collection: 'newsletters', where: { title: { equals: letter } } })
+  await payload.delete({ collection: 'newsletters', where: { title: { in: [letter, oldLetter] } } })
+  await payload.delete({ collection: 'tags', where: { name: { equals: group } } })
   await payload.delete({ collection: 'discounts', where: { code: { equals: 'SAMPLE10' } } })
   // Products start with it, and nothing else is called that.
   const made = await payload.find({
@@ -151,12 +154,22 @@ export async function addSample(payload: Payload) {
     ['Emma Ryan', 'whatsapp', '085 000 0005'],
     ['Fionn Doyle', 'facebook', '085 000 0006'],
   ] as const
+  // Whoever has a wedding cake below gets it by themselves.
+  await payload.create({ collection: 'tags', data: { name: group, adds: 'wedding' } })
   const customers: Record<string, number> = {}
   for (const [name, reachedBy, phone] of people) {
     const first = name.split(' ')[0]
     const email = first.toLowerCase() + domain
     const notes = first === 'Aoife' ? 'Her daughter is allergic to nuts.' : undefined
-    const data = { name, reachedBy, phone, email, notes, newsletter: first !== 'Declan' }
+    const data = {
+      name,
+      reachedBy,
+      phone,
+      email,
+      notes,
+
+      newsletter: first !== 'Declan',
+    }
     customers[first] = (await payload.create({ collection: 'customers', data })).id
   }
 
@@ -408,4 +421,33 @@ export async function addSample(payload: Payload) {
       ],
     } as never,
   })
+
+  // One that went out last week. Some have opened it.
+  const old = await payload.create({
+    collection: 'newsletters',
+    data: {
+      title: oldLetter,
+      rows: [{ columns: [{ blocks: [words('Thank you for a lovely year.')] }] }],
+    } as never,
+  })
+  await payload.update({
+    collection: 'newsletters',
+    id: old.id,
+    data: { state: 'sent', sentAt: noon(-7) },
+  })
+  for (const [who, opened] of [
+    ['Aoife', -7],
+    ['Brian', 0],
+    ['Ciara', -6],
+    ['Emma', -7],
+  ] as const) {
+    const customer = customers[who]
+    await payload.create({
+      collection: 'newsletter-sends',
+      data: {
+        ...{ newsletter: old.id, customer, key: `${old.id}-${customer}`, state: 'sent' },
+        openedAt: opened ? noon(opened) : null,
+      },
+    })
+  }
 }

@@ -10,7 +10,9 @@ type Status = {
   state: 'draft' | 'sending' | 'sent'
   sentAt?: string | null
   problem?: string | null
+  audience?: 'everyone' | 'tags' | null
   people: number
+  seen: number
   sent: number
   failed: number
   perHour: number
@@ -19,9 +21,52 @@ type Status = {
 
 const persons = (count: number) => `${count} ${count === 1 ? 'person' : 'people'}`
 
+type Reader = { id?: number | null; name: string; openedAt: string | null }
+
+/** How many opened it, and who. */
+function Readers({ url, seen, sent }: { url: string; seen: number; sent: number }) {
+  const [readers, setReaders] = useState<Reader[]>()
+  const [failed, setFailed] = useState(false)
+  const load = () =>
+    fetch(`${url}/readers`)
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then(setReaders)
+      .catch(() => setFailed(true))
+  return (
+    <details onToggle={(event) => event.currentTarget.open && void load()}>
+      <summary>
+        {seen} of {sent} opened it ({Math.round((seen / sent) * 100)}%)
+      </summary>
+      <p>
+        This is a guide. Some email programs hide that it was opened, and some, such as Apple Mail,
+        can say so when it was not.
+      </p>
+      {failed && <p>The names could not be loaded. Reload the page to try again.</p>}
+      <ul className="newsletter-readers">
+        {readers?.map(({ id, name, openedAt }, i) => (
+          <li key={id ?? `gone-${i}`}>
+            {id ? (
+              <Link href={`/admin/collections/customers/${id}`} prefetch={false}>
+                {name}
+              </Link>
+            ) : (
+              name
+            )}
+            <span>
+              {openedAt
+                ? `Opened ${new Date(openedAt).toLocaleString('en-IE', { dateStyle: 'medium', timeStyle: 'short' })}`
+                : 'Not opened'}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
 /** On a newsletter: how it looks, a test to yourself, and sending it to everyone. */
 export function Send() {
-  const { id } = useDocumentInfo()
+  const { id, lastUpdateTime } = useDocumentInfo()
   const modified = useFormModified()
   const [status, setStatus] = useState<Status>()
   const [message, setMessage] = useState('')
@@ -41,7 +86,8 @@ export function Send() {
   )
   useEffect(() => {
     if (id) void load()
-  }, [id, load])
+    // Again after each save, because it may be for others now.
+  }, [id, load, lastUpdateTime])
   const sending = status?.state === 'sending'
   useEffect(() => {
     if (!sending) return
@@ -74,6 +120,7 @@ export function Send() {
   }
 
   const small = 'btn btn--size-small btn--style-'
+  const tagged = status.audience === 'tags'
   const { state, people, sent, failed, perHour, blocked, problem } = status
   const everyone = (
     <Link
@@ -88,7 +135,13 @@ export function Send() {
       {state === 'draft' ? (
         <>
           <p>
-            {people ? <>{everyone} signed up for it.</> : 'Nobody has signed up for it yet.'}
+            {tagged ? (
+              `${persons(people)} with these tags signed up for it.`
+            ) : people ? (
+              <>{everyone} signed up for it.</>
+            ) : (
+              'Nobody has signed up for it yet.'
+            )}
             {people > perHour &&
               ` It goes to ${perHour} an hour, so it takes about ${Math.ceil(people / perHour)} hours.`}
           </p>
@@ -113,7 +166,7 @@ export function Send() {
               Send to {persons(people)}
             </button>
           </div>
-          {modified ? <p>Save the subject first.</p> : blocked && <p>{blocked}</p>}
+          {modified ? <p>Save your changes first.</p> : blocked && <p>{blocked}</p>}
         </>
       ) : (
         <>
@@ -124,6 +177,7 @@ export function Send() {
             {state === 'sending' &&
               ` It goes to at most ${perHour} an hour, by itself. You can close this.`}
           </p>
+          {sent > 0 && <Readers url={url} seen={status.seen} sent={sent} />}
           {problem && <p>{problem}</p>}
           {failed > 0 && (
             <p>

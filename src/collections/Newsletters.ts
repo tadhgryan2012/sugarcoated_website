@@ -4,6 +4,7 @@ import { signedIn } from '../access'
 import { rows } from '../fields/rows'
 import {
   newsletterPage,
+  newsletterReaders,
   newsletterStatus,
   retryNewsletter,
   startNewsletter,
@@ -71,6 +72,13 @@ export const Newsletters: CollectionConfig = {
       ),
     },
     {
+      path: '/:id/readers',
+      method: 'get',
+      handler: forStaff(async ({ payload }, id) =>
+        Response.json(await newsletterReaders(payload, id)),
+      ),
+    },
+    {
       path: '/:id/test',
       method: 'post',
       handler: forStaff(async ({ payload }, id) =>
@@ -101,6 +109,27 @@ export const Newsletters: CollectionConfig = {
       required: true,
       label: 'Subject',
       admin: { description: 'What people see in their inbox before they open it' },
+    },
+    {
+      name: 'audience',
+      type: 'select',
+      label: 'Who gets it',
+      defaultValue: () => 'everyone',
+      options: [
+        { label: 'Everyone who signed up', value: 'everyone' },
+        { label: 'Only those with some tags', value: 'tags' },
+      ],
+    },
+    {
+      name: 'tags',
+      type: 'relationship',
+      relationTo: 'tags',
+      hasMany: true,
+      label: 'With any of these tags',
+      admin: {
+        condition: (data) => data?.audience === 'tags',
+        description: 'Only those who signed up for the newsletter get it, whatever their tags.',
+      },
     },
     {
       name: 'state',
@@ -147,5 +176,7 @@ export const NewsletterSends: CollectionConfig = {
     { name: 'customer', type: 'relationship', relationTo: 'customers' },
     { name: 'state', type: 'select', options: ['sending', 'sent', 'failed'] },
     { name: 'key', type: 'text', unique: true },
+    // The first time that the site noticed.
+    { name: 'openedAt', type: 'date' },
   ],
 }

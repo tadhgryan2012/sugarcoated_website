@@ -20,6 +20,7 @@ import { Discounts } from './collections/Discounts'
 import { GiftCards } from './collections/GiftCards'
 import { Checkouts } from './collections/Checkouts'
 import { PrivateFiles } from './collections/PrivateFiles'
+import { Tags } from './collections/Tags'
 import { Newsletters, NewsletterSends } from './collections/Newsletters'
 import { SentEmails } from './collections/SentEmails'
 import { Payments } from './collections/Payments'
@@ -54,6 +55,7 @@ export default buildConfig({
     Orders,
     FormEntries,
     Customers,
+    Tags,
     Products,
     ShopSections,
     PrivateFiles,

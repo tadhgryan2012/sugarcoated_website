@@ -1,6 +1,8 @@
 import { OrderMoney as OrderMoney_1a6ce72143918ee108eefcecc92ee322 } from '../../../components/admin/orders/OrderMoney'
 import { OrderList as OrderList_89133f941a0c31f2dc2d6ceacb04c476 } from '../../../components/admin/orders/OrderList'
 import { Enquiry as Enquiry_551cbef73d6ad06c0e9036358b1ab536 } from '../../../components/admin/orders/Enquiry'
+import { Tabs as Tabs_c7aca5622fb0e3df3fe75fc783af1938 } from '../../../components/admin/menu/Tabs'
+import { People as People_5d3348201c8b64a612faac5ccb65008e } from '../../../components/admin/tags/People'
 import { ProductState as ProductState_e1405839a000dbbc0b18f4190f35c653 } from '../../../components/admin/orders/ProductState'
 import { Bookings as Bookings_e29788d49d824a9120598bfc488b3199 } from '../../../components/admin/orders/Bookings'
 import { PriceCell as PriceCell_d788422880d77c7f90f2328b21b2977e } from '../../../components/admin/menu/Cells'
@@ -29,7 +31,6 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { YesCell as YesCell_d788422880d77c7f90f2328b21b2977e } from '../../../components/admin/menu/Cells'
-import { Tabs as Tabs_c7aca5622fb0e3df3fe75fc783af1938 } from '../../../components/admin/menu/Tabs'
 import { PreviewHelper as PreviewHelper_f48cea9194818dbf16ed063c4bf2bff6 } from '../../../components/admin/PreviewHelper'
 import { VisualEditorLink as VisualEditorLink_1cc248bfa8b1030f7b8f6f1a91f5ccbc } from '../../../components/admin/VisualEditorLink'
 import { PageTree as PageTree_dec45d38ac844f67d0b61ec2d525c92d } from '../../../components/admin/PageTree'
@@ -46,6 +47,8 @@ export const importMap = {
   "/components/admin/orders/OrderMoney#OrderMoney": OrderMoney_1a6ce72143918ee108eefcecc92ee322,
   "/components/admin/orders/OrderList#OrderList": OrderList_89133f941a0c31f2dc2d6ceacb04c476,
   "/components/admin/orders/Enquiry#Enquiry": Enquiry_551cbef73d6ad06c0e9036358b1ab536,
+  "/components/admin/menu/Tabs#Tabs": Tabs_c7aca5622fb0e3df3fe75fc783af1938,
+  "/components/admin/tags/People#People": People_5d3348201c8b64a612faac5ccb65008e,
   "/components/admin/orders/ProductState#ProductState": ProductState_e1405839a000dbbc0b18f4190f35c653,
   "/components/admin/orders/Bookings#Bookings": Bookings_e29788d49d824a9120598bfc488b3199,
   "/components/admin/menu/Cells#PriceCell": PriceCell_d788422880d77c7f90f2328b21b2977e,
@@ -74,7 +77,6 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/admin/menu/Cells#YesCell": YesCell_d788422880d77c7f90f2328b21b2977e,
-  "/components/admin/menu/Tabs#Tabs": Tabs_c7aca5622fb0e3df3fe75fc783af1938,
   "/components/admin/PreviewHelper#PreviewHelper": PreviewHelper_f48cea9194818dbf16ed063c4bf2bff6,
   "/components/admin/VisualEditorLink#VisualEditorLink": VisualEditorLink_1cc248bfa8b1030f7b8f6f1a91f5ccbc,
   "/components/admin/PageTree#PageTree": PageTree_dec45d38ac844f67d0b61ec2d525c92d,

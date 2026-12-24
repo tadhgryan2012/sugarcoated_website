@@ -70,6 +70,7 @@ export interface Config {
     orders: Order;
     'form-entries': FormEntry;
     customers: Customer;
+    tags: Tag;
     products: Product;
     'shop-sections': ShopSection;
     'private-files': PrivateFile;
@@ -101,6 +102,7 @@ export interface Config {
     orders: OrdersSelect<false> | OrdersSelect<true>;
     'form-entries': FormEntriesSelect<false> | FormEntriesSelect<true>;
     customers: CustomersSelect<false> | CustomersSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     'shop-sections': ShopSectionsSelect<false> | ShopSectionsSelect<true>;
     'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
@@ -249,6 +251,10 @@ export interface Customer {
   phone?: string | null;
   reachedBy?: ('whatsapp' | 'instagram' | 'facebook' | 'email' | 'phone') | null;
   /**
+   * Groups they belong to. To tag many people at once, open the tag itself.
+   */
+  tags?: (number | Tag)[] | null;
+  /**
    * Ticked when they sign up on the website. Only tick it yourself if they asked for it.
    */
   newsletter?: boolean | null;
@@ -264,6 +270,22 @@ export interface Customer {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Groups of customers, for example Members or Workshops. A newsletter can go to some of them only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  name: string;
+  /**
+   * For example a class or workshop. Left empty, you choose who has it. If you untick someone below, they get it again with their next order.
+   */
+  adds?: ('cake' | 'wedding' | 'party' | 'class' | 'product' | 'other') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1077,6 +1099,11 @@ export interface Newsletter {
    * What people see in their inbox before they open it
    */
   title: string;
+  audience?: ('everyone' | 'tags') | null;
+  /**
+   * Only those who signed up for the newsletter get it, whatever their tags.
+   */
+  tags?: (number | Tag)[] | null;
   state?: ('draft' | 'sending' | 'sent') | null;
   sentAt?: string | null;
   problem?: string | null;
@@ -1125,6 +1152,7 @@ export interface NewsletterSend {
   customer?: (number | null) | Customer;
   state?: ('sending' | 'sent' | 'failed') | null;
   key?: string | null;
+  openedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1189,6 +1217,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'customers';
         value: number | Customer;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
       } | null)
     | ({
         relationTo: 'products';
@@ -1367,11 +1399,22 @@ export interface CustomersSelect<T extends boolean = true> {
   email?: T;
   phone?: T;
   reachedBy?: T;
+  tags?: T;
   newsletter?: T;
   newsletterSince?: T;
   notes?: T;
   orders?: T;
   enquiries?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  name?: T;
+  adds?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1824,6 +1867,8 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface NewslettersSelect<T extends boolean = true> {
   title?: T;
+  audience?: T;
+  tags?: T;
   state?: T;
   sentAt?: T;
   problem?: T;
@@ -1870,6 +1915,7 @@ export interface NewsletterSendsSelect<T extends boolean = true> {
   customer?: T;
   state?: T;
   key?: T;
+  openedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

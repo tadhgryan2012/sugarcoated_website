@@ -12,6 +12,7 @@ import { blocks } from '../blocks'
 import { rows as rowsField } from '../fields/rows'
 import { globals } from '../globals'
 import { contentDir, seedForms } from '../seed/documents'
+import { startingTags } from '../lib/tags'
 import { upload } from '../seed/upload'
 import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
 import { homeRows } from './home'
@@ -108,6 +109,7 @@ for (const collection of ['pages', 'posts'] as const) {
 }
 
 await completeOldOrders(payload)
+if (process.env.ADD_TAGS === '1') await startingTags(payload)
 
 // The home page was a form of its own. Its content becomes the page at "home".
 const { drizzle } = payload.db as any
