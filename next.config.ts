@@ -15,7 +15,8 @@ const nextConfig: NextConfig = {
     Object.entries(oldAddresses).map(([source, destination]) => ({
       source,
       destination,
-      permanent: false,
+      // A browser never asks again about a permanent one, so not while the site is being made.
+      permanent: process.env.NODE_ENV === 'production',
     })),
   images: {
     localPatterns: [

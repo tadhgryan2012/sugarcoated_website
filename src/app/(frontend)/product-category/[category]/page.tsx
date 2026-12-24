@@ -26,7 +26,9 @@ const find = cache(async (slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await find((await params).category)
-  return { title: found?.section.title ?? 'Page not found' }
+  if (!found) return { title: 'Page not found' }
+  const { title, slug } = found.section
+  return { title, alternates: { canonical: `/product-category/${slug}` } }
 }
 
 export default async function ShopSectionPage({ params }: Props) {

@@ -1,6 +1,7 @@
 import fs from 'fs'
 import { test, expect, type Page } from '@playwright/test'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
+import { oldAddresses } from '../../src/lib/oldAddresses'
 import { heading } from '../helpers/heading'
 
 const url = 'http://localhost:3000'
@@ -95,7 +96,13 @@ test.describe('Header and footer', () => {
   })
 
   test('other routes still resolve', async ({ request }) => {
-    for (const path of ['/admin', '/api/users/me', '/api/globals/header', '/my-route', '/shop']) {
+    for (const path of [
+      '/admin',
+      '/api/users/me',
+      '/api/globals/header',
+      '/sitemap.xml',
+      '/shop',
+    ]) {
       expect((await request.get(url + path)).status(), path).toBe(200)
     }
   })
@@ -830,6 +837,43 @@ test.describe('Shop', () => {
     const old = await request.get(`${address}/`)
     expect(old.url()).toBe(`${url}/product/bake-ahead-freeze-lunchbox-treats-recipe-pack`)
     expect(old.status()).toBe(200)
+  })
+})
+
+test.describe('Search engines', () => {
+  test('the sitemap lists what can be found, and only that', async ({ request, page }) => {
+    const map = await (await request.get(url + '/sitemap.xml')).text()
+    const listed = [...map.matchAll(/<loc>([^<]+)/g)].map(([, found]) => new URL(found).pathname)
+    expect(listed).toEqual([...new Set(listed)])
+    for (const path of ['/', '/weddings', '/blog', '/shop', '/product/custom-cake-toppers']) {
+      expect(listed).toContain(path)
+    }
+    // Asked to stay out of search results.
+    const hidden = fs
+      .readdirSync('src/seed/content/pages')
+      .map((name) => JSON.parse(fs.readFileSync(`src/seed/content/pages/${name}`, 'utf8')))
+      .filter(({ hideFromSearch }) => hideFromSearch)
+    for (const { slug } of hidden) expect(listed).not.toContain(`/${slug}`)
+    expect(await (await request.get(url + '/robots.txt')).text()).toContain('/sitemap.xml')
+
+    await page.goto(url + '/product/custom-cake-toppers')
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      /\/product\/custom-cake-toppers$/,
+    )
+    const facts = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent().then(String),
+    )
+    expect(facts).toMatchObject({ '@type': 'Product', offers: { price: '8.50' } })
+  })
+
+  test('addresses of the old site lead to where things are now', async ({ request }) => {
+    for (const [old, now] of Object.entries(oldAddresses)) {
+      if (now === '/basket') continue
+      const response = await request.get(url + old)
+      expect(response.status(), old).toBe(200)
+      expect(new URL(response.url()).pathname, old).toBe(now)
+    }
   })
 })
 

@@ -1,0 +1,38 @@
+# To do
+
+In the order it is meant to be done. Nothing further down is started before what is above it works.
+
+## 1. Get what is there right
+
+- [ ] A real Stripe test key: one order from start to finish
+- [ ] A real email account to send from
+- [ ] Events: a list of coming classes that keeps itself up to date
+- [ ] The newsletter box in the footer signs people up
+- [ ] Terms and privacy pages match the new shop. Lisa approves the wording
+
+## 2. Members
+
+- [ ] Accounts for customers, kept apart from the admin's logins. The admin treats anyone who is signed in as staff, so this comes first
+- [ ] Subscriptions through Stripe
+- [ ] The members' area: recipes, videos, Kid's Corner and guides. Lisa supplies the files
+- [ ] Move the people who already pay, without charging them twice
+
+## 3. Go live
+
+- [ ] Files that create the database's tables (`npm run payload migrate:create`), run on each deploy. The seed fills a database; it does not make its tables
+- [ ] A server, a database and storage for `media` and `private-files`
+- [ ] Backups every day, and one that has been restored as a test
+- [ ] Old addresses of members' pages lead to the members' area
+- [ ] Google Search Console: hand in `/sitemap.xml`, and look for errors in the weeks after
+- [ ] Google Business Profile points to the new site
+
+## 4. Running the business (ERP and stock)
+
+Ideas to be added by the owner of this list first.
+
+- [ ] Ingredients, and how much is in stock
+- [ ] What each product uses, and so what it costs to make
+- [ ] What to buy again, and from whom
+- [ ] Suppliers and purchases
+- [ ] Expenses, and profit for each order
+- [ ] Reports of sales, and an export for the accountant

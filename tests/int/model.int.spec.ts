@@ -280,7 +280,7 @@ describe('Content model', () => {
   })
 
   it('addresses the site already uses are refused', async () => {
-    const reserved = ['admin', 'api/x', 'shop', 'product/x', 'product-category', 'blog', 'my-route']
+    const reserved = ['admin', 'api/x', 'shop', 'product/x', 'product-category', 'blog', 'basket']
     for (const slug of reserved) {
       await expect(page(slug), slug).rejects.toThrow(/web address|slug/i)
       await expect(post(slug), slug).rejects.toThrow(/web address|slug/i)

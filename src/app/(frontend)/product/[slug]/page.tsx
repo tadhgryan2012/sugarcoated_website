@@ -6,12 +6,15 @@ import React, { cache } from 'react'
 
 import { loaded } from '@/components/blocks/Picture'
 import { Prose } from '@/components/blocks/Prose'
+import { JsonLd } from '@/components/JsonLd'
 import { OrderForm } from '@/components/OrderForm'
 import { ProductGrid } from '@/components/ProductGrid'
 import { ProductPictures } from '@/components/ProductPictures'
+import { productFacts } from '@/lib/facts'
 import { day, todayInIreland } from '@/lib/orders'
 import { left } from '@/lib/places'
 import {
+  addressOf,
   comingSessions,
   inShop,
   missing,
@@ -46,6 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shared = loaded(product.image)?.url
   return {
     title: product.name,
+    alternates: { canonical: addressOf(product) },
     ...(product.hideFromSearch && { robots: { index: false } }),
     ...(product.description && { description: product.description }),
     ...(shared && { openGraph: { title: product.name, images: [shared] } }),
@@ -122,6 +126,7 @@ export default async function ProductPage({ params, preview }: Props) {
   ]
 
   const payload = await getPayload({ config })
+  const { address } = await payload.findGlobal({ slug: 'footer' })
   const near = sections.length
     ? await shopSections(payload, { id: { in: sections.map(({ id }) => id) } })
     : []
@@ -133,6 +138,9 @@ export default async function ProductPage({ params, preview }: Props) {
 
   return (
     <main className="shop">
+      {productFacts(product, loaded(product.image), address).map((facts, i) => (
+        <JsonLd key={i} data={facts} />
+      ))}
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> /{' '}
         {sections[0] && (

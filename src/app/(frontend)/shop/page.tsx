@@ -9,7 +9,7 @@ import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = { title: 'Shop' }
+export const metadata: Metadata = { title: 'Shop', alternates: { canonical: '/shop' } }
 
 /** Everything in the shop, in its sections. */
 export default async function Shop() {
