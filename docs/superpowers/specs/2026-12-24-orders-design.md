@@ -20,8 +20,9 @@ going out, and who still needs an answer.
 
 ## Not in this stage
 
-2. The new shop: sections, product choices, collection dates, recipe files after payment.
-3. Ticketed classes with limited places.
+2. The new shop: sections, product choices, collection dates, recipe files after payment, and generic
+   cakes and cupcakes, some of them seasonal (shown between two dates).
+3. Ticketed classes with limited places, and add-ons that cost extra.
 4. Automatic emails to customers, including balance reminders.
 
 Not planned: invoices, tax, stock of ingredients, reading WhatsApp or Instagram messages.
@@ -62,12 +63,14 @@ The admin opens on **Today**:
 |---|---|
 | Customer | Choose one or add one on the spot. Only a name is needed |
 | What it is | Custom cake, party or class, product, other; and a short title |
-| Details | Free text, and pictures |
+| Details | Free text and links. No pictures yet: everything in Media is public |
 | Due | Date and time; collect, or deliver to an address |
-| Price and deposit | Suggested by kind: wedding €100, celebration €25, party €50, class €100 |
-| Balance due by | Suggested: two weeks before for weddings, otherwise the due date |
+| Extras | Any number, each with a name and a price, added to the total |
+| Price and deposit | Deposit left empty is worked out by kind: wedding €100, celebration €25, party €50, class €100 |
+| Balance due by | Left empty: two weeks before for weddings, otherwise the due date |
 | Progress | Agreed, Making, Ready, Finished, Cancelled |
-| Payments | Each with amount, date and how: card, cash, bank transfer |
+| Payments | Each with any amount, a date and how: website, cash, bank transfer, card machine, other |
+| Fully paid | A tick that settles the order whatever has been recorded |
 
 What is paid and owed is added up from the payments and never typed. Card payments are added by the
 site and cannot be edited. Cash and bank transfers are added by hand. A refund is made in Stripe and
@@ -100,8 +103,8 @@ is where replies go when stage 4 emails customers.
 ## What the customer sees
 
 The link opens a page on the site with their first name, what they ordered, the date, price, paid so
-far and what is owed. They enter their email if it is not known, accept the terms, and pay by card
-through Stripe. Before the deposit is paid they can pay the deposit or everything; afterwards, the
+far and what is owed. They accept the terms and pay by card through Stripe, which asks for their email; it is
+added to the customer if theirs was not known. Before the deposit is paid they can pay the deposit or everything; afterwards, the
 balance. Once paid it says so, and works as a receipt.
 
 It never shows their address, phone, email, Lisa's notes or other orders. The address is long and
@@ -110,12 +113,21 @@ order was cancelled.
 
 ## Rules for payments
 
-- Only a signed message from Stripe marks a card payment. Coming back to the page does not.
+- A card payment counts only when Stripe says so: by its signed message, or when the site asks Stripe
+  directly. Nothing the browser says counts.
+- Payments are records of their own, so saving an order cannot overwrite one that has just arrived.
+- An order with payments cannot be deleted, only cancelled.
 - The same message arriving twice counts once.
 - The amount comes from the order, never from the browser.
 - If two payments still get through, both are recorded and the order shows as overpaid.
-- If an email typed on the payment page belongs to an existing customer, the order moves to them.
+- If the email given to Stripe belongs to an existing customer, the order moves to them.
   Nothing about that customer is shown or changed.
+
+## The Stripe account
+
+Lisa pastes her Stripe key under **Card payments** in the admin. It is checked with Stripe, stored
+encrypted, and never shown again or sent to a browser: the page shows only its last four characters
+and whether it is a test key. On a live site the message address is set up in Stripe automatically.
 
 ## Changes to what is there
 
