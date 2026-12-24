@@ -8,6 +8,7 @@ import { seedKey } from '../lib/seedKey'
 export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: {
+    group: 'Website',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status'],
     components: {

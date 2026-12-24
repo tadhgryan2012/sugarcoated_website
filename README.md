@@ -15,7 +15,7 @@ That one command does everything, the first time and every time after: it create
 - Windows does not come with `make`. Install it once with `winget install ezwinports.make` and open a new window, or type `node scripts/start.mjs` instead of `make` (`node scripts/start.mjs stop` to stop).
 - `git pull` first if you want the newest version of the site.
 
-To take payments, put your Stripe keys in `.env` (never commit it).
+To take payments, see [Card payments](#card-payments).
 
 ## If you loaded the site before Forms were added
 
@@ -113,7 +113,7 @@ When it has finished it prints how many pages, posts and products it added. Then
 
 ## What is on the site
 
-The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and the cake school welcome post, 11 products, the blog list and the shop. It is kept in `src/seed` (words as JSON, pictures and PDFs beside them), so loading it needs no internet.
+The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and the cake school welcome post, 7 products, the blog list and the shop. It is kept in `src/seed` (words as JSON, pictures and PDFs beside them), so loading it needs no internet.
 
 Not built yet:
 
@@ -133,11 +133,23 @@ Left out on purpose, so the owner should check them:
 - Some pictures that appear to be other people's work were not copied.
 - One blog post links to a wedding cake tasting box product that is missing on the live site too.
 
+## Orders and customers
+
+The admin opens on what needs doing: new enquiries, what is late, due today and in the next 7 days, deposits still to come and what is owed.
+
+- **Enquiries** holds what people send through the forms. **Make an order** turns one into an order with their details filled in. Close those that lead nowhere.
+- **Orders** can also be made by hand, for something agreed on WhatsApp or Instagram. They show as a list, with a search, or as a calendar. Leave the price empty until it is agreed.
+- **Copy payment link**, on an order, copies a private address to send to that customer. They can pay the deposit or the whole price, and later the rest. **Make a new link** stops the old one working.
+- **Record a payment made another way** takes any amount in cash, by bank transfer or otherwise, and money given back. **Nothing more to pay** counts an order as paid whatever was recorded.
+- **Customers** holds their details, orders and your notes. Deleting one removes their details and enquiries for good, and keeps only the amounts and dates of their orders.
+
+An order with payments can be cancelled but not deleted. The first `make` after updating removes the deposits that anyone could open in the shop, and their buttons on the pages. Their old addresses lead to the matching page.
+
 ## Forms and email
 
-What people send through a form is kept under **Form entries** in the admin. To have it emailed too:
+What people send through a form is kept under **Enquiries** in the admin. To have it, and a notice of each card payment, emailed too:
 
-1. In the admin, open **Form emails** and put in the address it should go to.
+1. In the admin, open **Email** and put in the address it should go to.
 2. Give the site an email account to send from, in `.env`, then restart it:
 
        SMTP_HOST=smtp.example.com
@@ -164,10 +176,11 @@ It is a page like any other, at the top of **Pages**. It cannot be deleted or gi
 - Uploaded images and files are saved in `media/`, which is gitignored. It must be on persistent storage, or uploads are lost on the next deploy.
 - The `Dockerfile` left over from the Payload starter template will not work as is (it needs `output: 'standalone'` in `next.config.ts`).
 
-## Shop payments
+## Card payments
 
-1. `stripe listen --forward-to localhost:3000/api/stripe-webhook` (copy the `whsec_` value into `.env`)
-2. Test a purchase at `/shop` with card 4242 4242 4242 4242
+In the admin, open **Card payments** and paste the secret key of the Stripe account. It is checked with Stripe, stored encrypted with `PAYLOAD_SECRET` and never shown again, so if that secret changes the key has to be pasted again. Use a test key (`sk_test_...`) first: card 4242 4242 4242 4242 then works, and no money moves.
+
+On a live site, set `NEXT_PUBLIC_URL` to its `https://` address **before** connecting the key, because Stripe is told then where to report payments. On your own computer Stripe cannot reach the site, so the site asks Stripe instead, when the customer returns to their payment page or the order is opened. Shop purchases are the exception: to see those locally, run `stripe listen --forward-to localhost:3000/api/stripe-webhook` and put its `whsec_` value in `.env` as `STRIPE_WEBHOOK_SECRET`.
 
 ## Tests
 

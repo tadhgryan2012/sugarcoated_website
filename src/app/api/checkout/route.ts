@@ -1,6 +1,6 @@
 import { getPayload } from 'payload'
 import config from '@/payload.config'
-import { stripe } from '@/lib/stripe'
+import { siteAddress, stripeFor } from '@/lib/stripe'
 
 export async function POST(req: Request) {
   const id = String((await req.formData()).get('id'))
@@ -9,8 +9,11 @@ export async function POST(req: Request) {
   if (typeof product.price !== 'number') return new Response('Not for sale', { status: 409 })
   if (product.stock === 0) return new Response('Sold out', { status: 409 })
 
-  const url = process.env.NEXT_PUBLIC_URL || 'http://localhost:3000'
-  const session = await stripe().checkout.sessions.create({
+  const stripe = await stripeFor(payload)
+  if (!stripe) return new Response('Card payments are not set up yet', { status: 503 })
+
+  const url = siteAddress()
+  const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     line_items: [
       {

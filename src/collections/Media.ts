@@ -4,6 +4,7 @@ import { seedKey } from '../lib/seedKey'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  admin: { group: 'Website' },
   access: {
     read: () => true,
   },

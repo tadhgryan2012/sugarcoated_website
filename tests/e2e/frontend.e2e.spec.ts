@@ -678,12 +678,12 @@ test.describe('Shop', () => {
   const cards = (page: Page) => page.getByRole('main').getByRole('article')
   const seeded = (page: Page) => cards(page).filter({ hasNotText: 'E2E' })
 
-  test('shop lists 11 products with their prices, in the order of the live site', async ({
+  test('shop lists 7 products with their prices, in the order of the live site', async ({
     page,
   }) => {
     await page.goto(`${url}/shop`)
     await expect(page).toHaveTitle('Shop')
-    expect(products).toHaveLength(11)
+    expect(products).toHaveLength(7)
     await expect(seeded(page).getByRole('heading')).toHaveText(products.map((p) => p.name))
     await expect(seeded(page).filter({ hasText: 'Gift Card' })).toContainText('€20.00 – €200.00')
     await seeded(page).first().getByRole('link', { name: products[0].name }).first().click()
@@ -693,7 +693,7 @@ test.describe('Shop', () => {
   test('no Buy button on seeded products', async ({ page }) => {
     test.setTimeout(120_000)
     await page.goto(`${url}/shop`)
-    await expect(seeded(page)).toHaveCount(11)
+    await expect(seeded(page)).toHaveCount(7)
     await expect(seeded(page).getByRole('button')).toHaveCount(0)
     for (const { slug } of products) {
       await page.goto(`${url}/product/${slug}`)
@@ -718,14 +718,13 @@ test.describe('Shop', () => {
   })
 
   test('category pages list their products', async ({ page }) => {
-    await page.goto(`${url}/product-category/booking-links`)
+    await page.goto(`${url}/product-category/downloads`)
     const main = page.getByRole('main')
-    await expect(main.getByRole('heading', { level: 1 })).toHaveText('Booking Links')
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText('Downloads')
     await expect(cards(page).getByRole('heading')).toHaveText([
-      'Celebration Cake Deposit Link',
-      'Party Deposit Link',
-      'Wedding Cake Deposit Link',
-      'Private Classes & Workshops – Booking Deposit',
+      'Limited Time Offer! Recipe Bundle',
+      'Bake Ahead & Freeze: Lunchbox Treats Recipe Pack',
+      'Sugarcoated Summer Bakes Pack',
     ])
 
     // Empty on the live site too.
@@ -804,11 +803,8 @@ test.describe('Shop', () => {
     await expect(large).not.toHaveAttribute('src', before!)
   })
 
-  test('deposit and recipe pack buttons reach their products', async ({ page, request }) => {
+  test('recipe pack buttons reach their products', async ({ page, request }) => {
     for (const [path, slug] of [
-      ['weddings', 'wedding-cake-deposit-link'],
-      ['celebration-cakes', 'celebration-cake-deposit-link'],
-      ['birthday-parties-camps-classes', 'party-deposit-link'],
       ['sugarcoated-recipes', 'limited-time-offer-recipe-bundle'],
       ['sugarcoated-recipes', 'sugarcoated-summer-bakes-pack'],
       ['sugarcoated-recipes', 'bake-ahead-freeze-lunchbox-treats-recipe-pack'],

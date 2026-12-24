@@ -8,6 +8,7 @@ import { shopSections } from '../lib/shop'
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: {
+    group: 'Orders',
     components: {
       edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
     },

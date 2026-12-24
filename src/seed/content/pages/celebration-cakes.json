@@ -532,11 +532,6 @@
               "size": "normal",
               "colour": "default",
               "align": "left"
-            },
-            {
-              "blockType": "button",
-              "label": "Pay Deposit",
-              "href": "/product/celebration-cake-deposit-link/"
             }
           ]
         },

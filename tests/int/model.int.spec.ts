@@ -10,7 +10,8 @@ import { heading } from '../helpers/heading'
 
 const createSession = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/stripe', () => ({
-  stripe: () => ({ checkout: { sessions: { create: createSession } } }),
+  siteAddress: () => 'http://localhost:3000',
+  stripeFor: async () => ({ checkout: { sessions: { create: createSession } } }),
 }))
 
 let payload: Payload

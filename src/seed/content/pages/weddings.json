@@ -1830,11 +1830,6 @@
               "font": "body",
               "colour": "default",
               "align": "left"
-            },
-            {
-              "blockType": "button",
-              "label": "Pay Booking Deposit",
-              "href": "/product/wedding-cake-deposit-link/"
             }
           ]
         },

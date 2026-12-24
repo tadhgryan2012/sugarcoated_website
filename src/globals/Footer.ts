@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 export const Footer: GlobalConfig = {
   admin: {
+    group: 'Website',
     components: {
       elements: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
     },

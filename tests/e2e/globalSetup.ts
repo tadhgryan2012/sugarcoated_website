@@ -28,7 +28,10 @@ export default async function globalSetup() {
     data: { blocks: [], quickLinks: [], email: null, address: null },
   })
   // Left-over documents would take addresses the tests and the seed use.
-  for (const collection of ['pages', 'posts', 'products', 'form-entries'] as const) {
+  for (const collection of [
+    ...(['payments', 'orders', 'customers', 'form-entries'] as const),
+    ...(['pages', 'posts', 'products'] as const),
+  ]) {
     await payload.delete({
       collection,
       where: { id: { exists: true } },

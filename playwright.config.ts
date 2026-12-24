@@ -41,5 +41,7 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 120_000,
     url: 'http://localhost:3000',
+    // A stand-in for Stripe that the orders test runs.
+    env: { STRIPE_API: 'http://localhost:4242' },
   },
 })

@@ -6,6 +6,7 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
+import { Customers } from './collections/Customers'
 import { FormEntries } from './collections/FormEntries'
 import { Forms } from './collections/Forms'
 import { Media } from './collections/Media'
@@ -13,6 +14,7 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
 import { Orders } from './collections/Orders'
+import { Payments } from './collections/Payments'
 import { globals } from './globals'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -21,6 +23,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: dirname },
+    components: { beforeDashboard: ['/components/admin/orders/Today#Today'] },
     // The page itself, shown beside the form that edits it.
     livePreview: {
       collections: ['posts', 'products'],
@@ -35,7 +38,18 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Pages, Posts, Products, Forms, FormEntries, Orders, Media, Users],
+  collections: [
+    Orders,
+    FormEntries,
+    Customers,
+    Payments,
+    Pages,
+    Posts,
+    Products,
+    Forms,
+    Media,
+    Users,
+  ],
   globals,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

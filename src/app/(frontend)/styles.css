@@ -1994,3 +1994,60 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   height: 1px;
   opacity: 0;
 }
+
+/* A customer's own page for paying their order */
+.pay {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 60px 20px 90px;
+}
+
+.pay h1 {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.pay dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--blush);
+}
+
+.pay dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.pay-owed {
+  font-weight: 700;
+}
+
+.pay form {
+  margin-top: 28px;
+}
+
+.pay-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0 12px;
+}
+
+.pay .button {
+  border: 0;
+  cursor: pointer;
+}
+
+.pay p a,
+.pay label a {
+  text-decoration: underline;
+}
+
+.pay-note {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: var(--blush);
+}

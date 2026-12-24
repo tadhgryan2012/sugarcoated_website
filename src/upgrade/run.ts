@@ -1,7 +1,7 @@
 /**
- * Brings a database made before the home page became an ordinary page, headings became Text, some page settings were dropped, cards, customer comments, tables and carousels were removed, or single pictures became Pictures, up
- * to date: what used them is rebuilt from columns and text, and their tables are dropped.
- * "make" runs it when it is needed, after saving a copy of the database.
+ * Brings an older database up to date. What used content that was removed is rebuilt from what
+ * there is now, and its tables are dropped. "make" runs it when it is needed, after saving a copy
+ * of the database.
  */
 import { sql } from '@payloadcms/db-postgres'
 import fs from 'fs'
@@ -15,6 +15,7 @@ import { contentDir, seedForms } from '../seed/documents'
 import { upload } from '../seed/upload'
 import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
 import { homeRows } from './home'
+import { completeOldOrders, publicDeposits, withoutDeposits } from './orders'
 import { oldHomePage, oldRowFields, oldTextFields, retired } from './retired'
 
 // Before the config is read, so that the old content can be.
@@ -60,9 +61,13 @@ for (const collection of ['pages', 'posts'] as const) {
     const live: any = await payload.findByID({ collection, id, depth: 0, draft: false })
     const lacking = missingForm(newest.rows) || missingForm(live.rows)
     const meant = lacking ? await formsMeant(collection, newest.slug) : []
-    const rebuilt = (rows: any[]) => linkForms(withoutRetired(rows ?? []), meant)
+    const rebuilt = (rows: any[]) => withoutDeposits(linkForms(withoutRetired(rows ?? []), meant))
     if (missingForm(rebuilt(newest.rows))) unmatched.push(newest.title)
-    const stale = needsUpgrade(newest.rows) || needsUpgrade(live.rows) || meant.length > 0
+    const deposit = [newest.rows, live.rows].some(
+      (rows) => JSON.stringify(withoutDeposits(rows ?? [])) !== JSON.stringify(rows ?? []),
+    )
+    const stale =
+      needsUpgrade(newest.rows) || needsUpgrade(live.rows) || meant.length > 0 || deposit
     if (!stale) continue
 
     const save = (rows: any[], draft: boolean, more: object = {}) =>
@@ -83,6 +88,8 @@ for (const collection of ['pages', 'posts'] as const) {
     console.log(`Rebuilt ${collection.slice(0, -1)}: ${newest.title}`)
   }
 }
+
+await completeOldOrders(payload)
 
 // The home page was a form of its own. Its content becomes the page at "home".
 const { drizzle } = payload.db as any
@@ -147,6 +154,13 @@ const choices = await drizzle.execute(
 for (const { name } of choices.rows) {
   await drizzle.execute(sql.raw(`drop type if exists "${name}" cascade`))
 }
+
+// Deposits are paid through an order's own link now, not bought in the shop. Last,
+// because "make" runs this again for as long as they are there.
+await payload.delete({
+  collection: 'products',
+  where: { slug: { in: Object.keys(publicDeposits) } },
+})
 
 if (unmatched.length) {
   console.log(`Choose the form on these pages, in the editor: ${unmatched.join(', ')}`)

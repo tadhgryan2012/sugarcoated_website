@@ -109,7 +109,12 @@ const answer = ask(
   "select 1 from information_schema.columns where (table_name = 'pages_rows' " +
     "and column_name = 'reverse_on_phone') or table_name = 'home_page' limit 1",
 )
-const old = answer.status === 0 && answer.stdout.trim() === '1'
+// Or the deposits that anyone could open in the shop.
+const deposits = ask(
+  "select 1 from products where slug in ('celebration-cake-deposit-link', 'party-deposit-link', " +
+    "'wedding-cake-deposit-link', '1-1-private-class-2') limit 1",
+)
+const old = [answer, deposits].some(({ status, stdout }) => status === 0 && stdout.trim() === '1')
 if (old) {
   fs.mkdirSync('backups', { recursive: true })
   const copy = path.join('backups', `before-upgrade-${Date.now()}.sql`)

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
@@ -11,6 +11,7 @@ import { ProductGrid } from '@/components/ProductGrid'
 import { ProductPictures } from '@/components/ProductPictures'
 import { inSection, priceAndDetails, shopOrder, shopSections } from '@/lib/shop'
 import config from '@/payload.config'
+import { publicDeposits } from '@/upgrade/orders'
 
 export const dynamic = 'force-dynamic'
 
@@ -36,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params }: Props) {
-  const product = await find((await params).slug)
+  const { slug } = await params
+  const product = await find(slug)
+  if (!product && Object.hasOwn(publicDeposits, slug)) redirect(publicDeposits[slug])
   if (!product) notFound()
 
   const { name, description, moreDetails } = product

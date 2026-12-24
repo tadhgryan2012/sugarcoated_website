@@ -8,6 +8,7 @@ import { seedKey } from '../lib/seedKey'
 export const Posts: CollectionConfig = {
   slug: 'posts',
   admin: {
+    group: 'Website',
     components: {
       edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
     },

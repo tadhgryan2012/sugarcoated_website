@@ -3557,23 +3557,6 @@
     },
     {
       "background": "grey",
-      "spacing": "normal",
-      "edge": "none",
-      "columns": [
-        {
-          "width": "full",
-          "blocks": [
-            {
-              "blockType": "button",
-              "label": "Pay Deposit",
-              "href": "/product/party-deposit-link/"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "background": "grey",
       "columns": [
         {
           "width": "full",

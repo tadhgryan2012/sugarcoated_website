@@ -7,6 +7,7 @@ const linkFields: Field[] = [
 
 export const Header: GlobalConfig = {
   admin: {
+    group: 'Website',
     components: {
       elements: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
     },

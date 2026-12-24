@@ -67,12 +67,14 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    orders: Order;
+    'form-entries': FormEntry;
+    customers: Customer;
+    payments: Payment;
     pages: Page;
     posts: Post;
     products: Product;
     forms: Form;
-    'form-entries': FormEntry;
-    orders: Order;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -80,14 +82,21 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    customers: {
+      orders: 'orders';
+      enquiries: 'form-entries';
+    };
+  };
   collectionsSelect: {
+    orders: OrdersSelect<false> | OrdersSelect<true>;
+    'form-entries': FormEntriesSelect<false> | FormEntriesSelect<true>;
+    customers: CustomersSelect<false> | CustomersSelect<true>;
+    payments: PaymentsSelect<false> | PaymentsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
-    'form-entries': FormEntriesSelect<false> | FormEntriesSelect<true>;
-    orders: OrdersSelect<false> | OrdersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -103,11 +112,13 @@ export interface Config {
     header: Header;
     footer: Footer;
     'form-settings': FormSetting;
+    'card-payments': CardPayment;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'form-settings': FormSettingsSelect<false> | FormSettingsSelect<true>;
+    'card-payments': CardPaymentsSelect<false> | CardPaymentsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -136,6 +147,224 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  /**
+   * Customers see this on their payment page
+   */
+  title?: string | null;
+  customer?: (number | null) | Customer;
+  kind?: ('cake' | 'wedding' | 'party' | 'class' | 'product' | 'other') | null;
+  dueDate?: string | null;
+  dueTime?: string | null;
+  handover?: ('collect' | 'deliver' | 'attend') | null;
+  wanted?: string | null;
+  address?: string | null;
+  details?: string | null;
+  /**
+   * Leave empty until it is agreed
+   */
+  price?: number | null;
+  /**
+   * Left empty: €25 for a celebration cake, €50 for a party, €100 for a wedding cake or class. Type 0 for none.
+   */
+  deposit?: number | null;
+  /**
+   * Left empty: two weeks before a wedding, otherwise the day it is due
+   */
+  balanceDate?: string | null;
+  extras?:
+    | {
+        label?: string | null;
+        price?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  progress?: ('agreed' | 'making' | 'ready' | 'finished' | 'cancelled') | null;
+  /**
+   * Counts the order as fully paid, whatever has been recorded
+   */
+  settled?: boolean | null;
+  token?: string | null;
+  openSession?: string | null;
+  product?: (number | null) | Product;
+  email?: string | null;
+  total?: number | null;
+  stripeSessionId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Deleting a customer removes their details and enquiries for good. Their orders keep only the amounts and dates.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers".
+ */
+export interface Customer {
+  id: number;
+  name: string;
+  /**
+   * If you leave it empty, it is filled in when they pay by card
+   */
+  email?: string | null;
+  phone?: string | null;
+  reachedBy?: ('whatsapp' | 'instagram' | 'facebook' | 'email' | 'phone') | null;
+  notes?: string | null;
+  orders?: {
+    docs?: (number | Order)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  enquiries?: {
+    docs?: (number | FormEntry)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * What people have sent through your forms, newest first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-entries".
+ */
+export interface FormEntry {
+  id: number;
+  /**
+   * Close it if no order will come of it
+   */
+  status?: ('new' | 'ordered' | 'closed') | null;
+  summary?: string | null;
+  form?: string | null;
+  answers?:
+    | {
+        question?: string | null;
+        answer?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  customer?: (number | null) | Customer;
+  order?: (number | null) | Order;
+  emailed?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  seedKey?: string | null;
+  /**
+   * Google and other search engines are asked not to show it. Anyone with the link can still open it.
+   */
+  hideFromSearch?: boolean | null;
+  name: string;
+  /**
+   * What comes after /product/, e.g. gift-card
+   */
+  slug?: string | null;
+  description?: string | null;
+  /**
+   * In euro, e.g. 8.50. Leave empty to show no Buy button.
+   */
+  price?: number | null;
+  /**
+   * Leave empty for unlimited
+   */
+  stock?: number | null;
+  categories?: ('booking-links' | 'workshops' | 'products' | 'downloads' | 'gift-card')[] | null;
+  /**
+   * 1 comes first. Products without a number come last, newest first.
+   */
+  position?: number | null;
+  image?: (number | null) | Media;
+  gallery?:
+    | {
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown beside the pictures. To show a price without a Buy button, leave Price empty and start with a line that has only the price, e.g. €25.00
+   */
+  details?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Shown under the pictures
+   */
+  moreDetails?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  seedKey?: string | null;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payments".
+ */
+export interface Payment {
+  id: number;
+  order: number | Order;
+  amount: number;
+  how: 'cash' | 'bank' | 'card' | 'other' | 'website';
+  date: string;
+  note?: string | null;
+  stripeSession?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -189,26 +418,6 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  seedKey?: string | null;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -493,116 +702,6 @@ export interface Post {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products".
- */
-export interface Product {
-  id: number;
-  seedKey?: string | null;
-  /**
-   * Google and other search engines are asked not to show it. Anyone with the link can still open it.
-   */
-  hideFromSearch?: boolean | null;
-  name: string;
-  /**
-   * What comes after /product/, e.g. gift-card
-   */
-  slug?: string | null;
-  description?: string | null;
-  /**
-   * In euro, e.g. 8.50. Leave empty to show no Buy button.
-   */
-  price?: number | null;
-  /**
-   * Leave empty for unlimited
-   */
-  stock?: number | null;
-  categories?: ('booking-links' | 'workshops' | 'products' | 'downloads' | 'gift-card')[] | null;
-  /**
-   * 1 comes first. Products without a number come last, newest first.
-   */
-  position?: number | null;
-  image?: (number | null) | Media;
-  gallery?:
-    | {
-        image?: (number | null) | Media;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Shown beside the pictures. To show a price without a Buy button, leave Price empty and start with a line that has only the price, e.g. €25.00
-   */
-  details?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * Shown under the pictures
-   */
-  moreDetails?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * What people have sent through your forms, newest first.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "form-entries".
- */
-export interface FormEntry {
-  id: number;
-  summary?: string | null;
-  form?: string | null;
-  answers?:
-    | {
-        question?: string | null;
-        answer?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  emailed?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "orders".
- */
-export interface Order {
-  id: number;
-  email?: string | null;
-  product?: (number | null) | Product;
-  total?: number | null;
-  stripeSessionId: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -652,6 +751,22 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'orders';
+        value: number | Order;
+      } | null)
+    | ({
+        relationTo: 'form-entries';
+        value: number | FormEntry;
+      } | null)
+    | ({
+        relationTo: 'customers';
+        value: number | Customer;
+      } | null)
+    | ({
+        relationTo: 'payments';
+        value: number | Payment;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
       } | null)
@@ -666,14 +781,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'forms';
         value: number | Form;
-      } | null)
-    | ({
-        relationTo: 'form-entries';
-        value: number | FormEntry;
-      } | null)
-    | ({
-        relationTo: 'orders';
-        value: number | Order;
       } | null)
     | ({
         relationTo: 'media';
@@ -724,6 +831,91 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  title?: T;
+  customer?: T;
+  kind?: T;
+  dueDate?: T;
+  dueTime?: T;
+  handover?: T;
+  wanted?: T;
+  address?: T;
+  details?: T;
+  price?: T;
+  deposit?: T;
+  balanceDate?: T;
+  extras?:
+    | T
+    | {
+        label?: T;
+        price?: T;
+        id?: T;
+      };
+  progress?: T;
+  settled?: T;
+  token?: T;
+  openSession?: T;
+  product?: T;
+  email?: T;
+  total?: T;
+  stripeSessionId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-entries_select".
+ */
+export interface FormEntriesSelect<T extends boolean = true> {
+  status?: T;
+  summary?: T;
+  form?: T;
+  answers?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  customer?: T;
+  order?: T;
+  emailed?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers_select".
+ */
+export interface CustomersSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  reachedBy?: T;
+  notes?: T;
+  orders?: T;
+  enquiries?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payments_select".
+ */
+export interface PaymentsSelect<T extends boolean = true> {
+  order?: T;
+  amount?: T;
+  how?: T;
+  date?: T;
+  note?: T;
+  stripeSession?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1007,36 +1199,6 @@ export interface FormsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "form-entries_select".
- */
-export interface FormEntriesSelect<T extends boolean = true> {
-  summary?: T;
-  form?: T;
-  answers?:
-    | T
-    | {
-        question?: T;
-        answer?: T;
-        id?: T;
-      };
-  emailed?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "orders_select".
- */
-export interface OrdersSelect<T extends boolean = true> {
-  email?: T;
-  product?: T;
-  total?: T;
-  stripeSessionId?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1180,9 +1342,23 @@ export interface Footer {
 export interface FormSetting {
   id: number;
   /**
-   * Every entry is also kept under Form entries. Emails only leave once the site has been given an email account to send from.
+   * Enquiries and notices of payments go here. Enquiries are also kept under Enquiries. Emails only leave once the site has been given an email account to send from.
    */
   sendTo?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "card-payments".
+ */
+export interface CardPayment {
+  id: number;
+  key?: string | null;
+  webhookKey?: string | null;
+  webhookId?: string | null;
+  ending?: string | null;
+  real?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1250,6 +1426,20 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface FormSettingsSelect<T extends boolean = true> {
   sendTo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "card-payments_select".
+ */
+export interface CardPaymentsSelect<T extends boolean = true> {
+  key?: T;
+  webhookKey?: T;
+  webhookId?: T;
+  ending?: T;
+  real?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

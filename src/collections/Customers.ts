@@ -1,0 +1,96 @@
+import type { CollectionConfig } from 'payload'
+
+import { staffOnlyAccess } from '../access'
+import { orderKinds } from '../lib/orders'
+
+export const Customers: CollectionConfig = {
+  slug: 'customers',
+  labels: { singular: 'Customer', plural: 'Customers' },
+  admin: {
+    group: 'Orders',
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'email', 'phone', 'updatedAt'],
+    listSearchableFields: ['name', 'email', 'phone'],
+    description:
+      'Deleting a customer removes their details and enquiries for good. Their orders keep only the amounts and dates.',
+  },
+  access: staffOnlyAccess,
+  hooks: {
+    beforeDelete: [
+      async ({ id, req }) => {
+        const where = { customer: { equals: id } }
+        await req.payload.delete({ collection: 'form-entries', where, req })
+        const { docs } = await req.payload.find({
+          collection: 'orders',
+          where,
+          depth: 0,
+          pagination: false,
+          req,
+        })
+        for (const order of docs) {
+          await req.payload.update({
+            collection: 'orders',
+            id: order.id,
+            data: {
+              customer: null,
+              // The title may have a name in it.
+              title: orderKinds[order.kind ?? 'other'].label,
+              details: null,
+              address: null,
+              wanted: null,
+              email: null,
+            },
+            req,
+          })
+          await req.payload.update({
+            collection: 'payments',
+            where: { order: { equals: order.id } },
+            data: { note: null },
+            req,
+          })
+        }
+      },
+    ],
+  },
+  fields: [
+    { name: 'name', type: 'text', required: true, label: 'Name' },
+    {
+      name: 'email',
+      type: 'email',
+      unique: true,
+      label: 'Email',
+      admin: { description: 'If you leave it empty, it is filled in when they pay by card' },
+      hooks: {
+        // Nothing, not an empty text, so that two customers can be without one.
+        beforeValidate: [({ value }) => value?.trim().toLowerCase() || null],
+      },
+    },
+    { name: 'phone', type: 'text', label: 'Phone' },
+    {
+      name: 'reachedBy',
+      type: 'select',
+      label: 'Where you usually message',
+      options: ['WhatsApp', 'Instagram', 'Facebook', 'Email', 'Phone'].map((label) => ({
+        label,
+        value: label.toLowerCase(),
+      })),
+    },
+    { name: 'notes', type: 'textarea', label: 'Your notes. Customers never see these.' },
+    {
+      name: 'orders',
+      type: 'join',
+      collection: 'orders',
+      on: 'customer',
+      label: 'Orders',
+      admin: { defaultColumns: ['title', 'dueDate', 'progress'], allowCreate: false },
+    },
+    {
+      name: 'enquiries',
+      type: 'join',
+      collection: 'form-entries',
+      on: 'customer',
+      label: 'Enquiries',
+      admin: { defaultColumns: ['summary', 'form', 'createdAt'], allowCreate: false },
+    },
+  ],
+}
