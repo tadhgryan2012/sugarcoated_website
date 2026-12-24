@@ -2,21 +2,50 @@
 
 import React, { useState } from 'react'
 
+import { useReady } from './useReady'
+
 export function NewsletterForm() {
-  const [submitted, setSubmitted] = useState(false)
+  const ready = useReady()
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function signUp(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    setBusy(true)
+    setMessage('')
+    try {
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      })
+      if (!response.ok) throw new Error((await response.json()).error)
+      form.reset()
+      setMessage('Thank you, you are signed up. You can stop at any time.')
+    } catch (error) {
+      setMessage((error as Error).message || 'Something went wrong. Please try again.')
+    }
+    setBusy(false)
+  }
 
   return (
-    <form
-      className="newsletter"
-      onSubmit={(e) => {
-        e.preventDefault()
-        setSubmitted(true)
-      }}
-    >
+    <form className="newsletter" onSubmit={signUp}>
       <label htmlFor="newsletter-email">Subscribe to my newsletter</label>
-      <input id="newsletter-email" type="email" placeholder="Email" required />
-      <button type="submit">Subscribe</button>
-      <p role="status">{submitted && 'Sorry, signup is not available yet.'}</p>
+      <input
+        id="newsletter-email"
+        name="email"
+        type="email"
+        placeholder="Email"
+        autoComplete="email"
+        required
+      />
+      {/* Only programs that fill in everything find this. */}
+      <input className="not-for-people" name="website" tabIndex={-1} autoComplete="off" />
+      <button type="submit" disabled={!ready || busy}>
+        Subscribe
+      </button>
+      <p role="status">{message}</p>
     </form>
   )
 }

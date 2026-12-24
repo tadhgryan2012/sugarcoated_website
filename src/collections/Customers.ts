@@ -8,13 +8,22 @@ export const Customers: CollectionConfig = {
   labels: { singular: 'Customer', plural: 'Customers' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'email', 'phone', 'updatedAt'],
+    defaultColumns: ['name', 'email', 'phone', 'newsletter', 'updatedAt'],
     listSearchableFields: ['name', 'email', 'phone'],
     description:
       'Deleting a customer removes their details and enquiries for good. Their orders keep only the amounts and dates.',
   },
   access: staffOnlyAccess,
   hooks: {
+    beforeChange: [
+      ({ data, originalDoc }) => {
+        // Kept to be able to show that, and when, someone asked for it.
+        if (data.newsletter && !originalDoc?.newsletter) {
+          data.newsletterSince = new Date().toISOString()
+        }
+        return data
+      },
+    ],
     beforeDelete: [
       async ({ id, req }) => {
         const where = { customer: { equals: id } }
@@ -93,6 +102,22 @@ export const Customers: CollectionConfig = {
         label,
         value: label.toLowerCase(),
       })),
+    },
+    {
+      name: 'newsletter',
+      type: 'checkbox',
+      label: 'Gets the newsletter',
+      admin: {
+        description:
+          'Ticked when they sign up on the website. Only tick it yourself if they asked for it.',
+      },
+    },
+    {
+      name: 'newsletterSince',
+      type: 'date',
+      label: 'Signed up on',
+      access: { create: () => false, update: () => false },
+      admin: { readOnly: true, condition: (data) => Boolean(data?.newsletter) },
     },
     { name: 'notes', type: 'textarea', label: 'Your notes. Customers never see these.' },
     {

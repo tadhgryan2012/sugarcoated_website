@@ -52,15 +52,15 @@ export const storagePlugins: Plugin[] = kinds.map((kind) =>
   }),
 )
 
-/** A file that is sold, for someone who has bought it. */
-export async function readPrivateFile(filename: string) {
+export async function readStored(kind: Kind, filename: string) {
   const name = path.basename(filename)
-  if (!stored) return new Uint8Array(await fs.readFile(path.join(folders['private-files'], name)))
-  const found = await storage().send(
-    new GetObjectCommand({ Bucket: buckets['private-files'], Key: name }),
-  )
+  if (!stored) return new Uint8Array(await fs.readFile(path.join(folders[kind], name)))
+  const found = await storage().send(new GetObjectCommand({ Bucket: buckets[kind], Key: name }))
   return new Uint8Array(await found.Body!.transformToByteArray())
 }
+
+/** A file that is sold, for someone who has bought it. */
+export const readPrivateFile = (filename: string) => readStored('private-files', filename)
 
 export async function makeBucket(Bucket: string) {
   try {

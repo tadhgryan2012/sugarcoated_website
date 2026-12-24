@@ -8,6 +8,7 @@ import { upload } from '../seed/upload'
 const domain = '@sample.example'
 const slug = 'sample-'
 const mark = 'Sample'
+const letter = 'Sample newsletter: what is on this month'
 
 const noon = (days: number) => `${addDays(todayInIreland(), days)}T12:00:00.000Z`
 
@@ -33,6 +34,7 @@ export async function removeSample(payload: Payload) {
   if (customers.length) {
     await payload.delete({ collection: 'customers', where: { id: { in: customers } } })
   }
+  await payload.delete({ collection: 'newsletters', where: { title: { equals: letter } } })
   await payload.delete({ collection: 'discounts', where: { code: { equals: 'SAMPLE10' } } })
   // Products start with it, and nothing else is called that.
   const made = await payload.find({
@@ -154,7 +156,7 @@ export async function addSample(payload: Payload) {
     const first = name.split(' ')[0]
     const email = first.toLowerCase() + domain
     const notes = first === 'Aoife' ? 'Her daughter is allergic to nuts.' : undefined
-    const data = { name, reachedBy, phone, email, notes }
+    const data = { name, reachedBy, phone, email, notes, newsletter: first !== 'Declan' }
     customers[first] = (await payload.create({ collection: 'customers', data })).id
   }
 
@@ -357,5 +359,53 @@ export async function addSample(payload: Payload) {
   await payload.create({
     collection: 'discounts',
     data: { code: 'SAMPLE10', kind: 'percent', off: 10 },
+  })
+
+  const words = (text: string, looks: object = {}) => ({
+    blockType: 'richText',
+    ...looks,
+    content: {
+      root: {
+        ...{ type: 'root', direction: null, format: '', indent: 0, version: 1 },
+        children: [
+          {
+            ...{ type: 'paragraph', direction: null, format: '', indent: 0, version: 1 },
+            children: [{ type: 'text', text, format: 0, version: 1 }],
+          },
+        ],
+      },
+    },
+  })
+  const { image } = await payload.findByID({ collection: 'products', id: lesson.id, depth: 0 })
+  await payload.create({
+    collection: 'newsletters',
+    data: {
+      title: letter,
+      rows: [
+        {
+          columns: [
+            {
+              blocks: [
+                words('What is on this month', { level: '1', font: 'heading', align: 'center' }),
+                { blockType: 'gallery', images: [{ image }], width: 'medium' },
+                words('Hello! The oven is on and there are new classes to book.'),
+                { blockType: 'button', label: 'See the shop', href: '/shop' },
+              ],
+            },
+          ],
+        },
+        {
+          background: 'blush',
+          columns: [
+            {
+              blocks: [
+                words('Come along', { level: '2', font: 'heading' }),
+                { blockType: 'events', most: '3' },
+              ],
+            },
+          ],
+        },
+      ],
+    } as never,
   })
 }

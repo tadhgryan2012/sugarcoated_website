@@ -5,9 +5,9 @@ In the order it is meant to be done. Nothing further down is started before what
 ## 1. Get what is there right
 
 - [ ] A real Stripe test key: one order from start to finish
-- [ ] A real email account to send from
+- [ ] A sending service for the site's emails (Brevo, Postmark, Amazon SES or the like), and its records on the domain. Not a mail server of our own
 - [x] Events: a list of coming classes that keeps itself up to date
-- [ ] The newsletter box in the footer signs people up
+- [x] The newsletter box in the footer signs people up
 - [ ] Terms and privacy pages match the new shop. Lisa approves the wording
 
 ## 2. Members

@@ -41,6 +41,7 @@ export const menu: { group: string; screens: Screen[] }[] = [
     screens: [
       { slug: 'pages', name: 'Pages', about: 'Change the words and pictures of the website' },
       { slug: 'posts', name: 'Blog posts', about: 'Write and change posts' },
+      { slug: 'newsletters', name: 'Newsletters', about: 'Email news to those who signed up' },
       { slug: 'forms', name: 'Forms', about: 'The questions people answer on your pages' },
       {
         slug: 'media',

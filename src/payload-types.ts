@@ -81,6 +81,8 @@ export interface Config {
     discounts: Discount;
     pages: Page;
     posts: Post;
+    newsletters: Newsletter;
+    'newsletter-sends': NewsletterSend;
     forms: Form;
     media: Media;
     users: User;
@@ -110,6 +112,8 @@ export interface Config {
     discounts: DiscountsSelect<false> | DiscountsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    newsletters: NewslettersSelect<false> | NewslettersSelect<true>;
+    'newsletter-sends': NewsletterSendsSelect<false> | NewsletterSendsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -244,6 +248,11 @@ export interface Customer {
   email?: string | null;
   phone?: string | null;
   reachedBy?: ('whatsapp' | 'instagram' | 'facebook' | 'email' | 'phone') | null;
+  /**
+   * Ticked when they sign up on the website. Only tick it yourself if they asked for it.
+   */
+  newsletter?: boolean | null;
+  newsletterSince?: string | null;
   notes?: string | null;
   orders?: {
     docs?: (number | Order)[];
@@ -1057,6 +1066,69 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Emails to everyone who signed up. To use an old one again, open it and choose Duplicate.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletters".
+ */
+export interface Newsletter {
+  id: number;
+  /**
+   * What people see in their inbox before they open it
+   */
+  title: string;
+  state?: ('draft' | 'sending' | 'sent') | null;
+  sentAt?: string | null;
+  problem?: string | null;
+  rows?:
+    | {
+        background?: ('none' | 'blush' | 'pink' | 'plum' | 'grey' | 'silver' | 'image' | 'sprinkles') | null;
+        backgroundImage?: (number | null) | Media;
+        backgroundFit?: ('cover' | 'whole') | null;
+        spacing?: ('none' | 'normal' | 'large' | 'largeAbove' | 'largeBelow') | null;
+        edge?: ('none' | 'zigzag' | 'clouds') | null;
+        hideOnPhone?: boolean | null;
+        /**
+         * Side by side on a computer, one under another on a phone
+         */
+        columns: {
+          width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
+          box?: ('none' | 'pink' | 'white' | 'card') | null;
+          hideOnPhone?: boolean | null;
+          blocks?:
+            | (
+                | RichTextBlock
+                | ImageBlock
+                | GalleryBlock
+                | ButtonBlock
+                | FaqBlock
+                | FormBlock
+                | EventsBlock
+                | SliderBlock
+              )[]
+            | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-sends".
+ */
+export interface NewsletterSend {
+  id: number;
+  newsletter?: (number | null) | Newsletter;
+  customer?: (number | null) | Customer;
+  state?: ('sending' | 'sent' | 'failed') | null;
+  key?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -1161,6 +1233,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'newsletters';
+        value: number | Newsletter;
+      } | null)
+    | ({
+        relationTo: 'newsletter-sends';
+        value: number | NewsletterSend;
       } | null)
     | ({
         relationTo: 'forms';
@@ -1287,6 +1367,8 @@ export interface CustomersSelect<T extends boolean = true> {
   email?: T;
   phone?: T;
   reachedBy?: T;
+  newsletter?: T;
+  newsletterSince?: T;
   notes?: T;
   orders?: T;
   enquiries?: T;
@@ -1735,6 +1817,61 @@ export interface PostsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletters_select".
+ */
+export interface NewslettersSelect<T extends boolean = true> {
+  title?: T;
+  state?: T;
+  sentAt?: T;
+  problem?: T;
+  rows?:
+    | T
+    | {
+        background?: T;
+        backgroundImage?: T;
+        backgroundFit?: T;
+        spacing?: T;
+        edge?: T;
+        hideOnPhone?: T;
+        columns?:
+          | T
+          | {
+              width?: T;
+              box?: T;
+              hideOnPhone?: T;
+              blocks?:
+                | T
+                | {
+                    richText?: T | RichTextBlockSelect<T>;
+                    image?: T | ImageBlockSelect<T>;
+                    gallery?: T | GalleryBlockSelect<T>;
+                    button?: T | ButtonBlockSelect<T>;
+                    faq?: T | FaqBlockSelect<T>;
+                    form?: T | FormBlockSelect<T>;
+                    events?: T | EventsBlockSelect<T>;
+                    slider?: T | SliderBlockSelect<T>;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-sends_select".
+ */
+export interface NewsletterSendsSelect<T extends boolean = true> {
+  newsletter?: T;
+  customer?: T;
+  state?: T;
+  key?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

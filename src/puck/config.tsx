@@ -539,3 +539,59 @@ export const config: Config = {
     },
   },
 }
+
+/* A newsletter is made in the same way, with only what an email can hold. */
+
+const inNewsletters: Record<string, string[]> = {
+  row: ['background', 'spacing', 'columns'],
+  column: ['width', 'box', 'blocks'],
+  richText: ['content', 'style', 'colour', 'align'],
+  gallery: ['images', 'gap', 'shape', 'width', 'align'],
+  button: ['label', 'href', 'file', 'colour', 'align', 'fullWidth', 'small'],
+  events: ['most'],
+}
+const inEmails = ['none', 'blush', 'pink', 'plum', 'grey', 'silver']
+
+export const newsletterConfig: Config = {
+  root: {
+    fields: {
+      hint: {
+        type: 'custom',
+        render: () => <p style={{ margin: 0 }}>Click something in the newsletter to change it.</p>,
+      },
+    },
+    render: ({ puck }: any) => (
+      <main className="newsletter-page">
+        <div className="newsletter-top">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Sugarcoated by Lisa" />
+        </div>
+        <div className="rows">
+          <puck.renderDropZone zone="default-zone" allow={inPage} />
+        </div>
+        <div className="add-first">
+          <AddFirstRow />
+        </div>
+        <div className="newsletter-end">
+          <p>{['Sugarcoated by Lisa', puck.metadata.footer?.address].filter(Boolean).join(', ')}</p>
+          <p>You get this because you signed up for news from Sugarcoated by Lisa.</p>
+          <p>Stop these emails</p>
+        </div>
+      </main>
+    ),
+  },
+  components: Object.fromEntries(
+    Object.entries(inNewsletters).map(([type, wanted]) => {
+      const component = config.components[type] as any
+      const fields = Object.fromEntries(
+        Object.entries(component.fields as Record<string, any>).map(([name, field]) => {
+          if (!wanted.includes(name)) return [name, { ...field, visible: false }]
+          if (name !== 'background') return [name, field]
+          const options = field.options.filter(({ value }: any) => inEmails.includes(value))
+          return [name, { ...field, options }]
+        }),
+      )
+      return [type, { ...component, fields }]
+    }),
+  ),
+}

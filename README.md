@@ -45,6 +45,7 @@ On this branch, **Pages** in the admin is a tree that follows the site menu, wit
 A **Carousel** is added like anything else. Click an empty slide, or **+ Add** under one, to put text, pictures or buttons in it; **+ Slide** and **✕ Slide** on the black bar add and remove them. At the side you choose how many show at once, where the arrows go, whether it moves by itself and its size. A slide can have a pink or white box around it, to look like a card.
 
 To make words clickable, select them and press **Link**.
+
 - **Save draft** keeps changes private. **Publish** makes them live.
 - **Page settings** holds the title, web address and search engine choices.
 
@@ -119,7 +120,6 @@ The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and
 
 Not built yet:
 
-- The newsletter box in the footer does not sign anyone up yet.
 - Signing in, membership, member-only pages and customer accounts. Links to `/login` and `/membership-options` lead to "page not found".
 - Forms are edited under **Forms** in the admin. A page shows one with a Form item that links to it, so a change shows everywhere the form is used.
 - No analytics or marketing scripts.
@@ -184,6 +184,17 @@ Both are under **Gift cards and discounts**, and both are typed in the same box 
 **Emails** holds the wording and turns each on or off: a receipt (on), a reminder before the rest has to be paid and one before the day (both off). **Email the link**, on an order, sends its payment link. The tab **Already sent** keeps what was said. Without an email account nothing leaves; on your own computer it is still kept there to read.
 
 The site looks once an hour while it is running, and sends reminders between 9:00 and 20:00.
+
+### Newsletters
+
+The box at the bottom of the site signs people up. It adds them under **Customers**, or ticks **Gets the newsletter** on the customer they already are.
+
+**Newsletters** in the admin is where one is made. Type the subject and save, then **Write it** opens the page editor, with what an email can hold: text, pictures, buttons, files and coming events. A file is a button that opens it, from **Pictures and files**, so anyone with the link can open it. **Check and send** shows the real email, sends you a test, and sends it to everyone.
+
+- It needs an email account (below) and the site to be online, because the pictures and links are on the site.
+- It goes out 100 an hour, as many email accounts stop at more. `NEWSLETTER_PER_HOUR` in `.env` changes that. If the site is restarted it goes on where it was, and nobody gets it twice.
+- Every newsletter has a link to stop, which clears the tick on the customer. These links stop working if `PAYLOAD_SECRET` is changed.
+- One that was sent can no longer be changed. **Duplicate** makes a new one from it.
 
 ## Forms and email
 

@@ -33,6 +33,7 @@ import { Tabs as Tabs_c7aca5622fb0e3df3fe75fc783af1938 } from '../../../componen
 import { PreviewHelper as PreviewHelper_f48cea9194818dbf16ed063c4bf2bff6 } from '../../../components/admin/PreviewHelper'
 import { VisualEditorLink as VisualEditorLink_1cc248bfa8b1030f7b8f6f1a91f5ccbc } from '../../../components/admin/VisualEditorLink'
 import { PageTree as PageTree_dec45d38ac844f67d0b61ec2d525c92d } from '../../../components/admin/PageTree'
+import { Send as Send_9f440c40dcdee207a9a502e2e27e7850 } from '../../../components/admin/newsletters/Send'
 import { StripeKey as StripeKey_a0c5d013fff68585239028dd251525b4 } from '../../../components/admin/orders/StripeKey'
 import { Nothing as Nothing_17bc24f477615fb12e759047023d6d9e } from '../../../components/admin/orders/Nothing'
 import { ExampleEmail as ExampleEmail_6eac652b4ded6bf550453285a2ce52cd } from '../../../components/admin/orders/ExampleEmail'
@@ -77,6 +78,7 @@ export const importMap = {
   "/components/admin/PreviewHelper#PreviewHelper": PreviewHelper_f48cea9194818dbf16ed063c4bf2bff6,
   "/components/admin/VisualEditorLink#VisualEditorLink": VisualEditorLink_1cc248bfa8b1030f7b8f6f1a91f5ccbc,
   "/components/admin/PageTree#PageTree": PageTree_dec45d38ac844f67d0b61ec2d525c92d,
+  "/components/admin/newsletters/Send#Send": Send_9f440c40dcdee207a9a502e2e27e7850,
   "/components/admin/orders/StripeKey#StripeKey": StripeKey_a0c5d013fff68585239028dd251525b4,
   "/components/admin/orders/Nothing#Nothing": Nothing_17bc24f477615fb12e759047023d6d9e,
   "/components/admin/orders/ExampleEmail#ExampleEmail": ExampleEmail_6eac652b4ded6bf550453285a2ce52cd,

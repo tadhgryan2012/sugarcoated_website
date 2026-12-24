@@ -107,7 +107,7 @@ test.describe('Header and footer', () => {
     }
   })
 
-  test('newsletter says not available', async ({ page }) => {
+  test('the newsletter box signs people up', async ({ page }) => {
     await page.goto(url, { waitUntil: 'networkidle' })
     const footer = page.getByRole('contentinfo')
 
@@ -115,7 +115,7 @@ test.describe('Header and footer', () => {
       .getByRole('textbox', { name: 'Subscribe to my newsletter' })
       .fill('someone@example.com')
     await footer.getByRole('button', { name: 'Subscribe' }).click()
-    await expect(footer.getByText('signup is not available yet')).toBeVisible()
+    await expect(footer.getByText('you are signed up')).toBeVisible()
     await expect(footer.getByText(`Copyright © ${new Date().getFullYear()}`)).toBeVisible()
   })
 })

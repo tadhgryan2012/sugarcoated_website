@@ -7,7 +7,15 @@ import { addSample, removeSample } from '@/sample/sample'
 
 it('adds things to look at, and takes away those and nothing else', async () => {
   const payload = await getPayload({ config: await config })
-  const all = ['customers', 'orders', 'payments', 'products', 'gift-cards', 'discounts'] as const
+  const all = [
+    'customers',
+    'orders',
+    'payments',
+    'products',
+    'gift-cards',
+    'discounts',
+    'newsletters',
+  ] as const
   const count = () =>
     Promise.all(
       [...all, 'form-entries' as const].map(

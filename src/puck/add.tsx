@@ -14,6 +14,7 @@ import {
   withStyle,
   type Item,
 } from './convert'
+import { useKind } from './kind'
 
 let made = 0
 const id = (type: string) => `${type}-added-${Date.now()}-${made++}`
@@ -38,6 +39,19 @@ const choices: { name: string; type: string; about: string; props?: Record<strin
     about: 'Dates of classes and events, always up to date',
   },
 ]
+
+/** What fits in a newsletter. A file is a button that opens it. */
+const newsletterChoices: typeof choices = [
+  ...choices.filter(({ type }) => ['richText', 'gallery', 'button'].includes(type)),
+  {
+    name: 'File',
+    type: 'button',
+    about: 'A button that opens a PDF or other file',
+    props: { label: 'Open the file', href: '' },
+  },
+  ...choices.filter(({ type }) => type === 'events'),
+]
+const useChoices = () => (useKind() === 'newsletter' ? newsletterChoices : choices)
 
 /** What fits in a slide. */
 const slideChoices = choices.filter((choice) => inSlides.includes(choice.type))
@@ -168,6 +182,7 @@ function Tiles({
  */
 export function AddHere({ box, slide: inSlide }: { box: string; slide?: boolean }) {
   const getPuck = useGetPuck()
+  const all = useChoices()
   const add = useAddBlock()
   const [choosing, setChoosing] = useState(false)
   const count = usePuck((puck) => (puck.getItemById(box)?.props as any)?.blocks?.length ?? 0)
@@ -194,7 +209,7 @@ export function AddHere({ box, slide: inSlide }: { box: string; slide?: boolean 
       {choosing && (
         <Chooser close={() => setChoosing(false)}>
           <Tiles
-            options={inSlide ? slideChoices : choices}
+            options={inSlide ? slideChoices : all}
             pick={(type, props) => {
               setChoosing(false)
               add(box, type, props)
@@ -254,6 +269,7 @@ function Chooser({ close, children }: { close: () => void; children: React.React
 /** What can be added to or taken from the box that is picked, for the black bar above it. */
 export function BoxActions() {
   const getPuck = useGetPuck()
+  const all = useChoices()
   const change = useChange()
   const { selectedItem: item, getParentById } = getPuck()
   const [choosing, setChoosing] = useState(false)
@@ -417,7 +433,7 @@ export function BoxActions() {
       {choosing && container && (
         <Chooser close={() => setChoosing(false)}>
           <Tiles
-            options={inSlide ? slideChoices : choices}
+            options={inSlide ? slideChoices : all}
             pick={(type, props) => {
               setChoosing(false)
               add(container.props.id, type, props, block?.props.id)

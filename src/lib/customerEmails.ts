@@ -26,7 +26,8 @@ const fill = (words: string, values: Record<string, string>) =>
 
 const line = (words: string) => words.replace(/[\r\n]+/g, ' ')
 
-async function replyTo(payload: Payload) {
+/** The admin's own address, where answers go. */
+export async function replyTo(payload: Payload) {
   return (await payload.findGlobal({ slug: 'form-settings' })).sendTo ?? undefined
 }
 
