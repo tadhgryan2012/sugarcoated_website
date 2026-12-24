@@ -172,7 +172,7 @@ export async function exampleEmail(payload: Payload, kind: EmailKind) {
     return 'The site has no email account to send from yet, so nothing can be sent.'
   }
   const to = await replyTo(payload)
-  if (!to) return 'First add your email address under Settings, Email.'
+  if (!to) return 'First add your email address under Emails, Your email address.'
   const values = {
     name: 'Mary',
     order: 'Unicorn cake',

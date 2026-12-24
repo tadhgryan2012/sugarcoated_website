@@ -7,7 +7,6 @@ export const Customers: CollectionConfig = {
   slug: 'customers',
   labels: { singular: 'Customer', plural: 'Customers' },
   admin: {
-    group: 'Orders',
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'phone', 'updatedAt'],
     listSearchableFields: ['name', 'email', 'phone'],

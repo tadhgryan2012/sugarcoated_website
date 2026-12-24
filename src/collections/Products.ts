@@ -110,7 +110,6 @@ const choices: Field = {
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: {
-    group: 'Orders',
     components: {
       edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
     },
@@ -161,6 +160,7 @@ export const Products: CollectionConfig = {
           label: 'Price',
           admin: {
             condition: only('item', 'class', 'download'),
+            components: { Cell: '/components/admin/menu/Cells#PriceCell' },
             description: 'In euro, e.g. 8.50. For one, or for one person at a class.',
           },
         },
@@ -280,7 +280,7 @@ export const Products: CollectionConfig = {
           options: weekdays.map((label, i) => ({ label, value: String(i) })),
           admin: {
             condition: (data) => only('item')(data, {}, {} as never) && data.when === 'notice',
-            description: 'Left empty, any day. Days off are under Shop settings.',
+            description: 'Left empty, any day. Your days off are under Days off and wording.',
           },
         },
       ],
@@ -346,6 +346,7 @@ export const Products: CollectionConfig = {
       label: 'Hide from the shop',
       admin: {
         position: 'sidebar',
+        components: { Cell: '/components/admin/menu/Cells#YesCell' },
         description: 'Nobody can see or order it until you untick this',
       },
     },

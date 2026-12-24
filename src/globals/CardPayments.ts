@@ -16,7 +16,6 @@ export const CardPayments: GlobalConfig = {
   label: 'Card payments',
   access: { read: signedIn, update: signedIn },
   admin: {
-    group: 'Settings',
     components: {
       elements: { SaveButton: '/components/admin/orders/Nothing#Nothing' },
     },

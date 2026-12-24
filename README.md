@@ -151,16 +151,16 @@ Each product says what it is, and its form asks only for what that needs. A line
 
 - **Something you make**: with days' notice and collection days, or a list of days. It can be delivered at a price, cost a deposit now and the rest later, and have a number in stock.
 - **A class**: with dates and places. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
-- **Files to download**: people get them on their order's page once it is paid. Upload them under **Private files** or on the product, never under Media, which is public.
+- **Files to download**: people get them on their order's page once it is paid. Upload them under **Products**, **Private files**, or on the product, never under **Pictures and files**, which is public.
 - **Something people ask about**: a card with a button to one of your pages, for custom cakes.
 
-**What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Shop sections** can be added and named, and one with nothing to show is hidden. Days off are under **Shop settings**.
+**What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Sections of the shop**, a tab of **Products**, can be added and named, and one with nothing to show is hidden. Your days off are the tab **Days off and wording**.
 
 Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`.
 
 ## Emails to customers
 
-**Customer emails** holds the wording and turns each on or off: a receipt (on), a reminder before the rest has to be paid and one before the day (both off). **Email the link**, on an order, sends its payment link. **Sent emails** keeps what was said. Without an email account nothing leaves; on your own computer it is still kept there to read.
+**Emails** holds the wording and turns each on or off: a receipt (on), a reminder before the rest has to be paid and one before the day (both off). **Email the link**, on an order, sends its payment link. The tab **Already sent** keeps what was said. Without an email account nothing leaves; on your own computer it is still kept there to read.
 
 The site looks once an hour while it is running, and sends reminders between 9:00 and 20:00.
 
@@ -168,7 +168,7 @@ The site looks once an hour while it is running, and sends reminders between 9:0
 
 What people send through a form is kept under **Enquiries** in the admin. To have it, and a notice of each card payment, emailed too:
 
-1. In the admin, open **Email** and put in the address it should go to.
+1. In the admin, open **Emails**, **Your email address**, and put in the address it should go to.
 2. Give the site an email account to send from, in `.env`, then restart it:
 
        SMTP_HOST=smtp.example.com

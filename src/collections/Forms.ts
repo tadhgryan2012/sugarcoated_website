@@ -7,7 +7,6 @@ import { seedKey } from '../lib/seedKey'
 export const Forms: CollectionConfig = {
   slug: 'forms',
   admin: {
-    group: 'Website',
     useAsTitle: 'title',
     description: 'A change to a form shows on every page that uses it.',
   },

@@ -9,11 +9,10 @@ export const SentEmails: CollectionConfig = {
   slug: 'sent-emails',
   labels: { singular: 'Sent email', plural: 'Sent emails' },
   admin: {
-    group: 'Orders',
     useAsTitle: 'subject',
     defaultColumns: ['subject', 'to', 'createdAt', 'state'],
     description:
-      'What the site has emailed to customers. Change the wording under Customer emails.',
+      'What the site has emailed to customers. Change the wording under Emails to customers.',
   },
   access: { create: nobody, read: signedIn, update: nobody, delete: signedIn },
   fields: [

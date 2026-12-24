@@ -10,7 +10,6 @@ export const PrivateFiles: CollectionConfig = {
   slug: 'private-files',
   labels: { singular: 'Private file', plural: 'Private files' },
   admin: {
-    group: 'Orders',
     description:
       'Recipes and other files you sell, and pictures from customers. Only you can open these. Someone who buys a download gets its files.',
   },

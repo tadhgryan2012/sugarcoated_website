@@ -4,7 +4,11 @@ import { seedKey } from '../lib/seedKey'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { group: 'Website' },
+  labels: { singular: 'Picture or file', plural: 'Pictures and files' },
+  admin: {
+    description:
+      'Anyone can open what is here. Files you sell go under Products, Private files instead.',
+  },
   access: {
     read: () => true,
   },
@@ -14,6 +18,8 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
+      label: 'What it shows',
+      admin: { description: 'Read out to people who cannot see it, and used by search engines' },
     },
   ],
   upload: true,

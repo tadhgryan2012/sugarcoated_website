@@ -19,6 +19,7 @@ import { Checkouts } from './collections/Checkouts'
 import { PrivateFiles } from './collections/PrivateFiles'
 import { SentEmails } from './collections/SentEmails'
 import { Payments } from './collections/Payments'
+import { collectionInMenu, globalInMenu } from './components/admin/menu/screens'
 import { globals } from './globals'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -27,7 +28,9 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: dirname },
-    components: { beforeDashboard: ['/components/admin/orders/Today#Today'] },
+    components: {
+      views: { dashboard: { Component: '/components/admin/menu/Home#Home' } },
+    },
     // The page itself, shown beside the form that edits it.
     livePreview: {
       collections: ['posts', 'products'],
@@ -57,8 +60,8 @@ export default buildConfig({
     Forms,
     Media,
     Users,
-  ],
-  globals,
+  ].map(collectionInMenu),
+  globals: globals.map(globalInMenu),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

@@ -10,7 +10,6 @@ export const FormEntries: CollectionConfig = {
   slug: 'form-entries',
   labels: { singular: 'Enquiry', plural: 'Enquiries' },
   admin: {
-    group: 'Orders',
     useAsTitle: 'summary',
     defaultColumns: ['summary', 'form', 'createdAt', 'status'],
     description: 'What people have sent through your forms, newest first.',

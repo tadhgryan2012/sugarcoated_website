@@ -2,8 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 export const FormSettings: GlobalConfig = {
   slug: 'form-settings',
-  admin: { group: 'Settings' },
-  label: 'Email',
+  label: 'Your email address',
   access: {
     read: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),

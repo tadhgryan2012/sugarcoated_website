@@ -7,6 +7,7 @@ import { euro, showDay } from '@/lib/orders'
 
 type Row = {
   label?: string
+  heading?: string
   price?: number
   date?: string
   time?: string
@@ -16,9 +17,9 @@ type Row = {
 /** Names a closed row by what is in it. */
 export function RowLabel() {
   const { data, rowNumber } = useRowLabel<Row>()
-  const { label, price, date, time, places } = data ?? {}
+  const { label, heading, price, date, time, places } = data ?? {}
   const words = [
-    label,
+    label ?? heading,
     date && showDay(date.slice(0, 10), { year: 'numeric' }),
     time,
     typeof places === 'number' && `${places} places`,

@@ -14,7 +14,6 @@ export const Orders: CollectionConfig = {
   slug: 'orders',
   labels: { singular: 'Order', plural: 'Orders' },
   admin: {
-    group: 'Orders',
     useAsTitle: 'title',
     defaultColumns: ['title', 'customer', 'dueDate', 'progress'],
     components: { views: { list: { Component: '/components/admin/orders/OrderList#OrderList' } } },
@@ -220,7 +219,7 @@ export const Orders: CollectionConfig = {
       label: 'Send no reminders',
       admin: {
         position: 'sidebar',
-        description: 'Leaves this order out of the reminders under Customer emails',
+        description: 'Leaves this order out of the reminders under Emails',
       },
     },
     { name: 'token', type: 'text', unique: true, ...bySite },

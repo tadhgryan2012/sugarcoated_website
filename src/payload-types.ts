@@ -206,7 +206,7 @@ export interface Order {
    */
   settled?: boolean | null;
   /**
-   * Leaves this order out of the reminders under Customer emails
+   * Leaves this order out of the reminders under Emails
    */
   noReminders?: boolean | null;
   token?: string | null;
@@ -341,7 +341,7 @@ export interface Product {
   when?: ('notice' | 'days' | 'none') | null;
   notice?: number | null;
   /**
-   * Left empty, any day. Days off are under Shop settings.
+   * Left empty, any day. Your days off are under Days off and wording.
    */
   weekdays?: ('0' | '1' | '2' | '3' | '4' | '5' | '6')[] | null;
   days?:
@@ -484,12 +484,17 @@ export interface ShopSection {
   createdAt: string;
 }
 /**
+ * Anyone can open what is here. Files you sell go under Products, Private files instead.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
   seedKey?: string | null;
+  /**
+   * Read out to people who cannot see it, and used by search engines
+   */
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -504,7 +509,7 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * What the site has emailed to customers. Change the wording under Customer emails.
+ * What the site has emailed to customers. Change the wording under Emails to customers.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sent-emails".
@@ -1616,6 +1621,9 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Header {
   id: number;
   phone?: string | null;
+  /**
+   * The web address each one opens
+   */
   social?: {
     facebook?: string | null;
     instagram?: string | null;
@@ -1625,11 +1633,17 @@ export interface Header {
   menu?:
     | {
         label: string;
+        /**
+         * A page of yours, e.g. /weddings, or a full web address
+         */
         href: string;
         side: 'left' | 'right';
         children?:
           | {
               label: string;
+              /**
+               * A page of yours, e.g. /weddings, or a full web address
+               */
               href: string;
               id?: string | null;
             }[]
@@ -1656,6 +1670,9 @@ export interface Footer {
   quickLinks?:
     | {
         label: string;
+        /**
+         * A page of yours, e.g. /weddings, or a full web address
+         */
         href: string;
         id?: string | null;
       }[]

@@ -6,8 +6,7 @@ const dayOnly = { date: { pickerAppearance: 'dayOnly', displayFormat: 'EEE d MMM
 
 export const ShopSettings: GlobalConfig = {
   slug: 'shop-settings',
-  label: 'Shop settings',
-  admin: { group: 'Settings' },
+  label: 'Days off and wording',
   access: { read: () => true, update: signedIn },
   fields: [
     {

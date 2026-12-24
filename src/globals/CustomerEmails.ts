@@ -61,10 +61,9 @@ const group = (kind: EmailKind): Field => {
 
 export const CustomerEmails: GlobalConfig = {
   slug: 'customer-emails',
-  label: 'Customer emails',
+  label: 'Emails',
   access: { read: signedIn, update: signedIn },
   admin: {
-    group: 'Settings',
     description: `The site fills these in: ${Object.entries(places)
       .map(([place, meaning]) => `${place} ${meaning}`)
       .join(', ')}.`,

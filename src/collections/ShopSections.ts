@@ -15,7 +15,6 @@ export const ShopSections: CollectionConfig = {
   slug: 'shop-sections',
   labels: { singular: 'Shop section', plural: 'Shop sections' },
   admin: {
-    group: 'Orders',
     useAsTitle: 'title',
     defaultColumns: ['title', 'position'],
     description:
