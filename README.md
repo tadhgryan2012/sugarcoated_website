@@ -159,7 +159,7 @@ Each product says what it is, and its form asks only for what that needs. A line
 
 Customers put things in a **basket** and pay for all of it at once. It becomes one order for each thing, each with its own day and its part of the payment, and the customer gets one receipt. What is delivered on the same day is charged for once, at the dearest price. A basket is kept for 14 days, but holds nothing back for them until they pay.
 
-Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`.
+Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`, or the storage server if you use one.
 
 ### Gift cards and discount codes
 
@@ -207,8 +207,24 @@ It is a page like any other, at the top of **Pages**. It cannot be deleted or gi
 ## Going live
 
 - Payload only creates tables automatically outside production, and this repo has no migrations yet. `next start` (`npm start`) against an empty database makes every public page fail with a 500 error. The production database needs its tables first: run `npm run payload migrate:create`, commit the new files in `src/migrations`, then run `npm run payload migrate` against the production database on each deploy.
-- Uploaded images and files are saved in `media/`, which is gitignored. It must be on persistent storage, or uploads are lost on the next deploy.
+- Uploaded files must be on a storage server (see below), or on a disk that survives a deploy. Otherwise they are lost on the next one.
 - The `Dockerfile` left over from the Payload starter template will not work as is (it needs `output: 'standalone'` in `next.config.ts`).
+
+## Files on a storage server
+
+Pictures and files are kept in the folders `media` and `private-files` beside the site, until `.env` names a storage server. Cloudflare R2, Amazon S3 and others speak the same language, so moving between them only changes these settings:
+
+    S3_BUCKET=sugarcoated
+    S3_ENDPOINT=https://<account>.r2.cloudflarestorage.com
+    S3_REGION=auto
+    S3_ACCESS_KEY=...
+    S3_SECRET_KEY=...
+
+- A bucket is like a top folder. There are two: the one named, for pictures, and one with `-private` after its name, for what you sell. The key has to be allowed to read and write both. Leave both closed to the public: visitors ask the site for a file, and it checks whether they may have it.
+- For Amazon, leave `S3_ENDPOINT` empty and set the region, for example `eu-west-1`.
+- `npm run copy-files` copies what is in the folders to the storage server, and `npm run copy-files -- back` the other way. Neither deletes anything.
+
+To try it on your own computer, stop the site and run `make storage`. It starts a storage container (`sugar-files`), copies your files to it and fills in the settings. Then `make` starts the site as usual, with its files coming from there. Look inside at http://localhost:9001. `make storage-off` brings the files back to the folders. The database is the same either way.
 
 ## Card payments
 

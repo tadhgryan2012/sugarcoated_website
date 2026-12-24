@@ -38,12 +38,19 @@ const settings: S3ClientConfig = {
 let client: S3Client | undefined
 export const storage = () => (client ??= new S3Client(settings))
 
-/** Visitors still ask the site for a file, which checks whether they may have it. */
-export const storagePlugins: Plugin[] = stored
-  ? kinds.map((kind) =>
-      s3Storage({ bucket: buckets[kind], collections: { [kind]: true }, config: settings }),
-    )
-  : []
+/**
+ * Visitors still ask the site for a file, which checks whether they may have it. The columns this
+ * needs are there either way, so that turning it on or off never changes the database.
+ */
+export const storagePlugins: Plugin[] = kinds.map((kind) =>
+  s3Storage({
+    enabled: stored,
+    alwaysInsertFields: true,
+    bucket: buckets[kind],
+    collections: { [kind]: true },
+    config: settings,
+  }),
+)
 
 /** A file that is sold, for someone who has bought it. */
 export async function readPrivateFile(filename: string) {

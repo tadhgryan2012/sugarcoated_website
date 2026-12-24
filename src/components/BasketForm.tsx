@@ -6,6 +6,8 @@ import React, { useState } from 'react'
 import type { Shown } from '@/lib/basket'
 import { euro, showDay } from '@/lib/orders'
 
+import { useReady } from './useReady'
+
 const long = (date: string) => showDay(date, { weekday: 'long', month: 'long' })
 const money = (cents: number) => euro(cents / 100)
 const how = { collect: 'Collect', deliver: 'Delivery', attend: '' }
@@ -16,7 +18,8 @@ export function BasketForm({ first, collection }: { first: Shown; collection?: s
   const [codes, setCodes] = useState<string[]>([])
   const [typed, setTyped] = useState('')
   const [message, setMessage] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [sending, setBusy] = useState(false)
+  const busy = !useReady() || sending
   const { lines, problems, discount, gifts, delivery, total, later, card, delivers, phone } = shown
 
   /** Looks at it again, after something was taken out or a code was typed. */
@@ -254,7 +257,7 @@ export function BasketForm({ first, collection }: { first: Shown; collection?: s
             </span>
           </label>
           <button className="shop-button order-pay" disabled={busy}>
-            {busy ? 'One moment…' : card ? `Pay ${money(card)}` : 'Place the order'}
+            {sending ? 'One moment…' : card ? `Pay ${money(card)}` : 'Place the order'}
           </button>
           {card > 0 && (
             <p className="order-note">You pay by card on a secure page run by Stripe.</p>

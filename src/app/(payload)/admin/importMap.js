@@ -38,6 +38,7 @@ import { Nothing as Nothing_17bc24f477615fb12e759047023d6d9e } from '../../../co
 import { ExampleEmail as ExampleEmail_6eac652b4ded6bf550453285a2ce52cd } from '../../../components/admin/orders/ExampleEmail'
 import { Home as Home_fe8652c103855332cd291645e2807361 } from '../../../components/admin/menu/Home'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -80,5 +81,6 @@ export const importMap = {
   "/components/admin/orders/Nothing#Nothing": Nothing_17bc24f477615fb12e759047023d6d9e,
   "/components/admin/orders/ExampleEmail#ExampleEmail": ExampleEmail_6eac652b4ded6bf550453285a2ce52cd,
   "/components/admin/menu/Home#Home": Home_fe8652c103855332cd291645e2807361,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

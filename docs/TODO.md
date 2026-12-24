@@ -20,7 +20,8 @@ In the order it is meant to be done. Nothing further down is started before what
 ## 3. Go live
 
 - [ ] Files that create the database's tables (`npm run payload migrate:create`), run on each deploy. The seed fills a database; it does not make its tables
-- [ ] A server, a database and storage for `media` and `private-files`
+- [x] Files can be kept on a storage server. Tried with a container, `make storage`
+- [ ] A server, a database, and an account for file storage (Cloudflare R2 or Amazon S3)
 - [ ] Backups every day, and one that has been restored as a test
 - [ ] Old addresses of members' pages lead to the members' area
 - [ ] Google Search Console: hand in `/sitemap.xml`, and look for errors in the weeks after

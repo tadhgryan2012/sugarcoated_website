@@ -7,6 +7,7 @@ import { basket, type Chosen, type Choice } from '@/lib/shop'
 import type { Product } from '@/payload-types'
 
 import { DayPicker } from './DayPicker'
+import { useReady } from './useReady'
 
 type Shown = Pick<
   Product,
@@ -93,7 +94,8 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
   const [day, setDay] = useState('')
   const [date, setDate] = useState('')
   const [message, setMessage] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [sending, setBusy] = useState(false)
+  const busy = !useReady() || sending
   const amounts = kind === 'gift' ? [...(product.amounts ?? [])].sort((a, b) => a - b) : []
   const [amount, setAmount] = useState(amounts[0] ?? 0)
 
@@ -283,7 +285,7 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
       </dl>
 
       <button className="shop-button order-pay" disabled={busy}>
-        {busy ? 'One moment…' : 'Add to basket'}
+        {sending ? 'One moment…' : 'Add to basket'}
       </button>
       <p role="alert">{message}</p>
       {kind === 'gift' && (
