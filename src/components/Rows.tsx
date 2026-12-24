@@ -88,7 +88,7 @@ export function rowStyle(row: Row) {
 export function columnClasses(column: Column) {
   return [
     `column column-${column.width || 'full'}`,
-    ['pink', 'white'].includes(column.box ?? '') && `box box-${column.box}`,
+    ['pink', 'white', 'card'].includes(column.box ?? '') && `box box-${column.box}`,
     column.hideOnPhone && 'hide-on-phone',
   ]
     .filter(Boolean)

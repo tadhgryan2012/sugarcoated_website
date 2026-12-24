@@ -29,7 +29,7 @@ The second command may say there is no such volume, which is fine.
 
 ## Edit with a live preview
 
-Open a post or product in the admin and press the eye button at the top right. The page appears beside the form. For posts it updates as you type, and visitors see nothing until you press **Publish changes**. On posts, clicking something in the preview opens it in the form, and clicking in the form shows it in the preview. Products, the home page, header and footer have no drafts: their preview updates when you press **Save**, which also makes the change live.
+Open a post or product in the admin and press the eye button at the top right. The page appears beside the form. For posts it updates as you type, and visitors see nothing until you press **Publish changes**. On posts, clicking something in the preview opens it in the form, and clicking in the form shows it in the preview. Products, header and footer have no drafts: their preview updates when you press **Save**, which also makes the change live.
 
 ## Visual editor (being tried out)
 
@@ -66,7 +66,7 @@ Do this if you ran an earlier version of the site and want the new pages. It cha
 - Pictures you placed in page sections are no longer shown. The picture files stay under Media.
 - The pages themselves stay, but show only their title.
 
-Your products, orders, logins, Media, header, footer and home page are kept. If you typed anything into a page that you want to keep, open the page in the admin and copy it somewhere **before** you start.
+Your products, orders, logins, Media, header and footer are kept. If you typed anything into a page that you want to keep, open the page in the admin and copy it somewhere **before** you start.
 
 **Steps**, in PowerShell, in the project folder:
 
@@ -117,7 +117,7 @@ The content of https://sugarcoatedbylisa.ie: its public pages, 12 blog posts and
 
 Not built yet:
 
-- Forms (contact, enquiries, waiting list, newsletter) show their fields but send and store nothing.
+- The newsletter box in the footer does not sign anyone up yet.
 - Signing in, membership, member-only pages, basket, account and events management. Links to `/login` and `/membership-options` lead to "page not found".
 - Forms are edited under **Forms** in the admin. A page shows one with a Form item that links to it, so a change shows everywhere the form is used.
 - Product choices such as flavour or delivery date are listed, but cannot be chosen when ordering.
@@ -132,6 +132,27 @@ Left out on purpose, so the owner should check them:
 - Kid's Corner, Business Resources and Cake Decoration Guides are for members, so they only show a "Membership Required" notice, like Recipes. If your database already has an old copy of one, delete that page in the admin and run `npm run seed`. Deleting a page does not delete its files: remove the PDFs under Media too.
 - Some pictures that appear to be other people's work were not copied.
 - One blog post links to a wedding cake tasting box product that is missing on the live site too.
+
+## Forms and email
+
+What people send through a form is kept under **Form entries** in the admin. To have it emailed too:
+
+1. In the admin, open **Form emails** and put in the address it should go to.
+2. Give the site an email account to send from, in `.env`, then restart it:
+
+       SMTP_HOST=smtp.example.com
+       SMTP_PORT=587
+       SMTP_USER=website@example.com
+       SMTP_PASS=the-password
+       EMAIL_FROM=website@example.com
+
+   With Gmail the host is `smtp.gmail.com` and the password is an "app password" from the account's security settings.
+
+Entries hold people's names and contact details, so delete those no longer needed.
+
+## The home page
+
+It is a page like any other, at the top of **Pages**. It cannot be deleted or given another address. The first `make` after updating builds it from what the old Home Page form held.
 
 ## Copy pages from the live site again
 

@@ -104,10 +104,10 @@ test.describe('Live preview', () => {
     ).toBe(404)
   })
 
-  test('the home page can be previewed beside its form', async ({ page }) => {
+  test('the header can be previewed beside its form', async ({ page }) => {
     test.setTimeout(120_000)
     await login({ page, user: editor })
-    await page.goto(`${url}/admin/globals/home-page`)
+    await page.goto(`${url}/admin/globals/header`)
     await openPreview(page)
     await expect(page.frameLocator('iframe').getByRole('contentinfo')).toBeVisible({
       timeout: 20_000,

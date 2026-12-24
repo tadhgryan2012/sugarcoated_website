@@ -273,7 +273,7 @@ button {
   }
 }
 
-/* Home */
+/* Buttons */
 
 .button {
   display: inline-block;
@@ -284,336 +284,6 @@ button {
   font-family: var(--font-heading), serif;
   font-size: 22.4px;
   line-height: 1.5;
-}
-
-/* A white veil keeps the sprinkles faint. */
-.intro {
-  overflow: hidden;
-  padding: 130px 0 100px;
-  background:
-    linear-gradient(rgb(255 255 255 / 76%) 0 0),
-    url('/sprinkles.jpg') left bottom / 47% auto no-repeat;
-  text-align: center;
-}
-
-.intro-inner {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 60px;
-  width: min(930px, 100% - 60px);
-  margin: 0 auto;
-}
-
-.intro-text {
-  flex: 389 1 0;
-  min-width: 0;
-}
-
-.intro-image {
-  flex: 481 1 0;
-  min-width: 0;
-}
-
-.intro-image img {
-  width: 100%;
-}
-
-/* Keep their size when one of the two is missing. */
-@media (min-width: 768px) {
-  .intro-text {
-    max-width: 389px;
-  }
-
-  .intro-image {
-    max-width: 481px;
-  }
-}
-
-.intro h1 {
-  margin: 0;
-  color: var(--pink);
-  font-size: 60px;
-  line-height: 1;
-}
-
-.intro h1 span {
-  display: block;
-  margin-bottom: 20px;
-}
-
-.intro h1 span:last-child:not(:first-child) {
-  color: var(--light-pink);
-}
-
-.ornament {
-  margin: 33px auto 37px;
-}
-
-.intro p {
-  margin: 0 0 20px;
-  font-weight: 300;
-  white-space: pre-line;
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transition:
-      opacity 1s ease,
-      translate 1s ease;
-  }
-
-  .reveal[data-from='left'] {
-    translate: -100% 0;
-  }
-
-  .reveal[data-from='right'] {
-    translate: 100% 0;
-  }
-
-  .reveal[data-shown='true'] {
-    opacity: 1;
-    translate: none;
-  }
-}
-
-.cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  padding: 40px 20px 120px;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: min(340px, (100% - 40px) / 3);
-  background: #fff;
-  box-shadow: 0 0 10px rgb(0 0 0 / 20%);
-  text-align: center;
-}
-
-.card-photo {
-  position: relative;
-  height: 396px;
-  overflow: hidden;
-}
-
-.card-photo img {
-  object-fit: cover;
-  transition: scale 1.5s;
-}
-
-.card:hover .card-photo img {
-  scale: 1.1;
-}
-
-.card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 315px;
-  padding: 35px;
-}
-
-.card h2 {
-  margin: 0 0 10px;
-  color: var(--card-title);
-  font-family: var(--font-title), sans-serif;
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.card p {
-  margin: 0 0 18px;
-  color: var(--card-text);
-  font-size: 15px;
-}
-
-.card .button {
-  font-weight: 300;
-}
-
-/* The whole card is the link. */
-.card .button::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-/* A pink veil over the party picture, then clouds along the upper edge. */
-.testimonials {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 572px;
-  margin-bottom: 21px;
-  padding: 60px 0;
-  background:
-    linear-gradient(rgb(214 172 174 / 10%) 0 0),
-    url('/testimonials-2.jpg') center / contain no-repeat;
-  text-align: center;
-}
-
-.testimonials::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0 auto;
-  aspect-ratio: 1280 / 126;
-  background: var(--clouds) center / 100% 100% no-repeat;
-}
-
-.testimonials h2 {
-  position: relative;
-  margin: 0 0 30px;
-  color: var(--pink);
-  font-size: 60px;
-  line-height: 1;
-}
-
-.slider {
-  position: relative;
-  width: min(1045px, 100% - 139px);
-  margin: 0 auto 10px;
-}
-
-/* Every slide shares one cell, so the tallest sets the height. */
-.slides {
-  display: grid;
-  overflow: hidden;
-}
-
-.slides figure {
-  grid-area: 1 / 1;
-  visibility: hidden;
-  margin: 0;
-  padding: 51px 30px 30px;
-  background: var(--pink);
-  color: #fff;
-}
-
-.slides figure[data-state='first'],
-.slides figure[data-state='in'] {
-  visibility: visible;
-}
-
-.slides figure[data-state='in'] {
-  animation: slide-from-right 500ms;
-}
-
-.slides figure[data-state='out'] {
-  animation: slide-to-left 500ms;
-}
-
-[data-back='true'] figure[data-state='in'] {
-  animation-name: slide-from-left;
-}
-
-[data-back='true'] figure[data-state='out'] {
-  animation-name: slide-to-right;
-}
-
-@keyframes slide-from-right {
-  from {
-    translate: calc(100% + 10px);
-  }
-}
-
-@keyframes slide-from-left {
-  from {
-    translate: calc(-100% - 10px);
-  }
-}
-
-@keyframes slide-to-left {
-  from {
-    visibility: visible;
-  }
-  to {
-    visibility: visible;
-    translate: calc(-100% - 10px);
-  }
-}
-
-@keyframes slide-to-right {
-  from {
-    visibility: visible;
-  }
-  to {
-    visibility: visible;
-    translate: calc(100% + 10px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slides figure[data-state] {
-    animation: none;
-  }
-}
-
-.slides blockquote {
-  margin: 0 0 25px;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.slides figcaption {
-  font-family: var(--font-name), sans-serif;
-  font-weight: 700;
-}
-
-.dots {
-  display: flex;
-  justify-content: center;
-  padding: 12px 0 6px;
-}
-
-.dots button {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.dots button::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #000;
-  opacity: 0.2;
-}
-
-.dots button[aria-current='true']::before {
-  background: #fff;
-  opacity: 1;
-}
-
-/* Smaller headings and tighter cards below desktop width. */
-@media (max-width: 1024px) {
-  .intro h1,
-  .testimonials h2 {
-    font-size: 30px;
-  }
-
-  .cards {
-    padding-inline: 40px;
-  }
-
-  .card-body {
-    padding: 20px 10px;
-  }
 }
 
 /* Footer */
@@ -1004,25 +674,6 @@ button {
 }
 
 @media (max-width: 767px) {
-  .intro-inner {
-    display: block;
-  }
-
-  .intro-image {
-    margin-top: 59px;
-  }
-
-  .cards {
-    padding: 20px;
-  }
-
-  .card {
-    width: 100%;
-  }
-
-  .testimonials {
-    min-height: 0;
-  }
 }
 
 /* Content pages and posts */
@@ -1069,6 +720,13 @@ button {
 .space-large,
 .space-largeBelow {
   padding-bottom: 90px;
+}
+
+/* A white veil keeps the sprinkles faint. */
+.row-sprinkles {
+  background:
+    linear-gradient(rgb(255 255 255 / 76%) 0 0),
+    url('/sprinkles.jpg') left bottom / 47% auto no-repeat;
 }
 
 .row-blush {
@@ -1214,15 +872,53 @@ button {
   box-shadow: 0 0 10px rgb(0 0 0 / 50%);
 }
 
+.box-card {
+  position: relative;
+  align-self: stretch;
+  margin-inline: 10px;
+  padding: 0 0 35px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 10px rgb(0 0 0 / 20%);
+  text-align: center;
+}
+
+.box-card > :not(:first-child) {
+  margin-inline: 30px;
+}
+
+/* The first picture runs to the edges of the card. */
+.box-card > :first-child:is(.block-gallery, .block-image),
+.box-card > .puck-items > :first-child .block-gallery {
+  overflow: hidden;
+  max-width: none;
+}
+
+.box-card > :first-child:is(.block-gallery, .block-image) img,
+.box-card > .puck-items > :first-child .block-gallery img {
+  width: 100%;
+  height: 396px;
+  aspect-ratio: auto;
+  object-fit: cover;
+  transition: scale 1.5s;
+}
+
+.box-card:hover > :first-child:is(.block-gallery, .block-image) img {
+  scale: 1.1;
+}
+
+/* The whole card is the link. */
+.box-card .block-button .button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
 .box-white {
   margin-inline: 0;
   padding: 60px;
   background: #fff;
   box-shadow: 0 13px 85px -17px rgb(0 0 0 / 50%);
-}
-
-.column .slides figure {
-  background: var(--rose);
 }
 
 /* Preset text styles. --base is the usual size, --scale the chosen one. */
@@ -2277,8 +1973,6 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
     font-size: 22px;
   }
 
-  .intro h1,
-  .testimonials h2,
   .blog h1,
   .shop h1 {
     font-size: 36px;
@@ -2291,4 +1985,12 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   .not-found h1 {
     font-size: 30px;
   }
+}
+
+.not-for-people {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }

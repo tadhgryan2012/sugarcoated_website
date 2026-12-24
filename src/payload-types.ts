@@ -71,6 +71,7 @@ export interface Config {
     posts: Post;
     products: Product;
     forms: Form;
+    'form-entries': FormEntry;
     orders: Order;
     media: Media;
     users: User;
@@ -85,6 +86,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
+    'form-entries': FormEntriesSelect<false> | FormEntriesSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -100,12 +102,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
-    'home-page': HomePage;
+    'form-settings': FormSetting;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
-    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'form-settings': FormSettingsSelect<false> | FormSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -164,7 +166,7 @@ export interface Page {
    */
   rows?:
     | {
-        background?: ('none' | 'blush' | 'pink' | 'plum' | 'grey' | 'silver' | 'image') | null;
+        background?: ('none' | 'blush' | 'pink' | 'plum' | 'grey' | 'silver' | 'image' | 'sprinkles') | null;
         backgroundImage?: (number | null) | Media;
         backgroundFit?: ('cover' | 'whole') | null;
         spacing?: ('none' | 'normal' | 'large' | 'largeAbove' | 'largeBelow') | null;
@@ -175,7 +177,7 @@ export interface Page {
          */
         columns: {
           width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
-          box?: ('none' | 'pink' | 'white') | null;
+          box?: ('none' | 'pink' | 'white' | 'card') | null;
           hideOnPhone?: boolean | null;
           blocks?:
             (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock | SliderBlock)[] | null;
@@ -461,7 +463,7 @@ export interface Post {
    */
   rows?:
     | {
-        background?: ('none' | 'blush' | 'pink' | 'plum' | 'grey' | 'silver' | 'image') | null;
+        background?: ('none' | 'blush' | 'pink' | 'plum' | 'grey' | 'silver' | 'image' | 'sprinkles') | null;
         backgroundImage?: (number | null) | Media;
         backgroundFit?: ('cover' | 'whole') | null;
         spacing?: ('none' | 'normal' | 'large' | 'largeAbove' | 'largeBelow') | null;
@@ -472,7 +474,7 @@ export interface Post {
          */
         columns: {
           width?: ('quarter' | 'third' | 'half' | 'twoThirds' | 'threeQuarters' | 'full') | null;
-          box?: ('none' | 'pink' | 'white') | null;
+          box?: ('none' | 'pink' | 'white' | 'card') | null;
           hideOnPhone?: boolean | null;
           blocks?:
             (RichTextBlock | ImageBlock | GalleryBlock | ButtonBlock | FaqBlock | FormBlock | SliderBlock)[] | null;
@@ -566,6 +568,27 @@ export interface Product {
   createdAt: string;
 }
 /**
+ * What people have sent through your forms, newest first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-entries".
+ */
+export interface FormEntry {
+  id: number;
+  summary?: string | null;
+  form?: string | null;
+  answers?:
+    | {
+        question?: string | null;
+        answer?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  emailed?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "orders".
  */
@@ -643,6 +666,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'forms';
         value: number | Form;
+      } | null)
+    | ({
+        relationTo: 'form-entries';
+        value: number | FormEntry;
       } | null)
     | ({
         relationTo: 'orders';
@@ -980,6 +1007,24 @@ export interface FormsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-entries_select".
+ */
+export interface FormEntriesSelect<T extends boolean = true> {
+  summary?: T;
+  form?: T;
+  answers?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  emailed?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "orders_select".
  */
 export interface OrdersSelect<T extends boolean = true> {
@@ -1130,34 +1175,14 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home-page".
+ * via the `definition` "form-settings".
  */
-export interface HomePage {
+export interface FormSetting {
   id: number;
-  intro?: {
-    headingTop?: string | null;
-    headingBottom?: string | null;
-    body?: string | null;
-    buttonLabel?: string | null;
-    buttonHref?: string | null;
-    image?: (number | null) | Media;
-  };
-  cards?:
-    | {
-        image?: (number | null) | Media;
-        title: string;
-        text?: string | null;
-        href?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  testimonials?:
-    | {
-        quote: string;
-        name: string;
-        id?: string | null;
-      }[]
-    | null;
+  /**
+   * Every entry is also kept under Form entries. Emails only leave once the site has been given an email account to send from.
+   */
+  sendTo?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1221,35 +1246,10 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home-page_select".
+ * via the `definition` "form-settings_select".
  */
-export interface HomePageSelect<T extends boolean = true> {
-  intro?:
-    | T
-    | {
-        headingTop?: T;
-        headingBottom?: T;
-        body?: T;
-        buttonLabel?: T;
-        buttonHref?: T;
-        image?: T;
-      };
-  cards?:
-    | T
-    | {
-        image?: T;
-        title?: T;
-        text?: T;
-        href?: T;
-        id?: T;
-      };
-  testimonials?:
-    | T
-    | {
-        quote?: T;
-        name?: T;
-        id?: T;
-      };
+export interface FormSettingsSelect<T extends boolean = true> {
+  sendTo?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

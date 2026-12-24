@@ -35,7 +35,11 @@ const richText = (text: string) => ({
 
 async function clear() {
   for (const collection of ['pages', 'posts', 'products'] as const) {
-    await payload.delete({ collection, where: { id: { exists: true } } })
+    await payload.delete({
+      collection,
+      where: { id: { exists: true } },
+      context: { removingEverything: true },
+    })
   }
   await payload.delete({ collection: 'media', where: { alt: { equals: 'model test' } } })
 }

@@ -1,6 +1,6 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createElement } from 'react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Rows } from '@/components/Rows'
 import { safeHref } from '@/lib/links'
@@ -206,10 +206,13 @@ describe('Rows', () => {
     expect(container.innerHTML).not.toContain('null')
   })
 
-  it('a form sends nothing and says it is not available', () => {
+  it('a form sends the answers by their place on the form, and says so', async () => {
+    const sent = vi.fn(async () => Response.json({ ok: true }))
+    vi.stubGlobal('fetch', sent)
     const { container } = show({
       blockType: 'form',
       form: {
+        id: 7,
         submitLabel: null,
         fields: [
           { label: 'Your name', type: null, required: true },
@@ -221,12 +224,19 @@ describe('Rows', () => {
 
     expect(screen.getByRole('textbox', { name: /Your name/ }).hasAttribute('required')).toBe(true)
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Vanilla', 'Lemon'])
-    // Nothing has a name, so nothing could be sent even without JavaScript.
-    expect(container.querySelector('[name], [action]')).toBeNull()
-
-    expect(screen.getByRole('status').textContent).toBe('')
-    fireEvent.submit(screen.getByRole('button', { name: 'Submit' }).closest('form')!)
-    expect(screen.getByRole('status').textContent).toContain('not available yet')
+    fireEvent.change(screen.getByRole('textbox', { name: /Your name/ }), {
+      target: { value: 'Ann' },
+    })
+    fireEvent.submit(container.querySelector('form')!)
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Thank you'))
+    const [address, options] = sent.mock.calls[0] as unknown as [string, RequestInit]
+    expect(address).toBe('/api/form-entry')
+    expect(JSON.parse(options.body as string)).toMatchObject({
+      form: 7,
+      answers: { 0: 'Ann', 1: 'Vanilla', 2: '' },
+      website: '',
+    })
+    vi.unstubAllGlobals()
   })
 
   it('a gallery with tabs shows one tab at a time', () => {
@@ -326,7 +336,9 @@ describe('Rows', () => {
     expect(box('I understand').checked).toBe(true)
     expect(screen.getAllByRole('option').map((o) => o.getAttribute('value'))).toEqual(['', null])
     expect(container.textContent).not.toContain('No choices')
-    expect(container.querySelector('[name]')).toBeNull()
+    // Every box is named by its question's place, apart from the one that traps programs.
+    const names = [...container.querySelectorAll('[name]')].map((e) => e.getAttribute('name'))
+    expect(names.filter((name) => !/^q\d+$/.test(name!))).toEqual(['website'])
   })
 
   it('answers can hold pictures', () => {

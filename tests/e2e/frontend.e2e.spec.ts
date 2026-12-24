@@ -125,80 +125,37 @@ test.describe('Home page', () => {
     await cleanupTestUser(editor)
   })
 
-  test('home shows intro, 3 cards, testimonials', async ({ page }) => {
+  test('home shows the welcome, 3 cards and the testimonials', async ({ page }) => {
     await page.goto(url)
     const main = page.getByRole('main')
-
-    await expect(main.getByRole('heading', { level: 1 })).toHaveText(/Made For You\s*With Love/)
-    await expect(main.getByRole('img', { name: 'Cakes by Sugarcoated By Lisa' })).toBeAttached()
-    await expect(main.getByRole('article')).toHaveCount(3)
-    await expect(main.getByRole('article').first().getByRole('link')).toHaveAttribute(
-      'href',
-      '/weddings/',
-    )
+    await expect(main.getByRole('heading', { level: 1 })).toContainText('Made For You')
+    await expect(main.locator('.box-card')).toHaveCount(3)
+    await expect(main.getByRole('link', { name: 'Learn more' })).toHaveCount(4)
     await expect(main.getByRole('heading', { name: 'Testimonials' })).toBeVisible()
-    await expect(main.getByRole('button', { name: /Show testimonial/ })).toHaveCount(6)
+    await expect(main.locator('.carousel-slide')).toHaveCount(6)
+    // The whole card is the link.
+    await main.locator('.box-card img').first().click({ force: true })
+    await expect(page).toHaveURL(/\/weddings\/?$/)
   })
 
-  test('slider goes on after a mouse click but waits for keyboard focus', async ({ page }) => {
-    await page.clock.install()
-    await page.goto(url, { waitUntil: 'networkidle' })
-    const dot = (n: number) => page.getByRole('button', { name: `Show testimonial ${n}` })
-
-    await dot(2).click()
-    await page.mouse.move(0, 0)
-    await page.clock.runFor(9500)
-    await expect(dot(3)).toHaveAttribute('aria-current', 'true')
-
-    await page.keyboard.press('Tab')
-    await expect(dot(3)).toBeFocused()
-    await page.clock.runFor(20000)
-    await expect(dot(3)).toHaveAttribute('aria-current', 'true')
-  })
-
-  test('admin edit appears on home', async ({ page, request }) => {
+  test('the home page is a page like the others, that cannot be deleted', async ({
+    page,
+    request,
+  }) => {
     const login = await request.post(`${url}/api/users/login`, { data: editor })
     const headers = { Authorization: `JWT ${(await login.json()).token}` }
-    const read = await request.get(`${url}/api/globals/home-page`)
-    const { testimonials } = await read.json()
-    const save = async (name: string) => {
-      const response = await request.post(`${url}/api/globals/home-page`, {
-        headers,
-        data: { testimonials: [{ ...testimonials[0], name }, ...testimonials.slice(1)] },
-      })
-      expect(response.ok()).toBe(true)
-    }
+    const found = await request.get(`${url}/api/pages?where[slug][equals]=home&depth=0`)
+    const home = (await found.json()).docs[0]
 
-    await save('Edited In Admin')
-    try {
-      await page.goto(url)
-      await expect(page.getByRole('main').getByText('Edited In Admin')).toBeVisible()
-    } finally {
-      await save(testimonials[0].name)
-    }
-  })
+    expect((await request.delete(`${url}/api/pages/${home.id}`, { headers })).ok()).toBe(false)
+    const moved = await request.patch(`${url}/api/pages/${home.id}`, {
+      headers,
+      data: { slug: 'elsewhere' },
+    })
+    expect(moved.ok()).toBe(false)
 
-  test('line breaks typed in the intro text are kept', async ({ page, request }) => {
-    const login = await request.post(`${url}/api/users/login`, { data: editor })
-    const headers = { Authorization: `JWT ${(await login.json()).token}` }
-    const read = await request.get(`${url}/api/globals/home-page`)
-    const { intro } = await read.json()
-    const save = async (body: string) => {
-      const response = await request.post(`${url}/api/globals/home-page`, {
-        headers,
-        data: { intro: { body } },
-      })
-      expect(response.ok()).toBe(true)
-    }
-
-    await save('Typed line one\nTyped line two')
-    try {
-      await page.goto(url)
-      const text = page.getByRole('main').getByText('Typed line one')
-      expect(await text.innerText()).toBe('Typed line one\nTyped line two')
-    } finally {
-      await save(intro.body)
-    }
+    await page.goto(`${url}/home`)
+    await expect(page).toHaveURL(`${url}/`)
   })
 
   test('a right-hand submenu stays on screen on a tablet', async ({ page }) => {
@@ -566,18 +523,29 @@ test.describe('Content pages', () => {
     }
   })
 
-  test('form submit shows not available', async ({ page }) => {
-    await page.goto(`${url}/e2e/page`, { waitUntil: 'networkidle' })
-    const main = page.getByRole('main')
-    const requests: string[] = []
-    page.on('request', (r) => r.method() !== 'GET' && requests.push(r.url()))
+  test('a form that is sent is kept for the admin to read', async ({ page, request }) => {
+    await page.goto(`${url}/contact`)
+    const form = page.getByRole('main').locator('form')
+    for (const box of await form.locator('input[required], textarea[required]').all()) {
+      const type = await box.getAttribute('type')
+      if (type === 'checkbox') await box.check()
+      else await box.fill(type === 'email' ? 'visitor-e2e@example.com' : 'Form e2e')
+    }
+    for (const list of await form.locator('select').all()) await list.selectOption({ index: 1 })
+    await form.locator('button[type=submit]').click()
+    await expect(form.getByRole('status')).toContainText('Thank you')
 
-    await main.getByRole('textbox', { name: /Your name/ }).fill('Someone')
-    await main.getByRole('button', { name: 'Send' }).click()
-
-    await expect(main.getByText('not available yet')).toBeVisible()
-    expect(requests).toEqual([])
-    await expect(page).toHaveURL(`${url}/e2e/page`)
+    const reader = { email: 'entries-e2e@example.com', password: 'test' }
+    await seedTestUser(reader)
+    const login = await request.post(`${url}/api/users/login`, { data: reader })
+    const headers = { Authorization: `JWT ${(await login.json()).token}` }
+    const where = 'where[summary][like]=e2e'
+    const kept = await request.get(`${url}/api/form-entries?${where}`, { headers })
+    expect((await kept.json()).totalDocs).toBe(1)
+    // The page's own connection is not signed in.
+    expect((await page.request.get(`${url}/api/form-entries`)).status()).toBe(403)
+    await request.delete(`${url}/api/form-entries?${where}`, { headers })
+    await cleanupTestUser(reader)
   })
 })
 

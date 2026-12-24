@@ -36,10 +36,7 @@ export function pageTree(pages: TreePage[], menu: Link[], footer: Link[]): TreeN
       const found = fromLink(child, `${key}-${i}`)
       return found ? [found] : []
     })
-    if (link.href === '/') {
-      return { key, label: link.label, href: '/admin/globals/home-page', children }
-    }
-    const page = bySlug.get(address(link.href))
+    const page = bySlug.get(link.href === '/' ? 'home' : address(link.href))
     if (page) return node(page, key, children, link.label)
     return children.length ? { key, label: link.label, children } : null
   }

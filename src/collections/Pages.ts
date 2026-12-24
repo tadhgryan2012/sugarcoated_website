@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 
 import { rows } from '../fields/rows'
 import { copySlug, publishedOnly, validatePath } from '../lib/content'
@@ -18,6 +18,26 @@ export const Pages: CollectionConfig = {
   },
   access: { read: publishedOnly },
   versions: { drafts: { autosave: { interval: 800 } } },
+  hooks: {
+    beforeDelete: [
+      async ({ id, req }) => {
+        // Only for emptying a database to fill it again.
+        if (req.context.removingEverything) return
+        const page = await req.payload.findByID({ collection: 'pages', id, depth: 0, req })
+        if (page.slug === 'home') {
+          throw new APIError('The home page cannot be deleted.', 400, null, true)
+        }
+      },
+    ],
+    beforeValidate: [
+      ({ data, originalDoc }) => {
+        if (originalDoc?.slug === 'home' && data?.slug && data.slug !== 'home') {
+          throw new APIError('The address of the home page cannot be changed.', 400, null, true)
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     seedKey,
     hideFromSearch,

@@ -1,0 +1,1000 @@
+{
+  "slug": "home",
+  "title": "Home",
+  "rows": [
+    {
+      "background": "sprinkles",
+      "spacing": "large",
+      "columns": [
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Made For You",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        },
+                        {
+                          "type": "linebreak",
+                          "version": 1
+                        },
+                        {
+                          "type": "text",
+                          "text": "With Love",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "colour": "pink",
+              "align": "center",
+              "level": "1"
+            },
+            {
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "ornament.png",
+                    "alt": "Swirl"
+                  }
+                }
+              ],
+              "shape": "natural",
+              "width": "tiny",
+              "align": "center"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "I create bespoke handcrafted cakes for your special occasions, taking great pride in providing cakes and treats that taste sensational and are visually stunning. All cakes are baked from scratch the old fashioned way with top quality locally sourced ingredients where possible, real butter, free range eggs, Belgium chocolate, jams and curds. Each cake is individually designed and meticulously handcrafted to ensure it reflects your personality and style making a stunning feature on your special occasion.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "body",
+              "size": "normal",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "button",
+              "label": "Learn more",
+              "href": "/about-me/",
+              "colour": "pink",
+              "align": "center",
+              "small": true
+            }
+          ]
+        },
+        {
+          "width": "half",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "homeimage.jpg",
+                    "alt": "Cakes by Sugarcoated By Lisa"
+                  }
+                }
+              ],
+              "shape": "natural",
+              "width": "full"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "spacing": "large",
+      "columns": [
+        {
+          "box": "card",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "4-weddingcakes.jpg",
+                    "alt": "Weddings"
+                  }
+                }
+              ],
+              "shape": "natural",
+              "width": "full"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Weddings",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "colour": "default",
+              "align": "center",
+              "level": "3"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Let me create the wedding cake of your dreams whether traditional, contemporary, elegant, rustic, romantic or whimsical.",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "body",
+              "size": "small",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "button",
+              "label": "Learn more",
+              "href": "/weddings/",
+              "colour": "pink",
+              "align": "center",
+              "small": true
+            }
+          ],
+          "width": "third"
+        },
+        {
+          "box": "card",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "5-celebration-cakes.jpg",
+                    "alt": "Celebration cakes"
+                  }
+                }
+              ],
+              "shape": "natural",
+              "width": "full"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Celebration cakes",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "colour": "default",
+              "align": "center",
+              "level": "3"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Creating cakes that memories are made of, whether it’s a Christening, birthday, engagement, baby shower or graduation",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "body",
+              "size": "small",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "button",
+              "label": "Learn more",
+              "href": "/celebration-cakes/",
+              "colour": "pink",
+              "align": "center",
+              "small": true
+            }
+          ],
+          "width": "third"
+        },
+        {
+          "box": "card",
+          "blocks": [
+            {
+              "blockType": "gallery",
+              "images": [
+                {
+                  "image": {
+                    "file": "bp-6-817x1024.jpg",
+                    "alt": "Birthday Parties | Camps | Classes"
+                  }
+                }
+              ],
+              "shape": "natural",
+              "width": "full"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Birthday Parties | Camps | Classes",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "normal",
+              "colour": "default",
+              "align": "center",
+              "level": "3"
+            },
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Let me organise everything for you, entertainment, food, party gift bags, cake even the invitations!",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "body",
+              "size": "small",
+              "colour": "default",
+              "align": "center"
+            },
+            {
+              "blockType": "button",
+              "label": "Learn more",
+              "href": "/birthday-parties-camps-classes/",
+              "colour": "pink",
+              "align": "center",
+              "small": true
+            }
+          ],
+          "width": "third"
+        }
+      ]
+    },
+    {
+      "background": "image",
+      "backgroundImage": {
+        "file": "2020-08-testimonials-2.jpg",
+        "alt": "Testimonials"
+      },
+      "backgroundFit": "whole",
+      "edge": "clouds",
+      "spacing": "largeAbove",
+      "columns": [
+        {
+          "width": "full",
+          "blocks": [
+            {
+              "blockType": "richText",
+              "content": {
+                "root": {
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "type": "root",
+                  "children": [
+                    {
+                      "direction": "ltr",
+                      "format": "",
+                      "indent": 0,
+                      "version": 1,
+                      "type": "paragraph",
+                      "textFormat": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Testimonials",
+                          "detail": 0,
+                          "format": 0,
+                          "mode": "normal",
+                          "style": "",
+                          "version": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "font": "heading",
+              "size": "xlarge",
+              "colour": "pink",
+              "align": "center",
+              "level": "2"
+            },
+            {
+              "blockType": "slider",
+              "perView": "1",
+              "arrows": "below",
+              "auto": "normal",
+              "width": 80,
+              "slides": [
+                {
+                  "box": "pink",
+                  "blocks": [
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Lisa made our wedding cake it was stunning! I honestly don’t know how she makes such stunning creations. She did exactly as we wanted and the models were perfect! The cake itself tasted delicious. She was so lovely to deal with and nothing was a drama, I would definitely use Lisa again.",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "body",
+                      "size": "normal",
+                      "colour": "default",
+                      "align": "center"
+                    },
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Michelle",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "heading",
+                      "size": "small",
+                      "colour": "default",
+                      "align": "center",
+                      "level": "3"
+                    }
+                  ]
+                },
+                {
+                  "box": "pink",
+                  "blocks": [
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "So talented…….we loved our cake",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "body",
+                      "size": "normal",
+                      "colour": "default",
+                      "align": "center"
+                    },
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Jennifer",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "heading",
+                      "size": "small",
+                      "colour": "default",
+                      "align": "center",
+                      "level": "3"
+                    }
+                  ]
+                },
+                {
+                  "box": "pink",
+                  "blocks": [
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Everyone was blown away by the cake it looked and tasted amazing.",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "body",
+                      "size": "normal",
+                      "colour": "default",
+                      "align": "center"
+                    },
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Derek",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "heading",
+                      "size": "small",
+                      "colour": "default",
+                      "align": "center",
+                      "level": "3"
+                    }
+                  ]
+                },
+                {
+                  "box": "pink",
+                  "blocks": [
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "I wouldn’t go to anyone else for my cakes, Lisa is a talented lady. Every cake is perfection in design and taste.",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "body",
+                      "size": "normal",
+                      "colour": "default",
+                      "align": "center"
+                    },
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Sarah",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "heading",
+                      "size": "small",
+                      "colour": "default",
+                      "align": "center",
+                      "level": "3"
+                    }
+                  ]
+                },
+                {
+                  "box": "pink",
+                  "blocks": [
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Thanks so much Lisa, the cake was fab and unfortunately didn’t last long.",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "body",
+                      "size": "normal",
+                      "colour": "default",
+                      "align": "center"
+                    },
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Bernie",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "heading",
+                      "size": "small",
+                      "colour": "default",
+                      "align": "center",
+                      "level": "3"
+                    }
+                  ]
+                },
+                {
+                  "box": "pink",
+                  "blocks": [
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "I don’t know where to start with this woman, the creation that appeared before us on our wedding day was just amazing! I didn’t see the cake until we arrived at hotel and I can honestly say it was one of the best surprises of the day! It was a serious talking point everyone wanted pictures.",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "body",
+                      "size": "normal",
+                      "colour": "default",
+                      "align": "center"
+                    },
+                    {
+                      "blockType": "richText",
+                      "content": {
+                        "root": {
+                          "direction": "ltr",
+                          "format": "",
+                          "indent": 0,
+                          "version": 1,
+                          "type": "root",
+                          "children": [
+                            {
+                              "direction": "ltr",
+                              "format": "",
+                              "indent": 0,
+                              "version": 1,
+                              "type": "paragraph",
+                              "textFormat": 0,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "Gemma",
+                                  "detail": 0,
+                                  "format": 0,
+                                  "mode": "normal",
+                                  "style": "",
+                                  "version": 1
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "font": "heading",
+                      "size": "small",
+                      "colour": "default",
+                      "align": "center",
+                      "level": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

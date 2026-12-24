@@ -19,12 +19,18 @@ describe('Pages shown as a tree', () => {
       { label: 'FAQ', href: '/faq/' },
       { label: 'About', href: '/about-me/' },
     ]
-    const pages = ['weddings', 'about-me', 'faq', 'school', 'school/welcome', 'lost/child'].map(
-      page,
-    )
+    const pages = [
+      'home',
+      'weddings',
+      'about-me',
+      'faq',
+      'school',
+      'school/welcome',
+      'lost/child',
+    ].map(page)
 
     expect(shape(pageTree(pages, menu, footer))).toEqual([
-      // The home page has its own editor; the shop is not a page and has none under it.
+      // The home page is the page at "home"; the shop is not a page and has none under it.
       'HOME',
       // In the menu a page goes by its name there.
       ['SERVICES', ['Weddings']],

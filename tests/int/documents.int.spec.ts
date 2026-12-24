@@ -92,7 +92,11 @@ const everything = { forms: 1, pages: 1, posts: 1, products: 1 }
 
 async function clear() {
   for (const collection of ['pages', 'posts', 'products', 'forms', 'media'] as const) {
-    await payload.delete({ collection, where: { id: { exists: true } } })
+    await payload.delete({
+      collection,
+      where: { id: { exists: true } },
+      context: { removingEverything: true },
+    })
   }
 }
 

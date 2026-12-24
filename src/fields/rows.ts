@@ -23,6 +23,7 @@ export const rows: ArrayField = {
         { label: 'Light grey', value: 'grey' },
         { label: 'Darker grey', value: 'silver' },
         { label: 'Picture', value: 'image' },
+        { label: 'Sprinkles', value: 'sprinkles' },
       ],
     },
     {
@@ -102,6 +103,7 @@ export const rows: ArrayField = {
             { label: 'None', value: 'none' },
             { label: 'Pink with a white border', value: 'pink' },
             { label: 'White with a shadow', value: 'white' },
+            { label: 'Card, with the picture to its edges', value: 'card' },
           ],
         },
         hideOnPhone,

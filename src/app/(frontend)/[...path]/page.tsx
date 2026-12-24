@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
@@ -39,7 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ContentPage({ params }: Props) {
-  const found = await find((await params).path.join('/'))
+  const path = (await params).path.join('/')
+  // The front page has one address.
+  if (path === 'home') redirect('/')
+  const found = await find(path)
   if (!found) notFound()
 
   return found.page ? <PageContent page={found.page} /> : <PostContent post={found.post} />

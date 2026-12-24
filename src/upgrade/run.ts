@@ -1,5 +1,5 @@
 /**
- * Brings a database made before headings became Text, some page settings were dropped, cards, customer comments, tables and carousels were removed, or single pictures became Pictures, up
+ * Brings a database made before the home page became an ordinary page, headings became Text, some page settings were dropped, cards, customer comments, tables and carousels were removed, or single pictures became Pictures, up
  * to date: what used them is rebuilt from columns and text, and their tables are dropped.
  * "make" runs it when it is needed, after saving a copy of the database.
  */
@@ -10,14 +10,18 @@ import { getPayload } from 'payload'
 
 import { blocks } from '../blocks'
 import { rows as rowsField } from '../fields/rows'
+import { globals } from '../globals'
 import { contentDir, seedForms } from '../seed/documents'
+import { upload } from '../seed/upload'
 import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
-import { oldRowFields, oldTextFields, retired } from './retired'
+import { homeRows } from './home'
+import { oldHomePage, oldRowFields, oldTextFields, retired } from './retired'
 
 // Before the config is read, so that the old content can be.
 blocks.find((block) => block.slug === 'richText')!.fields.push(...oldTextFields)
 rowsField.fields.push(...oldRowFields)
 blocks.push(...retired)
+globals.push(oldHomePage)
 // Old content can lack a form, which must not stop the rest of it from being saved.
 const chosen = blocks.find((block) => block.slug === 'form')!.fields
 Object.assign(
@@ -80,10 +84,33 @@ for (const collection of ['pages', 'posts'] as const) {
   }
 }
 
+// The home page was a form of its own. Its content becomes the page at "home".
+const { drizzle } = payload.db as any
+const homeTables = await drizzle.execute(
+  sql`select tablename as name from pg_tables
+      where schemaname = 'public' and tablename ~ '^home_page(_|$)'`,
+)
+const front = await payload.count({ collection: 'pages', where: { slug: { equals: 'home' } } })
+if (homeTables.rows.length && !front.totalDocs) {
+  const old: any = await payload.findGlobal({ slug: 'home-page' as never, depth: 0 })
+  const rows = homeRows({
+    ...old,
+    ornament: await upload(payload, { file: 'ornament.png', alt: 'Swirl' }),
+    party: await upload(payload, { file: '2020-08-testimonials-2.jpg', alt: 'Testimonials' }),
+  })
+  await payload.create({
+    collection: 'pages',
+    data: { title: 'Home', slug: 'home', seedKey: 'home', rows, _status: 'published' } as never,
+  })
+  console.log('Made your home page into an ordinary page')
+}
+for (const { name } of homeTables.rows) {
+  await drizzle.execute(sql.raw(`drop table if exists "${name}" cascade`))
+}
+
 // Their tables, the older versions' too, so that nothing asks about them later.
 const gone = '^_?(pages|posts)(_v)?_blocks_(heading|features|testimonials|table|carousel)(_|$)'
 const kinds = '^enum__?(pages|posts)(_v)?_blocks_(heading|features|testimonials|table|carousel)_'
-const { drizzle } = payload.db as any
 const tables = await drizzle.execute(
   sql`select tablename as name from pg_tables where schemaname = 'public' and tablename ~ ${gone}`,
 )

@@ -104,10 +104,10 @@ const ask = (sql) =>
   docker('exec', container, 'psql', '-h', '127.0.0.1', '-U', user, '-d', name, '-tAc', sql)
 // A database made before some kinds of content were removed is brought up to date, after a
 // copy of it is saved.
-// Every database made before the last clear-out of old content and settings has this.
+// An older one still has a setting that was dropped, or the home page as a form of its own.
 const answer = ask(
-  "select 1 from information_schema.columns where table_name = 'pages_rows' " +
-    "and column_name = 'reverse_on_phone'",
+  "select 1 from information_schema.columns where (table_name = 'pages_rows' " +
+    "and column_name = 'reverse_on_phone') or table_name = 'home_page' limit 1",
 )
 const old = answer.status === 0 && answer.stdout.trim() === '1'
 if (old) {
@@ -120,7 +120,7 @@ if (old) {
   })
   fs.closeSync(file)
   if (dumped.status !== 0) fail('The copy could not be saved, so nothing was changed.')
-  say('Rebuilding old content out of columns, text and pictures')
+  say('Bringing your content up to date')
   npm('run upgrade-content')
 }
 
