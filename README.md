@@ -15,6 +15,8 @@ That one command does everything, the first time and every time after: it create
 - Windows does not come with `make`. Install it once with `winget install ezwinports.make` and open a new window, or type `node scripts/start.mjs` instead of `make` (`node scripts/start.mjs stop` to stop).
 - `git pull` first if you want the newest version of the site.
 
+To see the shop and orders in use, run `make sample` while the site is running (in a second window). It adds made-up customers, enquiries, orders, a class with bookings, gift cards and a discount code. `make sample-off` takes them away again, and nothing else. Both refuse to touch a database that is not on your own computer.
+
 To take payments, see [Card payments](#card-payments).
 
 ## If you loaded the site before Forms were added
