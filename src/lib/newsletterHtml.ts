@@ -20,6 +20,8 @@ type Of<T extends Block['blockType']> = Extract<Block, { blockType: T }>
 
 /** Where the way to stop goes, which differs for each person. */
 export const stopHere = '%%stop-address%%'
+/** Where the picture goes that tells it was opened. */
+export const seenHere = '%%seen%%'
 
 const wide = 640
 const edge = 24
@@ -314,7 +316,8 @@ export function newsletterEmail(
   }
 
   const small = `margin:0 0 6px;font:13px/1.5 ${body};color:#fceeee;text-align:center`
-  const why = 'You get this because you signed up for news from Sugarcoated by Lisa.'
+  const why =
+    'You get this because you signed up for news from Sugarcoated by Lisa. We can see whether it was opened.'
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${escape(newsletter.title)}</title>
 <style>@media (max-width:600px){.column,.gap{display:block!important;width:100%!important}.column img{max-width:100%!important}}</style></head>
@@ -324,7 +327,7 @@ export function newsletterEmail(
 ${(newsletter.rows ?? []).map(row).join('\n')}
 <tr><td bgcolor="#794054" style="padding:22px ${edge}px;background:#794054"><p style="${small}">Sugarcoated by Lisa${address ? `, ${escape(address)}` : ''}</p><p style="${small}">${why}</p><p style="${small}"><a href="${stopHere}" style="color:#ffffff">Stop these emails</a></p></td></tr>
 </table></td></tr>`,
-  )}</body></html>`
+  )}${seenHere}</body></html>`
 
   /* The same without any looks, for whoever reads it that way */
 

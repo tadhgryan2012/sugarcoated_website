@@ -15,6 +15,7 @@ it('adds things to look at, and takes away those and nothing else', async () => 
     'gift-cards',
     'discounts',
     'newsletters',
+    'tags',
   ] as const
   const count = () =>
     Promise.all(

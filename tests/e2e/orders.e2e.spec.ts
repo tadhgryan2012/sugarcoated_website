@@ -379,7 +379,7 @@ test.describe('Orders', () => {
     await shot(page, 'gift-cards')
     // Left by a run that was stopped halfway.
     await page.request.delete(`${url}/api/discounts?where[code][equals]=Easter10`)
-    await page.request.delete(`${url}/api/products?where[slug][equals]=gift-test-cake`)
+    await page.request.delete(`${url}/api/products?where[slug][equals]=e2e-gift-cake`)
     await page.goto(`${url}/admin/collections/discounts/create`)
     await page.locator('#field-code').fill('Easter10')
     await page.locator('#field-off').fill('10')
@@ -389,7 +389,7 @@ test.describe('Orders', () => {
     const made = await page.request.post(`${url}/api/products`, {
       data: {
         name: 'Gift test cake',
-        slug: 'gift-test-cake',
+        slug: 'e2e-gift-cake',
         sells: 'item',
         when: 'none',
         price: 40,
@@ -401,7 +401,7 @@ test.describe('Orders', () => {
       await visitor.getByRole('button', { name: 'Use it' }).click()
     }
     for (let i = 0; i < 2; i++) {
-      await visitor.goto(`${url}/product/gift-test-cake`)
+      await visitor.goto(`${url}/product/e2e-gift-cake`)
       await form.getByRole('button', { name: 'Add to basket' }).click()
       await expect(visitor.locator('.basket-lines li')).toHaveCount(i + 1)
     }

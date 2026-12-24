@@ -342,3 +342,40 @@
   border: 1px solid var(--theme-elevation-150);
   background: #fff;
 }
+
+.tag-find {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-input-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.tag-people,
+.newsletter-readers {
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.tag-people label,
+.newsletter-readers li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+.tag-people label {
+  cursor: pointer;
+}
+
+.newsletter-readers span {
+  margin-left: auto;
+}

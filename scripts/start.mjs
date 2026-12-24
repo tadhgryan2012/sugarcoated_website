@@ -215,7 +215,10 @@ const events = ask(
   "select 1 from pages where slug = 'all-events' and to_regclass('pages_blocks_events') is null",
 )
 if (events.stdout?.trim() === '1') process.env.ADD_EVENTS = '1'
-const old = [answer, deposits, plain, unsorted, gift, giftBefore, events].some(
+// Or customers from before they could have tags.
+const tags = ask("select 1 from products where to_regclass('tags') is null limit 1")
+if (tags.stdout?.trim() === '1') process.env.ADD_TAGS = '1'
+const old = [answer, deposits, plain, unsorted, gift, giftBefore, events, tags].some(
   ({ status, stdout }) => status === 0 && stdout.trim() === '1',
 )
 if (old) {

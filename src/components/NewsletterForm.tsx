@@ -22,7 +22,7 @@ export function NewsletterForm() {
       })
       if (!response.ok) throw new Error((await response.json()).error)
       form.reset()
-      setMessage('Thank you, you are signed up. You can stop at any time.')
+      setMessage('Thank you, you are signed up.')
     } catch (error) {
       setMessage((error as Error).message || 'Something went wrong. Please try again.')
     }
@@ -45,6 +45,7 @@ export function NewsletterForm() {
       <button type="submit" disabled={!ready || busy}>
         Subscribe
       </button>
+      <small>We can see whether you open them. You can stop at any time.</small>
       <p role="status">{message}</p>
     </form>
   )

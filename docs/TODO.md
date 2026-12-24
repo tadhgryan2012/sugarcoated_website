@@ -8,12 +8,12 @@ In the order it is meant to be done. Nothing further down is started before what
 - [ ] The mailbox at HostingIreland as the account the site sends from. Ask how many emails an hour it allows, and set `NEWSLETTER_PER_HOUR` to less. A sending service (Brevo or the like) if that is not enough. Not a mail server of our own
 - [x] Events: a list of coming classes that keeps itself up to date
 - [x] The newsletter box in the footer signs people up
-- [ ] Terms and privacy pages match the new shop. Lisa approves the wording
+- [ ] Terms and privacy pages match the new shop. The privacy page also says that the site sees who opens a newsletter. Lisa approves the wording
 
 ## 2. Members
 
 - [ ] Accounts for customers, kept apart from the admin's logins. The admin treats anyone who is signed in as staff, so this comes first
-- [ ] Subscriptions through Stripe
+- [ ] Subscriptions through Stripe. Who has one gets the Members tag by themselves
 - [ ] The members' area: recipes, videos, Kid's Corner and guides. Lisa supplies the files
 - [ ] Move the members who already pay through Stripe, without charging them twice. They stay where they are until then
 

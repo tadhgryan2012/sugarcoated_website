@@ -191,6 +191,8 @@ The box at the bottom of the site signs people up. It adds them under **Customer
 
 **Newsletters** in the admin is where one is made. Type the subject and save, then **Write it** opens the page editor, with what an email can hold: text, pictures, buttons, files and coming events. A file is a button that opens it, from **Pictures and files**, so anyone with the link can open it. **Check and send** shows the real email, sends you a test, and sends it to everyone.
 
+- **Tags**, beside **Customers**, are groups of people. **Members** and **Workshops** are there to start with. Open a tag to tick who has it. A tag can also give itself to whoever has some kind of order: Workshops does so for classes. A newsletter goes to everyone who signed up, or only to those of them with some tags.
+- Once it is sent, it shows who opened it. That is a guide: some email programs hide it, and some say so by themselves. People are told of it where they sign up and at the bottom of each newsletter.
 - It needs an email account (below) and the site to be online, because the pictures and links are on the site.
 - It goes out 100 an hour, as many email accounts stop at more. `NEWSLETTER_PER_HOUR` in `.env` changes that. If the site is restarted it goes on where it was, and nobody gets it twice.
 - Every newsletter has a link to stop, which clears the tick on the customer. These links stop working if `PAYLOAD_SECRET` is changed.

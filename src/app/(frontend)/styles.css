@@ -2485,3 +2485,8 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
     margin: 0;
   }
 }
+
+.newsletter small {
+  margin-top: 8px;
+  font-size: 13px;
+}

@@ -75,11 +75,52 @@ test.describe('Newsletter', () => {
     await clear()
   })
 
+  test('people are tagged, and a newsletter is for a tag', async ({ page }) => {
+    test.setTimeout(120_000)
+    await login({ page, user: writer })
+    const [name, email] = ['E2E tag', 'e2e-tag@example.com']
+    const clear = async () => {
+      await page.request.delete(`${url}/api/newsletters?where[title][equals]=${name}`)
+      await page.request.delete(`${url}/api/customers?where[email][equals]=${email}`)
+      await page.request.delete(`${url}/api/tags?where[name][equals]=${name}`)
+    }
+    await clear()
+    await page.request.post(`${url}/api/customers`, {
+      data: { name: 'Tara Tagged', email, newsletter: true },
+    })
+    await page.goto(`${url}/admin/collections/customers`)
+    await page.getByRole('link', { name: 'Tags', exact: true }).click()
+    await page.waitForURL(/collections\/tags/)
+    await page.goto(`${url}/admin/collections/tags/create`)
+    await page.locator('#field-name').fill(name)
+    await page.locator('#action-save').click()
+    await page.waitForURL(/tags\/\d+/)
+    await page.getByRole('searchbox', { name: 'Find a customer' }).fill('tara')
+    await page.getByRole('checkbox', { name: /Tara Tagged/ }).check()
+    await expect(page.getByText('Tara Tagged has this tag.')).toBeVisible()
+    if (shots) await page.screenshot({ path: `${shots}/tag.png` })
+
+    await page.goto(`${url}/admin/collections/newsletters/create`)
+    await page.locator('#field-title').fill(name)
+    await page.locator('#field-audience .rs__control').click()
+    await page.getByRole('option', { name: 'Only those with some tags' }).click()
+    await page.locator('#field-tags .rs__control').click()
+    await page.getByRole('option', { name }).click()
+    await page.locator('#action-save').click()
+    await page.waitForURL(/newsletters\/\d+/)
+    await expect(page.getByText('1 person with these tags signed up for it.')).toBeVisible()
+    await clear()
+  })
+
   test('strangers see none of it', async ({ request }) => {
     for (const path of ['', '/1/email', '/1/status']) {
       expect([401, 403]).toContain((await request.get(`${url}/api/newsletters${path}`)).status())
     }
     expect((await request.post(`${url}/api/newsletters/1/send`)).status()).toBe(401)
+    expect((await request.get(`${url}/api/newsletters/1/readers`)).status()).toBe(401)
+    for (const method of ['get', 'post'] as const) {
+      expect((await request[method](`${url}/api/tags/1/people`)).status()).toBe(401)
+    }
     expect((await request.get(`${url}/visual-editor/newsletters/1`)).status()).toBe(404)
   })
 })
