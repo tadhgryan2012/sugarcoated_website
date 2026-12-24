@@ -19,7 +19,8 @@ export function BasketForm({ first, collection }: { first: Shown; collection?: s
   const [typed, setTyped] = useState('')
   const [message, setMessage] = useState('')
   const [sending, setBusy] = useState(false)
-  const busy = !useReady() || sending
+  const ready = useReady()
+  const busy = !ready || sending
   const { lines, problems, discount, gifts, delivery, total, later, card, delivers, phone } = shown
 
   /** Looks at it again, after something was taken out or a code was typed. */
@@ -132,136 +133,144 @@ export function BasketForm({ first, collection }: { first: Shown; collection?: s
 
       {lines.length > 0 && !problems.length && (
         <form className="order-form" onSubmit={send}>
-          <div className="order-question basket-code">
-            <label>
-              <span>Gift card or discount code (optional)</span>
-              <input
-                type="text"
-                value={typed}
-                maxLength={100}
-                autoComplete="off"
-                onChange={(e) => setTyped(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key !== 'Enter') return
-                  e.preventDefault()
-                  if (typed.trim()) look({ codes: [...codes, typed.trim()] })
-                }}
-              />
-            </label>
-            <button
-              type="button"
-              className="shop-button"
-              disabled={busy || !typed.trim()}
-              onClick={() => look({ codes: [...codes, typed.trim()] })}
-            >
-              Use it
-            </button>
-          </div>
-
-          <dl className="order-total">
-            {delivery > 0 && (
-              <div>
-                <dt>Delivery</dt>
-                <dd>{money(delivery)}</dd>
-              </div>
-            )}
-            {discount && (
-              <div>
-                <dt>Discount {discount.code}</dt>
-                <dd>{money(-discount.amount)}</dd>
-              </div>
-            )}
-            <div>
-              <dt>Total</dt>
-              <dd>
-                <strong>{money(total)}</strong>
-              </dd>
+          <fieldset className="order-ready" disabled={!ready}>
+            <div className="order-question basket-code">
+              <label>
+                <span>Gift card or discount code (optional)</span>
+                <input
+                  type="text"
+                  value={typed}
+                  maxLength={100}
+                  autoComplete="off"
+                  onChange={(e) => setTyped(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'Enter') return
+                    e.preventDefault()
+                    if (typed.trim()) look({ codes: [...codes, typed.trim()] })
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                className="shop-button"
+                disabled={busy || !typed.trim()}
+                onClick={() => look({ codes: [...codes, typed.trim()] })}
+              >
+                Use it
+              </button>
             </div>
-            {later > 0 && (
+
+            <dl className="order-total">
+              {delivery > 0 && (
+                <div>
+                  <dt>Delivery</dt>
+                  <dd>{money(delivery)}</dd>
+                </div>
+              )}
+              {discount && (
+                <div>
+                  <dt>Discount {discount.code}</dt>
+                  <dd>{money(-discount.amount)}</dd>
+                </div>
+              )}
               <div>
-                <dt>To pay later</dt>
-                <dd>{money(later)}</dd>
-              </div>
-            )}
-            {gifts.map(({ code, amount }) => (
-              <div key={code}>
-                <dt>Gift card {code}</dt>
-                <dd>{money(-amount)}</dd>
-              </div>
-            ))}
-            {(later > 0 || gifts.length > 0) && (
-              <div>
-                <dt>To pay now</dt>
+                <dt>Total</dt>
                 <dd>
-                  <strong>{money(card)}</strong>
+                  <strong>{money(total)}</strong>
                 </dd>
               </div>
+              {later > 0 && (
+                <div>
+                  <dt>To pay later</dt>
+                  <dd>{money(later)}</dd>
+                </div>
+              )}
+              {gifts.map(({ code, amount }) => (
+                <div key={code}>
+                  <dt>Gift card {code}</dt>
+                  <dd>{money(-amount)}</dd>
+                </div>
+              ))}
+              {(later > 0 || gifts.length > 0) && (
+                <div>
+                  <dt>To pay now</dt>
+                  <dd>
+                    <strong>{money(card)}</strong>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            {codes.length > 0 && (
+              <button
+                type="button"
+                className="basket-remove"
+                disabled={busy}
+                onClick={() => look({ codes: [] })}
+              >
+                Use no codes
+              </button>
             )}
-          </dl>
-          {codes.length > 0 && (
-            <button
-              type="button"
-              className="basket-remove"
-              disabled={busy}
-              onClick={() => look({ codes: [] })}
-            >
-              Use no codes
-            </button>
-          )}
 
-          <fieldset>
-            <legend>Your details</legend>
-            <div className="order-question">
-              <label>
-                <span>Name</span>
-                <input name="name" type="text" required maxLength={200} autoComplete="name" />
-              </label>
-            </div>
-            <div className="order-question">
-              <label>
-                <span>Email</span>
-                <input name="email" type="email" required maxLength={200} autoComplete="email" />
-              </label>
-            </div>
-            <div className="order-question">
-              <label>
-                <span>Phone{!phone && ' (optional)'}</span>
-                <input name="phone" type="tel" required={phone} maxLength={40} autoComplete="tel" />
-              </label>
-            </div>
-            {delivers && (
+            <fieldset>
+              <legend>Your details</legend>
               <div className="order-question">
                 <label>
-                  <span>Delivery address</span>
-                  <textarea
-                    name="address"
-                    rows={3}
-                    required
-                    maxLength={500}
-                    autoComplete="street-address"
+                  <span>Name</span>
+                  <input name="name" type="text" required maxLength={200} autoComplete="name" />
+                </label>
+              </div>
+              <div className="order-question">
+                <label>
+                  <span>Email</span>
+                  <input name="email" type="email" required maxLength={200} autoComplete="email" />
+                </label>
+              </div>
+              <div className="order-question">
+                <label>
+                  <span>Phone{!phone && ' (optional)'}</span>
+                  <input
+                    name="phone"
+                    type="tel"
+                    required={phone}
+                    maxLength={40}
+                    autoComplete="tel"
                   />
                 </label>
               </div>
+              {delivers && (
+                <div className="order-question">
+                  <label>
+                    <span>Delivery address</span>
+                    <textarea
+                      name="address"
+                      rows={3}
+                      required
+                      maxLength={500}
+                      autoComplete="street-address"
+                    />
+                  </label>
+                </div>
+              )}
+            </fieldset>
+            {collects && collection && <p className="order-note">{collection}</p>}
+
+            <label className="choice">
+              <input type="checkbox" name="terms" required />
+              <span>
+                I accept the{' '}
+                <a href="/terms-and-conditions" target="_blank">
+                  terms and conditions
+                </a>
+                {later > 0 && '. Deposits are not refundable'}
+              </span>
+            </label>
+            <button className="shop-button order-pay" disabled={busy}>
+              {sending ? 'One moment…' : card ? `Pay ${money(card)}` : 'Place the order'}
+            </button>
+            {card > 0 && (
+              <p className="order-note">You pay by card on a secure page run by Stripe.</p>
             )}
           </fieldset>
-          {collects && collection && <p className="order-note">{collection}</p>}
-
-          <label className="choice">
-            <input type="checkbox" name="terms" required />
-            <span>
-              I accept the{' '}
-              <a href="/terms-and-conditions" target="_blank">
-                terms and conditions
-              </a>
-              {later > 0 && '. Deposits are not refundable'}
-            </span>
-          </label>
-          <button className="shop-button order-pay" disabled={busy}>
-            {sending ? 'One moment…' : card ? `Pay ${money(card)}` : 'Place the order'}
-          </button>
-          {card > 0 && (
-            <p className="order-note">You pay by card on a secure page run by Stripe.</p>
-          )}
         </form>
       )}
       <p className="basket-message" role="alert">

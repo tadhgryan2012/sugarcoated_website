@@ -15,7 +15,7 @@ In the order it is meant to be done. Nothing further down is started before what
 - [ ] Accounts for customers, kept apart from the admin's logins. The admin treats anyone who is signed in as staff, so this comes first
 - [ ] Subscriptions through Stripe
 - [ ] The members' area: recipes, videos, Kid's Corner and guides. Lisa supplies the files
-- [ ] Move the people who already pay, without charging them twice
+- [ ] Move the members who already pay through Stripe, without charging them twice. They stay where they are until then
 
 ## 3. Go live
 

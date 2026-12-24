@@ -95,7 +95,8 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
   const [date, setDate] = useState('')
   const [message, setMessage] = useState('')
   const [sending, setBusy] = useState(false)
-  const busy = !useReady() || sending
+  const ready = useReady()
+  const busy = !ready || sending
   const amounts = kind === 'gift' ? [...(product.amounts ?? [])].sort((a, b) => a - b) : []
   const [amount, setAmount] = useState(amounts[0] ?? 0)
 
@@ -130,170 +131,176 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
 
   return (
     <form className="order-form" onSubmit={send}>
-      <input type="hidden" name="product" value={product.id} />
+      <fieldset className="order-ready" disabled={!ready}>
+        <input type="hidden" name="product" value={product.id} />
 
-      {kind === 'class' && (
-        <fieldset>
-          <legend>Choose a date</legend>
-          {dates.map((item) => (
-            <label key={item.id} className="choice order-date">
-              <input
-                type="radio"
-                name="session"
-                value={item.id}
-                required
-                disabled={item.left < 1}
-                onChange={() => setDate(item.id)}
-              />
-              <span>
-                <strong>{showDay(item.date, { weekday: 'long', month: 'long' })}</strong>
-                {item.time && `, ${item.time}`}
-              </span>
-              <small>
-                {item.left < 1
-                  ? 'Full'
-                  : item.left === 1
-                    ? '1 place left'
-                    : `${item.left} places left`}
-              </small>
-            </label>
-          ))}
-        </fieldset>
-      )}
+        {kind === 'class' && (
+          <fieldset>
+            <legend>Choose a date</legend>
+            {dates.map((item) => (
+              <label key={item.id} className="choice order-date">
+                <input
+                  type="radio"
+                  name="session"
+                  value={item.id}
+                  required
+                  disabled={item.left < 1}
+                  onChange={() => setDate(item.id)}
+                />
+                <span>
+                  <strong>{showDay(item.date, { weekday: 'long', month: 'long' })}</strong>
+                  {item.time && `, ${item.time}`}
+                </span>
+                <small>
+                  {item.left < 1
+                    ? 'Full'
+                    : item.left === 1
+                      ? '1 place left'
+                      : `${item.left} places left`}
+                </small>
+              </label>
+            ))}
+          </fieldset>
+        )}
 
-      {kind === 'gift' && (
-        <>
-          <div className="order-question">
-            <label>
-              <span>Amount</span>
-              <select
-                name="amount"
-                value={amount}
-                onChange={(e) => setAmount(Number(e.target.value))}
-              >
-                {amounts.map((value) => (
-                  <option key={value} value={value}>
-                    {euro(value)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {(
-            [
-              ['to', 'Who is it for? (optional)'],
-              ['from', 'Who is it from? (optional)'],
-            ] as const
-          ).map(([name, label]) => (
-            <div key={name} className="order-question">
+        {kind === 'gift' && (
+          <>
+            <div className="order-question">
               <label>
-                <span>{label}</span>
-                <input name={name} type="text" maxLength={100} />
+                <span>Amount</span>
+                <select
+                  name="amount"
+                  value={amount}
+                  onChange={(e) => setAmount(Number(e.target.value))}
+                >
+                  {amounts.map((value) => (
+                    <option key={value} value={value}>
+                      {euro(value)}
+                    </option>
+                  ))}
+                </select>
               </label>
             </div>
-          ))}
+            {(
+              [
+                ['to', 'Who is it for? (optional)'],
+                ['from', 'Who is it from? (optional)'],
+              ] as const
+            ).map(([name, label]) => (
+              <div key={name} className="order-question">
+                <label>
+                  <span>{label}</span>
+                  <input name={name} type="text" maxLength={100} />
+                </label>
+              </div>
+            ))}
+            <div className="order-question">
+              <label>
+                <span>Message on it (optional)</span>
+                <textarea name="message" rows={3} maxLength={500} />
+              </label>
+            </div>
+          </>
+        )}
+
+        {product.choices?.map((choice) => (
+          <Question
+            key={choice.id}
+            choice={choice}
+            onPick={(answer) => setChosen({ ...chosen, [choice.id!]: answer })}
+          />
+        ))}
+
+        {kind !== 'download' && (
           <div className="order-question">
             <label>
-              <span>Message on it (optional)</span>
-              <textarea name="message" rows={3} maxLength={500} />
-            </label>
-          </div>
-        </>
-      )}
-
-      {product.choices?.map((choice) => (
-        <Question
-          key={choice.id}
-          choice={choice}
-          onPick={(answer) => setChosen({ ...chosen, [choice.id!]: answer })}
-        />
-      ))}
-
-      {kind !== 'download' && (
-        <div className="order-question">
-          <label>
-            <span>{kind === 'class' ? 'How many people' : 'How many'}</span>
-            <input
-              type="number"
-              name="quantity"
-              min={1}
-              max={Math.min(kind === 'gift' ? 10 : 50, most ?? 50) || 1}
-              required
-              value={quantity}
-              onChange={(e) => setQuantity(e.target.value)}
-            />
-          </label>
-        </div>
-      )}
-
-      {delivers && (
-        <fieldset>
-          <legend>How will you get it?</legend>
-          {(['collect', 'deliver'] as const).map((way) => (
-            <label key={way} className="choice">
+              <span>{kind === 'class' ? 'How many people' : 'How many'}</span>
               <input
-                type="radio"
-                name="handover"
-                value={way}
-                checked={delivered === (way === 'deliver')}
-                onChange={() => {
-                  setDelivered(way === 'deliver')
-                  setDay('')
-                }}
+                type="number"
+                name="quantity"
+                min={1}
+                max={Math.min(kind === 'gift' ? 10 : 50, most ?? 50) || 1}
+                required
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value)}
               />
-              {way === 'collect' ? 'I will collect it' : `Deliver it${more(product.delivery)}`}
             </label>
+          </div>
+        )}
+
+        {delivers && (
+          <fieldset>
+            <legend>How will you get it?</legend>
+            {(['collect', 'deliver'] as const).map((way) => (
+              <label key={way} className="choice">
+                <input
+                  type="radio"
+                  name="handover"
+                  value={way}
+                  checked={delivered === (way === 'deliver')}
+                  onChange={() => {
+                    setDelivered(way === 'deliver')
+                    setDay('')
+                  }}
+                />
+                {way === 'collect' ? 'I will collect it' : `Deliver it${more(product.delivery)}`}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {asksDay && (
+          <fieldset>
+            <legend>
+              {delivered ? 'Which day do you need it by?' : 'Which day will you collect it?'}
+            </legend>
+            <input type="hidden" name="date" value={day} />
+            <DayPicker
+              days={delivered ? days.deliver : days.collect}
+              value={day}
+              onPick={pickDay}
+            />
+          </fieldset>
+        )}
+        {kind === 'item' && !delivered && collection && <p className="order-note">{collection}</p>}
+
+        <dl className="order-total">
+          {sum.extras.length > 0 && (
+            <div>
+              <dt>Price</dt>
+              <dd>{euro(sum.price)}</dd>
+            </div>
+          )}
+          {sum.extras.map((extra) => (
+            <div key={extra.label}>
+              <dt>{extra.label}</dt>
+              <dd>{euro(extra.price)}</dd>
+            </div>
           ))}
-        </fieldset>
-      )}
-      {asksDay && (
-        <fieldset>
-          <legend>
-            {delivered ? 'Which day do you need it by?' : 'Which day will you collect it?'}
-          </legend>
-          <input type="hidden" name="date" value={day} />
-          <DayPicker days={delivered ? days.deliver : days.collect} value={day} onPick={pickDay} />
-        </fieldset>
-      )}
-      {kind === 'item' && !delivered && collection && <p className="order-note">{collection}</p>}
-
-      <dl className="order-total">
-        {sum.extras.length > 0 && (
           <div>
-            <dt>Price</dt>
-            <dd>{euro(sum.price)}</dd>
+            <dt>Total</dt>
+            <dd>
+              <strong>{euro(sum.total)}</strong>
+            </dd>
           </div>
-        )}
-        {sum.extras.map((extra) => (
-          <div key={extra.label}>
-            <dt>{extra.label}</dt>
-            <dd>{euro(extra.price)}</dd>
-          </div>
-        ))}
-        <div>
-          <dt>Total</dt>
-          <dd>
-            <strong>{euro(sum.total)}</strong>
-          </dd>
-        </div>
-        {sum.deposit > 0 && sum.deposit < sum.total && (
-          <div>
-            <dt>Deposit, to pay now</dt>
-            <dd>{euro(sum.deposit)}</dd>
-          </div>
-        )}
-      </dl>
+          {sum.deposit > 0 && sum.deposit < sum.total && (
+            <div>
+              <dt>Deposit, to pay now</dt>
+              <dd>{euro(sum.deposit)}</dd>
+            </div>
+          )}
+        </dl>
 
-      <button className="shop-button order-pay" disabled={busy}>
-        {sending ? 'One moment…' : 'Add to basket'}
-      </button>
-      <p role="alert">{message}</p>
-      {kind === 'gift' && (
-        <p className="order-note">
-          You get it as soon as you have paid, to print or send on. It can be spent in parts, on
-          anything I make, for five years.
-        </p>
-      )}
+        <button className="shop-button order-pay" disabled={busy}>
+          {sending ? 'One moment…' : 'Add to basket'}
+        </button>
+        <p role="alert">{message}</p>
+        {kind === 'gift' && (
+          <p className="order-note">
+            You get it as soon as you have paid, to print or send on. It can be spent in parts, on
+            anything I make, for five years.
+          </p>
+        )}
+      </fieldset>
     </form>
   )
 }

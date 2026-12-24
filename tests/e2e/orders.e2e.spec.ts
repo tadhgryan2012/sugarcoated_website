@@ -377,6 +377,9 @@ test.describe('Orders', () => {
     await page.goto(`${url}/admin/collections/gift-cards`)
     await expect(page.getByRole('row', { name: new RegExp(code) })).toContainText('€30')
     await shot(page, 'gift-cards')
+    // Left by a run that was stopped halfway.
+    await page.request.delete(`${url}/api/discounts?where[code][equals]=Easter10`)
+    await page.request.delete(`${url}/api/products?where[slug][equals]=gift-test-cake`)
     await page.goto(`${url}/admin/collections/discounts/create`)
     await page.locator('#field-code').fill('Easter10')
     await page.locator('#field-off').fill('10')

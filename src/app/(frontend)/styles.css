@@ -1722,6 +1722,11 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   border: 0;
 }
 
+/* Holds everything in the form until the page is ready to answer. */
+.order-form .order-ready {
+  display: contents;
+}
+
 .order-form legend,
 .order-question label > span {
   display: block;
