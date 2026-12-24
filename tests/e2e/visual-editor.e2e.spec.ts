@@ -196,6 +196,9 @@ test.describe('Visual editor', () => {
     await page.keyboard.type('Plain and ')
     await page.keyboard.press('Control+b')
     await page.keyboard.type('bold')
+    // The editor passes typed words on up to a fifth of a second later, with the settings of
+    // that moment. Nobody reaches the menu before that, but a test does.
+    await page.waitForTimeout(500)
     // Size and lettering are one choice, and there is no second menu of headings.
     await page
       .getByLabel('Text style')

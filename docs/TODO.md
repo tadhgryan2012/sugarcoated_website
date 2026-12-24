@@ -5,7 +5,7 @@ In the order it is meant to be done. Nothing further down is started before what
 ## 1. Get what is there right
 
 - [ ] A real Stripe test key: one order from start to finish
-- [ ] A sending service for the site's emails (Brevo, Postmark, Amazon SES or the like), and its records on the domain. Not a mail server of our own
+- [ ] The mailbox at HostingIreland as the account the site sends from. Ask how many emails an hour it allows, and set `NEWSLETTER_PER_HOUR` to less. A sending service (Brevo or the like) if that is not enough. Not a mail server of our own
 - [x] Events: a list of coming classes that keeps itself up to date
 - [x] The newsletter box in the footer signs people up
 - [ ] Terms and privacy pages match the new shop. Lisa approves the wording
@@ -21,6 +21,7 @@ In the order it is meant to be done. Nothing further down is started before what
 
 - [ ] Files that create the database's tables (`npm run payload migrate:create`), run on each deploy. The seed fills a database; it does not make its tables
 - [x] Files can be kept on a storage server. Tried with a container, `make storage`
+- [ ] Ask HostingIreland whether the package runs Node.js and Postgres. If not, a VPS
 - [ ] A server, a database, and an account for file storage (Cloudflare R2 or Amazon S3)
 - [ ] Backups every day, and one that has been restored as a test
 - [ ] Old addresses of members' pages lead to the members' area
