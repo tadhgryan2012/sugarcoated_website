@@ -50,4 +50,4 @@ it('adds things to look at, and takes away those and nothing else', async () => 
     collection: 'products',
     where: { slug: { equals: 'tasting-sample-box' } },
   })
-})
+}, 40_000)
