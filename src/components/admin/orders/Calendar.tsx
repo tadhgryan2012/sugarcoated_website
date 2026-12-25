@@ -5,8 +5,10 @@ import { addDays, byKey, day, type Line, showDay } from '@/lib/orders'
 
 import type { ProductType } from '@/payload-types'
 import type { ClassDay } from '@/lib/places'
+import { weekOf, type Work } from '@/lib/weeks'
 
 import { placesWords } from './classes'
+import { WeekLine } from './WeekLine'
 import { customerOf, moneyWords, OrderButtons } from './lines'
 
 const move = (month: string, by: number) => {
@@ -28,11 +30,12 @@ type Props = {
   classes: ClassDay[]
   month: string
   today: string
+  work: Work
   /** Only this type of product. */
   type?: ProductType | null
 }
 
-export function Calendar({ lines, classes, month, today, type }: Props) {
+export function Calendar({ lines, classes, month, today, work, type }: Props) {
   // Everyone at a class is shown as the one class.
   const dates = new Set(classes.map(({ session }) => session))
   const kept = lines.filter(
@@ -68,10 +71,12 @@ export function Calendar({ lines, classes, month, today, type }: Props) {
           const due = byDay.get(date) ?? []
           const held = classesOn.get(date) ?? []
           const outside = !date.startsWith(month)
-          return (
+          const off = work.off.includes(date)
+          const cell = (
             <li
               key={date}
               className={[
+                off && 'off',
                 outside && 'outside',
                 date === today && 'today',
                 !due.length && !held.length && 'empty',
@@ -85,6 +90,7 @@ export function Calendar({ lines, classes, month, today, type }: Props) {
                 </span>
                 {Number(date.slice(8))}
               </time>
+              {off && <span className="order-calendar-off"> Day off</span>}
               {held.map((item) => (
                 <Link
                   key={item.session}
@@ -119,6 +125,17 @@ export function Calendar({ lines, classes, month, today, type }: Props) {
                 )
               })}
             </li>
+          )
+          // The hours of a week are for everything, whatever type is looked at.
+          return date === weekOf(date) ? (
+            <React.Fragment key={date}>
+              <li className="order-calendar-week">
+                Week of {showDay(date)} <WeekLine work={work} date={date} />
+              </li>
+              {cell}
+            </React.Fragment>
+          ) : (
+            cell
           )
         })}
       </ol>

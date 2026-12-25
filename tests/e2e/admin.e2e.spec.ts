@@ -35,13 +35,13 @@ test.describe('Admin Panel', () => {
     page.setDefaultTimeout(15_000)
     await page.setViewportSize({ width: 1500, height: 1000 })
     await page.goto('http://localhost:3000/admin')
-    await expect(page.locator('.menu-cards li')).toHaveCount(14)
-    await expect(page.locator('.nav-group a.nav__link')).toHaveCount(14)
+    await expect(page.locator('.menu-cards li')).toHaveCount(15)
+    await expect(page.locator('.nav-group a.nav__link')).toHaveCount(15)
     await shot('menu-home')
     for (const [first, others] of [
       [
         'Products',
-        ['Types of product', 'Sections of the shop', 'Private files', 'Days off and wording'],
+        ['Types of product', 'Sections of the shop', 'Private files', 'Wording of the shop'],
       ],
       ['Gift cards', ['Discount codes']],
       ['Menu and footer', ['Footer at the bottom']],

@@ -672,7 +672,8 @@ test.describe('Shop', () => {
     for (const data of [
       // As made before products had addresses.
       { name: 'E2E old', description: 'Typed by hand', price: 12.5 },
-      { name: 'E2E sold out', slug: 'e2e-sold-out', price: 3, stock: 0 },
+      // More work than there is in any week.
+      { name: 'E2E too much', slug: 'e2e-too-much', price: 3, hours: 168, notice: 1 },
       { name: 'E2E hidden', slug: 'e2e-hidden', price: 3, hidden: true },
       { name: 'E2E priced', slug: 'e2e-priced', price: 4, details: words('€9.99', 'Fresh') },
       { name: 'E2E bare '.repeat(3) + 'Wide'.repeat(40), slug: 'e2e-bare' },
@@ -770,7 +771,7 @@ test.describe('Shop', () => {
     const old = cards(page).filter({ hasText: 'E2E old' })
     await expect(old).toContainText('Typed by hand')
     await expect(old).toContainText('€12.50')
-    await expect(cards(page).filter({ hasText: 'E2E sold out' })).toContainText('Sold out')
+    await expect(cards(page).filter({ hasText: 'E2E too much' })).toHaveCount(0)
     // It has no address of its own, and still a page.
     await old.getByRole('link', { name: 'E2E old', exact: true }).click()
     await expect(page).toHaveURL(`${url}/product/${ids['E2E old']}`)

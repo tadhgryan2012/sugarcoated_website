@@ -161,17 +161,28 @@ Another way of handing something over, such as a subscription or postage by weig
 
 ### What a product can be
 
-- **Something you make**: with days' notice and collection days, or a list of days. It can be collected, delivered at a price, or both, so that the customer picks. It can cost a deposit now and the rest later, and have a number in stock.
+- **Something you make**: with days' notice and collection days, or a list of days. It can be collected, delivered at a price, or both, so that the customer picks. It can cost a deposit now and the rest later.
 - **A class or event**: with dates, and places if you want them counted. A price of 0 makes it free. People can book and pay on the website, book there and pay on the day, or just come, such as to a market. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
 - **Files to download**: people get them on their order's page once it is paid. Upload them under **Products**, **Private files**, or on the product, never under **Pictures and files**, which is public.
 - **A gift card**: with the amounts people can choose from.
 - **Something people ask about**, of any type: a card with a button to one of your pages, for custom cakes.
 
-**What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Sections of the shop**, a tab of **Products**, can be added and named, and one with nothing to show is hidden. Your days off are the tab **Days off and wording**.
+**What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Sections of the shop**, a tab of **Products**, can be added and named, and one with nothing to show is hidden.
 
 Customers put things in a **basket** and pay for all of it at once. It becomes one order for each thing, each with its own day and its part of the payment, and the customer gets one receipt. What is delivered on the same day is charged for once, at the dearest price. A basket is kept for 14 days, but holds nothing back for them until they pay.
 
-Someone who is paying keeps their place or item for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`, or the storage server if you use one.
+Someone who is paying keeps their place, or the hours their order takes, for 31 minutes. An order is made only once it is paid. The files in `private-files` are not in the database, so back up that folder as well as `media`, or the storage server if you use one.
+
+### Hours and days off
+
+**Working hours and days off**, under **Settings**, says how many hours there are to make things in a normal week (48 to start with), and has a calendar. Press a day to have it off, press **Week off**, or type other hours for one week. Nobody can choose a day off for collection or delivery.
+
+- A product has **Hours of work**: what it takes to make one. A class has them too, for each date, however many come. A custom order has its own, typed on the order, which shows at once how full its week is.
+- Whatever is due from a Monday to its Sunday comes out of the hours of that week. With 48 hours, that is 24 cakes of 2 hours for one Saturday, if there is nothing else that week. Cancelled orders do not count, and what someone is paying for does.
+- A customer can only choose days in a week that has the time. A product that no week has time for leaves the shop, and comes back by itself.
+- A product without hours takes none, so any number can be ordered. Orders you type yourself are never stopped: they only warn. An order counts in the week it is due, so one without a day is not counted.
+- **Days it can be collected**, on a product, keeps its collection to such as Thursday to Saturday.
+- A day off does not lower the hours of its week, unless the whole week is off. Type fewer hours beside it if it should.
 
 ### Events
 

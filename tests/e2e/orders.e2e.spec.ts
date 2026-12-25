@@ -168,6 +168,60 @@ test.describe('Orders', () => {
     }
   })
 
+  test('days off and the hours of a week are set, and an order counts in them', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    await login({ page, user: owner })
+    const settings = `${url}/api/globals/working-hours`
+    const reset = () => page.request.post(settings, { data: { hours: 48, plan: {} } })
+    await reset()
+    const now = new Date()
+    const later = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 10))
+    const monday = new Date(later.getTime() - ((later.getUTCDay() + 6) % 7) * 86_400_000)
+    const on = (days: number) => new Date(monday.getTime() + days * 86_400_000)
+    const iso = (days: number) => on(days).toISOString().slice(0, 10)
+    const made = await page.request.post(`${url}/api/orders`, {
+      data: { title: 'E2E tall cake', dueDate: `${iso(5)}T12:00:00.000Z`, hours: 10 },
+    })
+    const { id } = (await made.json()).doc
+
+    await page.goto(`${url}/admin`)
+    await page.locator('.menu-cards').getByRole('link', { name: /^Working hours/ }).click()
+    const plan = page.locator('.work-plan')
+    await plan.getByRole('button', { name: 'Later' }).click()
+    const week = plan.locator('.work-week').filter({ hasText: '10 hours booked' })
+    await expect(week).toContainText('1 due')
+    await week.getByRole('spinbutton').fill('12')
+    await week.getByRole('button').nth(6).click()
+    await expect(week.getByRole('button').nth(6)).toContainText('Off')
+    await shot(page, 'hours')
+    await page.locator('#action-save').click()
+    const saved = async () => (await (await page.request.get(settings)).json()).plan
+    await expect.poll(saved).toEqual({ off: [iso(6)], weeks: { [iso(0)]: 12 } })
+
+    // The order says what its week looks like before it is saved.
+    await page.goto(`${url}/admin/collections/orders/${id}`)
+    const line = page.locator('.order-week-line')
+    await expect(line).toContainText('10 of 12 hours booked with this')
+    await page.locator('#field-hours').fill('15')
+    await expect(line).toContainText('That is 3 too many')
+    await shot(page, 'order-hours')
+
+    await page.goto(`${url}/admin/collections/orders?show=calendar&month=${iso(5).slice(0, 7)}`)
+    await expect(page.locator('.order-calendar')).toContainText('10 of 12 hours booked')
+    await expect(page.locator('.order-calendar .off')).toContainText('Day off')
+    await shot(page, 'calendar-hours')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(`${url}/admin/globals/working-hours`)
+    await expect(plan).toBeVisible()
+    const wide = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    await expect.poll(wide).toBeLessThanOrEqual(1)
+    await shot(page, 'phone-hours')
+    await page.request.delete(`${url}/api/orders/${id}`)
+    await reset()
+  })
+
   test('things made in the admin are bought in the shop', async ({ page, browser }) => {
     test.setTimeout(240_000)
     await login({ page, user: owner })
@@ -196,6 +250,11 @@ test.describe('Orders', () => {
     await choose('sections', 'Easter treats')
     await field('price').fill('45')
     await field('notice').fill('3')
+    await expect(state).toContainText('Type its hours of work')
+    await field('hours').fill('2')
+    await expect(state).not.toContainText('Type its hours of work')
+    await choose('weekdays', 'Thursday')
+    await choose('weekdays', 'Saturday')
     await expect(state).toContainText('can be ordered')
     // See "Known problems" in docs/TODO.md.
     await page.waitForTimeout(2000)
@@ -230,7 +289,12 @@ test.describe('Orders', () => {
     await expect(form.getByText('Please choose a day.')).toBeVisible()
     await form.getByRole('button', { name: 'Later month' }).click()
     await form.locator('.day-picker-days button:enabled').first().click()
+    await expect(form.getByText(/^Chosen: (Thursday|Saturday)/)).toBeVisible()
     await shot(visitor, 'order-form')
+    // More than there are hours for in any week.
+    await form.getByLabel('How many').fill('30')
+    await expect(form.getByText('The most at once is 24')).toBeVisible()
+    await form.getByLabel('How many').fill('2')
     await intoBasket()
     await details()
     await expect(visitor.getByRole('link', { name: 'Basket, 1 thing' })).toBeVisible()
@@ -564,7 +628,7 @@ test.describe('Orders', () => {
     await pick(page.locator('#field-type'), name)
     await expect(page.locator('#field-delivery')).toHaveValue('7')
     await expect(page.locator('#field-deposit')).toHaveValue('10')
-    await expect(page.locator('#field-stock')).toHaveCount(0)
+    await expect(page.locator('#field-stock')).toBeHidden()
     await remove()
   })
 

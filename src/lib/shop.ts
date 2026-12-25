@@ -1,9 +1,10 @@
 import type { Payload, Where } from 'payload'
 
-import type { Product, ShopSection, ShopSetting } from '@/payload-types'
+import type { Product, ShopSection } from '@/payload-types'
 
 import { addDays, day, todayInIreland } from './orders'
 import type { Way } from './productTypes'
+import { freeIn, mostFor, type Work } from './weeks'
 
 /** The kinds of thing in the shop. Only the last is never paid for there. */
 export const sells = {
@@ -148,21 +149,17 @@ export function missing(product: Partial<Product>, today = todayInIreland()): st
   return null
 }
 
-type Closed = NonNullable<ShopSetting['closed']>
 type Dated = Partial<Pick<Product, 'when' | 'notice' | 'weekdays' | 'days'>>
 
 /** The days it can be ready on, for the next half year. */
 export function openDays(
   product: Dated,
-  closed: Closed,
+  /** Days off. */
+  off: string[],
   today: string,
   handover: 'collect' | 'deliver' = 'collect',
 ): string[] {
   const first = addDays(today, product.notice ?? 0)
-  const free = (date: string) =>
-    !closed.some(
-      ({ from, until }) => from && date >= day(from)! && date <= (day(until) ?? day(from)!),
-    )
   if (product.when === 'days') {
     const days = (product.days ?? []).flatMap((item) => day(item.date) ?? [])
     return [...new Set(days)].filter((date) => date >= first).sort()
@@ -171,13 +168,31 @@ export function openDays(
   const chosen = handover === 'collect' ? (product.weekdays ?? []) : []
   return Array.from({ length: 183 }, (_, i) => addDays(first, i)).filter(
     (date) =>
-      free(date) &&
+      !off.includes(date) &&
       (!chosen.length ||
         chosen.includes(
           String(new Date(`${date}T12:00:00Z`).getUTCDay()) as (typeof chosen)[number],
         )),
   )
 }
+
+/** The days it can be ready on that have time to make one. */
+export const freeDays = (
+  product: Dated & Partial<Pick<Product, 'hours'>>,
+  work: Work,
+  today: string,
+  handover?: 'collect' | 'deliver',
+) =>
+  openDays(product, work.off, today, handover).filter(
+    (date) => mostFor(product.hours, freeIn(work, date)) !== 0,
+  )
+
+/** Whether every week that it could be made in is full. */
+export const fullyBooked = (product: Product, work: Work, today = todayInIreland()) =>
+  (product.sells ?? 'item') === 'item' &&
+  product.when !== 'none' &&
+  !missing(product, today) &&
+  waysOf(product).every((way) => !freeDays(product, work, today, way).length)
 
 export type Choice = NonNullable<Product['choices']>[number]
 /** What was chosen, by the id of the question: the id of an option, a tick or some words. */
@@ -212,7 +227,7 @@ export function basket(
 export type Filled = ShopSection & { products: Product[] }
 
 /** The sections that have something in them, each with its products. */
-export async function shopSections(payload: Payload, only?: Where): Promise<Filled[]> {
+export async function shopSections(payload: Payload, work: Work, only?: Where): Promise<Filled[]> {
   const [sections, products] = await Promise.all([
     payload.find({
       collection: 'shop-sections',
@@ -224,7 +239,10 @@ export async function shopSections(payload: Payload, only?: Where): Promise<Fill
     payload.find({ collection: 'products', sort: shopOrder, pagination: false, depth: 1 }),
   ])
   // What nobody books is on the page of events, not in the shop.
-  const shown = products.docs.filter((product) => inShop(product) && booking(product) !== 'none')
+  // Nor is there any use in showing what there is no time to make.
+  const shown = products.docs.filter(
+    (product) => inShop(product) && booking(product) !== 'none' && !fullyBooked(product, work),
+  )
   const idOf = (section: number | ShopSection) =>
     typeof section === 'object' ? section.id : section
   const holds = (product: Product, id: number) => product.sections?.some((s) => idOf(s) === id)

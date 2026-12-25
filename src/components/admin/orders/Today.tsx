@@ -4,14 +4,16 @@ import React from 'react'
 
 import { addDays, euro, groups, showDay, todayInIreland } from '@/lib/orders'
 import { classDays } from '@/lib/places'
+import { workFor } from '@/lib/work'
 
 import { ClassLines } from './classes'
+import { WeekLine } from './WeekLine'
 import { linesFor, OrderButtons, OrderLines } from './lines'
 
 /** The first thing in the admin: what needs doing, and what is owed. */
 export async function Today({ payload }: { payload: Payload }) {
   const today = todayInIreland()
-  const [lines, enquiries, classes] = await Promise.all([
+  const [lines, enquiries, classes, work] = await Promise.all([
     linesFor(payload, { progress: { not_equals: 'cancelled' } }),
     payload.find({
       collection: 'form-entries',
@@ -21,6 +23,7 @@ export async function Today({ payload }: { payload: Payload }) {
       depth: 0,
     }),
     classDays(payload, today),
+    workFor(payload),
   ])
   const month = classes.filter(({ date }) => date <= addDays(today, 30))
   const found = groups(lines, today)
@@ -35,6 +38,10 @@ export async function Today({ payload }: { payload: Payload }) {
           <h2>{showDay(today, { weekday: 'long', month: 'long' })}</h2>
           <p>
             Owed to you: <strong>{euro(owed)}</strong>
+          </p>
+          <p className="orders-weeks">
+            This week <WeekLine work={work} date={today} /> Next week{' '}
+            <WeekLine work={work} date={addDays(today, 7)} />
           </p>
         </div>
         <OrderButtons />

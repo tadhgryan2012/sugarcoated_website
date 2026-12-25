@@ -1,5 +1,6 @@
 import { OrderMoney as OrderMoney_1a6ce72143918ee108eefcecc92ee322 } from '../../../components/admin/orders/OrderMoney'
 import { TypePicker as TypePicker_5907b23002a158d6ed9ca4e85a4bf8f0 } from '../../../components/admin/types/TypePicker'
+import { OrderWeek as OrderWeek_aeae3b66d599882136d7746f4579f232 } from '../../../components/admin/orders/OrderWeek'
 import { OrderList as OrderList_89133f941a0c31f2dc2d6ceacb04c476 } from '../../../components/admin/orders/OrderList'
 import { Enquiry as Enquiry_551cbef73d6ad06c0e9036358b1ab536 } from '../../../components/admin/orders/Enquiry'
 import { Tabs as Tabs_c7aca5622fb0e3df3fe75fc783af1938 } from '../../../components/admin/menu/Tabs'
@@ -38,6 +39,7 @@ import { ExampleEmail as ExampleEmail_6eac652b4ded6bf550453285a2ce52cd } from '.
 import { VisualEditorLink as VisualEditorLink_1cc248bfa8b1030f7b8f6f1a91f5ccbc } from '../../../components/admin/VisualEditorLink'
 import { PageTree as PageTree_dec45d38ac844f67d0b61ec2d525c92d } from '../../../components/admin/PageTree'
 import { Send as Send_9f440c40dcdee207a9a502e2e27e7850 } from '../../../components/admin/newsletters/Send'
+import { WorkCalendar as WorkCalendar_d4b47d752aaa1b6ce1da9cf5a4a4f043 } from '../../../components/admin/orders/WorkCalendar'
 import { StripeKey as StripeKey_a0c5d013fff68585239028dd251525b4 } from '../../../components/admin/orders/StripeKey'
 import { Nothing as Nothing_17bc24f477615fb12e759047023d6d9e } from '../../../components/admin/orders/Nothing'
 import { Mailbox as Mailbox_56f7f1a32b6c9cc8c1bff9f717c09d23 } from '../../../components/admin/orders/Mailbox'
@@ -50,6 +52,7 @@ import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc056
 export const importMap = {
   "/components/admin/orders/OrderMoney#OrderMoney": OrderMoney_1a6ce72143918ee108eefcecc92ee322,
   "/components/admin/types/TypePicker#TypePicker": TypePicker_5907b23002a158d6ed9ca4e85a4bf8f0,
+  "/components/admin/orders/OrderWeek#OrderWeek": OrderWeek_aeae3b66d599882136d7746f4579f232,
   "/components/admin/orders/OrderList#OrderList": OrderList_89133f941a0c31f2dc2d6ceacb04c476,
   "/components/admin/orders/Enquiry#Enquiry": Enquiry_551cbef73d6ad06c0e9036358b1ab536,
   "/components/admin/menu/Tabs#Tabs": Tabs_c7aca5622fb0e3df3fe75fc783af1938,
@@ -88,6 +91,7 @@ export const importMap = {
   "/components/admin/VisualEditorLink#VisualEditorLink": VisualEditorLink_1cc248bfa8b1030f7b8f6f1a91f5ccbc,
   "/components/admin/PageTree#PageTree": PageTree_dec45d38ac844f67d0b61ec2d525c92d,
   "/components/admin/newsletters/Send#Send": Send_9f440c40dcdee207a9a502e2e27e7850,
+  "/components/admin/orders/WorkCalendar#WorkCalendar": WorkCalendar_d4b47d752aaa1b6ce1da9cf5a4a4f043,
   "/components/admin/orders/StripeKey#StripeKey": StripeKey_a0c5d013fff68585239028dd251525b4,
   "/components/admin/orders/Nothing#Nothing": Nothing_17bc24f477615fb12e759047023d6d9e,
   "/components/admin/orders/Mailbox#Mailbox": Mailbox_56f7f1a32b6c9cc8c1bff9f717c09d23,

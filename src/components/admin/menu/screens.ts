@@ -46,7 +46,7 @@ export const menu: { group: string; screens: Screen[] }[] = [
           { slug: 'product-types', label: 'Types of product' },
           { slug: 'shop-sections', label: 'Sections of the shop' },
           { slug: 'private-files', label: 'Private files' },
-          { slug: 'shop-settings', label: 'Days off and wording' },
+          { slug: 'shop-settings', label: 'Wording of the shop' },
         ],
       },
       {
@@ -86,6 +86,12 @@ export const menu: { group: string; screens: Screen[] }[] = [
   {
     group: 'Settings',
     screens: [
+      {
+        slug: 'working-hours',
+        name: 'Working hours and days off',
+        short: 'Hours and days off',
+        about: 'How much you can make in a week, and when you are away',
+      },
       { slug: 'users', name: 'Logins', about: 'Who can open this admin, and passwords' },
       { slug: 'card-payments', name: 'Card payments', about: 'Connect your Stripe account' },
       {

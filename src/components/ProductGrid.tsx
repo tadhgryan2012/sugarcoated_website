@@ -9,7 +9,6 @@ import { loaded, Picture } from './blocks/Picture'
 /** The words on a card's button: what happens next. */
 function next(product: Product) {
   if (product.sells === 'ask') return product.askLabel || 'Ask about this'
-  if (product.sells !== 'class' && product.stock === 0) return 'Sold out'
   if (missing(product)) return 'View details'
   return { item: 'Order', class: 'See dates and book', download: 'Buy', gift: 'Choose an amount' }[
     product.sells ?? 'item'

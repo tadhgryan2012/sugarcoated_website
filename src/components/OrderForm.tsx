@@ -31,8 +31,8 @@ type Props = {
   days: { collect: string[]; deliver: string[] }
   /** The dates of a class. */
   dates: Date[]
-  /** How many there are, if there is a limit. */
-  left: number | null
+  /** How many of it there is time for, on the days where that is limited. */
+  most?: Record<string, number>
   collection?: string | null
 }
 
@@ -96,7 +96,7 @@ function Question({ choice, onPick }: { choice: Choice; onPick: (answer: string)
 }
 
 /** Everything that is asked before something goes in the basket. */
-export function OrderForm({ product, days, dates, left, collection }: Props) {
+export function OrderForm({ product, days, dates, most = {}, collection }: Props) {
   const kind = product.sells ?? 'item'
   const [chosen, setChosen] = useState<Chosen>({})
   const [quantity, setQuantity] = useState('1')
@@ -115,7 +115,11 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
   const count = Math.max(1, Math.floor(Number(quantity)) || 1)
   const priced = kind === 'gift' ? { ...product, price: amount, deposit: null } : product
   const sum = basket(priced, chosen, count, delivered)
-  const most = kind === 'class' ? dates.find(({ id }) => id === date)?.left : left
+  const places = kind === 'class' ? dates.find(({ id }) => id === date)?.left : null
+  const all = delivered ? days.deliver : days.collect
+  const open = all.filter((each) => count <= (most[each] ?? count))
+  const picked = open.includes(day) ? day : ''
+  const largest = Math.max(0, ...all.map((each) => most[each] ?? Infinity))
 
   const pickDay = (picked: string) => {
     setDay(picked)
@@ -125,7 +129,7 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
   const send = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    if (asksDay && !day) return setMessage('Please choose a day.')
+    if (asksDay && !picked) return setMessage('Please choose a day.')
     setBusy(true)
     setMessage('')
     try {
@@ -231,7 +235,7 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
                 type="number"
                 name="quantity"
                 min={1}
-                max={Math.min(mostOf(product), most ?? 50) || 1}
+                max={Math.min(mostOf(product), places ?? 50) || 1}
                 required
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
@@ -271,12 +275,14 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
             <legend>
               {delivered ? 'Which day do you need it by?' : 'Which day will you collect it?'}
             </legend>
-            <input type="hidden" name="date" value={day} />
-            <DayPicker
-              days={delivered ? days.deliver : days.collect}
-              value={day}
-              onPick={pickDay}
-            />
+            <input type="hidden" name="date" value={picked} />
+            {open.length || !all.length ? (
+              <DayPicker days={open} value={picked} onPick={pickDay} />
+            ) : (
+              <p className="order-note" role="status">
+                There is no week with time for that many. The most at once is {largest}.
+              </p>
+            )}
           </fieldset>
         )}
         {kind === 'item' && !delivered && collection && <p className="order-note">{collection}</p>}

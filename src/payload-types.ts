@@ -134,6 +134,7 @@ export interface Config {
     header: Header;
     footer: Footer;
     'shop-settings': ShopSetting;
+    'working-hours': WorkingHour;
     'card-payments': CardPayment;
     'form-settings': FormSetting;
     'customer-emails': CustomerEmail;
@@ -142,6 +143,7 @@ export interface Config {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'shop-settings': ShopSettingsSelect<false> | ShopSettingsSelect<true>;
+    'working-hours': WorkingHoursSelect<false> | WorkingHoursSelect<true>;
     'card-payments': CardPaymentsSelect<false> | CardPaymentsSelect<true>;
     'form-settings': FormSettingsSelect<false> | FormSettingsSelect<true>;
     'customer-emails': CustomerEmailsSelect<false> | CustomerEmailsSelect<true>;
@@ -196,6 +198,10 @@ export interface Order {
    * In euro. They choose on their payment page, before they pay.
    */
   deliveryPrice?: number | null;
+  /**
+   * For all of it, such as 6 or 2.5. Customers never see this.
+   */
+  hours?: number | null;
   wanted?: string | null;
   address?: string | null;
   chosen?: string | null;
@@ -339,7 +345,7 @@ export interface ProductType {
   balanceBefore?: number | null;
   notice?: number | null;
   /**
-   * Choices are such as a flavour or a gift box. Something with a number in stock can sell out.
+   * Choices are such as a flavour or a gift box
    */
   uses?: ('choices' | 'stock')[] | null;
   /**
@@ -505,10 +511,14 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
+  /**
+   * To make one, such as 2 or 0.5. For a class: for each date, however many come. It is taken from the hours of the week it is due. Left empty, it takes none and there is no limit.
+   */
+  hours?: number | null;
   when?: ('notice' | 'days' | 'none') | null;
   notice?: number | null;
   /**
-   * Left empty, any day. Your days off are under Days off and wording.
+   * Such as Thursday, Friday and Saturday. Left empty, any day but your days off. Delivery can be on any day.
    */
   weekdays?: ('0' | '1' | '2' | '3' | '4' | '5' | '6')[] | null;
   days?:
@@ -554,9 +564,6 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Leave empty for unlimited
-   */
   stock?: number | null;
   image?: (number | null) | Media;
   gallery?:
@@ -1478,6 +1485,7 @@ export interface OrdersSelect<T extends boolean = true> {
   dueTime?: T;
   handover?: T;
   deliveryPrice?: T;
+  hours?: T;
   wanted?: T;
   address?: T;
   chosen?: T;
@@ -1590,6 +1598,7 @@ export interface ProductsSelect<T extends boolean = true> {
         places?: T;
         id?: T;
       };
+  hours?: T;
   when?: T;
   notice?: T;
   weekdays?: T;
@@ -2308,18 +2317,34 @@ export interface ShopSetting {
    * Shown when someone orders, and on their order
    */
   collection?: string | null;
-  /**
-   * Nobody can choose these days for collection or delivery
-   */
   closed?:
     | {
         from: string;
-        /**
-         * Leave empty for one day
-         */
         until?: string | null;
         id?: string | null;
       }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "working-hours".
+ */
+export interface WorkingHour {
+  id: number;
+  /**
+   * A week is Monday to Sunday. The shop stops taking orders for a week once its hours are gone. Left empty, there is no limit.
+   */
+  hours?: number | null;
+  plan?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2473,6 +2498,17 @@ export interface ShopSettingsSelect<T extends boolean = true> {
         until?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "working-hours_select".
+ */
+export interface WorkingHoursSelect<T extends boolean = true> {
+  hours?: T;
+  plan?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

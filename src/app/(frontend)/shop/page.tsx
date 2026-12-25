@@ -5,6 +5,7 @@ import React from 'react'
 
 import { ProductGrid } from '@/components/ProductGrid'
 import { shopSections } from '@/lib/shop'
+import { workFor } from '@/lib/work'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -16,7 +17,7 @@ export default async function Shop() {
   const payload = await getPayload({ config })
   const [{ title, text }, sections] = await Promise.all([
     payload.findGlobal({ slug: 'shop-settings' }),
-    shopSections(payload),
+    workFor(payload).then((work) => shopSections(payload, work)),
   ])
 
   return (

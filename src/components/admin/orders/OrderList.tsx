@@ -6,6 +6,7 @@ import { addDays, day, type Line, todayInIreland } from '@/lib/orders'
 import { classDays } from '@/lib/places'
 import { typeOf } from '@/lib/productTypes'
 import { idOf } from '@/lib/tags'
+import { workFor } from '@/lib/work'
 
 import { Calendar } from './Calendar'
 import { customerOf, linesFor, OrderButtons, OrderLine } from './lines'
@@ -42,7 +43,8 @@ export async function OrderList({ payload, searchParams = {} }: Props) {
     const classes = (await classDays(payload, addDays(`${month}-01`, -7))).filter(
       ({ product }) => !type || idOf(product.type) === type.id,
     )
-    return <Calendar {...{ lines, classes, month, today, type }} />
+    const work = await workFor(payload, { from: `${month}-01` })
+    return <Calendar {...{ lines, classes, month, today, work, type }} />
   }
 
   const chosen = Object.hasOwn(filters, one('only')) ? one('only') : 'open'

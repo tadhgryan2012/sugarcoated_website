@@ -29,6 +29,7 @@ export function productFacts(
   image: Media | null,
   place?: string | null,
   today = todayInIreland(),
+  soldOut = false,
 ): object[] {
   if (product.sells === 'ask' || missing(product, today)) return []
   const url = full(addressOf(product))
@@ -64,6 +65,6 @@ export function productFacts(
       offers: typeof product.price === 'number' ? offer : undefined,
     }))
   }
-  const availability = `https://schema.org/${product.stock === 0 ? 'SoldOut' : 'InStock'}`
+  const availability = `https://schema.org/${soldOut ? 'SoldOut' : 'InStock'}`
   return [{ '@type': 'Product', ...about, offers: { ...offer, availability } }]
 }

@@ -6,14 +6,15 @@ import { reduceFieldsToValues } from 'payload/shared'
 import React from 'react'
 
 import { day, showDay, todayInIreland } from '@/lib/orders'
-import { booking, inShop, missing, takesCard } from '@/lib/shop'
+import { booking, fullyBooked, inShop, missing, takesCard } from '@/lib/shop'
 import type { Rules } from '@/lib/productTypes'
+import type { Work } from '@/lib/weeks'
 import type { Product } from '@/payload-types'
 
 import './orders.css'
 
 /** Whether a product can be ordered as it is filled in now, and what it still needs. */
-export function ProductStateLine({ cards }: { cards: boolean }) {
+export function ProductStateLine({ cards, work }: { cards: boolean; work: Work }) {
   const [fields] = useAllFormFields()
   const product = reduceFieldsToValues(fields, true) as Product
   // The form says 0 for a list without anything in it.
@@ -44,14 +45,17 @@ export function ProductStateLine({ cards }: { cards: boolean }) {
   } else if (booking(product) === 'none') {
     words = 'It shows between your events. Nobody has to book it, so it is not in the shop.'
     tone = 'green'
-  } else if (product.sells !== 'class' && product.sells !== 'download' && product.stock === 0) {
-    words = 'It is in the shop as sold out.'
+  } else if (fullyBooked(product, work, today)) {
+    words = 'It left the shop, because no week has hours free to make it. It comes back by itself.'
   } else if (!cards && takesCard(product)) {
     words = 'It is in the shop, but customers cannot order it until you connect Stripe under '
     connect = true
   } else {
     words = 'It is in the shop and can be ordered.'
     tone = 'green'
+    if (product.sells === 'item' && product.when !== 'none' && !product.hours) {
+      words += ' Type its hours of work, or any number can be ordered.'
+    }
   }
   return (
     <p className={`product-state order-money order-money--${tone}`} role="status">
