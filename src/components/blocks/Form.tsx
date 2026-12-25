@@ -2,9 +2,11 @@
 
 import React, { useId, useState } from 'react'
 
-import type { Form as FormData, FormBlock } from '@/payload-types'
+import type { Form as FormDoc, FormBlock } from '@/payload-types'
 
-type Question = NonNullable<FormData['fields']>[number]
+import { Photos, smaller } from './Photos'
+
+type Question = NonNullable<FormDoc['fields']>[number]
 
 const choices = (question: Question) =>
   (question.options ?? '')
@@ -36,6 +38,7 @@ function Answer({ question, id, name, hint }: Asked) {
   if (type === 'checkbox') {
     return <input type="checkbox" defaultChecked={Boolean(question.ticked)} {...common} />
   }
+  if (type === 'photos') return <Photos {...common} />
   return <input type={type} placeholder={placeholder} {...common} />
 }
 
@@ -80,7 +83,7 @@ export function Form({ form, width }: FormBlock) {
   const [sent, setSent] = useState<Sent>({ state: 'no' })
   const prefix = useId()
   // Only an id if the form was not loaded, and nothing if it has been deleted.
-  const { id, note, fields, submitLabel }: Partial<FormData> =
+  const { id, note, fields, submitLabel }: Partial<FormDoc> =
     typeof form === 'object' ? (form ?? {}) : {}
   const questions = (fields ?? []).filter(
     (question) => question.label && (question.type !== 'checkboxes' || choices(question).length),
@@ -94,21 +97,28 @@ export function Form({ form, width }: FormBlock) {
         e.preventDefault()
         const target = e.currentTarget
         const given = new FormData(target)
+        const photos: [string, File][] = []
         const answers = Object.fromEntries(
-          (fields ?? []).map((question, i) => {
+          (fields ?? []).flatMap((question, i) => {
             const all = given.getAll(`q${i}`)
-            return [i, ['name', 'checkboxes'].includes(question.type ?? '') ? all : all[0]]
+            if (question.type === 'photos') {
+              // An empty box still gives one file, with nothing in it.
+              const files = all.filter((file) => file instanceof File && file.size) as File[]
+              photos.push(...files.map((file): [string, File] => [`photo-${i}`, file]))
+              return []
+            }
+            return [[i, ['name', 'checkboxes'].includes(question.type ?? '') ? all : all[0]]]
           }),
         )
         setSent({ state: 'sending' })
         try {
-          const response = await fetch('/api/form-entry', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ form: id, answers, website: given.get('website') }),
-          })
-          const body = await response.json()
-          if (!response.ok) return setSent({ state: 'failed', why: body.error })
+          const body = new FormData()
+          const entry = { form: id, answers, website: given.get('website') }
+          body.set('entry', JSON.stringify(entry))
+          for (const [name, file] of photos) body.append(name, await smaller(file), file.name)
+          const response = await fetch('/api/form-entry', { method: 'POST', body })
+          const answer = await response.json()
+          if (!response.ok) return setSent({ state: 'failed', why: answer.error })
           target.reset()
           setSent({ state: 'sent' })
         } catch {

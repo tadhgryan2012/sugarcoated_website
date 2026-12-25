@@ -19,12 +19,15 @@ import {
   comingSessions,
   inShop,
   missing,
-  openDays,
+  freeDays,
   priceAndDetails,
-  shopSections,
   takesCard,
+  timeFor,
+  words,
 } from '@/lib/shop'
+import { shopSections, whyNot } from '@/lib/shopSections'
 import { stripeFor } from '@/lib/stripe'
+import { workFor } from '@/lib/work'
 import config from '@/payload.config'
 import type { Product, ShopSection } from '@/payload-types'
 import { publicDeposits } from '@/upgrade/orders'
@@ -88,6 +91,9 @@ async function Buying({ product }: { product: Product }) {
   }
 
   const payload = await getPayload({ config })
+  const work = await workFor(payload)
+  const not = await whyNot(payload, product, work)
+  if (not) return <p className="order-note order-sold-out">{words[not]}</p>
   if (takesCard(product) && !(await stripeFor(payload))) {
     return (
       <p className="order-note">
@@ -97,7 +103,7 @@ async function Buying({ product }: { product: Product }) {
     )
   }
   const today = todayInIreland()
-  const { closed, collection } = await payload.findGlobal({ slug: 'shop-settings' })
+  const { collection } = await payload.findGlobal({ slug: 'shop-settings' })
   const dates = await Promise.all(
     product.sells === 'class'
       ? comingSessions(product, today).map(async ({ id, date, time }) => ({
@@ -108,13 +114,17 @@ async function Buying({ product }: { product: Product }) {
         }))
       : [],
   )
-  const still = product.sells === 'class' ? null : await left(payload, product)
-  if (
-    (still !== null && still < 1) ||
-    (dates.length && dates.every((date) => date.left !== null && date.left < 1))
-  ) {
-    return <p className="order-note order-sold-out">{dates.length ? 'Fully booked' : 'Sold out'}</p>
+  const days = {
+    collect: freeDays(product, work, today, 'collect'),
+    deliver: freeDays(product, work, today, 'deliver'),
   }
+  // How many of it each day has time for, where that is limited.
+  const most = Object.fromEntries(
+    [...days.collect, ...days.deliver].flatMap((date) => {
+      const number = timeFor(product, work, date)
+      return number === null ? [] : [[date, number]]
+    }),
+  )
   // Only what the page needs goes to the browser.
   const {
     id,
@@ -144,12 +154,9 @@ async function Buying({ product }: { product: Product }) {
         amounts,
         booking: way,
       }}
-      days={{
-        collect: openDays(product, closed ?? [], today, 'collect'),
-        deliver: openDays(product, closed ?? [], today, 'deliver'),
-      }}
+      days={days}
+      most={most}
       dates={dates}
-      left={still}
       collection={collection}
     />
   )
@@ -173,7 +180,10 @@ export default async function ProductPage({ params, preview }: Props) {
   ]
 
   const payload = await getPayload({ config })
-  const { address } = await payload.findGlobal({ slug: 'footer' })
+  const [{ address }, work] = await Promise.all([
+    payload.findGlobal({ slug: 'footer' }),
+    workFor(payload),
+  ])
   const near = sections.length
     ? await shopSections(payload, { id: { in: sections.map(({ id }) => id) } })
     : []
@@ -185,7 +195,13 @@ export default async function ProductPage({ params, preview }: Props) {
 
   return (
     <main className="shop">
-      {productFacts(product, loaded(product.image), address).map((facts, i) => (
+      {productFacts(
+        product,
+        loaded(product.image),
+        address,
+        undefined,
+        Boolean(await whyNot(payload, product, work)),
+      ).map((facts, i) => (
         <JsonLd key={i} data={facts} />
       ))}
       <nav className="breadcrumb" aria-label="Breadcrumb">

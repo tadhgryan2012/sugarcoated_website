@@ -79,7 +79,7 @@ async function addEmail(
   }
 }
 
-/** What was bought in the shop: an order for each thing, what was paid for it, and less in stock. */
+/** What was bought in the shop: an order for each thing, and what was paid for it. */
 export async function completeCheckout(
   payload: Payload,
   token: string,
@@ -117,10 +117,6 @@ export async function completeCheckout(
     const [product] = (
       await payload.find({ collection: 'products', where, limit: 1, depth: 0, req })
     ).docs
-    if (product?.sells !== 'class' && typeof product?.stock === 'number') {
-      const data = { stock: Math.max(0, product.stock - part.quantity) }
-      await payload.update({ collection: 'products', id: product.id, data, req })
-    }
     const order = await payload.create({
       collection: 'orders',
       data: {

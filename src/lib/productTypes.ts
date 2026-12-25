@@ -24,6 +24,7 @@ export type Way = keyof typeof ways
 /** What a product can have besides its price. The rest goes with how people get it. */
 export const uses = {
   choices: 'Choices and extras',
+  // Hours of work took its place. Kept so that the upgrade can read it.
   stock: 'A number in stock',
 }
 export type Use = keyof typeof uses
@@ -46,7 +47,7 @@ export const startingTypes = {
   // Agreed with Lisa, unlike a class that anyone can book.
   private: { name: 'Private classes', gets: 'class', ordering: 'ask', deposit: 100 },
   shop: {
-    ...{ name: 'Shop items', gets: 'item', ordering: 'website', uses: ['choices', 'stock'] },
+    ...{ name: 'Shop items', gets: 'item', ordering: 'website', uses: ['choices'] },
     ...{ ways: ['collect', 'deliver'], delivery: 4 },
   },
   download: { name: 'Recipes and downloads', gets: 'download', ordering: 'website' },

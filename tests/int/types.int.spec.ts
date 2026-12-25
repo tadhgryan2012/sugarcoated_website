@@ -58,11 +58,11 @@ describe('Types of product', () => {
   })
 
   it('decide how a product is sold, unless the product says otherwise', async () => {
-    const boxes = await type({ uses: ['stock'] })
+    const boxes = await type({ uses: ['choices'] })
     const box = await product({ type: boxes.id })
     expect(box).toMatchObject({
       ...{ sells: 'item', ordering: 'website', ways: ['collect'] },
-      rules: { gets: 'item', uses: ['stock'] },
+      rules: { gets: 'item', uses: ['choices'] },
     })
     const asked = await payload.update({
       collection: 'products',
@@ -88,18 +88,18 @@ describe('Types of product', () => {
   })
 
   it('tell their products when what they have changes, and nothing else about them', async () => {
-    const boxes = await type({ uses: ['stock'] })
+    const boxes = await type({ uses: [] })
     const { id } = await product({
-      ...{ type: boxes.id, stock: 4 },
+      ...{ type: boxes.id, hours: 4 },
       choices: [{ label: 'Ribbon', type: 'tick', price: 2 }],
     })
     await payload.update({
       collection: 'product-types',
       id: boxes.id,
-      data: { uses: ['stock', 'choices'] },
+      data: { uses: ['choices'] },
     })
     const after = await payload.findByID({ collection: 'products', id, depth: 0 })
-    expect(after).toMatchObject({ rules: { uses: ['stock', 'choices'] }, stock: 4, price: 20 })
+    expect(after).toMatchObject({ rules: { uses: ['choices'] }, hours: 4, price: 20 })
     expect(after.choices).toMatchObject([{ label: 'Ribbon', price: 2 }])
   })
 

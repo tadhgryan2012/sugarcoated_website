@@ -18,7 +18,11 @@ import { emailCustomer, remindersFor, sendReminders } from '@/lib/customerEmails
 import { addDays, sums, todayInIreland } from '@/lib/orders'
 import { payByGift, paymentsOf } from '@/lib/payments'
 import { classDays } from '@/lib/places'
-import { basket, inShop, missing, openDays, shopSections } from '@/lib/shop'
+import { basket, inShop, missing, openDays } from '@/lib/shop'
+import { shopSections } from '@/lib/shopSections'
+import { mostFor, type Plan, weekOf } from '@/lib/weeks'
+import { workFor } from '@/lib/work'
+import { moveToHours } from '@/upgrade/hours'
 import { folders } from '@/lib/storage'
 import { comingEvents } from '@/lib/events'
 import { seedTypes, typeByKey } from '@/lib/productTypes'
@@ -57,7 +61,20 @@ const product = (data: Partial<Product>) =>
     data: { name: 'Topper', sells: 'item', when: 'none', price: 8.5, ...data } as Product,
     depth: 0,
   })
-const person = { name: 'Aoife Murphy', email: 'Aoife@example.ie', phone: '087 1', terms: 'on' }
+/** A day next month that only so many can still be made for, at an hour each. */
+const later = addDays(today, 30)
+const scarce = async (hours: number, data: Partial<Product> = {}) => {
+  await payload.updateGlobal({ slug: 'working-hours', data: { hours, plan: {} } })
+  return product({ when: 'days', days: [{ date: noon(later) }], hours: 1, ...data })
+}
+const normal = () => payload.updateGlobal({ slug: 'working-hours', data: { hours: 48, plan: {} } })
+const person = {
+  name: 'Aoife Murphy',
+  email: 'Aoife@example.ie',
+  phone: '087 1',
+  terms: 'on',
+  date: later,
+}
 const form = (values: Record<string, string | Blob>) => {
   const data = new FormData()
   for (const [name, value] of Object.entries({ ...person, ...values })) data.set(name, value)
@@ -99,11 +116,14 @@ beforeAll(async () => {
   await clear()
   expect(await connect(payload, 'sk_test_good1234567890')).toBeNull()
 })
-beforeEach(clear)
+beforeEach(async () => {
+  await clear()
+  await normal()
+})
 afterAll(async () => {
   await clear()
   await payload.updateGlobal({ slug: 'card-payments', data: { key: null, ending: null } })
-  await payload.updateGlobal({ slug: 'shop-settings', data: { closed: [] } })
+  await normal()
   stripe.close()
   vi.unstubAllEnvs()
 })
@@ -117,7 +137,7 @@ describe('A basket', () => {
 
   it('makes an order of each thing, each with its part of the payment', async () => {
     const basket = newBasket()
-    const topper = await product({ stock: 5 })
+    const topper = await product({})
     const cake = await product({ name: 'Cake', price: 100, deposit: 25 })
     await add(basket, topper, { quantity: '2' })
     await add(basket, cake)
@@ -130,7 +150,6 @@ describe('A basket', () => {
     const paid = async (id: number) => (await paymentsOf(payload, id)).map((p) => p.amount)
     expect([await paid(a.id), await paid(b.id)]).toEqual([[17], [25]])
     expect((await showBasket(payload, basket)).lines).toEqual([])
-    expect((await payload.findByID({ collection: 'products', id: topper.id })).stock).toBe(3)
     // Being told again changes nothing.
     await settle(payload, (await checkoutByToken(payload, tokenOf()))!)
     expect(await orders()).toHaveLength(2)
@@ -152,24 +171,24 @@ describe('A basket', () => {
 
   it('is only opened by its own visitor, and says what can no longer be had', async () => {
     const [mine, other] = [newBasket(), newBasket()]
-    const thing = await product({ stock: 1 })
+    const thing = await scarce(1)
     await add(mine, thing)
     const [{ item }] = (await showBasket(payload, mine)).lines
     await removeItem(payload, other, item)
     expect((await showBasket(payload, mine)).lines).toHaveLength(1)
     expect((await showBasket(payload, '')).lines).toEqual([])
-    await payload.update({ collection: 'products', id: thing.id, data: { stock: 0 } })
+    await scarce(0)
     const after = await showBasket(payload, mine)
     expect([after.lines.length, after.problems[0].words]).toEqual([
       0,
-      expect.stringContaining('sold out'),
+      expect.stringContaining('fully booked'),
     ])
-    await expect(pay(mine)).rejects.toThrow('sold out')
+    await expect(pay(mine)).rejects.toThrow('fully booked')
   })
 
   it('starting again lets go of the first try', async () => {
     const basket = newBasket()
-    await add(basket, await product({ stock: 1 }))
+    await add(basket, await scarce(1))
     await pay(basket)
     const before = last()
     await pay(basket)
@@ -419,7 +438,7 @@ describe('What is in the shop', () => {
   it('offers only days that are free, after enough notice', () => {
     // 1 January 2027 is a Friday.
     const saturdays = { when: 'notice', notice: 10, weekdays: ['6'] } as const
-    const off = [{ from: noon('2027-01-16') }]
+    const off = ['2027-01-16']
     const days = openDays({ ...saturdays, weekdays: ['6'] }, off, '2027-01-01')
     expect(days.slice(0, 2)).toEqual(['2027-01-23', '2027-01-30'])
     const sent = openDays({ ...saturdays, weekdays: ['6'] }, off, '2027-01-01', 'deliver')
@@ -430,6 +449,32 @@ describe('What is in the shop', () => {
       days: [{ date: noon('2027-01-02') }, { date: noon('2027-01-05') }],
     } as never
     expect(openDays(listed, [], '2027-01-01')).toEqual(['2027-01-05'])
+  })
+
+  it('from before there were hours gets the new days off, and stops what was sold out', async () => {
+    const gone = await product({ name: 'Gone', stock: 0 })
+    const some = await product({ name: 'Some', stock: 3 })
+    await payload.updateGlobal({
+      slug: 'shop-settings',
+      data: {
+        closed: [
+          { from: noon('2027-12-24'), until: noon('2027-12-26') },
+          { from: noon('2027-03-17') },
+        ],
+      },
+    })
+    await moveToHours(payload)
+    await moveToHours(payload)
+    const { off } = await workFor(payload)
+    expect(off).toEqual(['2027-03-17', '2027-12-24', '2027-12-25', '2027-12-26'])
+    const now = async (id: number) => {
+      const { taking, stock } = await payload.findByID({ collection: 'products', id })
+      return [taking, stock]
+    }
+    expect([await now(gone.id), await now(some.id)]).toEqual([
+      ['stopped', null],
+      ['auto', null],
+    ])
   })
 
   it('adds up in cents', () => {
@@ -449,13 +494,136 @@ describe('What is in the shop', () => {
   })
 })
 
+describe('The hours of a week', () => {
+  // The Saturday and the Sunday of a week next month.
+  const monday = weekOf(later)
+  const [saturday, sunday] = [addDays(monday, 5), addDays(monday, 6)]
+  const plan = (hours: number | null, more: Plan = {}) =>
+    payload.updateGlobal({ slug: 'working-hours', data: { hours, plan: more } })
+  const cake = (data: Partial<Product> = {}) =>
+    product({
+      ...{ name: 'Communion cake', hours: 2, when: 'days' },
+      days: [saturday, sunday, addDays(sunday, 1)].map((date) => ({ date: noon(date) })),
+      ...data,
+    })
+  const free = async (date = saturday) => {
+    const work = await workFor(payload)
+    return mostFor(2, work.hours! - (work.booked[weekOf(date)] ?? 0))
+  }
+  const inShopNow = async () =>
+    (await shopSections(payload)).flatMap((s) =>
+      s.products.map(({ name, not }) => (not ? `${name}: ${not}` : name)),
+    )
+
+  it('make 24 cakes of 2 hours in 48, due from its Monday to its Sunday', async () => {
+    const thing = await cake()
+    await expect(start(thing, { quantity: '25', date: saturday })).rejects.toThrow('24 more')
+    await start(thing, { quantity: '20', date: saturday })
+    // It counts while it is being paid for, and after.
+    expect(await free()).toBe(4)
+    expect(await finish()).toMatchObject({ hours: 40 })
+    expect(await free()).toBe(4)
+    await expect(start(thing, { quantity: '5', date: sunday })).rejects.toThrow('4 more')
+    await start(thing, { quantity: '4', date: sunday })
+    await expect(start(thing, { date: saturday })).rejects.toThrow('fully booked')
+    // The Monday after is another week.
+    await start(thing, { quantity: '24', date: addDays(sunday, 1) })
+  })
+
+  it('are shared with custom orders and classes, but not with cancelled ones', async () => {
+    const order = await payload.create({
+      collection: 'orders',
+      data: { title: 'Wedding cake', dueDate: noon(sunday), hours: 30 },
+    })
+    await payload.create({ collection: 'orders', data: { title: 'No day yet', hours: 9 } })
+    await product({
+      ...{ name: 'Class', sells: 'class', hours: 4, price: 45 },
+      sessions: [{ date: noon(saturday), places: 8 }, { date: noon(addDays(monday, 40)) }],
+    })
+    expect((await workFor(payload)).booked[monday]).toBe(34)
+    expect((await workFor(payload, { except: order.id })).booked[monday]).toBe(4)
+    expect(await free()).toBe(7)
+    await payload.update({ collection: 'orders', id: order.id, data: { progress: 'cancelled' } })
+    expect(await free()).toBe(22)
+  })
+
+  it('are shared by what is in one basket', async () => {
+    const basket = newBasket()
+    const both = [await cake(), await cake({ name: 'Cupcakes', hours: 1.5 })]
+    await plan(5)
+    await add(basket, both[0], { quantity: '2', date: saturday })
+    await add(basket, both[1], { date: sunday })
+    const { lines, problems } = await quote(payload, basket)
+    expect([lines.length, problems.map(({ name }) => name)]).toEqual([1, ['Cupcakes']])
+    await expect(pay(basket)).rejects.toThrow('Cupcakes')
+    await plan(5.5)
+    await pay(basket)
+  })
+
+  it('can differ for one week, and a week off has none', async () => {
+    const thing = await cake()
+    await plan(48, { weeks: { [monday]: 3 } })
+    await expect(start(thing, { quantity: '2', date: saturday })).rejects.toThrow('1 more')
+    await start(thing, { quantity: '2', date: addDays(sunday, 1) })
+    const off = Array.from({ length: 7 }, (_, i) => addDays(monday, i))
+    await plan(48, { off, weeks: { [monday]: 60 } })
+    await expect(start(thing, { date: saturday })).rejects.toThrow('choose a day')
+    await expect(plan(48, { weeks: { [monday]: 200 } })).rejects.toThrow()
+    // No limit at all.
+    await plan(null)
+    await start(thing, { quantity: '50', date: saturday })
+  })
+
+  it('decide what is in the shop', async () => {
+    await cake({ days: [{ date: noon(saturday) }] })
+    await product({ name: 'Any time', when: 'notice', hours: 2 })
+    await product({ name: 'No hours', when: 'days', days: [{ date: noon(saturday) }] })
+    expect((await inShopNow()).sort()).toEqual(['Any time', 'Communion cake', 'No hours'])
+    await plan(48, { weeks: { [monday]: 1 } })
+    expect((await inShopNow()).sort()).toEqual(['Any time', 'Communion cake: full', 'No hours'])
+  })
+
+  it('give way to what Lisa says about one product', async () => {
+    await plan(48, { weeks: { [monday]: 1 }, off: [sunday] })
+    const thing = await cake({ taking: 'always' })
+    const other = await cake({ name: 'Other', hours: 1 })
+    expect((await inShopNow()).sort()).toEqual(['Communion cake', 'Other'])
+    // A day off stays one.
+    await expect(start(thing, { date: sunday })).rejects.toThrow('choose a day')
+    // Its hours still count for everything else.
+    const basket = newBasket()
+    await add(basket, thing, { quantity: '30', date: saturday })
+    await add(basket, other, { date: saturday })
+    expect((await quote(payload, basket)).problems.map(({ name }) => name)).toEqual(['Other'])
+    await start(thing, { quantity: '30', date: saturday })
+    expect((await finish()).hours).toBe(60)
+
+    await payload.update({ collection: 'products', id: thing.id, data: { taking: 'stopped' } })
+    await expect(start(thing, { date: saturday })).rejects.toThrow('cannot be ordered')
+    const lesson = await product({
+      ...{ name: 'Class', sells: 'class', price: 45, taking: 'stopped' },
+      sessions: [{ date: noon(saturday), places: 8 }],
+    })
+    expect(await comingEvents(payload)).toMatchObject([
+      { room: 'Not available', button: 'Details' },
+    ])
+    const sessions = [{ date: noon(saturday), places: 0 }]
+    await payload.update({
+      collection: 'products',
+      id: lesson.id,
+      data: { taking: 'auto', sessions },
+    })
+    expect((await inShopNow()).sort()).toEqual(['Class: full', 'Communion cake: stopped', 'Other'])
+  })
+})
+
 describe('Buying', () => {
   it('makes an order with everything that was chosen, once it is paid', async () => {
     const { id, choices } = await product({
       name: 'Communion package',
       price: 145,
       deposit: 25,
-      stock: 5,
+      hours: 2,
       when: 'days',
       days: [{ date: noon(addDays(today, 30)) }],
       delivery: 4,
@@ -499,6 +667,7 @@ describe('Buying', () => {
       title: '2 × Communion package',
       type: (await typeByKey(payload, 'shop'))!.id,
       price: 290,
+      hours: 4,
       deposit: 50,
       handover: 'deliver',
       address: '1 Main Street',
@@ -522,7 +691,6 @@ describe('Buying', () => {
     expect(file).toMatchObject({ mimeType: 'image/jpeg', width: 20 })
     expect(file.filename).toMatch(/^customer-\w+\.jpg$/)
     expect(order.pictures).toEqual([file.id])
-    expect((await payload.findByID({ collection: 'products', id })).stock).toBe(3)
   })
 
   it('refuses what was not filled in, or was made up', async () => {
@@ -568,19 +736,19 @@ describe('Buying', () => {
   })
 
   it('never sells more than there are, even to people at the same moment', async () => {
-    const item = await product({ stock: 3 })
+    const item = await scarce(3)
     const tries = await Promise.allSettled([1, 2, 3, 4, 5].map(() => start(item)))
     expect(tries.filter(({ status }) => status === 'fulfilled')).toHaveLength(3)
-    await expect(start(item)).rejects.toThrow('sold out')
+    await expect(start(item)).rejects.toThrow('fully booked')
     // Half an hour later nobody has paid.
     await age(32)
     await expect(start(item, { quantity: '3' })).resolves.toContain('http')
   })
 
   it('going back lets go of it, unless it was paid', async () => {
-    const item = await product({ stock: 1, slug: 'one-left' })
+    const item = await scarce(1)
     await start(item)
-    await expect(start(item)).rejects.toThrow('sold out')
+    await expect(start(item)).rejects.toThrow('fully booked')
     expect(await cancelCheckout(payload, tokenOf())).toBe('/basket')
     expect(last().status).toBe('expired')
     await start(item)

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 
-import { addressOf, inShop, shopSections } from '@/lib/shop'
+import { addressOf, inShop } from '@/lib/shop'
+import { shopSections } from '@/lib/shopSections'
 import { siteAddress } from '@/lib/stripe'
 import config from '@/payload.config'
 

@@ -275,6 +275,137 @@
   }
 }
 
+.order-calendar .order-calendar-week {
+  grid-column: 1 / -1;
+  min-height: 0;
+  background: var(--theme-elevation-50);
+  font-size: 13px;
+}
+.order-calendar .order-calendar-week .order-money {
+  display: inline-block;
+  margin: 0 0 0 6px;
+}
+.order-calendar .off {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 8px,
+    var(--theme-elevation-100) 8px 16px
+  );
+}
+.order-calendar-off {
+  font-size: 13px;
+}
+.orders-today header .orders-weeks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+a.order-money {
+  text-decoration: none;
+}
+.order-week-line {
+  align-self: center;
+  margin: 0;
+}
+
+.work-plan {
+  max-width: 860px;
+}
+.work-plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0;
+}
+.work-plan-top .btn {
+  margin: 0;
+}
+.work-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 210px;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.work-week--names {
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+  text-align: center;
+}
+.work-week > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 4px;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 4px;
+  background: var(--theme-input-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.work-week > button:hover:enabled {
+  border-color: var(--theme-elevation-500);
+}
+.work-week > button.outside {
+  color: var(--theme-elevation-500);
+}
+.work-week > button:disabled {
+  border-color: transparent;
+  background: none;
+  color: var(--theme-elevation-400);
+  cursor: default;
+}
+.work-week > button[aria-pressed='true'] {
+  background: var(--theme-elevation-700);
+  color: var(--theme-elevation-0);
+}
+.work-week > button[aria-pressed='true'] .work-over {
+  color: inherit;
+}
+.work-week small {
+  font-size: 12px;
+}
+.work-week-hours {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 2px 8px;
+  align-items: center;
+  align-content: center;
+  padding-left: 10px;
+}
+.work-week-hours input {
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 4px;
+  background: var(--theme-input-bg);
+  color: inherit;
+  font: inherit;
+}
+.work-week-hours small {
+  grid-column: 1 / -1;
+}
+.work-week-all {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.work-over {
+  color: var(--theme-error-600);
+  font-weight: 600;
+}
+
 /* On a phone: the calendar is a list of the days that have something. */
 @media (max-width: 768px) {
   .order-line {
@@ -293,6 +424,17 @@
   }
   .order-calendar li {
     min-height: 0;
+  }
+  .work-week {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin-bottom: 14px;
+  }
+  .work-week--names span:last-child {
+    display: none;
+  }
+  .work-week-hours {
+    grid-column: 1 / -1;
+    padding-left: 0;
   }
   .order-calendar .empty,
   .order-calendar .outside {
@@ -383,4 +525,21 @@
 .order-box h3 {
   margin: 0 0 8px;
   font-size: 16px;
+}
+
+.enquiry-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.enquiry-photos img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border-radius: 4px;
+  background: var(--theme-elevation-50);
+  object-fit: contain;
 }

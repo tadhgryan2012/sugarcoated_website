@@ -262,10 +262,16 @@ export const ProductTypes: CollectionConfig = {
       hasMany: true,
       label: 'What can its products have?',
       options: options(uses),
+      filterOptions: ({ options }) =>
+        options.filter((option) => typeof option === 'string' || option.value !== 'stock'),
+      hooks: {
+        beforeValidate: [
+          ({ value }) => (Array.isArray(value) ? value.filter((use) => use !== 'stock') : value),
+        ],
+      },
       admin: {
         condition: only('item', 'class', 'download'),
-        description:
-          'Choices are such as a flavour or a gift box. Something with a number in stock can sell out.',
+        description: 'Choices are such as a flavour or a gift box',
       },
     },
     {

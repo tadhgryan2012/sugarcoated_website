@@ -3,12 +3,12 @@ import type { Payload } from 'payload'
 
 import type { Checkout } from '@/payload-types'
 
-import { type OrderToMake, quote, shortage, ShopError, sweepBaskets } from './basket'
+import { counting, type OrderToMake, quote, shortage, ShopError, sweepBaskets } from './basket'
 import { readCode } from './codes'
 import { completeCheckout, recordSession, tellAbout } from './payments'
-import { holdMinutes } from './places'
 import { siteAddress, stripeFor } from './stripe'
 import { hold, together } from './transaction'
+import { holdMinutes } from './work'
 
 export type Person = { name: string; email: string; phone?: string }
 
@@ -138,11 +138,9 @@ export async function startCheckout(
       }
     }
     // Again, now that nobody else can book at the same moment, and for all of it together.
-    const wanted = new Map<string, number>()
+    const lacks = counting(payload, basket)
     for (const { line } of found.lines) {
-      const key = `${line.product.id} ${line.order.session ?? ''}`
-      wanted.set(key, (wanted.get(key) ?? 0) + line.quantity)
-      const short = await shortage(payload, line, { mine: basket, wanted: wanted.get(key) })
+      const short = await lacks(line)
       if (short) throw new ShopError(`${line.order.title}: ${short}`)
     }
     const made: number[] = []

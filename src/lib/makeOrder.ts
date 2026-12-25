@@ -29,6 +29,7 @@ export async function orderFromEnquiry(payload: Payload, id: number): Promise<nu
       type: type ? type.id : null,
       ...orderStart(type),
       wanted: contact.wanted,
+      pictures: entry.pictures,
       details: answers
         .filter((a) => a.answer)
         .map((a) => `${a.question}: ${a.answer}`)

@@ -4,7 +4,7 @@ import { hideFromSearch } from '../fields/hideFromSearch'
 import { copySlug, validateProductSlug } from '../lib/content'
 import { seedKey } from '../lib/seedKey'
 import { orderings, type Rules, type Use, ways, withType } from '../lib/productTypes'
-import { bookings, type Sells, sells, weekdays } from '../lib/shop'
+import { bookings, type Sells, sells, takings, weekdays } from '../lib/shop'
 import { productEndpoints } from './productEndpoints'
 
 /** How it is sold, as the form is filled in now. */
@@ -335,6 +335,32 @@ export const Products: CollectionConfig = {
       ],
     },
     {
+      name: 'taking',
+      type: 'select',
+      label: 'Can people order it?',
+      defaultValue: () => 'auto',
+      options: Object.entries(takings).map(([value, label]) => ({ label, value })),
+      admin: {
+        condition: (data) =>
+          soldAs(data) !== 'ask' && !(soldAs(data) === 'class' && data.booking === 'none'),
+        description:
+          'Your own say, for this product only. Days off, and the places at a class, count either way.',
+      },
+    },
+    {
+      name: 'hours',
+      type: 'number',
+      min: 0,
+      max: 168,
+      label: 'Hours of work',
+      admin: {
+        condition: (data) =>
+          soldAs(data) === 'class' || (soldAs(data) === 'item' && data.when !== 'none'),
+        description:
+          'To make one, such as 2 or 0.5. For a class: for each date, however many come. It is taken from the hours of the week it is due. Left empty, it takes none and there is no limit.',
+      },
+    },
+    {
       name: 'when',
       type: 'select',
       label: 'When can it be ready?',
@@ -362,11 +388,12 @@ export const Products: CollectionConfig = {
           name: 'weekdays',
           type: 'select',
           hasMany: true,
-          label: 'Collection days',
+          label: 'Days it can be collected',
           options: weekdays.map((label, i) => ({ label, value: String(i) })),
           admin: {
             condition: (data) => only('item')(data, {}, {} as never) && data.when === 'notice',
-            description: 'Left empty, any day. Your days off are under Days off and wording.',
+            description:
+              'Such as Thursday, Friday and Saturday. Left empty, any day but your days off. Delivery can be on any day.',
           },
         },
       ],
@@ -409,16 +436,8 @@ export const Products: CollectionConfig = {
       ],
     },
     choices,
-    {
-      name: 'stock',
-      type: 'number',
-      min: 0,
-      label: 'Number in stock',
-      admin: {
-        condition: using('stock', 'stock', 'item'),
-        description: 'Leave empty for unlimited',
-      },
-    },
+    // The hours that things take came instead. Kept so that the upgrade can read it.
+    { name: 'stock', type: 'number', admin: { hidden: true, disableListColumn: true } },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'Main picture' },
     {
       name: 'gallery',

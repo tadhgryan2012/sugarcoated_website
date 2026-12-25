@@ -1,5 +1,8 @@
 import type { TypeKey } from './productTypes'
 
+/** For one question on a form. */
+export const mostPhotos = 5
+
 type Answered = { question?: string | null; answer?: string | null }
 
 /** Who sent an enquiry and when they want it, found by the words of the questions. */

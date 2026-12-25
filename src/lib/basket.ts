@@ -1,11 +1,11 @@
 import { randomBytes } from 'crypto'
 import type { Payload } from 'payload'
-import sharp from 'sharp'
 
 import type { BasketItem, Order, Product } from '@/payload-types'
 
 import { type GiftPart, readCode } from './codes'
 import { byKey, day, todayInIreland } from './orders'
+import { remake } from './pictures'
 import { left } from './places'
 import {
   addressOf,
@@ -22,6 +22,8 @@ import {
 } from './shop'
 import { idOf } from './tags'
 import type { Req } from './transaction'
+import { freeIn, mostFor, round, weekOf } from './weeks'
+import { type Asking, workFor } from './work'
 
 /** A reason something cannot be ordered, in words for the customer. */
 export class ShopError extends Error {}
@@ -29,7 +31,6 @@ export class ShopError extends Error {}
 export type Gift = { value: number; to?: string; from?: string; message?: string }
 type Answers = Record<string, string>
 
-const biggest = 15 * 1024 * 1024
 // Far more than a bakery has at once. Stops someone from filling the disk.
 const mostKept = 500
 const mostInOne = 20
@@ -39,20 +40,13 @@ export const isToken = (token?: string | null): token is string => /^[\w-]{32}$/
 export const newBasket = () => randomBytes(24).toString('base64url')
 const cents = (euros?: number | null) => Math.round((euros ?? 0) * 100)
 
-/** Made again as an ordinary picture, whatever was sent. */
 async function picture(file: File, question: string) {
-  if (file.size > biggest) throw new ShopError(`The picture for "${question}" is too large.`)
-  try {
-    const data = await sharp(Buffer.from(await file.arrayBuffer()))
-      .rotate()
-      .resize(3000, 3000, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 90 })
-      .toBuffer()
-    const name = `customer-${randomBytes(8).toString('hex')}.jpg`
-    return { data, name, mimetype: 'image/jpeg', size: data.length }
-  } catch {
+  const made = await remake(file)
+  if (made === 'too large') throw new ShopError(`The picture for "${question}" is too large.`)
+  if (made === 'not a picture') {
     throw new ShopError(`The file for "${question}" is not a picture that can be opened.`)
   }
+  return made
 }
 
 /**
@@ -65,7 +59,13 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     if (words.length > most) throw new ShopError('One of your answers is too long.')
     return words
   }
-  if (!product || !inShop(product) || product.sells === 'ask' || missing(product)) {
+  if (
+    !product ||
+    !inShop(product) ||
+    product.sells === 'ask' ||
+    product.taking === 'stopped' ||
+    missing(product)
+  ) {
     throw new ShopError('This cannot be ordered at the moment.')
   }
   const kind = product.sells ?? 'item'
@@ -114,7 +114,7 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     }
   }
 
-  let due: { dueDate?: string; dueTime?: string | null; session?: string } = {}
+  let due: { hours?: number; dueDate?: string; dueTime?: string | null; session?: string } = {}
   let handover: NonNullable<Order['handover']> = kind === 'class' ? 'attend' : 'collect'
   if (kind === 'item') {
     const ways = waysOf(product)
@@ -127,11 +127,14 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     due = { dueDate: session.date, dueTime: session.time, session: session.id! }
   }
   if (kind === 'item' && product.when !== 'none') {
-    const { closed } = await payload.findGlobal({ slug: 'shop-settings' })
+    const { off } = await workFor(payload)
     const date = text('date')
-    const open = openDays(product, closed ?? [], today, handover as 'collect' | 'deliver')
+    const open = openDays(product, off, today, handover as 'collect' | 'deliver')
     if (!open.includes(date)) throw new ShopError('Please choose a day.')
-    due = { dueDate: `${date}T12:00:00.000Z` }
+    due = {
+      dueDate: `${date}T12:00:00.000Z`,
+      ...(product.hours && { hours: round(product.hours * quantity) }),
+    }
   }
 
   const priced = gift ? { ...product, price: gift.value, deposit: null } : product
@@ -165,23 +168,57 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
 export type Read = Awaited<ReturnType<typeof read>>
 export type OrderToMake = Read['order'] & { address?: string }
 
-const soldOut = (product: Product, still: number) =>
+const full = (still: number) =>
   still > 0
-    ? `Only ${still} ${product.sells === 'class' ? (still === 1 ? 'place is' : 'places are') : 'are'} left.`
-    : product.sells === 'class'
-      ? 'Sorry, that date is full. Someone may be paying for the last place: try again in half an hour.'
-      : 'Sorry, this is sold out.'
+    ? `Only ${still} ${still === 1 ? 'place is' : 'places are'} left.`
+    : 'Sorry, that date is full. Someone may be paying for the last place: try again in half an hour.'
+const noTime = (still: number) =>
+  still > 0
+    ? `There is only time to make ${still} more that week. Please choose fewer, or another day.`
+    : 'Sorry, that week is fully booked. Please choose another day.'
+
+type Wanted = Asking & { wanted?: number }
+
+/** How much a line takes: hours of its week, or places at a class. Nothing if it has no limit. */
+const takes = ({ product, quantity, order }: Read) =>
+  product.sells === 'class'
+    ? { of: `${product.id} ${order.session}`, amount: quantity }
+    : order.dueDate && order.hours
+      ? { of: weekOf(day(order.dueDate)!), amount: order.hours }
+      : null
 
 /** Why there is not enough of something, if there is not. */
-export async function shortage(
-  payload: Payload,
-  line: Read,
-  { upTo, mine, wanted }: { upTo?: number; mine?: string; wanted?: number } = {},
-) {
-  const still = await left(payload, line.product, line.order.session, { upTo, mine })
+export async function shortage(payload: Payload, line: Read, { wanted, ...asking }: Wanted = {}) {
+  const taken = takes(line)
+  if (!taken) return undefined
+  const { product, order } = line
+  // Lisa makes these whatever the week is like. They still count for the rest of the basket.
+  if (product.sells !== 'class' && product.taking === 'always') return undefined
+  const course = product.sells === 'class'
+  const still = course
+    ? await left(payload, product, order.session, asking)
+    : freeIn(await workFor(payload, asking), day(order.dueDate)!)
+  if (still === null) return undefined
   // Counting itself, or not yet.
-  const free = still === null ? null : upTo ? still + line.quantity : still
-  return free !== null && free < (wanted ?? line.quantity) ? soldOut(line.product, free) : undefined
+  const free = asking.upTo ? round(still + taken.amount) : still
+  if (free >= (wanted ?? taken.amount)) return undefined
+  if (course) return full(free)
+  // What is before it in the basket is taken as well.
+  const rest = round(free - ((wanted ?? taken.amount) - taken.amount))
+  return noTime(mostFor(product.hours, rest)!)
+}
+
+/** Looks at one line after another, where each takes from what the next can have. */
+export function counting(payload: Payload, basket: string) {
+  const all = new Map<string, number>()
+  return async (line: Read) => {
+    const taken = takes(line)
+    if (!taken) return undefined
+    const wanted = round((all.get(taken.of) ?? 0) + taken.amount)
+    const short = await shortage(payload, line, { mine: basket, wanted })
+    if (!short) all.set(taken.of, wanted)
+    return short
+  }
 }
 
 const itemsOf = async (payload: Payload, basket: string, req?: Req) =>
@@ -295,12 +332,13 @@ const least = 50
 export async function quote(payload: Payload, basket: string, codes: string[] = [], req?: Req) {
   const items = await itemsOf(payload, basket, req)
   const lines: Priced[] = []
+  const lacks = counting(payload, basket)
   const problems: { item: number; name: string; words: string }[] = []
   for (const item of items) {
     const product = typeof item.product === 'object' ? item.product : null
     try {
       const line = await read(payload, product ?? null, item.answers as Answers)
-      const short = await shortage(payload, line, { mine: basket })
+      const short = await lacks(line)
       if (short) throw new ShopError(short)
       const pictures = (item.pictures ?? []).map((file) =>
         typeof file === 'object' ? file.id : file,

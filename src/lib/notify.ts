@@ -5,7 +5,12 @@ import { canEmail } from './mailbox'
 /** Emails the address set under Email in the admin. Never throws: says whether it was sent. */
 export async function tell(
   payload: Payload,
-  message: { subject: string; text: string; replyTo?: string },
+  message: {
+    subject: string
+    text: string
+    replyTo?: string
+    attachments?: { content: Buffer; filename: string }[]
+  },
 ) {
   try {
     if (!(await canEmail(payload))) return false

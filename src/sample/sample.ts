@@ -86,7 +86,9 @@ export async function addSample(payload: Payload) {
   const cupcakes = await product('Dozen cupcakes', {
     sells: 'item',
     price: 45,
+    hours: 2,
     notice: 3,
+    weekdays: ['4', '5', '6'],
     ways: ['collect', 'deliver'],
     delivery: 10,
     sections: await section('cakes-and-cupcakes'),
@@ -108,7 +110,7 @@ export async function addSample(payload: Payload) {
     price: 55,
     deposit: 20,
     notice: 7,
-    stock: 12,
+    hours: 3,
     showFrom: noon(-30),
     showUntil: noon(30),
     sections: await section('cakes-and-cupcakes'),
@@ -118,6 +120,7 @@ export async function addSample(payload: Payload) {
   const lesson = await product('Cupcake decorating class', {
     sells: 'class',
     price: 45,
+    hours: 4,
     sections: await section('workshops'),
     image: await picture('2020-08-christening-baby-shower1.jpg', 'Decorated cakes'),
     description: 'An evening of piping and flowers, for beginners.',
@@ -204,7 +207,7 @@ export async function addSample(payload: Payload) {
     'Brian',
     'Two football cake toppers',
     0,
-    { type: types.shop, dueTime: '4pm', price: 17, deposit: 0, progress: 'ready' },
+    { type: types.shop, hours: 1, dueTime: '4pm', price: 17, deposit: 0, progress: 'ready' },
     [[17, 'website']],
   )
   await order(
@@ -213,6 +216,7 @@ export async function addSample(payload: Payload) {
     -1,
     {
       price: 95,
+      hours: 6,
       deposit: 25,
       progress: 'making',
       details: 'Vanilla sponge, no nuts. Pastel colours.',
@@ -225,6 +229,7 @@ export async function addSample(payload: Payload) {
     3,
     {
       price: 145,
+      hours: 8,
       deposit: 25,
       handover: 'deliver',
       address: '1 Main Street, Clonmel',
@@ -238,6 +243,7 @@ export async function addSample(payload: Payload) {
   )
   await order('Declan', 'Dinosaur party for 10', 12, {
     type: types.party,
+    hours: 5,
     price: 250,
     deposit: 50,
     handover: 'attend',
@@ -250,6 +256,7 @@ export async function addSample(payload: Payload) {
     {
       type: types.wedding,
       price: 650,
+      hours: 30,
       deposit: 100,
       handover: 'deliver',
       address: 'The venue, Cahir',
@@ -259,6 +266,7 @@ export async function addSample(payload: Payload) {
   )
   await order('Aoife', 'Rainbow cake', 14, {
     price: 85,
+    hours: 5,
     handover: 'choose',
     deliveryPrice: 12,
     details: 'Has not said yet whether it is collected or delivered.',
@@ -266,10 +274,16 @@ export async function addSample(payload: Payload) {
   await order('Fionn', '40th birthday cake', 9, {
     details: 'Asked on Facebook. Price not agreed yet.',
   })
-  await order('Brian', 'Retirement cake', -20, { price: 80, deposit: 25, progress: 'finished' }, [
-    [25, 'website', 35],
-    [55, 'card', 20],
-  ])
+  await order(
+    'Brian',
+    'Retirement cake',
+    -20,
+    { price: 80, hours: 4, deposit: 25, progress: 'finished' },
+    [
+      [25, 'website', 35],
+      [55, 'card', 20],
+    ],
+  )
   await order('Emma', 'Cancelled cupcakes', 4, { price: 45, progress: 'cancelled' })
   await order(
     'Ciara',
@@ -280,6 +294,7 @@ export async function addSample(payload: Payload) {
       product: cupcakes.id,
       chosen: 'Flavour: Red velvet\nWords on top: Happy birthday',
       price: 90,
+      hours: 4,
       deposit: 0,
       extras: [
         { label: 'Flavour: Red velvet', price: 10 },

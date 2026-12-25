@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 import React from 'react'
 
 import { ProductGrid } from '@/components/ProductGrid'
-import { shopSections } from '@/lib/shop'
+import { shopSections } from '@/lib/shopSections'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'

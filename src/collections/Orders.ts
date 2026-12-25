@@ -158,6 +158,25 @@ export const Orders: CollectionConfig = {
       ],
     },
     {
+      type: 'row',
+      admin: { condition: (data) => !data?.session },
+      fields: [
+        {
+          name: 'hours',
+          type: 'number',
+          min: 0,
+          max: 168,
+          label: 'Hours of work',
+          admin: { description: 'For all of it, such as 6 or 2.5. Customers never see this.' },
+        },
+        {
+          name: 'week',
+          type: 'ui',
+          admin: { components: { Field: '/components/admin/orders/OrderWeek#OrderWeek' } },
+        },
+      ],
+    },
+    {
       name: 'wanted',
       type: 'text',
       label: 'The day they asked for, in their words',
@@ -190,7 +209,7 @@ export const Orders: CollectionConfig = {
     },
     {
       name: 'pictures',
-      type: 'relationship',
+      type: 'upload',
       relationTo: 'private-files',
       hasMany: true,
       label: 'Pictures. Only you see these.',

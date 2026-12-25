@@ -231,7 +231,7 @@ describe('Rows', () => {
     await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Thank you'))
     const [address, options] = sent.mock.calls[0] as unknown as [string, RequestInit]
     expect(address).toBe('/api/form-entry')
-    expect(JSON.parse(options.body as string)).toMatchObject({
+    expect(JSON.parse((options.body as FormData).get('entry') as string)).toMatchObject({
       form: 7,
       answers: { 0: 'Ann', 1: 'Vanilla', 2: '' },
       website: '',
