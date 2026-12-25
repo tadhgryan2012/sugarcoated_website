@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { signedIn } from '../access'
+import { idOf } from '../lib/tags'
 import { orderFromEnquiry } from '../lib/makeOrder'
 
 const fixed = { readOnly: true }
@@ -27,6 +28,28 @@ export const FormEntries: CollectionConfig = {
       },
     },
   ],
+  hooks: {
+    beforeDelete: [
+      async ({ id, req }) => {
+        const entry = await req.payload.findByID({ collection: 'form-entries', id, depth: 0, req })
+        const order = entry.order
+          ? await req.payload.findByID({
+              collection: 'orders',
+              id: idOf(entry.order),
+              depth: 0,
+              disableErrors: true,
+              req,
+            })
+          : null
+        // The order that was made of it still needs its photos.
+        const used = (order?.pictures ?? []).map(idOf)
+        const unused = (entry.pictures ?? []).map(idOf).filter((photo) => !used.includes(photo))
+        if (!unused.length) return
+        const where = { id: { in: unused } }
+        await req.payload.delete({ collection: 'private-files', where, req })
+      },
+    ],
+  },
   defaultSort: '-createdAt',
   fields: [
     {
@@ -58,6 +81,14 @@ export const FormEntries: CollectionConfig = {
         { name: 'answer', type: 'textarea' },
       ],
     },
+    {
+      name: 'pictures',
+      type: 'relationship',
+      relationTo: 'private-files',
+      hasMany: true,
+      admin: { hidden: true },
+    },
+    { name: 'withPhotos', type: 'checkbox', admin: { hidden: true } },
     { name: 'customer', type: 'relationship', relationTo: 'customers', admin: { hidden: true } },
     { name: 'order', type: 'relationship', relationTo: 'orders', admin: { hidden: true } },
     {

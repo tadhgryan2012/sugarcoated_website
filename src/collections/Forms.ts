@@ -42,6 +42,7 @@ export const Forms: CollectionConfig = {
             { label: 'Several tick boxes', value: 'checkboxes' },
             { label: 'Date', value: 'date' },
             { label: 'Number', value: 'number' },
+            { label: 'Photos', value: 'photos' },
           ],
           'text',
         ),

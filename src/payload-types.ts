@@ -412,6 +412,8 @@ export interface FormEntry {
         id?: string | null;
       }[]
     | null;
+  pictures?: (number | PrivateFile)[] | null;
+  withPhotos?: boolean | null;
   customer?: (number | null) | Customer;
   order?: (number | null) | Order;
   emailed?: boolean | null;
@@ -1066,7 +1068,19 @@ export interface Form {
     | {
         label?: string | null;
         type?:
-          | ('text' | 'name' | 'email' | 'tel' | 'textarea' | 'select' | 'checkbox' | 'checkboxes' | 'date' | 'number')
+          | (
+              | 'text'
+              | 'name'
+              | 'email'
+              | 'tel'
+              | 'textarea'
+              | 'select'
+              | 'checkbox'
+              | 'checkboxes'
+              | 'date'
+              | 'number'
+              | 'photos'
+            )
           | null;
         required?: boolean | null;
         /**
@@ -1509,6 +1523,8 @@ export interface FormEntriesSelect<T extends boolean = true> {
         answer?: T;
         id?: T;
       };
+  pictures?: T;
+  withPhotos?: T;
   customer?: T;
   order?: T;
   emailed?: T;

@@ -224,7 +224,11 @@ const untyped = ask(
     "where table_name = 'products' and column_name = 'type_id') limit 1",
 )
 const typeless = ask('select 1 from products where type_id is null limit 1')
-const checks = [answer, deposits, plain, unsorted, gift, giftBefore, events, tags]
+// Or a form that could only ask for a link to a picture.
+const links = ask(
+  "select 1 from forms_fields where label = 'Link to reference image' and type = 'text' limit 1",
+)
+const checks = [answer, deposits, plain, unsorted, gift, giftBefore, events, tags, links]
 const old = [...checks, untyped, typeless].some(
   ({ status, stdout }) => status === 0 && stdout.trim() === '1',
 )

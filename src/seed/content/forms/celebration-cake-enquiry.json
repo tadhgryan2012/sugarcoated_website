@@ -68,11 +68,10 @@
       "width": "half"
     },
     {
-      "label": "Link to reference image",
-      "type": "text",
-      "required": true,
+      "label": "Photos for reference",
+      "type": "photos",
       "width": "full",
-      "placeholder": "URL/Link to reference image"
+      "help": "Anything that shows what you have in mind"
     }
   ],
   "submitLabel": "Submit"

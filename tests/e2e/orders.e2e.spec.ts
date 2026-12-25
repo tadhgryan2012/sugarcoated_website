@@ -443,6 +443,61 @@ test.describe('Orders', () => {
     await page.request.delete(`${url}/api/discounts?where[code][equals]=Easter10`)
   })
 
+  test('photos sent with an enquiry are seen by Lisa alone', async ({ page, browser }) => {
+    test.setTimeout(120_000)
+    await login({ page, user: owner })
+    const { docs } = await (
+      await page.request.get(`${url}/api/forms?where[title][equals]=Celebration cake enquiry`)
+    ).json()
+    // Only what this is about, so that nothing else has to be filled in.
+    const before = docs[0].fields
+    const fields = [
+      { label: 'Name', type: 'text', required: true },
+      { label: 'Photos for reference', type: 'photos', required: true },
+    ]
+    await page.request.patch(`${url}/api/forms/${docs[0].id}`, { data: { fields } })
+
+    const outside = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    const visitor = await outside.newPage()
+    await visitor.goto(`${url}/celebration-cakes`, { waitUntil: 'networkidle' })
+    const form = visitor.locator('form.block-form')
+    const box = form.getByLabel(/^Photos for reference/)
+    const pictures = ['2020-08-fruitcake.jpg', '2020-08-testimonials-2.jpg'].map(
+      (name) => `src/seed/images/${name}`,
+    )
+    await box.setInputFiles(pictures[0])
+    await box.setInputFiles(pictures[1])
+    await expect(form.locator('.photos img')).toHaveCount(2)
+    await form.getByRole('button', { name: 'Remove 2020-08-fruitcake.jpg' }).click()
+    await expect(form.locator('.photos img')).toHaveCount(1)
+    await box.setInputFiles(pictures[0])
+    await form.getByLabel(/^Name/).fill('Fiadh Photo')
+    await form.scrollIntoViewIfNeeded()
+    await shot(visitor, 'phone-photos')
+    await form.locator('button[type=submit]').click()
+    await expect(form.locator('[role=status]')).toContainText('Thank you')
+    await expect(form.locator('.photos img')).toHaveCount(0)
+
+    await page.goto(`${url}/admin/collections/form-entries`)
+    await page.getByRole('link', { name: 'Fiadh Photo' }).click()
+    const photo = page.locator('.enquiry-photos img')
+    await expect(photo).toHaveCount(2)
+    await expect
+      .poll(() => photo.first().evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(100)
+    await shot(page, 'enquiry-photos')
+    const address = new URL((await photo.first().getAttribute('src'))!, url).href
+    expect((await page.request.get(address)).status()).toBe(200)
+    expect((await visitor.request.get(address)).status()).toBe(403)
+    await outside.close()
+    await page.getByRole('button', { name: 'Make an order' }).click()
+    await page.waitForURL(/collections\/orders\/\d+/)
+    await expect(page.locator('#field-pictures')).toContainText('customer-')
+    await page.locator('#field-pictures').scrollIntoViewIfNeeded()
+    await shot(page, 'order-photos')
+    await page.request.patch(`${url}/api/forms/${docs[0].id}`, { data: { fields: before } })
+  })
+
   test('a new type of product gets its place, and who pays picks delivery', async ({
     page,
     browser,

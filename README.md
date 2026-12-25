@@ -217,6 +217,8 @@ What people send through a form is kept under **Enquiries** in the admin. To hav
 
 An account can also be set in `.env` (`SMTP_HOST` and the lines below it), then restart the site. The one in the admin goes first.
 
+A question of the kind **Photos** lets people add up to five photos. They show on the enquiry and on the order made of it, and come with the email. Only you can open them, never the public. Deleting an enquiry deletes its photos, unless an order still has them.
+
 Entries hold people's names and contact details, so delete those no longer needed.
 
 ## The home page

@@ -18,6 +18,7 @@ import { upload } from '../seed/upload'
 import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
 import { homeRows } from './home'
 import { completeOldOrders, publicDeposits, withoutDeposits } from './orders'
+import { askForPhotos } from './photos'
 import { completeGiftCard, completeOldProducts } from './shop'
 import { completeTypes } from './types'
 import { oldHomePage, oldRowFields, oldTextFields, retired } from './retired'
@@ -193,6 +194,7 @@ await completeOldProducts(
 )
 await completeGiftCard(payload)
 await completeTypes(payload)
+await askForPhotos(payload)
 
 if (unmatched.length) {
   console.log(`Choose the form on these pages, in the editor: ${unmatched.join(', ')}`)

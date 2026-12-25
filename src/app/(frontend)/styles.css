@@ -1378,6 +1378,26 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   font-size: 14px;
 }
 
+.block-form .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.block-form .photos img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+.block-form .photos button {
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 6px;
+  font-size: 14px;
+}
 .block-form input[type='checkbox'] {
   flex: none;
   width: 16px;

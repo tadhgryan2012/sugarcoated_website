@@ -1,11 +1,11 @@
 import { randomBytes } from 'crypto'
 import type { Payload } from 'payload'
-import sharp from 'sharp'
 
 import type { BasketItem, Order, Product } from '@/payload-types'
 
 import { type GiftPart, readCode } from './codes'
 import { byKey, day, todayInIreland } from './orders'
+import { remake } from './pictures'
 import { left } from './places'
 import {
   addressOf,
@@ -29,7 +29,6 @@ export class ShopError extends Error {}
 export type Gift = { value: number; to?: string; from?: string; message?: string }
 type Answers = Record<string, string>
 
-const biggest = 15 * 1024 * 1024
 // Far more than a bakery has at once. Stops someone from filling the disk.
 const mostKept = 500
 const mostInOne = 20
@@ -39,20 +38,13 @@ export const isToken = (token?: string | null): token is string => /^[\w-]{32}$/
 export const newBasket = () => randomBytes(24).toString('base64url')
 const cents = (euros?: number | null) => Math.round((euros ?? 0) * 100)
 
-/** Made again as an ordinary picture, whatever was sent. */
 async function picture(file: File, question: string) {
-  if (file.size > biggest) throw new ShopError(`The picture for "${question}" is too large.`)
-  try {
-    const data = await sharp(Buffer.from(await file.arrayBuffer()))
-      .rotate()
-      .resize(3000, 3000, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 90 })
-      .toBuffer()
-    const name = `customer-${randomBytes(8).toString('hex')}.jpg`
-    return { data, name, mimetype: 'image/jpeg', size: data.length }
-  } catch {
+  const made = await remake(file)
+  if (made === 'too large') throw new ShopError(`The picture for "${question}" is too large.`)
+  if (made === 'not a picture') {
     throw new ShopError(`The file for "${question}" is not a picture that can be opened.`)
   }
+  return made
 }
 
 /**

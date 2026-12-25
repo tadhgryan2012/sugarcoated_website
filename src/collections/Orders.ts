@@ -190,7 +190,7 @@ export const Orders: CollectionConfig = {
     },
     {
       name: 'pictures',
-      type: 'relationship',
+      type: 'upload',
       relationTo: 'private-files',
       hasMany: true,
       label: 'Pictures. Only you see these.',
