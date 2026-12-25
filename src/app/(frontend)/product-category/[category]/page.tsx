@@ -5,8 +5,7 @@ import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
 import { ProductGrid } from '@/components/ProductGrid'
-import { shopSections } from '@/lib/shop'
-import { workFor } from '@/lib/work'
+import { shopSections } from '@/lib/shopSections'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -21,7 +20,7 @@ const find = cache(async (slug: string) => {
   const where = { slug: { equals: slug } }
   const [section] = (await payload.find({ collection: 'shop-sections', where, limit: 1 })).docs
   if (!section) return undefined
-  const [filled] = await shopSections(payload, await workFor(payload), {
+  const [filled] = await shopSections(payload, {
     id: { equals: section.id },
   })
   return { section, products: filled?.products ?? [] }

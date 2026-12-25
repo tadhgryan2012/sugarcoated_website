@@ -59,7 +59,13 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     if (words.length > most) throw new ShopError('One of your answers is too long.')
     return words
   }
-  if (!product || !inShop(product) || product.sells === 'ask' || missing(product)) {
+  if (
+    !product ||
+    !inShop(product) ||
+    product.sells === 'ask' ||
+    product.taking === 'stopped' ||
+    missing(product)
+  ) {
     throw new ShopError('This cannot be ordered at the moment.')
   }
   const kind = product.sells ?? 'item'
@@ -186,6 +192,8 @@ export async function shortage(payload: Payload, line: Read, { wanted, ...asking
   const taken = takes(line)
   if (!taken) return undefined
   const { product, order } = line
+  // Lisa makes these whatever the week is like. They still count for the rest of the basket.
+  if (product.sells !== 'class' && product.taking === 'always') return undefined
   const course = product.sells === 'class'
   const still = course
     ? await left(payload, product, order.session, asking)

@@ -512,6 +512,10 @@ export interface Product {
       }[]
     | null;
   /**
+   * Your own say, for this product only. Days off, and the places at a class, count either way.
+   */
+  taking?: ('auto' | 'always' | 'stopped') | null;
+  /**
    * To make one, such as 2 or 0.5. For a class: for each date, however many come. It is taken from the hours of the week it is due. Left empty, it takes none and there is no limit.
    */
   hours?: number | null;
@@ -1598,6 +1602,7 @@ export interface ProductsSelect<T extends boolean = true> {
         places?: T;
         id?: T;
       };
+  taking?: T;
   hours?: T;
   when?: T;
   notice?: T;

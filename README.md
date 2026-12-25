@@ -179,7 +179,8 @@ Someone who is paying keeps their place, or the hours their order takes, for 31 
 
 - A product has **Hours of work**: what it takes to make one. A class has them too, for each date, however many come. A custom order has its own, typed on the order, which shows at once how full its week is.
 - Whatever is due from a Monday to its Sunday comes out of the hours of that week. With 48 hours, that is 24 cakes of 2 hours for one Saturday, if there is nothing else that week. Cancelled orders do not count, and what someone is paying for does.
-- A customer can only choose days in a week that has the time. A product that no week has time for leaves the shop, and comes back by itself.
+- A customer can only choose days in a week that has the time. A product that no week has time for stays in the shop in grey, and opens again by itself.
+- **Can people order it?**, on a product, is for your own say: always, even when the hours are gone, or not at the moment, which shows it in grey.
 - A product without hours takes none, so any number can be ordered. Orders you type yourself are never stopped: they only warn. An order counts in the week it is due, so one without a day is not counted.
 - **Days it can be collected**, on a product, keeps its collection to such as Thursday to Saturday.
 - A day off does not lower the hours of its week, unless the whole week is off. Type fewer hours beside it if it should.

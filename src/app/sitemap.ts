@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 
-import { addressOf, inShop, shopSections } from '@/lib/shop'
+import { addressOf, inShop } from '@/lib/shop'
+import { shopSections } from '@/lib/shopSections'
 import { siteAddress } from '@/lib/stripe'
-import { workFor } from '@/lib/work'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       where: { hideFromSearch: { not_equals: true } },
       ...all,
     }),
-    workFor(payload).then((work) => shopSections(payload, work)),
+    shopSections(payload),
   ])
   const at = (path: string, lastModified?: string) => ({
     url: `${siteAddress()}${path}`,

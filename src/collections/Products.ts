@@ -4,7 +4,7 @@ import { hideFromSearch } from '../fields/hideFromSearch'
 import { copySlug, validateProductSlug } from '../lib/content'
 import { seedKey } from '../lib/seedKey'
 import { orderings, type Rules, type Use, ways, withType } from '../lib/productTypes'
-import { bookings, type Sells, sells, weekdays } from '../lib/shop'
+import { bookings, type Sells, sells, takings, weekdays } from '../lib/shop'
 import { productEndpoints } from './productEndpoints'
 
 /** How it is sold, as the form is filled in now. */
@@ -333,6 +333,19 @@ export const Products: CollectionConfig = {
           ],
         },
       ],
+    },
+    {
+      name: 'taking',
+      type: 'select',
+      label: 'Can people order it?',
+      defaultValue: () => 'auto',
+      options: Object.entries(takings).map(([value, label]) => ({ label, value })),
+      admin: {
+        condition: (data) =>
+          soldAs(data) !== 'ask' && !(soldAs(data) === 'class' && data.booking === 'none'),
+        description:
+          'Your own say, for this product only. Days off, and the places at a class, count either way.',
+      },
     },
     {
       name: 'hours',

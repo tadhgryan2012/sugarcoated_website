@@ -1640,6 +1640,29 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   cursor: pointer;
 }
 
+/* Still there to look at, but not to buy. */
+.product-gone img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.product-gone .product-card-picture {
+  background: #ececec;
+}
+
+.product-grid .product-gone :is(h2, h3),
+.product-gone .product-card-text,
+.product-gone .price {
+  color: #6b6b6b;
+}
+
+.product-gone .shop-button {
+  background: #ececec;
+  color: #6b6b6b;
+  font-weight: 500;
+  cursor: default;
+}
+
 .shop-button:disabled {
   opacity: 0.6;
   cursor: default;

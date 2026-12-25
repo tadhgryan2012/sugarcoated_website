@@ -18,7 +18,8 @@ import { emailCustomer, remindersFor, sendReminders } from '@/lib/customerEmails
 import { addDays, sums, todayInIreland } from '@/lib/orders'
 import { payByGift, paymentsOf } from '@/lib/payments'
 import { classDays } from '@/lib/places'
-import { basket, inShop, missing, openDays, shopSections } from '@/lib/shop'
+import { basket, inShop, missing, openDays } from '@/lib/shop'
+import { shopSections } from '@/lib/shopSections'
 import { mostFor, type Plan, weekOf } from '@/lib/weeks'
 import { workFor } from '@/lib/work'
 import { moveToHours } from '@/upgrade/hours'
@@ -388,11 +389,9 @@ describe('Events', () => {
       ['Class', '€45 each', '1 place left', 'Book', null],
       ['Market', undefined, undefined, 'Details', 'Cahir'],
     ])
-    expect(
-      (await shopSections(payload, await workFor(payload))).flatMap((s) =>
-        s.products.map((p) => p.name),
-      ),
-    ).toEqual(['Class'])
+    expect((await shopSections(payload)).flatMap((s) => s.products.map((p) => p.name))).toEqual([
+      'Class',
+    ])
   })
 
   it('can be free, which nothing else can', async () => {
@@ -420,7 +419,7 @@ describe('What is in the shop', () => {
     await product({ name: 'Log', sections: [christmas.id], showUntil: noon('2020-12-24') })
     await product({ name: 'Cake', sections: [cakes.id] })
     await product({ name: 'Loose' })
-    const found = await shopSections(payload, await workFor(payload))
+    const found = await shopSections(payload)
     expect(found.map((s) => [s.title, s.products.map((p) => p.name)])).toEqual([
       ['Cakes & Más', ['Cake']],
       ['More', ['Loose']],
@@ -452,7 +451,7 @@ describe('What is in the shop', () => {
     expect(openDays(listed, [], '2027-01-01')).toEqual(['2027-01-05'])
   })
 
-  it('from before there were hours gets the new days off, and hides what was sold out', async () => {
+  it('from before there were hours gets the new days off, and stops what was sold out', async () => {
     const gone = await product({ name: 'Gone', stock: 0 })
     const some = await product({ name: 'Some', stock: 3 })
     await payload.updateGlobal({
@@ -469,12 +468,12 @@ describe('What is in the shop', () => {
     const { off } = await workFor(payload)
     expect(off).toEqual(['2027-03-17', '2027-12-24', '2027-12-25', '2027-12-26'])
     const now = async (id: number) => {
-      const { hidden, stock } = await payload.findByID({ collection: 'products', id })
-      return [Boolean(hidden), stock]
+      const { taking, stock } = await payload.findByID({ collection: 'products', id })
+      return [taking, stock]
     }
     expect([await now(gone.id), await now(some.id)]).toEqual([
-      [true, null],
-      [false, null],
+      ['stopped', null],
+      ['auto', null],
     ])
   })
 
@@ -512,8 +511,8 @@ describe('The hours of a week', () => {
     return mostFor(2, work.hours! - (work.booked[weekOf(date)] ?? 0))
   }
   const inShopNow = async () =>
-    (await shopSections(payload, await workFor(payload))).flatMap((s) =>
-      s.products.map(({ name }) => name),
+    (await shopSections(payload)).flatMap((s) =>
+      s.products.map(({ name, not }) => (not ? `${name}: ${not}` : name)),
     )
 
   it('make 24 cakes of 2 hours in 48, due from its Monday to its Sunday', async () => {
@@ -568,7 +567,7 @@ describe('The hours of a week', () => {
     await start(thing, { quantity: '2', date: addDays(sunday, 1) })
     const off = Array.from({ length: 7 }, (_, i) => addDays(monday, i))
     await plan(48, { off, weeks: { [monday]: 60 } })
-    await expect(start(thing, { date: saturday })).rejects.toThrow('fully booked')
+    await expect(start(thing, { date: saturday })).rejects.toThrow('choose a day')
     await expect(plan(48, { weeks: { [monday]: 200 } })).rejects.toThrow()
     // No limit at all.
     await plan(null)
@@ -581,7 +580,40 @@ describe('The hours of a week', () => {
     await product({ name: 'No hours', when: 'days', days: [{ date: noon(saturday) }] })
     expect((await inShopNow()).sort()).toEqual(['Any time', 'Communion cake', 'No hours'])
     await plan(48, { weeks: { [monday]: 1 } })
-    expect((await inShopNow()).sort()).toEqual(['Any time', 'No hours'])
+    expect((await inShopNow()).sort()).toEqual(['Any time', 'Communion cake: full', 'No hours'])
+  })
+
+  it('give way to what Lisa says about one product', async () => {
+    await plan(48, { weeks: { [monday]: 1 }, off: [sunday] })
+    const thing = await cake({ taking: 'always' })
+    const other = await cake({ name: 'Other', hours: 1 })
+    expect((await inShopNow()).sort()).toEqual(['Communion cake', 'Other'])
+    // A day off stays one.
+    await expect(start(thing, { date: sunday })).rejects.toThrow('choose a day')
+    // Its hours still count for everything else.
+    const basket = newBasket()
+    await add(basket, thing, { quantity: '30', date: saturday })
+    await add(basket, other, { date: saturday })
+    expect((await quote(payload, basket)).problems.map(({ name }) => name)).toEqual(['Other'])
+    await start(thing, { quantity: '30', date: saturday })
+    expect((await finish()).hours).toBe(60)
+
+    await payload.update({ collection: 'products', id: thing.id, data: { taking: 'stopped' } })
+    await expect(start(thing, { date: saturday })).rejects.toThrow('cannot be ordered')
+    const lesson = await product({
+      ...{ name: 'Class', sells: 'class', price: 45, taking: 'stopped' },
+      sessions: [{ date: noon(saturday), places: 8 }],
+    })
+    expect(await comingEvents(payload)).toMatchObject([
+      { room: 'Not available', button: 'Details' },
+    ])
+    const sessions = [{ date: noon(saturday), places: 0 }]
+    await payload.update({
+      collection: 'products',
+      id: lesson.id,
+      data: { taking: 'auto', sessions },
+    })
+    expect((await inShopNow()).sort()).toEqual(['Class: full', 'Communion cake: stopped', 'Other'])
   })
 })
 

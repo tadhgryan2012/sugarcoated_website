@@ -6,7 +6,7 @@ import { reduceFieldsToValues } from 'payload/shared'
 import React from 'react'
 
 import { day, showDay, todayInIreland } from '@/lib/orders'
-import { booking, fullyBooked, inShop, missing, takesCard } from '@/lib/shop'
+import { booking, inShop, missing, takesCard, unavailable } from '@/lib/shop'
 import type { Rules } from '@/lib/productTypes'
 import type { Work } from '@/lib/weeks'
 import type { Product } from '@/payload-types'
@@ -45,15 +45,23 @@ export function ProductStateLine({ cards, work }: { cards: boolean; work: Work }
   } else if (booking(product) === 'none') {
     words = 'It shows between your events. Nobody has to book it, so it is not in the shop.'
     tone = 'green'
-  } else if (fullyBooked(product, work, today)) {
-    words = 'It left the shop, because no week has hours free to make it. It comes back by itself.'
+  } else if (unavailable(product, work, today) === 'stopped') {
+    words = 'It is in the shop in grey. Nobody can order it until you change that below.'
+  } else if (unavailable(product, work, today)) {
+    words =
+      'It is in the shop in grey, because no week has hours free to make it. It opens again by itself.'
   } else if (!cards && takesCard(product)) {
     words = 'It is in the shop, but customers cannot order it until you connect Stripe under '
     connect = true
   } else {
     words = 'It is in the shop and can be ordered.'
     tone = 'green'
-    if (product.sells === 'item' && product.when !== 'none' && !product.hours) {
+    if (
+      product.sells === 'item' &&
+      product.when !== 'none' &&
+      !product.hours &&
+      product.taking !== 'always'
+    ) {
       words += ' Type its hours of work, or any number can be ordered.'
     }
   }

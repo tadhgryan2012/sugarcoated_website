@@ -259,6 +259,10 @@ test.describe('Orders', () => {
     await choose('weekdays', 'Thursday')
     await choose('weekdays', 'Saturday')
     await expect(state).toContainText('can be ordered')
+    await choose('taking', 'Not at the moment: show it in grey')
+    await expect(state).toContainText('in the shop in grey')
+    await choose('taking', 'While there are hours free')
+    await expect(state).toContainText('can be ordered')
     // See "Known problems" in docs/TODO.md.
     await page.waitForTimeout(2000)
     await field('choices').getByRole('button', { name: 'Add Question' }).click()

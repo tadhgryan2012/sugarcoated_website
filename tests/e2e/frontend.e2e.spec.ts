@@ -771,7 +771,12 @@ test.describe('Shop', () => {
     const old = cards(page).filter({ hasText: 'E2E old' })
     await expect(old).toContainText('Typed by hand')
     await expect(old).toContainText('€12.50')
-    await expect(cards(page).filter({ hasText: 'E2E too much' })).toHaveCount(0)
+    // There is no time to make it: it can be looked at, not bought.
+    const full = cards(page).filter({ hasText: 'E2E too much' })
+    await expect(full.locator('span.shop-button')).toHaveText('Fully booked')
+    await expect(full.getByRole('link', { name: /^Order/ })).toHaveCount(0)
+    await full.scrollIntoViewIfNeeded()
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/grey.png` })
     // It has no address of its own, and still a page.
     await old.getByRole('link', { name: 'E2E old', exact: true }).click()
     await expect(page).toHaveURL(`${url}/product/${ids['E2E old']}`)

@@ -20,13 +20,13 @@ import {
   inShop,
   missing,
   freeDays,
-  fullyBooked,
   priceAndDetails,
-  shopSections,
   takesCard,
+  timeFor,
+  words,
 } from '@/lib/shop'
+import { shopSections, whyNot } from '@/lib/shopSections'
 import { stripeFor } from '@/lib/stripe'
-import { freeIn, mostFor } from '@/lib/weeks'
 import { workFor } from '@/lib/work'
 import config from '@/payload.config'
 import type { Product, ShopSection } from '@/payload-types'
@@ -91,6 +91,9 @@ async function Buying({ product }: { product: Product }) {
   }
 
   const payload = await getPayload({ config })
+  const work = await workFor(payload)
+  const not = await whyNot(payload, product, work)
+  if (not) return <p className="order-note order-sold-out">{words[not]}</p>
   if (takesCard(product) && !(await stripeFor(payload))) {
     return (
       <p className="order-note">
@@ -100,10 +103,7 @@ async function Buying({ product }: { product: Product }) {
     )
   }
   const today = todayInIreland()
-  const [{ collection }, work] = await Promise.all([
-    payload.findGlobal({ slug: 'shop-settings' }),
-    workFor(payload),
-  ])
+  const { collection } = await payload.findGlobal({ slug: 'shop-settings' })
   const dates = await Promise.all(
     product.sells === 'class'
       ? comingSessions(product, today).map(async ({ id, date, time }) => ({
@@ -114,10 +114,6 @@ async function Buying({ product }: { product: Product }) {
         }))
       : [],
   )
-  const full = dates.length > 0 && dates.every((date) => date.left !== null && date.left < 1)
-  if (full || fullyBooked(product, work, today)) {
-    return <p className="order-note order-sold-out">Fully booked</p>
-  }
   const days = {
     collect: freeDays(product, work, today, 'collect'),
     deliver: freeDays(product, work, today, 'deliver'),
@@ -125,7 +121,7 @@ async function Buying({ product }: { product: Product }) {
   // How many of it each day has time for, where that is limited.
   const most = Object.fromEntries(
     [...days.collect, ...days.deliver].flatMap((date) => {
-      const number = mostFor(product.hours, freeIn(work, date))
+      const number = timeFor(product, work, date)
       return number === null ? [] : [[date, number]]
     }),
   )
@@ -189,7 +185,7 @@ export default async function ProductPage({ params, preview }: Props) {
     workFor(payload),
   ])
   const near = sections.length
-    ? await shopSections(payload, work, { id: { in: sections.map(({ id }) => id) } })
+    ? await shopSections(payload, { id: { in: sections.map(({ id }) => id) } })
     : []
   const related = [
     ...new Map(near.flatMap((section) => section.products).map((p) => [p.id, p])).values(),
@@ -204,7 +200,7 @@ export default async function ProductPage({ params, preview }: Props) {
         loaded(product.image),
         address,
         undefined,
-        fullyBooked(product, work),
+        Boolean(await whyNot(payload, product, work)),
       ).map((facts, i) => (
         <JsonLd key={i} data={facts} />
       ))}

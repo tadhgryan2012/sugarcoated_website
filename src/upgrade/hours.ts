@@ -27,11 +27,11 @@ export async function moveToHours(payload: Payload) {
   }
 
   const { drizzle } = payload.db as any
-  // What was sold out must not be for sale again.
+  // What was sold out must not be for sale again. It shows in grey.
   const { rows } = await drizzle.execute(
-    sql`update products set hidden = true where stock <= 0 and sells = 'item' returning name`,
+    sql`update products set taking = 'stopped' where stock <= 0 and sells = 'item' returning name`,
   )
-  for (const { name } of rows) console.log(`"${name}" was sold out, so it is hidden now`)
+  for (const { name } of rows) console.log(`"${name}" was sold out, so nobody can order it now`)
   await drizzle.execute(sql`update products set stock = null where stock is not null`)
   await drizzle.execute(sql`delete from product_types_uses where value = 'stock'`)
 }

@@ -39,6 +39,7 @@ export async function comingEvents(payload: Payload): Promise<ComingEvent[]> {
     return Promise.all(
       comingSessions(product, today).map(async ({ id, date, time }) => {
         const still = booked && !missing(product, today) ? await left(payload, product, id!) : null
+        const stopped = booked && product.taking === 'stopped'
         const full = still !== null && still < 1
         return {
           id: id!,
@@ -49,12 +50,14 @@ export async function comingEvents(payload: Payload): Promise<ComingEvent[]> {
           place: product.place,
           text: product.description,
           price: eventPrice(product),
-          room: full
-            ? 'Fully booked'
-            : still !== null && still <= few
-              ? `${still} ${still === 1 ? 'place' : 'places'} left`
-              : undefined,
-          button: booked && !full && !missing(product, today) ? 'Book' : 'Details',
+          room: stopped
+            ? 'Not available'
+            : full
+              ? 'Fully booked'
+              : still !== null && still <= few
+                ? `${still} ${still === 1 ? 'place' : 'places'} left`
+                : undefined,
+          button: booked && !full && !stopped && !missing(product, today) ? 'Book' : 'Details',
           picture:
             typeof image === 'object' && image?.url
               ? { url: image.url, width: image.width, height: image.height }
