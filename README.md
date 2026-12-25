@@ -202,16 +202,10 @@ The box at the bottom of the site signs people up. It adds them under **Customer
 
 What people send through a form is kept under **Enquiries** in the admin. To have it, and a notice of each card payment, emailed too:
 
-1. In the admin, open **Emails**, **Your email address**, and put in the address it should go to.
-2. Give the site an email account to send from, in `.env`, then restart it:
+1. In the admin, open **Emails**, **Your email account**, and put in the address it should go to.
+2. Below that, add the account the site sends from: its address and password. It is tried by sending an email to itself, stored encrypted with `PAYLOAD_SECRET`, and used at once. If that secret changes, it has to be added again. With Gmail, use an "app password" from the account's security settings.
 
-       SMTP_HOST=smtp.example.com
-       SMTP_PORT=587
-       SMTP_USER=website@example.com
-       SMTP_PASS=the-password
-       EMAIL_FROM=website@example.com
-
-   With Gmail the host is `smtp.gmail.com` and the password is an "app password" from the account's security settings.
+An account can also be set in `.env` (`SMTP_HOST` and the lines below it), then restart the site. The one in the admin goes first.
 
 Entries hold people's names and contact details, so delete those no longer needed.
 

@@ -37,6 +37,7 @@ import { PageTree as PageTree_dec45d38ac844f67d0b61ec2d525c92d } from '../../../
 import { Send as Send_9f440c40dcdee207a9a502e2e27e7850 } from '../../../components/admin/newsletters/Send'
 import { StripeKey as StripeKey_a0c5d013fff68585239028dd251525b4 } from '../../../components/admin/orders/StripeKey'
 import { Nothing as Nothing_17bc24f477615fb12e759047023d6d9e } from '../../../components/admin/orders/Nothing'
+import { Mailbox as Mailbox_56f7f1a32b6c9cc8c1bff9f717c09d23 } from '../../../components/admin/orders/Mailbox'
 import { ExampleEmail as ExampleEmail_6eac652b4ded6bf550453285a2ce52cd } from '../../../components/admin/orders/ExampleEmail'
 import { Home as Home_fe8652c103855332cd291645e2807361 } from '../../../components/admin/menu/Home'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -83,6 +84,7 @@ export const importMap = {
   "/components/admin/newsletters/Send#Send": Send_9f440c40dcdee207a9a502e2e27e7850,
   "/components/admin/orders/StripeKey#StripeKey": StripeKey_a0c5d013fff68585239028dd251525b4,
   "/components/admin/orders/Nothing#Nothing": Nothing_17bc24f477615fb12e759047023d6d9e,
+  "/components/admin/orders/Mailbox#Mailbox": Mailbox_56f7f1a32b6c9cc8c1bff9f717c09d23,
   "/components/admin/orders/ExampleEmail#ExampleEmail": ExampleEmail_6eac652b4ded6bf550453285a2ce52cd,
   "/components/admin/menu/Home#Home": Home_fe8652c103855332cd291645e2807361,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

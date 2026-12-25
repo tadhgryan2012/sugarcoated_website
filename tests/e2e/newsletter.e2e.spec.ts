@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { login } from '../helpers/login'
+import { pick } from '../helpers/pick'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
 
 const url = 'http://localhost:3000'
@@ -101,11 +102,11 @@ test.describe('Newsletter', () => {
     if (shots) await page.screenshot({ path: `${shots}/tag.png` })
 
     await page.goto(`${url}/admin/collections/newsletters/create`)
-    await page.locator('#field-title').fill(name)
-    await page.locator('#field-audience .rs__control').click()
-    await page.getByRole('option', { name: 'Only those with some tags' }).click()
+    // First, as nothing else may change just then: see "Known problems" in docs/TODO.md.
+    await pick(page.locator('#field-audience'), 'Only those with some tags')
     await page.locator('#field-tags .rs__control').click()
     await page.getByRole('option', { name }).click()
+    await page.locator('#field-title').fill(name)
     await page.locator('#action-save').click()
     await page.waitForURL(/newsletters\/\d+/)
     await expect(page.getByText('1 person with these tags signed up for it.')).toBeVisible()

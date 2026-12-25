@@ -40,4 +40,12 @@ export default async function globalSetup() {
   }
 
   execSync('npm run seed', { stdio: 'inherit' })
+
+  // Compiles the heavy pages once, which takes longer than the tests wait for a page.
+  for (const path of [
+    ...['/admin/login', '/visual-editor/newsletters/1', '/visual-editor/pages/1'],
+    ...['/', '/shop', '/product/x', '/basket', '/shop/thanks/x', '/pay/x', '/api/shop/x'],
+  ]) {
+    await fetch(`http://localhost:3000${path}`).catch(() => {})
+  }
 }

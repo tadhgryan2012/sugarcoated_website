@@ -2145,9 +2145,14 @@ export interface CardPayment {
 export interface FormSetting {
   id: number;
   /**
-   * Enquiries and notices of payments go here. Enquiries are also kept under Enquiries. Emails only leave once the site has been given an email account to send from.
+   * Enquiries, notices of payments and what customers answer go to this address. Enquiries are also kept under Enquiries.
    */
   sendTo?: string | null;
+  mailAddress?: string | null;
+  mailServer?: string | null;
+  mailPort?: number | null;
+  mailUser?: string | null;
+  mailPassword?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2292,6 +2297,11 @@ export interface CardPaymentsSelect<T extends boolean = true> {
  */
 export interface FormSettingsSelect<T extends boolean = true> {
   sendTo?: T;
+  mailAddress?: T;
+  mailServer?: T;
+  mailPort?: T;
+  mailUser?: T;
+  mailPassword?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

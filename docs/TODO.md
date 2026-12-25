@@ -38,3 +38,7 @@ Ideas to be added by the owner of this list first.
 - [ ] Suppliers and purchases
 - [ ] Expenses, and profit for each order
 - [ ] Reports of sales, and an export for the accountant
+
+## Known problems
+
+- A bug in Payload's forms (3.97.0): a choice made in the split second that the server answers an earlier change does not show the fields that go with it, until anything else is changed. Nothing is lost. `Form/index.js` in `@payloadcms/ui` marks the newer change as sent (`MERGE_SERVER_STATE` with `prevStateRef`). Look again after updating Payload.

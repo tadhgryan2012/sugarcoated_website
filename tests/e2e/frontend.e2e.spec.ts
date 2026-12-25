@@ -920,6 +920,8 @@ test.describe('Links', () => {
       expect(response.status(), `${link} on ${from}`).toBe(404)
       // Posts of the preview tests, which run at the same time and take them away again.
       if (/^\/preview-(test|long)/.test(link)) continue
+      // Or a product of another test, which is no longer on the page that listed it.
+      if (!(await (await request.get(url + from)).text()).includes(link.split('?')[0])) continue
       broken.set(link.split('?')[0].replace(/\/$/, ''), from)
     }
     expect([...broken.keys()].sort(), JSON.stringify([...broken])).toEqual(notBuilt)

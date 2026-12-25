@@ -1,5 +1,6 @@
 import type { Payload, PayloadRequest } from 'payload'
 
+import { canEmail } from './mailbox'
 import { tell } from './notify'
 import { euro, sums } from './orders'
 import { siteAddress } from './stripe'
@@ -11,7 +12,7 @@ export async function notify(
   amount: number,
   req?: Partial<PayloadRequest>,
 ) {
-  if (!process.env.SMTP_HOST || !ids.length) return
+  if (!ids.length || !(await canEmail(payload))) return
   const found = await payload.find({
     collection: 'orders',
     where: { id: { in: ids } },

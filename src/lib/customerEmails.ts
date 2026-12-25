@@ -2,6 +2,7 @@ import type { Payload } from 'payload'
 
 import type { Order } from '@/payload-types'
 
+import { canEmail } from './mailbox'
 import { customerEmails, type EmailKind } from './emailWords'
 import { addDays, balanceDay, day, euro, showDay, sums, todayInIreland } from './orders'
 import { siteAddress } from './stripe'
@@ -57,7 +58,7 @@ export async function emailCustomer(
   kind: EmailKind,
   key: string,
 ): Promise<Outcome> {
-  const account = Boolean(process.env.SMTP_HOST)
+  const account = await canEmail(payload)
   if (!account && process.env.NODE_ENV === 'production') return 'none'
 
   const order = await payload.findByID({ collection: 'orders', id, depth: 1 })
@@ -201,11 +202,11 @@ export async function sendReminders(payload: Payload, now = new Date()) {
 
 /** Sends one with made-up details to the admin's own address. Gives what to tell them. */
 export async function exampleEmail(payload: Payload, kind: EmailKind) {
-  if (!process.env.SMTP_HOST) {
-    return 'The site has no email account to send from yet, so nothing can be sent.'
+  if (!(await canEmail(payload))) {
+    return 'The site has no email account to send from yet, so nothing can be sent. Add one under Your email account.'
   }
   const to = await replyTo(payload)
-  if (!to) return 'First add your email address under Emails, Your email address.'
+  if (!to) return 'First add your email address under Emails, Your email account.'
   const values = {
     name: 'Mary',
     order: 'Unicorn cake',

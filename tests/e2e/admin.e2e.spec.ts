@@ -18,6 +18,8 @@ test.describe('Admin Panel', () => {
   })
 
   test.afterAll(async () => {
+    // Or a test that fails after these shows this page instead of its own.
+    await page.context().close()
     await cleanupTestUser()
   })
 
@@ -40,7 +42,7 @@ test.describe('Admin Panel', () => {
       ['Products', ['Sections of the shop', 'Private files', 'Days off and wording']],
       ['Gift cards', ['Discount codes']],
       ['Menu and footer', ['Footer at the bottom']],
-      ['Emails', ['Already sent', 'Your email address']],
+      ['Emails', ['Already sent', 'Your email account']],
     ] as const) {
       await page.goto('http://localhost:3000/admin')
       await page

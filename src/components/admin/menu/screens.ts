@@ -79,7 +79,7 @@ export const menu: { group: string; screens: Screen[] }[] = [
         tabs: [
           { slug: 'customer-emails', label: 'Emails to customers' },
           { slug: 'sent-emails', label: 'Already sent' },
-          { slug: 'form-settings', label: 'Your email address' },
+          { slug: 'form-settings', label: 'Your email account' },
         ],
       },
     ],
