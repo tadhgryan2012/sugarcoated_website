@@ -187,7 +187,10 @@ test.describe('Orders', () => {
     const { id } = (await made.json()).doc
 
     await page.goto(`${url}/admin`)
-    await page.locator('.menu-cards').getByRole('link', { name: /^Working hours/ }).click()
+    await page
+      .locator('.menu-cards')
+      .getByRole('link', { name: /^Working hours/ })
+      .click()
     const plan = page.locator('.work-plan')
     await plan.getByRole('button', { name: 'Later' }).click()
     const week = plan.locator('.work-week').filter({ hasText: '10 hours booked' })
