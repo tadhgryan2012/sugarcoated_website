@@ -1,4 +1,4 @@
-import type { OrderKind } from './orders'
+import type { TypeKey } from './productTypes'
 
 type Answered = { question?: string | null; answer?: string | null }
 
@@ -16,11 +16,11 @@ export function contactOf(answers: Answered[]) {
   }
 }
 
-/** The kind of order a form is about, by its name. */
-export function kindOf(form?: string | null): OrderKind {
+/** The type of order a form is about, by its name. */
+export function kindOf(form?: string | null): TypeKey | null {
   if (/wedding/i.test(form ?? '')) return 'wedding'
   if (/party/i.test(form ?? '')) return 'party'
-  if (/class|workshop|corporate|school/i.test(form ?? '')) return 'class'
+  if (/class|workshop|corporate|school/i.test(form ?? '')) return 'private'
   if (/cake/i.test(form ?? '')) return 'cake'
-  return 'other'
+  return null
 }

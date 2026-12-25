@@ -4,6 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 
 import { POST as webhook } from '@/app/api/stripe-webhook/route'
 import { checkOpen, orderByToken, paymentsOf, recordSession, startPayment } from '@/lib/payments'
+import { seedTypes } from '@/lib/productTypes'
 import { connect, stripeFor } from '@/lib/stripe'
 import config from '@/payload.config'
 import type { Order } from '@/payload-types'
@@ -23,7 +24,7 @@ const clear = async () => {
 const make = (data: Partial<Order> = {}) =>
   payload.create({
     collection: 'orders',
-    data: { title: 'Unicorn cake', kind: 'cake', price: 125, ...data },
+    data: { title: 'Unicorn cake', price: 125, ...data },
     depth: 0,
   })
 const fresh = (id: number) => payload.findByID({ collection: 'orders', id, depth: 0 })
@@ -37,6 +38,7 @@ describe('Taking payments', () => {
     vi.stubEnv('STRIPE_API', stripe.address)
     payload = await getPayload({ config: await config })
     await clear()
+    await seedTypes(payload)
     expect(await connect(payload, 'sk_test_good1234567890')).toBeNull()
   })
   beforeEach(() => {

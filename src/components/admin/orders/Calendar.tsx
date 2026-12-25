@@ -3,6 +3,7 @@ import React from 'react'
 
 import { addDays, byKey, day, type Line, showDay } from '@/lib/orders'
 
+import type { ProductType } from '@/payload-types'
 import type { ClassDay } from '@/lib/places'
 
 import { placesWords } from './classes'
@@ -22,9 +23,16 @@ function weeks(month: string) {
   return days.slice(0, days[35].startsWith(month) ? 42 : days[28].startsWith(month) ? 35 : 28)
 }
 
-type Props = { lines: Line[]; classes: ClassDay[]; month: string; today: string }
+type Props = {
+  lines: Line[]
+  classes: ClassDay[]
+  month: string
+  today: string
+  /** Only this type of product. */
+  type?: ProductType | null
+}
 
-export function Calendar({ lines, classes, month, today }: Props) {
+export function Calendar({ lines, classes, month, today, type }: Props) {
   // Everyone at a class is shown as the one class.
   const dates = new Set(classes.map(({ session }) => session))
   const kept = lines.filter(
@@ -33,7 +41,8 @@ export function Calendar({ lines, classes, month, today }: Props) {
   )
   const classesOn = byKey(classes, ({ date }) => date)
   const byDay = byKey(kept, ({ order }) => day(order.dueDate)!)
-  const address = (to: string) => `/admin/collections/orders?show=calendar&month=${to}`
+  const address = (to: string) =>
+    `/admin/collections/orders?show=calendar&month=${to}${type ? `&type=${type.id}` : ''}`
 
   return (
     <div className="orders-page gutter--left gutter--right">
@@ -45,8 +54,9 @@ export function Calendar({ lines, classes, month, today }: Props) {
             month: 'long',
             year: 'numeric',
           })}
+          {type && `: ${type.name}`}
         </h1>
-        <OrderButtons at="calendar" />
+        <OrderButtons at="calendar" type={type?.id} />
       </header>
       <nav className="order-filters" aria-label="Month">
         <Link href={address(move(month, -1))}>Earlier</Link>

@@ -189,6 +189,8 @@ test.describe('Orders', () => {
     await page.waitForURL(/shop-sections\/\d+/)
     await page.goto(`${url}/admin/collections/products/create`)
     const state = page.locator('.product-state')
+    await expect(state).toContainText('choose what type')
+    await choose('type', 'Shop items')
     await expect(state).toContainText('Add a price')
     await field('name').fill('Dozen cupcakes')
     await choose('sections', 'Easter treats')
@@ -441,6 +443,76 @@ test.describe('Orders', () => {
     await page.request.delete(`${url}/api/discounts?where[code][equals]=Easter10`)
   })
 
+  test('a new type of product gets its place, and who pays picks delivery', async ({
+    page,
+    browser,
+  }) => {
+    test.setTimeout(150_000)
+    await login({ page, user: owner })
+    const name = 'E2E hampers'
+    const remove = async () => {
+      const { docs } = await (
+        await page.request.get(`${url}/api/product-types?where[name][equals]=${name}`)
+      ).json()
+      for (const { id } of docs) {
+        await page.request.delete(`${url}/api/products?where[type][equals]=${id}`)
+        await page.request.delete(`${url}/api/orders?where[type][equals]=${id}`)
+        await page.request.delete(`${url}/api/product-types/${id}`)
+      }
+    }
+    await remove()
+    // Lisa makes the type, all in the admin.
+    await page.goto(`${url}/admin/collections/product-types/create`)
+    await pick(page.locator('#field-gets'), 'They collect it, or you deliver it')
+    await pick(page.locator('#field-ways'), 'They collect it')
+    await pick(page.locator('#field-ways'), 'You deliver it')
+    await page.locator('#field-name').fill(name)
+    await page.locator('#field-delivery').fill('7')
+    await page.locator('#field-deposit').fill('10')
+    await page.locator('#action-save').click()
+    await page.waitForURL(/product-types\/\d+/)
+
+    // It is in the menu, and a new order of it starts as usual for it.
+    await page.setViewportSize({ width: 1500, height: 1000 })
+    await page.goto(`${url}/admin/collections/orders`)
+    await page.locator('.menu-types').getByRole('link', { name }).click()
+    await expect(page.getByRole('heading', { name: `Orders: ${name}` })).toBeVisible()
+    await expect(page.getByText('No orders here')).toBeVisible()
+    await shot(page, 'type-orders')
+    await page.getByRole('link', { name: 'New order' }).click()
+    await expect(page.locator('#field-type')).toContainText(name)
+    await expect(page.locator('#field-deliveryPrice')).toHaveValue('7')
+    await page.locator('#field-title').fill('Picnic hamper')
+    await page.locator('#field-price').fill('40')
+    await page.locator('#action-save').click()
+    await page.waitForURL(/orders\/\d+/)
+    const money = page.getByRole('region', { name: 'Payments' })
+    await expect(money).toContainText('€10 to pay')
+    const link = await page.getByLabel('Payment link for this customer').inputValue()
+
+    const outside = await browser.newContext()
+    const visitor = await outside.newPage()
+    await visitor.goto(link)
+    await expect(visitor.getByRole('button', { name: /^Pay/ })).toHaveCount(0)
+    await visitor.getByLabel('Deliver it, for €7').check()
+    await visitor.getByLabel('Address to deliver to').fill('1 Main Street, Cahir')
+    await visitor.getByRole('button', { name: 'Continue' }).click()
+    await expect(visitor.getByText('€47').first()).toBeVisible()
+    await expect(visitor.getByText('How would you like to get it?')).toHaveCount(0)
+    await shot(visitor, 'type-chosen')
+    await outside.close()
+    await page.reload()
+    await expect(page.locator('#field-address')).toHaveValue('1 Main Street, Cahir')
+
+    // A product of it starts the same way.
+    await page.goto(`${url}/admin/collections/products/create`)
+    await pick(page.locator('#field-type'), name)
+    await expect(page.locator('#field-delivery')).toHaveValue('7')
+    await expect(page.locator('#field-deposit')).toHaveValue('10')
+    await expect(page.locator('#field-stock')).toHaveCount(0)
+    await remove()
+  })
+
   test('events list themselves, and a free one is booked', async ({ page, browser }) => {
     test.setTimeout(150_000)
     await login({ page, user: owner })
@@ -450,7 +522,7 @@ test.describe('Orders', () => {
     }
     // Lisa makes one, with a price of nothing.
     await page.goto(`${url}/admin/collections/products/create`)
-    await pick(page.locator('#field-sells'), 'A class or event, with dates')
+    await pick(page.locator('#field-type'), 'Classes and events')
     await expect(page.locator('#field-booking')).toContainText('book and pay on the website')
     await page.locator('#field-name').fill(names[0])
     await page.locator('#field-price').fill('0')

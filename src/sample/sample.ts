@@ -65,6 +65,12 @@ export async function addSample(payload: Payload) {
         depth: 0,
       })
     ).docs.map(({ id }) => id)
+  const types: Record<string, number> = {}
+  for (const { id, seedKey } of (
+    await payload.find({ collection: 'product-types', pagination: false, depth: 0 })
+  ).docs) {
+    if (seedKey) types[seedKey] = id
+  }
   const product = async (name: string, data: Partial<Product>) =>
     payload.create({
       collection: 'products',
@@ -81,6 +87,7 @@ export async function addSample(payload: Payload) {
     sells: 'item',
     price: 45,
     notice: 3,
+    ways: ['collect', 'deliver'],
     delivery: 10,
     sections: await section('cakes-and-cupcakes'),
     image: await picture('2020-08-christening-baby-shower9.jpg', 'Cupcakes'),
@@ -155,7 +162,7 @@ export async function addSample(payload: Payload) {
     ['Fionn Doyle', 'facebook', '085 000 0006'],
   ] as const
   // Whoever has a wedding cake below gets it by themselves.
-  await payload.create({ collection: 'tags', data: { name: group, adds: 'wedding' } })
+  await payload.create({ collection: 'tags', data: { name: group, types: [types.wedding] } })
   const customers: Record<string, number> = {}
   for (const [name, reachedBy, phone] of people) {
     const first = name.split(' ')[0]
@@ -197,7 +204,7 @@ export async function addSample(payload: Payload) {
     'Brian',
     'Two football cake toppers',
     0,
-    { kind: 'product', dueTime: '4pm', price: 17, deposit: 0, progress: 'ready' },
+    { type: types.shop, dueTime: '4pm', price: 17, deposit: 0, progress: 'ready' },
     [[17, 'website']],
   )
   await order(
@@ -230,7 +237,7 @@ export async function addSample(payload: Payload) {
     ],
   )
   await order('Declan', 'Dinosaur party for 10', 12, {
-    kind: 'party',
+    type: types.party,
     price: 250,
     deposit: 50,
     handover: 'attend',
@@ -241,7 +248,7 @@ export async function addSample(payload: Payload) {
     'Three-tier wedding cake',
     45,
     {
-      kind: 'wedding',
+      type: types.wedding,
       price: 650,
       deposit: 100,
       handover: 'deliver',
@@ -250,6 +257,12 @@ export async function addSample(payload: Payload) {
     },
     [[100, 'bank', 30]],
   )
+  await order('Aoife', 'Rainbow cake', 14, {
+    price: 85,
+    handover: 'choose',
+    deliveryPrice: 12,
+    details: 'Has not said yet whether it is collected or delivered.',
+  })
   await order('Fionn', '40th birthday cake', 9, {
     details: 'Asked on Facebook. Price not agreed yet.',
   })
@@ -263,7 +276,7 @@ export async function addSample(payload: Payload) {
     '2 × Dozen cupcakes',
     5,
     {
-      kind: 'product',
+      type: types.shop,
       product: cupcakes.id,
       chosen: 'Flavour: Red velvet\nWords on top: Happy birthday',
       price: 90,
@@ -289,7 +302,7 @@ export async function addSample(payload: Payload) {
       lesson.name,
       days,
       {
-        kind: 'class',
+        type: types.class,
         product: lesson.id,
         session: session.id,
         quantity,
@@ -336,7 +349,7 @@ export async function addSample(payload: Payload) {
     'Digital Gift Card €50',
     0,
     {
-      kind: 'product',
+      type: types.gift,
       price: 50,
       deposit: 0,
       progress: 'finished',
@@ -361,7 +374,7 @@ export async function addSample(payload: Payload) {
   })
   await card({ value: 100, code: 'SAMPLE-GIFT-100', to: 'Sold at a market' })
   const spent = await order('Aoife', 'Edible image, A4', 2, {
-    kind: 'product',
+    type: types.shop,
     price: 12,
     deposit: 0,
   })

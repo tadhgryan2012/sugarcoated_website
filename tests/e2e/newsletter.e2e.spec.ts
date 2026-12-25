@@ -35,11 +35,16 @@ test.describe('Newsletter', () => {
 
     const paper = page.frameLocator('iframe').first()
     // The editor marks everything on the paper as disabled, although it can be pressed.
-    await paper.getByLabel('Add to this box').click({ force: true })
+    // A press before the editor is ready does nothing.
+    const tiles = page.locator('.tiles button strong')
+    await expect(async () => {
+      if (!(await tiles.count())) {
+        await paper.getByLabel('Add to this box').click({ force: true, timeout: 2000 })
+      }
+      await expect(tiles.first()).toBeVisible({ timeout: 2000 })
+    }).toPass({ timeout: 30_000 })
     // Only what an email can hold.
-    await expect(page.locator('.tiles button strong')).toHaveText([
-      ...['Text', 'Pictures', 'Button', 'File', 'Coming events'],
-    ])
+    await expect(tiles).toHaveText([...['Text', 'Pictures', 'Button', 'File', 'Coming events']])
     await page.getByRole('button', { name: 'Text', exact: true }).click()
     await paper.locator('.ProseMirror').click({ force: true })
     await page.keyboard.type('Hello from the oven')

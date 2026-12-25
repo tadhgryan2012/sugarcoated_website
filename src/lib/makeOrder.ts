@@ -2,7 +2,14 @@ import type { Payload } from 'payload'
 
 import { customerFor } from './customers'
 import { contactOf, kindOf } from './enquiry'
-import { orderKinds } from './orders'
+import { orderStart, typeByKey, type TypeKey } from './productTypes'
+
+const titles: Partial<Record<TypeKey, string>> = {
+  cake: 'Celebration cake',
+  wedding: 'Wedding cake',
+  party: 'Party',
+  private: 'Class or workshop',
+}
 
 /** Starts an order from an enquiry, or gives the one that was already made from it. */
 export async function orderFromEnquiry(payload: Payload, id: number): Promise<number> {
@@ -11,14 +18,16 @@ export async function orderFromEnquiry(payload: Payload, id: number): Promise<nu
 
   const answers = entry.answers ?? []
   const contact = contactOf(answers)
-  const kind = kindOf(entry.form)
+  const key = kindOf(entry.form)
+  const type = key && (await typeByKey(payload, key))
   const customer = await customerFor(payload, { ...contact, name: contact.name ?? entry.summary! })
   const order = await payload.create({
     collection: 'orders',
     data: {
-      title: kind === 'other' ? (entry.form ?? 'Enquiry') : orderKinds[kind].label,
+      title: key ? titles[key] : (entry.form ?? 'Enquiry'),
       customer,
-      kind,
+      type: type ? type.id : null,
+      ...orderStart(type),
       wanted: contact.wanted,
       details: answers
         .filter((a) => a.answer)

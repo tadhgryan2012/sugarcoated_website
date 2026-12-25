@@ -1,9 +1,10 @@
-import { tagForOrder } from '../lib/tags'
 import { APIError, type CollectionConfig } from 'payload'
 
 import { staffOnlyAccess } from '../access'
-import { orderKinds, sums } from '../lib/orders'
+import { sums } from '../lib/orders'
+import { firstType, typeByKey, typeOf } from '../lib/productTypes'
 import { closeOpen } from '../lib/payments'
+import { idOf, tagForOrder } from '../lib/tags'
 import { newToken, orderEndpoints } from './orderEndpoints'
 
 // Set by the site alone: a form left open must not put an old value back.
@@ -22,6 +23,20 @@ export const Orders: CollectionConfig = {
   access: staffOnlyAccess,
   hooks: {
     beforeChange: [
+      async ({ data, originalDoc, req }) => {
+        // From before there were types, or from someone who was paying at that moment.
+        if (data.kind) {
+          const key = data.kind === 'product' ? 'shop' : data.kind
+          data.type = (await typeByKey(req.payload, key, req))?.id ?? null
+          data.kind = null
+        }
+        if (data.type === undefined || idOf(data.type) === idOf(originalDoc?.type)) return data
+        // Copied, so that changing the type later changes nothing that was agreed.
+        const type = await typeOf(req.payload, data.type, req)
+        data.usualDeposit = type?.deposit ?? null
+        data.balanceBefore = type?.balanceBefore ?? null
+        return data
+      },
       ({ data, operation }) => {
         if (operation === 'create') return { ...data, token: newToken(), openSession: null }
         return data
@@ -83,12 +98,30 @@ export const Orders: CollectionConfig = {
       fields: [
         { name: 'customer', type: 'relationship', relationTo: 'customers', label: 'Customer' },
         {
+          name: 'type',
+          type: 'relationship',
+          relationTo: 'product-types',
+          index: true,
+          label: 'Type',
+          defaultValue: async ({ req }) => (await firstType(req.payload, req))?.id,
+          admin: {
+            components: {
+              Field: {
+                path: '/components/admin/types/TypePicker#TypePicker',
+                clientProps: { for: 'orders', none: 'Something else' },
+              },
+            },
+          },
+        },
+        // The fixed kinds there were before. Kept so that older orders can be given a type.
+        {
           name: 'kind',
           type: 'select',
-          defaultValue: 'cake',
-          label: 'Kind',
-          options: Object.entries(orderKinds).map(([value, { label }]) => ({ label, value })),
+          options: ['cake', 'wedding', 'party', 'class', 'product', 'other'],
+          admin: { hidden: true },
         },
+        { name: 'usualDeposit', type: 'number', ...bySite },
+        { name: 'balanceBefore', type: 'number', ...bySite },
       ],
     },
     {
@@ -105,7 +138,22 @@ export const Orders: CollectionConfig = {
             { label: 'They collect it', value: 'collect' },
             { label: 'You deliver it', value: 'deliver' },
             { label: 'They come to you', value: 'attend' },
+            { label: 'They choose: collect or delivery', value: 'choose' },
           ],
+        },
+        {
+          name: 'deliveryPrice',
+          type: 'number',
+          min: 0,
+          label: 'Delivery would cost',
+          admin: {
+            condition: (data) => data?.handover === 'choose',
+            description: 'In euro. They choose on their payment page, before they pay.',
+          },
+          validate: (value: unknown, { data }: { data: unknown }) =>
+            (data as { handover?: string })?.handover !== 'choose' ||
+            (typeof value === 'number' && value >= 0) ||
+            'Type what it costs, or 0',
         },
       ],
     },
@@ -163,8 +211,7 @@ export const Orders: CollectionConfig = {
           min: 0,
           label: 'Deposit in euro',
           admin: {
-            description:
-              'Left empty: €25 for a celebration cake, €50 for a party, €100 for a wedding cake or class. Type 0 for none.',
+            description: 'Left empty, it is the usual one for its type. Type 0 for none.',
           },
         },
         {
@@ -173,7 +220,7 @@ export const Orders: CollectionConfig = {
           label: 'Rest to be paid by',
           admin: {
             ...day,
-            description: 'Left empty: two weeks before a wedding, otherwise the day it is due',
+            description: 'Left empty, it is as usual for its type, or the day it is due',
           },
         },
       ],

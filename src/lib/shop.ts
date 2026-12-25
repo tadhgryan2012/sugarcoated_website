@@ -3,6 +3,7 @@ import type { Payload, Where } from 'payload'
 import type { Product, ShopSection, ShopSetting } from '@/payload-types'
 
 import { addDays, day, todayInIreland } from './orders'
+import type { Way } from './productTypes'
 
 /** The kinds of thing in the shop. Only the last is never paid for there. */
 export const sells = {
@@ -87,6 +88,10 @@ export type Booking = keyof typeof bookings
 export const booking = ({ sells, booking }: Pick<Product, 'sells' | 'booking'>): Booking =>
   (sells === 'class' && booking) || 'website'
 
+/** How something that is made can be got. Older ones only say what delivery costs. */
+export const waysOf = ({ ways, delivery }: Partial<Pick<Product, 'ways' | 'delivery'>>): Way[] =>
+  ways?.length ? ways : typeof delivery === 'number' ? ['collect', 'deliver'] : ['collect']
+
 /** Whether anything can be asked for by card. If not, it can be booked without Stripe. */
 export const takesCard = (product: Pick<Product, 'sells' | 'booking' | 'price' | 'choices'>) =>
   booking(product) === 'website' &&
@@ -130,6 +135,13 @@ export function missing(product: Partial<Product>, today = todayInIreland()): st
     return kind === 'class' ? 'Add a price, or 0 if it is free.' : 'Add a price.'
   }
   if (kind === 'download' && !product.files?.length) return 'Add the files people get.'
+  if (
+    kind === 'item' &&
+    waysOf(product).includes('deliver') &&
+    typeof product.delivery !== 'number'
+  ) {
+    return 'Add what delivery costs, or 0 if it is free.'
+  }
   if (kind === 'item' && product.when === 'days' && !openDays(product, [], today).length) {
     return 'Add a day that has not passed.'
   }

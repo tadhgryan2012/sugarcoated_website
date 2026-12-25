@@ -17,6 +17,7 @@ import {
   startNewsletter,
   testNewsletter,
 } from '@/lib/newsletters'
+import { seedTypes } from '@/lib/productTypes'
 import { setTag, startingTags } from '@/lib/tags'
 import { readSigned, signed } from '@/lib/signed'
 import config from '@/payload.config'
@@ -358,6 +359,7 @@ describe('Sending', () => {
 
 describe('Tags', () => {
   it('are given by themselves to who has such an order, before and after', async () => {
+    await seedTypes(payload)
     const person = async (name: string) =>
       (await payload.create({ collection: 'customers', data: { name } })).id
     const [early, late, cancelled, cake] = [

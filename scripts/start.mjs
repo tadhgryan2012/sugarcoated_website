@@ -218,7 +218,14 @@ if (events.stdout?.trim() === '1') process.env.ADD_EVENTS = '1'
 // Or customers from before they could have tags.
 const tags = ask("select 1 from products where to_regclass('tags') is null limit 1")
 if (tags.stdout?.trim() === '1') process.env.ADD_TAGS = '1'
-const old = [answer, deposits, plain, unsorted, gift, giftBefore, events, tags].some(
+// Or products from before there were types to give them.
+const untyped = ask(
+  'select 1 from products where not exists (select 1 from information_schema.columns ' +
+    "where table_name = 'products' and column_name = 'type_id') limit 1",
+)
+const typeless = ask('select 1 from products where type_id is null limit 1')
+const checks = [answer, deposits, plain, unsorted, gift, giftBefore, events, tags]
+const old = [...checks, untyped, typeless].some(
   ({ status, stdout }) => status === 0 && stdout.trim() === '1',
 )
 if (old) {

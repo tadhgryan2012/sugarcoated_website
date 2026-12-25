@@ -12,6 +12,7 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
+import { ProductTypes } from './collections/ProductTypes'
 import { Orders } from './collections/Orders'
 import { ShopSections } from './collections/ShopSections'
 import { BasketItems } from './collections/BasketItems'
@@ -35,6 +36,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: dirname },
     components: {
+      Nav: '/components/admin/menu/Nav#Nav',
       views: { dashboard: { Component: '/components/admin/menu/Home#Home' } },
     },
     // The page itself, shown beside the form that edits it.
@@ -57,6 +59,7 @@ export default buildConfig({
     Customers,
     Tags,
     Products,
+    ProductTypes,
     ShopSections,
     PrivateFiles,
     SentEmails,

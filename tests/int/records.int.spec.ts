@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { customerFor } from '@/lib/customers'
 import { contactOf, kindOf } from '@/lib/enquiry'
 import { orderFromEnquiry } from '@/lib/makeOrder'
+import { seedTypes, typeByKey } from '@/lib/productTypes'
 import config from '@/payload.config'
 
 let payload: Payload
@@ -29,6 +30,7 @@ const enquiry = (answers: Record<string, string>, form = 'Celebration cake enqui
 describe('Customers, orders and enquiries', () => {
   beforeAll(async () => {
     payload = await getPayload({ config: await config })
+    await seedTypes(payload)
     await clearOrders(payload)
   })
   afterAll(() => clearOrders(payload))
@@ -52,8 +54,8 @@ describe('Customers, orders and enquiries', () => {
   it('knows the kind of order from the form', () => {
     expect(
       ['Wedding cake enquiry', 'Celebration cake enquiry', 'Party enquiry', 'Contact'].map(kindOf),
-    ).toEqual(['wedding', 'cake', 'party', 'other'])
-    expect(kindOf('Cupcake workshop sign-up')).toBe('class')
+    ).toEqual(['wedding', 'cake', 'party', null])
+    expect(kindOf('Cupcake workshop sign-up')).toBe('private')
   })
 
   it('an enquiry becomes one order, for a customer who may be known already', async () => {
@@ -69,7 +71,8 @@ describe('Customers, orders and enquiries', () => {
     expect(await orderFromEnquiry(payload, entry.id)).toBe(id)
 
     const order = await payload.findByID({ collection: 'orders', id, depth: 0 })
-    expect(order).toMatchObject({ kind: 'cake', customer: known, wanted: 'mid May' })
+    expect(order).toMatchObject({ customer: known, wanted: 'mid May', usualDeposit: 25 })
+    expect(order.type).toBe((await typeByKey(payload, 'cake'))!.id)
     expect(order.details).toContain('Flavour: Lemon')
     expect(order.token).toMatch(/^[\w-]{32}$/)
     expect(

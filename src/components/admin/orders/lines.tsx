@@ -48,7 +48,7 @@ export function moneyWords({ sums, order }: Line, today: string) {
   }
 }
 
-const handovers = { collect: 'Collect', deliver: 'Deliver', attend: 'Here' }
+const handovers = { collect: 'Collect', deliver: 'Deliver', attend: 'Here', choose: 'Not chosen' }
 
 export function OrderLine({ line, today }: { line: Line; today: string }) {
   const { order } = line
@@ -94,22 +94,32 @@ export function OrderLines({
   )
 }
 
-export function OrderButtons({ at }: { at?: 'list' | 'calendar' }) {
+export function OrderButtons({ at, type }: { at?: 'list' | 'calendar'; type?: number }) {
+  const only = (path: string) =>
+    `${path}${type ? `${path.includes('?') ? '&' : '?'}type=${type}` : ''}`
   const button = 'btn btn--size-small btn--style-'
   return (
     <nav className="order-buttons">
-      <Link className={`${button}primary`} href="/admin/collections/orders/create" prefetch={false}>
+      <Link
+        className={`${button}primary`}
+        href={only('/admin/collections/orders/create')}
+        prefetch={false}
+      >
         New order
       </Link>
       {at !== 'list' && (
-        <Link className={`${button}secondary`} href="/admin/collections/orders" prefetch={false}>
-          All orders
+        <Link
+          className={`${button}secondary`}
+          href={only('/admin/collections/orders')}
+          prefetch={false}
+        >
+          {type ? 'List' : 'All orders'}
         </Link>
       )}
       {at !== 'calendar' && (
         <Link
           className={`${button}secondary`}
-          href="/admin/collections/orders?show=calendar"
+          href={only('/admin/collections/orders?show=calendar')}
           prefetch={false}
         >
           Calendar

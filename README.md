@@ -141,7 +141,7 @@ The admin opens on what needs doing: new enquiries, what is late, due today and 
 
 - **Enquiries** holds what people send through the forms. **Make an order** turns one into an order with their details filled in. Close those that lead nowhere.
 - **Orders** can also be made by hand, for something agreed on WhatsApp or Instagram. They show as a list, with a search, or as a calendar. Leave the price empty until it is agreed.
-- **Copy payment link**, on an order, copies a private address to send to that customer. They can pay the deposit or the whole price, and later the rest. **Make a new link** stops the old one working.
+- **Copy payment link**, on an order, copies a private address to send to that customer. They can pay the deposit or the whole price, and later the rest. **Make a new link** stops the old one working. With **They choose: collect or delivery**, the customer picks on that page before paying, and the price of delivery is added.
 - **Record a payment made another way** takes any amount in cash, by bank transfer or otherwise, and money given back. **Nothing more to pay** counts an order as paid whatever was recorded.
 - **Customers** holds their details, orders and your notes. Deleting one removes their details and enquiries for good, and keeps only the amounts and dates of their orders.
 
@@ -149,13 +149,23 @@ An order with payments can be cancelled but not deleted. The first `make` after 
 
 ## Shop
 
-Each product says what it is, and its form asks only for what that needs. A line at the top says whether it can be ordered, and what is missing if not.
+Each product has a **type**, and its form asks only for what that needs. A line at the top says whether it can be ordered, and what is missing if not.
 
-- **Something you make**: with days' notice and collection days, or a list of days. It can be delivered at a price, cost a deposit now and the rest later, and have a number in stock.
+### Types of product
+
+**Types of product**, a tab of **Products**, holds what is sold: celebration cakes, wedding cakes, parties, classes and events, private classes, shop items, recipes and downloads, and gift cards. Rename them, change them, or add your own; nothing in the code has to change. Each has its place in the menu, under **Orders**, **Products** and **Emails**.
+
+A type says how people get it (collected or delivered, on a date, as files or as a gift card code), whether it is bought on the website or asked about first, the usual deposit, delivery price and notice, when the rest is due, and which emails go with it. A new product or order starts with these, and each can still be changed. Changing a type changes nothing on orders that were already made. A type that is in use cannot be deleted: tick **No longer used** instead.
+
+Another way of handing something over, such as a subscription or postage by weight, does need code.
+
+### What a product can be
+
+- **Something you make**: with days' notice and collection days, or a list of days. It can be collected, delivered at a price, or both, so that the customer picks. It can cost a deposit now and the rest later, and have a number in stock.
 - **A class or event**: with dates, and places if you want them counted. A price of 0 makes it free. People can book and pay on the website, book there and pay on the day, or just come, such as to a market. **Who is coming** lists the bookings of each date, and adds one by hand. Cancelling an order frees its places.
 - **Files to download**: people get them on their order's page once it is paid. Upload them under **Products**, **Private files**, or on the product, never under **Pictures and files**, which is public.
 - **A gift card**: with the amounts people can choose from.
-- **Something people ask about**: a card with a button to one of your pages, for custom cakes.
+- **Something people ask about**, of any type: a card with a button to one of your pages, for custom cakes.
 
 **What people choose or tell you** adds questions to a product: a list, a tick, words or a picture. Lists and ticks can cost extra. **In the shop from / until** is for something seasonal. **Sections of the shop**, a tab of **Products**, can be added and named, and one with nothing to show is hidden. Your days off are the tab **Days off and wording**.
 
@@ -181,7 +191,7 @@ Both are under **Gift cards and discounts**, and both are typed in the same box 
 
 ## Emails to customers
 
-**Emails** holds the wording and turns each on or off: a receipt (on), a reminder before the rest has to be paid and one before the day (both off). **Email the link**, on an order, sends its payment link. The tab **Already sent** keeps what was said. Without an email account nothing leaves; on your own computer it is still kept there to read.
+**Emails** holds the wording and turns each on or off: a receipt (on), a reminder before the rest has to be paid and one before the day (both off). **Email the link**, on an order, sends its payment link. These are for everything; a type of product can turn one on or off, send it on another day or say it differently, in its place under **Emails** in the menu. The tab **Already sent** keeps what was said. Without an email account nothing leaves; on your own computer it is still kept there to read.
 
 The site looks once an hour while it is running, and sends reminders between 9:00 and 20:00.
 
@@ -191,7 +201,7 @@ The box at the bottom of the site signs people up. It adds them under **Customer
 
 **Newsletters** in the admin is where one is made. Type the subject and save, then **Write it** opens the page editor, with what an email can hold: text, pictures, buttons, files and coming events. A file is a button that opens it, from **Pictures and files**, so anyone with the link can open it. **Check and send** shows the real email, sends you a test, and sends it to everyone.
 
-- **Tags**, beside **Customers**, are groups of people. **Members** and **Workshops** are there to start with. Open a tag to tick who has it. A tag can also give itself to whoever has some kind of order: Workshops does so for classes. A newsletter goes to everyone who signed up, or only to those of them with some tags.
+- **Tags**, beside **Customers**, are groups of people. **Members** and **Workshops** are there to start with. Open a tag to tick who has it. A tag can also give itself to whoever orders some types of product: Workshops does so for classes. A newsletter goes to everyone who signed up, or only to those of them with some tags.
 - Once it is sent, it shows who opened it. That is a guide: some email programs hide it, and some say so by themselves. People are told of it where they sign up and at the bottom of each newsletter.
 - It needs an email account (below) and the site to be online, because the pictures and links are on the site.
 - It goes out 100 an hour, as many email accounts stop at more. `NEWSLETTER_PER_HOUR` in `.env` changes that. If the site is restarted it goes on where it was, and nobody gets it twice.

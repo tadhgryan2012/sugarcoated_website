@@ -17,7 +17,7 @@ import { hold, type Req, together } from './transaction'
 export class PayError extends Error {
   constructor(
     message: string,
-    public problem: 'card' | 'waiting' | 'gift' = 'card',
+    public problem: 'card' | 'waiting' | 'gift' | 'choice' = 'card',
   ) {
     super(message)
   }
@@ -271,12 +271,47 @@ export async function closeOpen(payload: Payload, order: Order, req?: Req) {
   }
 }
 
+/** Keeps whether the customer collects it or has it delivered. Gives what is wrong, if anything. */
+export async function chooseHandover(
+  payload: Payload,
+  token: string,
+  way: 'collect' | 'deliver',
+  address: string,
+): Promise<'address' | null> {
+  if (way === 'deliver' && (!address || address.length > 500)) return 'address'
+  return together(payload, undefined, async (req) => {
+    // Pressing the button twice must not add the price of delivery twice.
+    await hold(payload, req, `handover-${token}`)
+    const found = await orderByToken(payload, token)
+    if (!found || found.handover !== 'choose') return null
+    const { id, deliveryPrice, extras } = found
+    await payload.update({
+      collection: 'orders',
+      id,
+      data: {
+        handover: way,
+        ...(way === 'deliver' && {
+          address,
+          extras: [
+            ...(extras ?? []),
+            ...(deliveryPrice ? [{ label: 'Delivery', price: deliveryPrice }] : []),
+          ],
+        }),
+      },
+      req,
+    })
+    return null
+  })
+}
+
 /** The address of a Stripe page that takes the deposit, or all that is owed. */
 export async function startPayment(payload: Payload, token: string, what: 'deposit' | 'all') {
   const stripe = await stripeFor(payload)
   if (!stripe) throw new PayError('Card payments are not set up yet. Please contact Lisa.')
   let order = await orderByToken(payload, token)
   if (!order) throw new PayError('This link is no longer in use.')
+
+  if (order.handover === 'choose') throw new PayError('Choose how you get it first.', 'choice')
 
   const open = await checkOpen(payload, order)
   order = (await orderByToken(payload, token))!
@@ -324,6 +359,7 @@ export async function startPayment(payload: Payload, token: string, what: 'depos
 export async function payByGift(payload: Payload, token: string, code: string) {
   const order = await orderByToken(payload, token)
   if (!order) throw new PayError('This link is no longer in use.')
+  if (order.handover === 'choose') throw new PayError('Choose how you get it first.', 'choice')
   const open = await checkOpen(payload, order)
   if (!open && (await orderByToken(payload, token))?.openSession) {
     throw new PayError('Your payment is still being confirmed by your bank.', 'waiting')

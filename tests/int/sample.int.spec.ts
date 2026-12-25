@@ -2,11 +2,13 @@
 import { getPayload } from 'payload'
 import { expect, it } from 'vitest'
 
+import { seedTypes } from '@/lib/productTypes'
 import config from '@/payload.config'
 import { addSample, removeSample } from '@/sample/sample'
 
 it('adds things to look at, and takes away those and nothing else', async () => {
   const payload = await getPayload({ config: await config })
+  await seedTypes(payload)
   const all = [
     'customers',
     'orders',

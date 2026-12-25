@@ -1,7 +1,16 @@
 import type { CollectionConfig, GlobalConfig } from 'payload'
 
 type Tab = { slug: string; label: string }
-type Screen = { slug: string; name: string; about: string; tabs?: Tab[] }
+type Screen = {
+  slug: string
+  name: string
+  /** For the menu, where there is less room. */
+  short?: string
+  about: string
+  tabs?: Tab[]
+  /** Where it shows one type of product, with * for the number of the type. */
+  types?: string
+}
 
 /**
  * The menu of the admin, and the cards on its first screen. Each one is found by the slug of its
@@ -11,7 +20,12 @@ export const menu: { group: string; screens: Screen[] }[] = [
   {
     group: 'Orders and shop',
     screens: [
-      { slug: 'orders', name: 'Orders', about: 'What to make, when it is due and what is paid' },
+      {
+        slug: 'orders',
+        name: 'Orders',
+        about: 'What to make, when it is due and what is paid',
+        types: '/admin/collections/orders?type=*',
+      },
       { slug: 'form-entries', name: 'Enquiries', about: 'Messages sent through the website' },
       {
         slug: 'customers',
@@ -26,8 +40,10 @@ export const menu: { group: string; screens: Screen[] }[] = [
         slug: 'products',
         name: 'Products',
         about: 'What you sell: cakes, toppers, classes and recipes',
+        types: '/admin/collections/products?where[or][0][and][0][type][equals]=*',
         tabs: [
           { slug: 'products', label: 'Products' },
+          { slug: 'product-types', label: 'Types of product' },
           { slug: 'shop-sections', label: 'Sections of the shop' },
           { slug: 'private-files', label: 'Private files' },
           { slug: 'shop-settings', label: 'Days off and wording' },
@@ -76,6 +92,7 @@ export const menu: { group: string; screens: Screen[] }[] = [
         slug: 'customer-emails',
         name: 'Emails',
         about: 'What customers are sent, and where yours arrive',
+        types: '/admin/collections/product-types/*#emails',
         tabs: [
           { slug: 'customer-emails', label: 'Emails to customers' },
           { slug: 'sent-emails', label: 'Already sent' },

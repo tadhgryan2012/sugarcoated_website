@@ -7,6 +7,7 @@ import React from 'react'
 
 import { day, showDay, todayInIreland } from '@/lib/orders'
 import { booking, inShop, missing, takesCard } from '@/lib/shop'
+import type { Rules } from '@/lib/productTypes'
 import type { Product } from '@/payload-types'
 
 import './orders.css'
@@ -16,16 +17,20 @@ export function ProductStateLine({ cards }: { cards: boolean }) {
   const [fields] = useAllFormFields()
   const product = reduceFieldsToValues(fields, true) as Product
   // The form says 0 for a list without anything in it.
-  for (const name of ['sessions', 'days', 'choices'] as const) {
+  for (const name of ['sessions', 'days', 'choices', 'ways'] as const) {
     if (!Array.isArray(product[name])) product[name] = []
   }
+  // Not kept until it is saved.
+  const { rules, ordering } = product as Product & { rules?: Rules }
+  if (rules?.gets) product.sells = ordering === 'ask' ? 'ask' : rules.gets
   const today = todayInIreland()
   const needs = missing(product, today)
 
   let words: string
   let connect = false
   let tone = 'amber'
-  if (product.hidden) words = 'Hidden. Nobody can see it in the shop.'
+  if (!product.type) words = 'First choose what type it is.'
+  else if (product.hidden) words = 'Hidden. Nobody can see it in the shop.'
   else if (!inShop(product, today)) {
     const from = day(product.showFrom)
     words =
