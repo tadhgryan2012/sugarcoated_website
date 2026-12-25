@@ -4,6 +4,7 @@ import type { Newsletter } from '@/payload-types'
 
 import { replyTo } from './customerEmails'
 import { comingEvents } from './events'
+import { canEmail, mailbox } from './mailbox'
 import { newsletterEmail, seenHere, stopHere } from './newsletterHtml'
 import { signed } from './signed'
 import { siteAddress } from './stripe'
@@ -37,6 +38,7 @@ async function written(payload: Payload, newsletter: Newsletter) {
 /** The email for one person, with their own way to stop. Nobody in particular for an example. */
 async function composer(payload: Payload, newsletter: Newsletter) {
   const { html, text, empty } = await written(payload, newsletter)
+  const address = (await mailbox(payload))?.address ?? ''
   const to = (person = 0) => {
     const stop = `?${signed({ person })}`
     const page = `${siteAddress()}/newsletter/stop${stop}`
@@ -48,10 +50,7 @@ async function composer(payload: Payload, newsletter: Newsletter) {
       subject: newsletter.title.replace(/[\r\n]+/g, ' '),
       html: html.replaceAll(stopHere, page.replace(/&/g, '&amp;')).replace(seenHere, seen),
       text: text.replaceAll(stopHere, page),
-      from: {
-        name: 'Sugarcoated by Lisa',
-        address: process.env.EMAIL_FROM || process.env.SMTP_USER || '',
-      },
+      from: { name: 'Sugarcoated by Lisa', address },
       // The button to unsubscribe that email programs show by themselves.
       headers: {
         'List-Unsubscribe': `<${siteAddress()}/api/newsletter/stop${stop}>`,
@@ -71,11 +70,13 @@ export async function newsletterPage(payload: Payload, id: number) {
 
 /** Sends it to the admin's own address. Gives what to tell them. */
 export async function testNewsletter(payload: Payload, id: number) {
-  if (!process.env.SMTP_HOST) {
-    throw problem('The site has no email account to send from yet, so nothing can be sent.')
+  if (!(await canEmail(payload))) {
+    throw problem(
+      'The site has no email account to send from yet, so nothing can be sent. Add one under Emails, Your email account.',
+    )
   }
   const to = await replyTo(payload)
-  if (!to) throw problem('First add your email address under Emails, Your email address.')
+  if (!to) throw problem('First add your email address under Emails, Your email account.')
   const email = (await composer(payload, await find(payload, id))).to()
   try {
     await payload.sendEmail({ ...email, to, subject: `Test: ${email.subject}` })
@@ -114,8 +115,8 @@ export async function newsletterStatus(payload: Payload, id: number) {
     failed: failed.totalDocs,
     perHour: perHour(),
     // Why it cannot go to everyone yet, if so.
-    blocked: !process.env.SMTP_HOST
-      ? 'The site has no email account to send from yet, so it cannot be sent.'
+    blocked: !(await canEmail(payload))
+      ? 'The site has no email account to send from yet, so it cannot be sent. Add one under Emails, Your email account.'
       : !online()
         ? 'This copy of the site is only on your computer, so nobody could see the pictures or open the links. You can send yourself a test.'
         : null,
@@ -193,9 +194,10 @@ let busy = false
  * left goes with the next hour, also after the site was stopped halfway.
  */
 export async function sendNewsletters(payload: Payload) {
-  if (busy || !process.env.SMTP_HOST) return
+  if (busy) return
   busy = true
   try {
+    if (!(await canEmail(payload))) return
     const tried: number[] = []
     for (;;) {
       const { docs } = await payload.find({

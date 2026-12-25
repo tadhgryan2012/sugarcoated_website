@@ -1,5 +1,4 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -13,6 +12,7 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
+import { ProductTypes } from './collections/ProductTypes'
 import { Orders } from './collections/Orders'
 import { ShopSections } from './collections/ShopSections'
 import { BasketItems } from './collections/BasketItems'
@@ -24,6 +24,7 @@ import { Tags } from './collections/Tags'
 import { Newsletters, NewsletterSends } from './collections/Newsletters'
 import { SentEmails } from './collections/SentEmails'
 import { Payments } from './collections/Payments'
+import { emailAdapter } from './lib/mailbox'
 import { storagePlugins } from './lib/storage'
 import { collectionInMenu, globalInMenu } from './components/admin/menu/screens'
 import { globals } from './globals'
@@ -35,6 +36,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: dirname },
     components: {
+      Nav: '/components/admin/menu/Nav#Nav',
       views: { dashboard: { Component: '/components/admin/menu/Home#Home' } },
     },
     // The page itself, shown beside the form that edits it.
@@ -57,6 +59,7 @@ export default buildConfig({
     Customers,
     Tags,
     Products,
+    ProductTypes,
     ShopSections,
     PrivateFiles,
     SentEmails,
@@ -82,19 +85,6 @@ export default buildConfig({
   }),
   sharp,
   plugins: storagePlugins,
-  // Without an email account set in .env, nothing is sent and entries are only kept.
-  ...(process.env.SMTP_HOST && {
-    email: nodemailerAdapter({
-      defaultFromAddress: process.env.EMAIL_FROM || process.env.SMTP_USER || '',
-      defaultFromName: 'Sugarcoated by Lisa website',
-      transportOptions: {
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT) || 587,
-        secure: Number(process.env.SMTP_PORT) === 465,
-        auth: process.env.SMTP_USER
-          ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
-          : undefined,
-      },
-    }),
-  }),
+  // Without an email account, nothing is sent and entries are only kept.
+  email: emailAdapter,
 })

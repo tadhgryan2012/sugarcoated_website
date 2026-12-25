@@ -72,6 +72,7 @@ export interface Config {
     customers: Customer;
     tags: Tag;
     products: Product;
+    'product-types': ProductType;
     'shop-sections': ShopSection;
     'private-files': PrivateFile;
     'sent-emails': SentEmail;
@@ -104,6 +105,7 @@ export interface Config {
     customers: CustomersSelect<false> | CustomersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
+    'product-types': ProductTypesSelect<false> | ProductTypesSelect<true>;
     'shop-sections': ShopSectionsSelect<false> | ShopSectionsSelect<true>;
     'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
     'sent-emails': SentEmailsSelect<false> | SentEmailsSelect<true>;
@@ -183,10 +185,17 @@ export interface Order {
    */
   title?: string | null;
   customer?: (number | null) | Customer;
+  type?: (number | null) | ProductType;
   kind?: ('cake' | 'wedding' | 'party' | 'class' | 'product' | 'other') | null;
+  usualDeposit?: number | null;
+  balanceBefore?: number | null;
   dueDate?: string | null;
   dueTime?: string | null;
-  handover?: ('collect' | 'deliver' | 'attend') | null;
+  handover?: ('collect' | 'deliver' | 'attend' | 'choose') | null;
+  /**
+   * In euro. They choose on their payment page, before they pay.
+   */
+  deliveryPrice?: number | null;
   wanted?: string | null;
   address?: string | null;
   chosen?: string | null;
@@ -198,11 +207,11 @@ export interface Order {
    */
   price?: number | null;
   /**
-   * Left empty: €25 for a celebration cake, €50 for a party, €100 for a wedding cake or class. Type 0 for none.
+   * Left empty, it is the usual one for its type. Type 0 for none.
    */
   deposit?: number | null;
   /**
-   * Left empty: two weeks before a wedding, otherwise the day it is due
+   * Left empty, it is as usual for its type, or the day it is due
    */
   balanceDate?: string | null;
   extras?:
@@ -283,9 +292,102 @@ export interface Tag {
   id: number;
   name: string;
   /**
-   * For example a class or workshop. Left empty, you choose who has it. If you untick someone below, they get it again with their next order.
+   * For example Classes and events. Left empty, you choose who has it. If you untick someone below, they get it again with their next order.
    */
+  types?: (number | ProductType)[] | null;
   adds?: ('cake' | 'wedding' | 'party' | 'class' | 'product' | 'other') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * What you sell, such as wedding cakes or classes. Each has its own place in the menu, under Orders, Products and Emails.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-types".
+ */
+export interface ProductType {
+  id: number;
+  seedKey?: string | null;
+  name: string;
+  /**
+   * This cannot be changed once there are products of this type
+   */
+  gets: 'item' | 'class' | 'download' | 'gift';
+  /**
+   * Can be changed on each product
+   */
+  ordering?: ('website' | 'ask') | null;
+  /**
+   * Can be changed on each product
+   */
+  booking?: ('website' | 'place' | 'none') | null;
+  /**
+   * Choose both to let the customer pick. Can be changed on each product.
+   */
+  ways?: ('collect' | 'deliver')[] | null;
+  /**
+   * In euro. Type 0 if it is free.
+   */
+  delivery?: number | null;
+  /**
+   * In euro. Left empty, everything is paid at once.
+   */
+  deposit?: number | null;
+  /**
+   * Left empty, it is due on the day itself
+   */
+  balanceBefore?: number | null;
+  notice?: number | null;
+  /**
+   * Choices are such as a flavour or a gift box. Something with a number in stock can sell out.
+   */
+  uses?: ('choices' | 'stock')[] | null;
+  /**
+   * Only fill in what should be different from the general ones under Emails. The same places, such as {name}, work here.
+   */
+  emails?: {
+    /**
+     * Sent when you press "Email the link" on an order.
+     */
+    link?: {
+      subject?: string | null;
+      message?: string | null;
+    };
+    /**
+     * Sent when someone pays by card on the website.
+     */
+    receipt?: {
+      send?: ('general' | 'yes' | 'no') | null;
+      subject?: string | null;
+      message?: string | null;
+    };
+    /**
+     * Sent before the day the rest has to be paid, only if money is still owed.
+     */
+    balance?: {
+      send?: ('general' | 'yes' | 'no') | null;
+      days?: number | null;
+      subject?: string | null;
+      message?: string | null;
+    };
+    /**
+     * Sent before the day of collection, delivery or the class.
+     */
+    soon?: {
+      send?: ('general' | 'yes' | 'no') | null;
+      days?: number | null;
+      subject?: string | null;
+      message?: string | null;
+    };
+  };
+  /**
+   * 1 comes first. New orders start as the first.
+   */
+  position?: number | null;
+  /**
+   * Leaves it out of the menu and of new products and orders
+   */
+  retired?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -351,6 +453,17 @@ export interface Product {
   hideFromSearch?: boolean | null;
   name: string;
   sells?: ('item' | 'class' | 'download' | 'gift' | 'ask') | null;
+  rules?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  type?: (number | null) | ProductType;
+  ordering?: ('website' | 'ask') | null;
   booking?: ('website' | 'place' | 'none') | null;
   /**
    * Left empty, at your studio
@@ -403,7 +516,11 @@ export interface Product {
       }[]
     | null;
   /**
-   * In euro. Left empty, people can only collect it. Type 0 for free delivery.
+   * Choose both to let the customer pick. Left empty, they collect it.
+   */
+  ways?: ('collect' | 'deliver')[] | null;
+  /**
+   * In euro. Type 0 if it is free.
    */
   delivery?: number | null;
   /**
@@ -1227,6 +1344,10 @@ export interface PayloadLockedDocument {
         value: number | Product;
       } | null)
     | ({
+        relationTo: 'product-types';
+        value: number | ProductType;
+      } | null)
+    | ({
         relationTo: 'shop-sections';
         value: number | ShopSection;
       } | null)
@@ -1335,10 +1456,14 @@ export interface PayloadMigration {
 export interface OrdersSelect<T extends boolean = true> {
   title?: T;
   customer?: T;
+  type?: T;
   kind?: T;
+  usualDeposit?: T;
+  balanceBefore?: T;
   dueDate?: T;
   dueTime?: T;
   handover?: T;
+  deliveryPrice?: T;
   wanted?: T;
   address?: T;
   chosen?: T;
@@ -1414,6 +1539,7 @@ export interface CustomersSelect<T extends boolean = true> {
  */
 export interface TagsSelect<T extends boolean = true> {
   name?: T;
+  types?: T;
   adds?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1427,6 +1553,9 @@ export interface ProductsSelect<T extends boolean = true> {
   hideFromSearch?: T;
   name?: T;
   sells?: T;
+  rules?: T;
+  type?: T;
+  ordering?: T;
   booking?: T;
   place?: T;
   sections?: T;
@@ -1454,6 +1583,7 @@ export interface ProductsSelect<T extends boolean = true> {
         date?: T;
         id?: T;
       };
+  ways?: T;
   delivery?: T;
   choices?:
     | T
@@ -1489,6 +1619,60 @@ export interface ProductsSelect<T extends boolean = true> {
   position?: T;
   slug?: T;
   categories?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-types_select".
+ */
+export interface ProductTypesSelect<T extends boolean = true> {
+  seedKey?: T;
+  name?: T;
+  gets?: T;
+  ordering?: T;
+  booking?: T;
+  ways?: T;
+  delivery?: T;
+  deposit?: T;
+  balanceBefore?: T;
+  notice?: T;
+  uses?: T;
+  emails?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              subject?: T;
+              message?: T;
+            };
+        receipt?:
+          | T
+          | {
+              send?: T;
+              subject?: T;
+              message?: T;
+            };
+        balance?:
+          | T
+          | {
+              send?: T;
+              days?: T;
+              subject?: T;
+              message?: T;
+            };
+        soon?:
+          | T
+          | {
+              send?: T;
+              days?: T;
+              subject?: T;
+              message?: T;
+            };
+      };
+  position?: T;
+  retired?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2145,14 +2329,19 @@ export interface CardPayment {
 export interface FormSetting {
   id: number;
   /**
-   * Enquiries and notices of payments go here. Enquiries are also kept under Enquiries. Emails only leave once the site has been given an email account to send from.
+   * Enquiries, notices of payments and what customers answer go to this address. Enquiries are also kept under Enquiries.
    */
   sendTo?: string | null;
+  mailAddress?: string | null;
+  mailServer?: string | null;
+  mailPort?: number | null;
+  mailUser?: string | null;
+  mailPassword?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * The site fills these in: {name} their first name, {order} what it is, {date} the day and time, {paid} what they have paid, {owed} what is still to pay, {payby} when the rest has to be paid, {link} their private page, to see and pay the order.
+ * These are for everything. A type of product can have its own: open it in the menu, under Emails. The site fills these in: {name} their first name, {order} what it is, {date} the day and time, {paid} what they have paid, {owed} what is still to pay, {payby} when the rest has to be paid, {link} their private page, to see and pay the order.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "customer-emails".
@@ -2292,6 +2481,11 @@ export interface CardPaymentsSelect<T extends boolean = true> {
  */
 export interface FormSettingsSelect<T extends boolean = true> {
   sendTo?: T;
+  mailAddress?: T;
+  mailServer?: T;
+  mailPort?: T;
+  mailUser?: T;
+  mailPassword?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -433,7 +433,12 @@ test.describe('Content pages', () => {
       _status: 'published',
       ...hidden,
     })
-    await create('products', { name: 'E2E hidden product', slug: 'e2e-hidden-product', ...hidden })
+    await create('products', {
+      name: 'E2E hidden product',
+      slug: 'e2e-hidden-product',
+      sells: 'item',
+      ...hidden,
+    })
 
     const robots = page.locator('meta[name="robots"]')
     for (const path of [
@@ -672,7 +677,10 @@ test.describe('Shop', () => {
       { name: 'E2E priced', slug: 'e2e-priced', price: 4, details: words('€9.99', 'Fresh') },
       { name: 'E2E bare '.repeat(3) + 'Wide'.repeat(40), slug: 'e2e-bare' },
     ]) {
-      const response = await request.post(`${url}/api/products`, { headers, data })
+      const response = await request.post(`${url}/api/products`, {
+        headers,
+        data: { sells: 'item', ...data },
+      })
       expect(response.ok(), await response.text()).toBe(true)
       ids[data.name] = (await response.json()).doc.id
     }
@@ -801,6 +809,7 @@ test.describe('Shop', () => {
       headers,
       data: {
         name: 'E2E twice',
+        sells: 'item',
         slug: 'e2e-twice',
         image: first,
         gallery: [{ image: first }, { image: second }, { image: second }],
@@ -920,6 +929,8 @@ test.describe('Links', () => {
       expect(response.status(), `${link} on ${from}`).toBe(404)
       // Posts of the preview tests, which run at the same time and take them away again.
       if (/^\/preview-(test|long)/.test(link)) continue
+      // Or a product of another test, which is no longer on the page that listed it.
+      if (!(await (await request.get(url + from)).text()).includes(link.split('?')[0])) continue
       broken.set(link.split('?')[0].replace(/\/$/, ''), from)
     }
     expect([...broken.keys()].sort(), JSON.stringify([...broken])).toEqual(notBuilt)

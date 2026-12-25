@@ -1,3 +1,4 @@
+import { seedTypes } from '../lib/productTypes'
 import { startingTags } from '../lib/tags'
 import type { Payload } from 'payload'
 
@@ -33,6 +34,7 @@ export async function seedGlobals(payload: Payload) {
 
 /** Fills empty globals, then adds the pages, posts and products that are not there yet. */
 export async function seed(payload: Payload) {
+  const types = await seedTypes(payload)
   const tags = await startingTags(payload)
-  return { ...(await seedGlobals(payload)), ...(await seedDocuments(payload)), tags }
+  return { ...(await seedGlobals(payload)), ...(await seedDocuments(payload)), types, tags }
 }

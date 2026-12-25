@@ -4,6 +4,7 @@ import { customerFor } from '../lib/customers'
 import { day, sums } from '../lib/orders'
 import { paymentsOf } from '../lib/payments'
 import { booking } from '../lib/shop'
+import { idOf } from '../lib/tags'
 
 const staff =
   (work: (req: PayloadRequest, id: number) => Promise<Response>) => (req: PayloadRequest) =>
@@ -62,7 +63,7 @@ export const productEndpoints: Endpoint[] = [
         collection: 'orders',
         data: {
           title: product.name,
-          kind: 'class',
+          type: idOf(product.type) ?? null,
           customer: await customerFor(req.payload, { name }),
           product: id,
           session: session.id,

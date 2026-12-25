@@ -1,24 +1,49 @@
-import type { Payload } from 'payload'
+import type { Payload, Where } from 'payload'
 
-import type { Order } from '@/payload-types'
+import type { CustomerEmail, Order, ProductType } from '@/payload-types'
 
+import { canEmail } from './mailbox'
 import { customerEmails, type EmailKind } from './emailWords'
 import { addDays, balanceDay, day, euro, showDay, sums, todayInIreland } from './orders'
+import { typeOf } from './productTypes'
 import { siteAddress } from './stripe'
+import { idOf } from './tags'
 
 const long = (date: string) => showDay(date, { weekday: 'long', month: 'long' })
 
 const firstOf = (name?: string | null) =>
   name && !name.includes('@') ? name.trim().split(/\s+/)[0] : 'there'
 
-async function wordsOf(payload: Payload, kind: EmailKind) {
-  const settings = await payload.findGlobal({ slug: 'customer-emails' })
-  const chosen = settings[kind] as { subject?: string | null; message?: string | null } | undefined
+type Settings = {
+  on?: boolean | null
+  send?: 'general' | 'yes' | 'no' | null
+  days?: number | null
+  subject?: string | null
+  message?: string | null
+}
+
+/** An email as it is for one type of product: what the type does not say is as for all of them. */
+export function emailFor(kind: EmailKind, general: CustomerEmail, type?: ProductType | null) {
   const usual = customerEmails[kind]
+  const all = (general[kind] ?? {}) as Settings
+  const own = (type?.emails?.[kind] ?? {}) as Settings
   return {
-    subject: chosen?.subject || usual.subject,
-    message: chosen?.message || usual.message,
+    // A receipt is sent until it is turned off, the reminders only once they are turned on.
+    on:
+      own.send === 'yes' ||
+      (own.send !== 'no' && (kind === 'receipt' ? all.on !== false : Boolean(all.on))),
+    days: own.days ?? all.days ?? ('days' in usual ? usual.days : null),
+    subject: own.subject || all.subject || usual.subject,
+    message: own.message || all.message || usual.message,
   }
+}
+
+const generalEmails = (payload: Payload) => payload.findGlobal({ slug: 'customer-emails' })
+
+/** The types of some orders. Nothing in it for an order of no type. */
+async function typesOf(payload: Payload, orders: Order[]) {
+  const ids = [...new Set(orders.map(({ type }) => idOf(type) ?? null))]
+  return Promise.all(ids.map((id) => typeOf(payload, id)))
 }
 
 const fill = (words: string, values: Record<string, string>) =>
@@ -57,7 +82,7 @@ export async function emailCustomer(
   kind: EmailKind,
   key: string,
 ): Promise<Outcome> {
-  const account = Boolean(process.env.SMTP_HOST)
+  const account = await canEmail(payload)
   if (!account && process.env.NODE_ENV === 'production') return 'none'
 
   const order = await payload.findByID({ collection: 'orders', id, depth: 1 })
@@ -96,7 +121,7 @@ export async function emailCustomer(
     payby: by ? long(by) : 'the day it is due',
     link: `${siteAddress()}/pay/${order.token}`,
   }
-  const words = await wordsOf(payload, kind)
+  const words = emailFor(kind, await generalEmails(payload), await typeOf(payload, order.type))
   const email = {
     to: customer.email,
     subject: line(fill(words.subject, values)),
@@ -128,8 +153,19 @@ export async function emailCustomer(
 /** After a card payment on the website. Never throws: the payment is what matters. */
 export async function emailReceipt(payload: Payload, order: number, session: string) {
   try {
-    const { receipt } = await payload.findGlobal({ slug: 'customer-emails' })
-    if (receipt?.on === false) return
+    const { basket, type } = await payload.findByID({ collection: 'orders', id: order, depth: 0 })
+    const where: Where = basket ? { basket: { equals: basket } } : { id: { equals: order } }
+    const { docs } = await payload.find({
+      collection: 'orders',
+      where,
+      depth: 0,
+      pagination: false,
+      select: { type: true },
+    })
+    const types = await typesOf(payload, docs.length ? (docs as Order[]) : [{ type } as Order])
+    const general = await generalEmails(payload)
+    // One for everything together, unless none of it should have one.
+    if (!types.some((each) => emailFor('receipt', general, each).on)) return
     await emailCustomer(payload, order, 'receipt', `receipt-${session}`)
   } catch (error) {
     payload.logger.error({ err: error }, 'A receipt could not be emailed')
@@ -168,8 +204,19 @@ export async function sendReminders(payload: Payload, now = new Date()) {
     }).format(now),
   )
   if (hour < 9 || hour >= 20) return 0
-  const { balance, soon } = await payload.findGlobal({ slug: 'customer-emails' })
-  if (!balance?.on && !soon?.on) return 0
+  const [general, types] = await Promise.all([
+    generalEmails(payload),
+    payload.find({ collection: 'product-types', pagination: false, depth: 0 }),
+  ])
+  const byId = new Map(types.docs.map((type) => [type.id, type]))
+  const daysFor = (kind: 'balance' | 'soon', type?: ProductType) => {
+    const { on, days } = emailFor(kind, general, type)
+    return on ? days : null
+  }
+  const any = [undefined, ...types.docs].some(
+    (type) => daysFor('balance', type) !== null || daysFor('soon', type) !== null,
+  )
+  if (!any) return 0
 
   const today = todayInIreland(now)
   const { docs } = await payload.find({
@@ -185,10 +232,11 @@ export async function sendReminders(payload: Payload, now = new Date()) {
   for (const order of docs) {
     const where = { order: { equals: order.id } }
     const paid = await payload.find({ collection: 'payments', where, depth: 0, pagination: false })
+    const type = byId.get(idOf(order.type))
     const wanted = remindersFor(
       order,
       sums(order, paid.docs).owed,
-      { balance: balance?.on ? balance.days : null, soon: soon?.on ? soon.days : null },
+      { balance: daysFor('balance', type), soon: daysFor('soon', type) },
       today,
     )
     for (const { kind, key } of wanted) {
@@ -200,12 +248,12 @@ export async function sendReminders(payload: Payload, now = new Date()) {
 }
 
 /** Sends one with made-up details to the admin's own address. Gives what to tell them. */
-export async function exampleEmail(payload: Payload, kind: EmailKind) {
-  if (!process.env.SMTP_HOST) {
-    return 'The site has no email account to send from yet, so nothing can be sent.'
+export async function exampleEmail(payload: Payload, kind: EmailKind, type?: number) {
+  if (!(await canEmail(payload))) {
+    return 'The site has no email account to send from yet, so nothing can be sent. Add one under Your email account.'
   }
   const to = await replyTo(payload)
-  if (!to) return 'First add your email address under Emails, Your email address.'
+  if (!to) return 'First add your email address under Emails, Your email account.'
   const values = {
     name: 'Mary',
     order: 'Unicorn cake',
@@ -215,7 +263,7 @@ export async function exampleEmail(payload: Payload, kind: EmailKind) {
     payby: long(addDays(todayInIreland(), 7)),
     link: `${siteAddress()}/pay/example`,
   }
-  const words = await wordsOf(payload, kind)
+  const words = emailFor(kind, await generalEmails(payload), await typeOf(payload, type))
   try {
     await payload.sendEmail({
       to,

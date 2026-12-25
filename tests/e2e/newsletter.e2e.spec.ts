@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { login } from '../helpers/login'
+import { pick } from '../helpers/pick'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
 
 const url = 'http://localhost:3000'
@@ -34,11 +35,16 @@ test.describe('Newsletter', () => {
 
     const paper = page.frameLocator('iframe').first()
     // The editor marks everything on the paper as disabled, although it can be pressed.
-    await paper.getByLabel('Add to this box').click({ force: true })
+    // A press before the editor is ready does nothing.
+    const tiles = page.locator('.tiles button strong')
+    await expect(async () => {
+      if (!(await tiles.count())) {
+        await paper.getByLabel('Add to this box').click({ force: true, timeout: 2000 })
+      }
+      await expect(tiles.first()).toBeVisible({ timeout: 2000 })
+    }).toPass({ timeout: 30_000 })
     // Only what an email can hold.
-    await expect(page.locator('.tiles button strong')).toHaveText([
-      ...['Text', 'Pictures', 'Button', 'File', 'Coming events'],
-    ])
+    await expect(tiles).toHaveText([...['Text', 'Pictures', 'Button', 'File', 'Coming events']])
     await page.getByRole('button', { name: 'Text', exact: true }).click()
     await paper.locator('.ProseMirror').click({ force: true })
     await page.keyboard.type('Hello from the oven')
@@ -101,11 +107,11 @@ test.describe('Newsletter', () => {
     if (shots) await page.screenshot({ path: `${shots}/tag.png` })
 
     await page.goto(`${url}/admin/collections/newsletters/create`)
-    await page.locator('#field-title').fill(name)
-    await page.locator('#field-audience .rs__control').click()
-    await page.getByRole('option', { name: 'Only those with some tags' }).click()
+    // First, as nothing else may change just then: see "Known problems" in docs/TODO.md.
+    await pick(page.locator('#field-audience'), 'Only those with some tags')
     await page.locator('#field-tags .rs__control').click()
     await page.getByRole('option', { name }).click()
+    await page.locator('#field-title').fill(name)
     await page.locator('#action-save').click()
     await page.waitForURL(/newsletters\/\d+/)
     await expect(page.getByText('1 person with these tags signed up for it.')).toBeVisible()

@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { fakeStripe } from '../helpers/fakeStripe'
 import { login } from '../helpers/login'
+import { pick } from '../helpers/pick'
 import { cleanupTestUser, seedTestUser } from '../helpers/seedUser'
 
 const url = 'http://localhost:3000'
@@ -36,7 +37,14 @@ test.describe('Orders', () => {
 
     // Lisa connects Stripe.
     await login({ page, user: owner })
-    await page.goto(`${url}/admin/globals/card-payments`)
+    await page.request.post(`${url}/api/globals/card-payments/disconnect`)
+    const found = await page.request.get(
+      `${url}/api/products?where[slug][equals]=digital-gift-card`,
+    )
+    await page.goto(`${url}/admin/collections/products/${(await found.json()).docs[0].id}`)
+    await expect(page.locator('.product-state')).toContainText('until you connect Stripe')
+    await page.locator('.product-state').getByRole('link', { name: 'Card payments' }).click()
+    await page.waitForURL(/globals\/card-payments/)
     const key = page.getByLabel('Stripe secret key')
     await key.fill('sk_test_bad1234567890')
     await page.getByRole('button', { name: 'Connect', exact: true }).click()
@@ -168,10 +176,7 @@ test.describe('Orders', () => {
     })
     const on = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
     const field = (name: string) => page.locator(`#field-${name}`)
-    const pick = async (name: string, option: string) => {
-      await field(name).locator('.rs__control').click()
-      await page.getByRole('option', { name: option }).click()
-    }
+    const choose = (name: string, option: string) => pick(field(name), option)
     const save = async () => {
       await page.locator('#action-save').click()
       await page.waitForURL(/products\/\d+/)
@@ -184,12 +189,16 @@ test.describe('Orders', () => {
     await page.waitForURL(/shop-sections\/\d+/)
     await page.goto(`${url}/admin/collections/products/create`)
     const state = page.locator('.product-state')
+    await expect(state).toContainText('choose what type')
+    await choose('type', 'Shop items')
     await expect(state).toContainText('Add a price')
     await field('name').fill('Dozen cupcakes')
-    await pick('sections', 'Easter treats')
+    await choose('sections', 'Easter treats')
     await field('price').fill('45')
     await field('notice').fill('3')
     await expect(state).toContainText('can be ordered')
+    // See "Known problems" in docs/TODO.md.
+    await page.waitForTimeout(2000)
     await field('choices').getByRole('button', { name: 'Add Question' }).click()
     await field('choices__0__label').fill('Flavour')
     await field('choices__0__options').getByRole('button', { name: 'Add Option' }).click()
@@ -434,6 +443,76 @@ test.describe('Orders', () => {
     await page.request.delete(`${url}/api/discounts?where[code][equals]=Easter10`)
   })
 
+  test('a new type of product gets its place, and who pays picks delivery', async ({
+    page,
+    browser,
+  }) => {
+    test.setTimeout(150_000)
+    await login({ page, user: owner })
+    const name = 'E2E hampers'
+    const remove = async () => {
+      const { docs } = await (
+        await page.request.get(`${url}/api/product-types?where[name][equals]=${name}`)
+      ).json()
+      for (const { id } of docs) {
+        await page.request.delete(`${url}/api/products?where[type][equals]=${id}`)
+        await page.request.delete(`${url}/api/orders?where[type][equals]=${id}`)
+        await page.request.delete(`${url}/api/product-types/${id}`)
+      }
+    }
+    await remove()
+    // Lisa makes the type, all in the admin.
+    await page.goto(`${url}/admin/collections/product-types/create`)
+    await pick(page.locator('#field-gets'), 'They collect it, or you deliver it')
+    await pick(page.locator('#field-ways'), 'They collect it')
+    await pick(page.locator('#field-ways'), 'You deliver it')
+    await page.locator('#field-name').fill(name)
+    await page.locator('#field-delivery').fill('7')
+    await page.locator('#field-deposit').fill('10')
+    await page.locator('#action-save').click()
+    await page.waitForURL(/product-types\/\d+/)
+
+    // It is in the menu, and a new order of it starts as usual for it.
+    await page.setViewportSize({ width: 1500, height: 1000 })
+    await page.goto(`${url}/admin/collections/orders`)
+    await page.locator('.menu-types').getByRole('link', { name }).click()
+    await expect(page.getByRole('heading', { name: `Orders: ${name}` })).toBeVisible()
+    await expect(page.getByText('No orders here')).toBeVisible()
+    await shot(page, 'type-orders')
+    await page.getByRole('link', { name: 'New order' }).click()
+    await expect(page.locator('#field-type')).toContainText(name)
+    await expect(page.locator('#field-deliveryPrice')).toHaveValue('7')
+    await page.locator('#field-title').fill('Picnic hamper')
+    await page.locator('#field-price').fill('40')
+    await page.locator('#action-save').click()
+    await page.waitForURL(/orders\/\d+/)
+    const money = page.getByRole('region', { name: 'Payments' })
+    await expect(money).toContainText('€10 to pay')
+    const link = await page.getByLabel('Payment link for this customer').inputValue()
+
+    const outside = await browser.newContext()
+    const visitor = await outside.newPage()
+    await visitor.goto(link)
+    await expect(visitor.getByRole('button', { name: /^Pay/ })).toHaveCount(0)
+    await visitor.getByLabel('Deliver it, for €7').check()
+    await visitor.getByLabel('Address to deliver to').fill('1 Main Street, Cahir')
+    await visitor.getByRole('button', { name: 'Continue' }).click()
+    await expect(visitor.getByText('€47').first()).toBeVisible()
+    await expect(visitor.getByText('How would you like to get it?')).toHaveCount(0)
+    await shot(visitor, 'type-chosen')
+    await outside.close()
+    await page.reload()
+    await expect(page.locator('#field-address')).toHaveValue('1 Main Street, Cahir')
+
+    // A product of it starts the same way.
+    await page.goto(`${url}/admin/collections/products/create`)
+    await pick(page.locator('#field-type'), name)
+    await expect(page.locator('#field-delivery')).toHaveValue('7')
+    await expect(page.locator('#field-deposit')).toHaveValue('10')
+    await expect(page.locator('#field-stock')).toHaveCount(0)
+    await remove()
+  })
+
   test('events list themselves, and a free one is booked', async ({ page, browser }) => {
     test.setTimeout(150_000)
     await login({ page, user: owner })
@@ -443,10 +522,9 @@ test.describe('Orders', () => {
     }
     // Lisa makes one, with a price of nothing.
     await page.goto(`${url}/admin/collections/products/create`)
-    await page.locator('#field-name').fill(names[0])
-    await page.locator('#field-sells .rs__control').click()
-    await page.getByRole('option', { name: 'A class or event, with dates' }).click()
+    await pick(page.locator('#field-type'), 'Classes and events')
     await expect(page.locator('#field-booking')).toContainText('book and pay on the website')
+    await page.locator('#field-name').fill(names[0])
     await page.locator('#field-price').fill('0')
     await page.locator('#action-save').click()
     await page.waitForURL(/products\/\d+/)
@@ -509,6 +587,24 @@ test.describe('Orders', () => {
     }
   })
 
+  test('the account to send from is added in the admin', async ({ page }) => {
+    await login({ page, user: owner })
+    await page.goto(`${url}/admin/globals/form-settings`)
+    const box = page.getByRole('region', { name: 'The account the site sends from' })
+    await expect(box).toContainText('cannot send any emails until')
+    // With Gmail there is nothing more to fill in.
+    await box.getByLabel('Address to send from').fill('lisa@gmail.com')
+    await expect(box.getByLabel('Outgoing mail server')).toHaveCount(0)
+    await box.getByLabel('Address to send from').fill('lisa@example.ie')
+    await box.getByLabel('Password of that account').fill('secret')
+    await expect(box.getByRole('button', { name: 'Connect' })).toBeDisabled()
+    await box.getByLabel('Outgoing mail server').fill('127.0.0.1:1')
+    await box.getByRole('button', { name: 'Connect' }).click()
+    await expect(box.getByRole('status')).toContainText('could not be reached')
+    await expect(box.getByRole('status')).toBeVisible()
+    await shot(page, 'mailbox')
+  })
+
   test('strangers see no orders, and the old deposits are gone', async ({ request, page }) => {
     for (const path of [
       'orders',
@@ -522,10 +618,14 @@ test.describe('Orders', () => {
       'gift-cards',
       'discounts',
       'globals/card-payments',
+      'globals/form-settings',
     ]) {
       expect((await request.get(`${url}/api/${path}`)).status(), path).toBe(403)
     }
     expect((await request.get(`${url}/api/orders/1/money`)).status()).toBe(401)
+    for (const path of ['connect', 'disconnect']) {
+      expect((await request.post(`${url}/api/globals/form-settings/${path}`)).status()).toBe(401)
+    }
     await page.goto(`${url}/product/wedding-cake-deposit-link`)
     await expect(page).toHaveURL(/\/weddings$/)
     await expect(page.getByRole('link', { name: /pay deposit/i })).toHaveCount(0)

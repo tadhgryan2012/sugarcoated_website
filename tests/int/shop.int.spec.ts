@@ -21,6 +21,7 @@ import { classDays } from '@/lib/places'
 import { basket, inShop, missing, openDays, shopSections } from '@/lib/shop'
 import { folders } from '@/lib/storage'
 import { comingEvents } from '@/lib/events'
+import { seedTypes, typeByKey } from '@/lib/productTypes'
 import { connect } from '@/lib/stripe'
 import config from '@/payload.config'
 import type { Order, Product } from '@/payload-types'
@@ -94,6 +95,7 @@ beforeAll(async () => {
   stripe = await fakeStripe()
   vi.stubEnv('STRIPE_API', stripe.address)
   payload = await getPayload({ config: await config })
+  await seedTypes(payload)
   await clear()
   expect(await connect(payload, 'sk_test_good1234567890')).toBeNull()
 })
@@ -495,7 +497,7 @@ describe('Buying', () => {
     const order = await finish()
     expect(order).toMatchObject({
       title: '2 × Communion package',
-      kind: 'product',
+      type: (await typeByKey(payload, 'shop'))!.id,
       price: 290,
       deposit: 50,
       handover: 'deliver',
@@ -677,7 +679,7 @@ describe('Classes', () => {
     const order = await finish()
     expect(order).toMatchObject({
       title: 'Cupcake class',
-      kind: 'class',
+      type: (await typeByKey(payload, 'class'))!.id,
       quantity: 2,
       handover: 'attend',
       dueTime: '10am',
@@ -708,7 +710,6 @@ describe('Emails to customers', () => {
       data: {
         title: 'Unicorn cake',
         customer: customer.id,
-        kind: 'cake',
         price: 125,
         dueDate: noon(addDays(today, 5)),
         ...data,
@@ -746,7 +747,7 @@ describe('Emails to customers', () => {
     expect(kinds({ dueDate: null })).toEqual([])
     expect(kinds({ createdAt: new Date().toISOString() })).toEqual([])
     // Two weeks before a wedding.
-    expect(kinds({ kind: 'wedding', dueDate: noon(addDays(today, 20)) })).toEqual(['balance'])
+    expect(kinds({ balanceBefore: 14, dueDate: noon(addDays(today, 20)) })).toEqual(['balance'])
   })
 
   it('sends reminders in the day, once, and only when turned on', async () => {

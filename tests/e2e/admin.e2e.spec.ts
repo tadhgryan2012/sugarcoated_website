@@ -18,6 +18,8 @@ test.describe('Admin Panel', () => {
   })
 
   test.afterAll(async () => {
+    // Or a test that fails after these shows this page instead of its own.
+    await page.context().close()
     await cleanupTestUser()
   })
 
@@ -34,13 +36,16 @@ test.describe('Admin Panel', () => {
     await page.setViewportSize({ width: 1500, height: 1000 })
     await page.goto('http://localhost:3000/admin')
     await expect(page.locator('.menu-cards li')).toHaveCount(14)
-    await expect(page.locator('.nav-group a')).toHaveCount(14)
+    await expect(page.locator('.nav-group a.nav__link')).toHaveCount(14)
     await shot('menu-home')
     for (const [first, others] of [
-      ['Products', ['Sections of the shop', 'Private files', 'Days off and wording']],
+      [
+        'Products',
+        ['Types of product', 'Sections of the shop', 'Private files', 'Days off and wording'],
+      ],
       ['Gift cards', ['Discount codes']],
       ['Menu and footer', ['Footer at the bottom']],
-      ['Emails', ['Already sent', 'Your email address']],
+      ['Emails', ['Already sent', 'Your email account']],
     ] as const) {
       await page.goto('http://localhost:3000/admin')
       await page

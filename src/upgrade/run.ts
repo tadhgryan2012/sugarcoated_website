@@ -12,12 +12,14 @@ import { blocks } from '../blocks'
 import { rows as rowsField } from '../fields/rows'
 import { globals } from '../globals'
 import { contentDir, seedForms } from '../seed/documents'
+import { seedTypes } from '../lib/productTypes'
 import { startingTags } from '../lib/tags'
 import { upload } from '../seed/upload'
 import { linkForms, missingForm, needsUpgrade, withoutRetired } from './convert'
 import { homeRows } from './home'
 import { completeOldOrders, publicDeposits, withoutDeposits } from './orders'
 import { completeGiftCard, completeOldProducts } from './shop'
+import { completeTypes } from './types'
 import { oldHomePage, oldRowFields, oldTextFields, retired } from './retired'
 
 // Before the config is read, so that the old content can be.
@@ -108,6 +110,7 @@ for (const collection of ['pages', 'posts'] as const) {
   }
 }
 
+await seedTypes(payload)
 await completeOldOrders(payload)
 if (process.env.ADD_TAGS === '1') await startingTags(payload)
 
@@ -189,6 +192,7 @@ await completeOldProducts(
   unsorted.rows.map(({ id }: { id: number }) => id),
 )
 await completeGiftCard(payload)
+await completeTypes(payload)
 
 if (unmatched.length) {
   console.log(`Choose the form on these pages, in the editor: ${unmatched.join(', ')}`)

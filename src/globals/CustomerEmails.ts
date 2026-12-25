@@ -64,7 +64,9 @@ export const CustomerEmails: GlobalConfig = {
   label: 'Emails',
   access: { read: signedIn, update: signedIn },
   admin: {
-    description: `The site fills these in: ${Object.entries(places)
+    description: `These are for everything. A type of product can have its own: open it in the menu, under Emails. The site fills these in: ${Object.entries(
+      places,
+    )
       .map(([place, meaning]) => `${place} ${meaning}`)
       .join(', ')}.`,
   },

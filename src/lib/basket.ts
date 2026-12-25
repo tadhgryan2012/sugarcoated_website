@@ -18,7 +18,9 @@ import {
   missing,
   mostOf,
   openDays,
+  waysOf,
 } from './shop'
+import { idOf } from './tags'
 import type { Req } from './transaction'
 
 /** A reason something cannot be ordered, in words for the customer. */
@@ -114,8 +116,9 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
 
   let due: { dueDate?: string; dueTime?: string | null; session?: string } = {}
   let handover: NonNullable<Order['handover']> = kind === 'class' ? 'attend' : 'collect'
-  if (kind === 'item' && text('handover') === 'deliver' && typeof product.delivery === 'number') {
-    handover = 'deliver'
+  if (kind === 'item') {
+    const ways = waysOf(product)
+    handover = ways.find((way) => way === text('handover')) ?? ways[0]
   }
   if (kind === 'class') {
     if (product.place) lines.push(`Where: ${product.place}`)
@@ -144,7 +147,7 @@ async function read(payload: Payload, product: Product | null, answers: Answers)
     delivery: handover === 'deliver' ? product.delivery! : null,
     order: {
       title: `${quantity > 1 && kind !== 'class' ? `${quantity} × ` : ''}${name}`,
-      kind: kind === 'class' ? ('class' as const) : ('product' as const),
+      type: idOf(product.type) ?? null,
       ...due,
       ...(kind === 'class' && { quantity }),
       handover,

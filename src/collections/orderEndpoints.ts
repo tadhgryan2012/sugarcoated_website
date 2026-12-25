@@ -57,7 +57,7 @@ export const orderEndpoints: Endpoint[] = [
       const outcome = await emailCustomer(req.payload, id, 'link', `link-${id}-${Date.now()}`)
       const said = {
         sent: 'Sent.',
-        none: 'The site has no email account to send from yet, so nothing was sent.',
+        none: 'The site has no email account to send from yet, so nothing was sent. Add one under Emails, Your email account.',
         'no address': 'Add the customer’s email address first, and save.',
         already: 'It was just sent.',
         failed: 'The email could not be sent. Please check the email account.',

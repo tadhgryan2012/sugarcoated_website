@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { staffOnlyAccess } from '../access'
-import { orderKinds } from '../lib/orders'
+import { typeOf } from '../lib/productTypes'
 
 export const Customers: CollectionConfig = {
   slug: 'customers',
@@ -60,7 +60,7 @@ export const Customers: CollectionConfig = {
             data: {
               customer: null,
               // The title may have a name in it.
-              title: orderKinds[order.kind ?? 'other'].label,
+              title: (await typeOf(req.payload, order.type, req))?.name ?? 'Order',
               details: null,
               chosen: null,
               pictures: [],

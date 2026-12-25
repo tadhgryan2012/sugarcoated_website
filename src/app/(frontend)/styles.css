@@ -2490,3 +2490,16 @@ body:has(.plain-page) :is(.site-header, .site-footer) {
   margin-top: 8px;
   font-size: 13px;
 }
+
+.pay-choice label {
+  display: block;
+  margin-bottom: 8px;
+}
+.pay-choice textarea {
+  display: block;
+  width: 100%;
+}
+/* Only asked for when it is delivered. */
+.pay-choice:not(:has([value='deliver']:checked)) .pay-address {
+  display: none;
+}

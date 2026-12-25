@@ -1,17 +1,8 @@
 import type { Order, Payment } from '@/payload-types'
 
 /** The kinds of order: their name, and the deposit asked when none is typed. */
-export const orderKinds = {
-  cake: { label: 'Celebration cake', deposit: 25 },
-  wedding: { label: 'Wedding cake', deposit: 100 },
-  party: { label: 'Party', deposit: 50 },
-  class: { label: 'Class or workshop', deposit: 100 },
-  product: { label: 'Shop item', deposit: 0 },
-  other: { label: 'Something else', deposit: 0 },
-}
-export type OrderKind = keyof typeof orderKinds
 
-type Priced = Pick<Order, 'kind' | 'price' | 'extras' | 'deposit' | 'settled' | 'progress'>
+type Priced = Pick<Order, 'usualDeposit' | 'price' | 'extras' | 'deposit' | 'settled' | 'progress'>
 type Paid = Pick<Payment, 'amount'>
 
 const cents = (euros?: number | null) => Math.round((euros ?? 0) * 100)
@@ -25,7 +16,7 @@ export function sums(order: Priced, payments: Paid[]) {
   const paid = payments.reduce((n, payment) => n + cents(payment.amount), 0)
   const closed = order.progress === 'cancelled' || Boolean(order.settled)
 
-  const asked = cents(order.deposit ?? orderKinds[order.kind ?? 'other'].deposit)
+  const asked = cents(order.deposit ?? order.usualDeposit)
   const deposit = priced ? Math.min(asked, total) : asked
   const depositLeft = closed ? 0 : Math.max(0, deposit - paid)
   const owed = closed || !priced ? 0 : Math.max(0, total - paid)
@@ -82,11 +73,11 @@ export const showDay = (date: string, options: Intl.DateTimeFormatOptions = {}) 
     ...options,
   })
 
-/** When the rest has to be paid: two weeks before a wedding, otherwise the day it is due. */
-export function balanceDay(order: Pick<Order, 'kind' | 'dueDate' | 'balanceDate'>) {
+/** When the rest has to be paid: so many days before it is due as its type says. */
+export function balanceDay(order: Pick<Order, 'balanceBefore' | 'dueDate' | 'balanceDate'>) {
   if (order.balanceDate) return day(order.balanceDate)
   const due = day(order.dueDate)
-  return due && order.kind === 'wedding' ? addDays(due, -14) : due
+  return due && order.balanceBefore ? addDays(due, -order.balanceBefore) : due
 }
 
 export function byKey<T, K>(items: T[], key: (item: T) => K) {

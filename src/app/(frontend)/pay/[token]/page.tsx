@@ -22,6 +22,8 @@ const problems: Record<string, string> = {
   terms: 'Please tick the box to accept the terms and conditions.',
   waiting: 'Your bank is still confirming your payment. Please check again a little later.',
   gift: 'That gift card cannot be used. Please check the code, or contact Lisa.',
+  choice: 'Please choose first whether you collect it or have it delivered.',
+  address: 'Please type the address to deliver to.',
   often: 'Too many tries. Please wait ten minutes.',
   card: 'The payment page could not be opened. Please try again, or contact Lisa.',
 }
@@ -87,8 +89,9 @@ export default async function PayPage({ params, searchParams }: Props) {
   const due = day(order.dueDate)
   const by = balanceDay(order)
   const extras = (order.extras ?? []).filter((extra) => extra.label || extra.price)
-  const handover = { collect: 'Collection', deliver: 'Delivery', attend: 'Date' }
+  const handover = { collect: 'Collection', deliver: 'Delivery', attend: 'Date', choose: 'Date' }
 
+  const undecided = order.handover === 'choose'
   const choices = [
     ...(depositLeft && depositLeft !== owed
       ? [{ what: 'deposit', label: `Pay the deposit, ${euro(depositLeft)}` }]
@@ -228,11 +231,30 @@ export default async function PayPage({ params, searchParams }: Props) {
         )}
       </dl>
 
-      {order.kind === 'product' && order.handover === 'collect' && due && shop.collection && (
+      {order.product && order.handover === 'collect' && due && shop.collection && (
         <p className="pay-collection">{shop.collection}</p>
       )}
 
-      {choices.length > 0 && cards && (
+      {undecided && (
+        <form action="/api/pay/handover" method="post" className="pay-choice">
+          <h2>How would you like to get it?</h2>
+          <input type="hidden" name="token" value={token} />
+          <label>
+            <input type="radio" name="handover" value="collect" defaultChecked /> I will collect it
+          </label>
+          <label>
+            <input type="radio" name="handover" value="deliver" /> Deliver it
+            {order.deliveryPrice ? `, for ${euro(order.deliveryPrice)}` : ', for free'}
+          </label>
+          <label className="pay-address">
+            Address to deliver to
+            <textarea name="address" rows={3} maxLength={500} autoComplete="street-address" />
+          </label>
+          <button className="button">Continue</button>
+          <p>You can pay after this.</p>
+        </form>
+      )}
+      {!undecided && choices.length > 0 && cards && (
         <form action="/api/pay" method="post">
           <input type="hidden" name="token" value={token} />
           <label>
@@ -252,7 +274,7 @@ export default async function PayPage({ params, searchParams }: Props) {
           <p>You pay by card on a secure page run by Stripe.</p>
         </form>
       )}
-      {owed > 0 && (
+      {!undecided && owed > 0 && (
         <details>
           <summary>Pay with a gift card</summary>
           <form action="/api/pay/gift" method="post" className="pay-code">

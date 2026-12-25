@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 
 import { euro, showDay } from '@/lib/orders'
-import { basket, booking, mostOf, type Chosen, type Choice } from '@/lib/shop'
+import { basket, booking, mostOf, type Chosen, type Choice, waysOf } from '@/lib/shop'
 import type { Product } from '@/payload-types'
 
 import { DayPicker } from './DayPicker'
@@ -17,6 +17,7 @@ type Shown = Pick<
   | 'price'
   | 'deposit'
   | 'delivery'
+  | 'ways'
   | 'choices'
   | 'weekdays'
   | 'amounts'
@@ -99,7 +100,8 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
   const kind = product.sells ?? 'item'
   const [chosen, setChosen] = useState<Chosen>({})
   const [quantity, setQuantity] = useState('1')
-  const [delivered, setDelivered] = useState(false)
+  const ways = kind === 'item' ? waysOf(product) : []
+  const [delivered, setDelivered] = useState(ways.length > 0 && !ways.includes('collect'))
   const [day, setDay] = useState('')
   const [date, setDate] = useState('')
   const [message, setMessage] = useState('')
@@ -110,7 +112,6 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
   const [amount, setAmount] = useState(amounts[0] ?? 0)
 
   const asksDay = kind === 'item' && product.when !== 'none'
-  const delivers = kind === 'item' && typeof product.delivery === 'number'
   const count = Math.max(1, Math.floor(Number(quantity)) || 1)
   const priced = kind === 'gift' ? { ...product, price: amount, deposit: null } : product
   const sum = basket(priced, chosen, count, delivered)
@@ -239,7 +240,13 @@ export function OrderForm({ product, days, dates, left, collection }: Props) {
           </div>
         )}
 
-        {delivers && (
+        {ways.length === 1 && delivered && (
+          <p className="order-note">
+            This is delivered{product.delivery ? `, for ${euro(product.delivery)}` : ''}.
+            <input type="hidden" name="handover" value="deliver" />
+          </p>
+        )}
+        {ways.length > 1 && (
           <fieldset>
             <legend>How will you get it?</legend>
             {(['collect', 'deliver'] as const).map((way) => (

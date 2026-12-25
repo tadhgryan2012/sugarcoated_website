@@ -4,7 +4,7 @@ import { balanceDay, euro, groups, sums, todayInIreland } from '@/lib/orders'
 import { withoutDeposits } from '@/upgrade/orders'
 
 const order = (more: object = {}) =>
-  ({ kind: 'cake', price: 125, progress: 'agreed', ...more }) as any
+  ({ usualDeposit: 25, price: 125, progress: 'agreed', ...more }) as any
 const paid = (...amounts: number[]) => amounts.map((amount) => ({ amount }))
 
 describe('What an order costs', () => {
@@ -23,11 +23,11 @@ describe('What an order costs', () => {
   it('takes a typed deposit, none at all, and never more than the total', () => {
     expect(sums(order({ deposit: 40 }), []).deposit).toBe(40)
     expect(sums(order({ deposit: 0 }), []).state).toBe('owed')
-    expect(sums(order({ kind: 'wedding', price: 60 }), []).deposit).toBe(60)
+    expect(sums(order({ usualDeposit: 100, price: 60 }), []).deposit).toBe(60)
   })
 
   it('can ask a deposit before the price is agreed', () => {
-    const party = order({ kind: 'party', price: null })
+    const party = order({ usualDeposit: 50, price: null })
     expect(sums(party, [])).toMatchObject({ total: null, depositLeft: 50, state: 'deposit' })
     expect(sums(party, paid(50))).toMatchObject({ owed: 0, over: 0, state: 'unpriced' })
   })
@@ -49,14 +49,12 @@ describe('What an order costs', () => {
 })
 
 describe('When things are due', () => {
-  it('balances are due two weeks before a wedding, otherwise on the day', () => {
+  it('balances are due as many days before as the type says, otherwise on the day', () => {
     const dueDate = '2027-03-05T12:00:00.000Z'
-    expect(balanceDay({ kind: 'wedding', dueDate })).toBe('2027-02-19')
-    expect(balanceDay({ kind: 'cake', dueDate })).toBe('2027-03-05')
-    expect(balanceDay({ kind: 'cake', dueDate, balanceDate: '2027-03-01T12:00:00.000Z' })).toBe(
-      '2027-03-01',
-    )
-    expect(balanceDay({ kind: 'cake' })).toBeNull()
+    expect(balanceDay({ balanceBefore: 14, dueDate })).toBe('2027-02-19')
+    expect(balanceDay({ dueDate })).toBe('2027-03-05')
+    expect(balanceDay({ dueDate, balanceDate: '2027-03-01T12:00:00.000Z' })).toBe('2027-03-01')
+    expect(balanceDay({})).toBeNull()
   })
 
   it("knows Ireland's day after midnight in summer", () => {

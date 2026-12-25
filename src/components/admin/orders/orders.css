@@ -379,3 +379,8 @@
 .newsletter-readers span {
   margin-left: auto;
 }
+
+.order-box h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}

@@ -1,7 +1,7 @@
 import type { CollectionConfig, PayloadRequest } from 'payload'
 
 import { staffOnlyAccess } from '../access'
-import { orderKinds } from '../lib/orders'
+import { typeByKey } from '../lib/productTypes'
 import { idOf, setTag, tagEarlier } from '../lib/tags'
 
 /** A group of customers, such as those who come to classes. Someone can be in any number. */
@@ -17,9 +17,22 @@ export const Tags: CollectionConfig = {
   defaultSort: 'name',
   access: staffOnlyAccess,
   hooks: {
+    beforeChange: [
+      async ({ data, req }) => {
+        if (!data.adds) return data
+        // From before there were types.
+        const keys: Record<string, string[]> = { product: ['shop'], class: ['class', 'private'] }
+        const found = await Promise.all(
+          (keys[data.adds] ?? [data.adds]).map((key) => typeByKey(req.payload, key, req)),
+        )
+        return { ...data, adds: null, types: found.flatMap((type) => type?.id ?? []) }
+      },
+    ],
     afterChange: [
-      async ({ doc, previousDoc, req }) => {
-        if (doc.adds && doc.adds !== previousDoc?.adds) await tagEarlier(req.payload, doc, req)
+      async ({ doc, previousDoc, req, context }) => {
+        const before = (previousDoc?.types ?? []).map(idOf)
+        const added = (doc.types ?? []).map(idOf).filter((id: number) => !before.includes(id))
+        if (added.length && !context.quiet) await tagEarlier(req.payload, doc, added, req)
       },
     ],
   },
@@ -65,14 +78,22 @@ export const Tags: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true, unique: true, label: 'Name' },
     {
-      name: 'adds',
-      type: 'select',
+      name: 'types',
+      type: 'relationship',
+      relationTo: 'product-types',
+      hasMany: true,
       label: 'Give this tag automatically to anyone who orders',
-      options: Object.entries(orderKinds).map(([value, { label }]) => ({ label, value })),
       admin: {
         description:
-          'For example a class or workshop. Left empty, you choose who has it. If you untick someone below, they get it again with their next order.',
+          'For example Classes and events. Left empty, you choose who has it. If you untick someone below, they get it again with their next order.',
       },
+    },
+    // The fixed kinds there were before. Kept so that older tags can be given a type.
+    {
+      name: 'adds',
+      type: 'select',
+      options: ['cake', 'wedding', 'party', 'class', 'product', 'other'],
+      admin: { hidden: true },
     },
     {
       name: 'people',

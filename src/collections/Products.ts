@@ -3,13 +3,26 @@ import type { CollectionConfig, Condition, Field } from 'payload'
 import { hideFromSearch } from '../fields/hideFromSearch'
 import { copySlug, validateProductSlug } from '../lib/content'
 import { seedKey } from '../lib/seedKey'
+import { orderings, type Rules, type Use, ways, withType } from '../lib/productTypes'
 import { bookings, type Sells, sells, weekdays } from '../lib/shop'
 import { productEndpoints } from './productEndpoints'
 
+/** How it is sold, as the form is filled in now. */
+const soldAs = (data: any): Sells =>
+  data?.ordering === 'ask' ? 'ask' : ((data?.rules as Rules)?.gets ?? data?.sells ?? 'item')
 const only =
   (...kinds: Sells[]): Condition =>
   (data) =>
-    kinds.includes(data?.sells ?? 'item')
+    kinds.includes(soldAs(data))
+/** What its type leaves out is only shown if something was filled in before. */
+const using =
+  (use: Use, name: string, ...kinds: Sells[]): Condition =>
+  (data) => {
+    const value = data?.[name]
+    const filled = Array.isArray(value) ? value.length > 0 : typeof value === 'number'
+    const has = (data?.rules as Rules)?.uses?.includes(use) ?? true
+    return kinds.includes(soldAs(data)) && (has || filled)
+  }
 
 const dayOnly = { date: { pickerAppearance: 'dayOnly', displayFormat: 'EEE d MMM yyyy' } } as const
 
@@ -19,7 +32,7 @@ const choices: Field = {
   label: 'What people choose or tell you',
   labels: { singular: 'Question', plural: 'Questions' },
   admin: {
-    condition: only('item', 'class', 'download'),
+    condition: using('choices', 'choices', 'item', 'class', 'download'),
     description:
       'Such as a flavour, the words on a topper, or an extra that costs more. Asked when they order.',
     components: { RowLabel: '/components/admin/orders/RowLabel#RowLabel' },
@@ -114,9 +127,14 @@ export const Products: CollectionConfig = {
       edit: { beforeDocumentControls: ['/components/admin/PreviewHelper#PreviewHelper'] },
     },
     useAsTitle: 'name',
-    defaultColumns: ['name', 'sells', 'sections', 'price', 'hidden'],
+    defaultColumns: ['name', 'type', 'sections', 'price', 'hidden'],
   },
   access: { read: ({ req }) => (req.user ? true : { hidden: { not_equals: true } }) },
+  hooks: {
+    beforeValidate: [
+      ({ data, originalDoc, req }) => withType(req.payload, data ?? {}, originalDoc, req),
+    ],
+  },
   endpoints: productEndpoints,
   fields: [
     {
@@ -130,10 +148,37 @@ export const Products: CollectionConfig = {
     {
       name: 'sells',
       type: 'select',
-      label: 'What is it?',
-      // Worked out here, not in the database, so that older products can be told apart.
-      defaultValue: () => 'item',
+      // Worked out from the type and from how it is ordered.
       options: Object.entries(sells).map(([value, label]) => ({ label, value })),
+      admin: { hidden: true },
+    },
+    { name: 'rules', type: 'json', admin: { hidden: true, disableListColumn: true } },
+    {
+      name: 'type',
+      type: 'relationship',
+      relationTo: 'product-types',
+      index: true,
+      label: 'Type',
+      validate: (value: unknown, { req }: any) =>
+        Boolean(value || !req?.user) || 'Choose what type it is',
+      admin: {
+        components: {
+          Field: {
+            path: '/components/admin/types/TypePicker#TypePicker',
+            clientProps: {
+              for: 'products',
+              description:
+                'It fills in what is usual for a new product. Add your own under Types of product.',
+            },
+          },
+        },
+      },
+    },
+    {
+      name: 'ordering',
+      type: 'select',
+      label: 'How do people order it?',
+      options: Object.entries(orderings).map(([value, label]) => ({ label, value })),
     },
     {
       name: 'booking',
@@ -180,7 +225,7 @@ export const Products: CollectionConfig = {
             if (value === null || value === undefined) return true
             if (typeof value !== 'number' || value < 0) return 'Type a price, for example 8.50'
             // Only coming to something can be free.
-            const free = (data as { sells?: string })?.sells === 'class' && value === 0
+            const free = soldAs(data) === 'class' && value === 0
             return free || value >= 0.5 || 'A card payment is at least €0.50'
           },
           admin: {
@@ -198,7 +243,7 @@ export const Products: CollectionConfig = {
           admin: {
             condition: (data) =>
               only('item', 'class')(data, {}, {} as never) &&
-              (data.sells !== 'class' || (data.booking ?? 'website') === 'website'),
+              (soldAs(data) !== 'class' || (data.booking ?? 'website') === 'website'),
             description: 'Left empty, the full price is paid when ordering',
           },
           validate: (value: unknown, { data }: { data: unknown }) => {
@@ -338,14 +383,30 @@ export const Products: CollectionConfig = {
       fields: [{ name: 'date', type: 'date', required: true, label: 'Day', admin: dayOnly }],
     },
     {
-      name: 'delivery',
-      type: 'number',
-      min: 0,
-      label: 'Delivery costs',
-      admin: {
-        condition: only('item'),
-        description: 'In euro. Left empty, people can only collect it. Type 0 for free delivery.',
-      },
+      type: 'row',
+      fields: [
+        {
+          name: 'ways',
+          type: 'select',
+          hasMany: true,
+          label: 'Collection or delivery?',
+          options: Object.entries(ways).map(([value, label]) => ({ label, value })),
+          admin: {
+            condition: only('item'),
+            description: 'Choose both to let the customer pick. Left empty, they collect it.',
+          },
+        },
+        {
+          name: 'delivery',
+          type: 'number',
+          min: 0,
+          label: 'Delivery costs',
+          admin: {
+            condition: (data) => soldAs(data) === 'item' && data?.ways?.includes('deliver'),
+            description: 'In euro. Type 0 if it is free.',
+          },
+        },
+      ],
     },
     choices,
     {
@@ -353,7 +414,10 @@ export const Products: CollectionConfig = {
       type: 'number',
       min: 0,
       label: 'Number in stock',
-      admin: { condition: only('item'), description: 'Leave empty for unlimited' },
+      admin: {
+        condition: using('stock', 'stock', 'item'),
+        description: 'Leave empty for unlimited',
+      },
     },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'Main picture' },
     {

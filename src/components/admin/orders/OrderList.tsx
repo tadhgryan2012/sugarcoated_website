@@ -4,6 +4,8 @@ import React from 'react'
 
 import { addDays, day, type Line, todayInIreland } from '@/lib/orders'
 import { classDays } from '@/lib/places'
+import { typeOf } from '@/lib/productTypes'
+import { idOf } from '@/lib/tags'
 
 import { Calendar } from './Calendar'
 import { customerOf, linesFor, OrderButtons, OrderLine } from './lines'
@@ -31,12 +33,16 @@ type Props = { payload: Payload; searchParams?: Record<string, string | string[]
 export async function OrderList({ payload, searchParams = {} }: Props) {
   const today = todayInIreland()
   const one = (name: string) => String(searchParams[name] ?? '')
-  const lines = await linesFor(payload)
+  const type = await typeOf(payload, Number(one('type')) || null)
+  const lines = await linesFor(payload, type ? { type: { equals: type.id } } : {})
+  const also = type ? `&type=${type.id}` : ''
 
   if (one('show') === 'calendar') {
     const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(one('month')) ? one('month') : today.slice(0, 7)
-    const classes = await classDays(payload, addDays(`${month}-01`, -7))
-    return <Calendar lines={lines} classes={classes} month={month} today={today} />
+    const classes = (await classDays(payload, addDays(`${month}-01`, -7))).filter(
+      ({ product }) => !type || idOf(product.type) === type.id,
+    )
+    return <Calendar {...{ lines, classes, month, today, type }} />
   }
 
   const chosen = Object.hasOwn(filters, one('only')) ? one('only') : 'open'
@@ -66,10 +72,11 @@ export async function OrderList({ payload, searchParams = {} }: Props) {
   return (
     <div className="orders-page gutter--left gutter--right">
       <header>
-        <h1>Orders</h1>
-        <OrderButtons at="list" />
+        <h1>{type ? `Orders: ${type.name}` : 'Orders'}</h1>
+        <OrderButtons at="list" type={type?.id} />
       </header>
       <form className="order-search">
+        {type && <input type="hidden" name="type" value={type.id} />}
         <input
           type="search"
           name="find"
@@ -83,7 +90,7 @@ export async function OrderList({ payload, searchParams = {} }: Props) {
         {Object.entries(filters).map(([key, { label }]) => (
           <Link
             key={key}
-            href={`/admin/collections/orders?only=${key}`}
+            href={`/admin/collections/orders?only=${key}${also}`}
             aria-current={!search && key === chosen ? 'page' : undefined}
             prefetch={false}
           >
